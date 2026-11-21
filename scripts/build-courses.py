@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the five community study courses from tracked JSON; no network required."""
+"""Build the community study courses from tracked JSON; no network required."""
 import json, re, html, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-COURSES=['cs329z','cs336','cme295','cs229','cs230']
+AI_PATH=['cs229','cs230','cme295','cs336','cs329z']
+COURSES=['cs329z','cs336','cme295','cs229','cs230','htmaa']
 # Validate the editable homepage before writing any generated files.
 p=ROOT/'index.html';text=p.read_text()
 pattern=r'(<script id="catalog-data" type="application/json">)(.*?)(</script>)'
@@ -61,14 +62,15 @@ for existing in catalog['published']:
 for slug in COURSES:
     d=json.loads((ROOT/'content'/f'{slug}.json').read_text()); modules={v['id']:i+1 for i,v in enumerate(d['modules'])}
     chapters=[{'t':modules[l['module']],'code':'L'+l['id'],'mods':'L'+l['id'],'file':'index.html#lesson-'+l['id'],'es':l['originalTitle'],'zh':l['title'],'obj':'L'+l['id']+'.','n':len(l['objectives']),'scenes':1 if l.get('lab') or l.get('visual') else 0,'quizzes':len(l['quiz']),'drills':int(bool(l.get('exercise')))} for l in d['lessons']]
-    course={'code':d['code'],'slug':slug,'zh':d['title'],'en':d['subtitle'],'zh_title':d['title'],'en_title':d['subtitle'],'es':d['subtitle'],'subtitle':d['year']+' · 社区中文导学','category':'AI / 人工智能','summary':d['description'],'en_summary':d['description'],'tags':[m['title'] for m in d['modules']],'key':slug+'-web-v1','has_en':False,'temas':[{'t':i+1,'es':v['title']} for i,v in enumerate(d['modules'])],'chapters':chapters,'capitulos':len(chapters),'total':sum(c['n'] for c in chapters),'scenes':sum(c['scenes'] for c in chapters),'quizzes':sum(c['quizzes'] for c in chapters),'drills':sum(c['drills'] for c in chapters),'prefijos':[c['obj'] for c in chapters]}
+    course={'code':d['code'],'slug':slug,'zh':d['title'],'en':d['subtitle'],'zh_title':d['title'],'en_title':d['subtitle'],'es':d['subtitle'],'subtitle':d['year']+' · 社区中文导学','category':d.get('category','AI / 人工智能'),'summary':d['description'],'en_summary':d['description'],'tags':[m['title'] for m in d['modules']],'key':slug+'-web-v1','has_en':False,'temas':[{'t':i+1,'es':v['title']} for i,v in enumerate(d['modules'])],'chapters':chapters,'capitulos':len(chapters),'total':sum(c['n'] for c in chapters),'scenes':sum(c['scenes'] for c in chapters),'quizzes':sum(c['quizzes'] for c in chapters),'drills':sum(c['drills'] for c in chapters),'prefijos':[c['obj'] for c in chapters]}
+    if d.get('institution'):
+        course['institution']=d['institution']
     catalog['published'].append(course)
 text=text[:m.start(2)]+json.dumps(catalog,ensure_ascii=False)+text[m.end(2):]
 p.write_text(text)
 print('Built courses:', ', '.join(COURSES))
 # Unified learning path: foundations -> deep learning -> LLMs -> training -> agents.
-order=['cs229','cs230','cme295','cs336','cs329z']
-items=[json.loads((ROOT/'content'/f'{slug}.json').read_text()) for slug in order]
+items=[json.loads((ROOT/'content'/f'{slug}.json').read_text()) for slug in AI_PATH]
 cards=''.join(f'''<a class="path-card" href="../{d['id']}/"><span class="path-num">{i+1:02}</span><div><small>{d['code']} / {html.escape(d['year'])}</small><h2>{html.escape(d['title'])}</h2><p>{html.escape(d['description'])}</p><span class="path-meta">{len(d['lessons'])} 讲 · {len(d['modules'])} 个模块 · 中文导学 + 原始资料</span></div><b aria-hidden="true">↗</b></a>''' for i,d in enumerate(items))
 (ROOT/'zh/ai/index.html').write_text('''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 学习路径 · 五门 Stanford 课程 — Keep Learning Lab</title><meta name="description" content="从机器学习、深度学习到大语言模型与AI Agent：五门Stanford课程的中文社区导学、课件下载与互动练习。"><link rel="icon" href="assets/icon.svg"><style>
 :root{--bg:#F4F2EC;--ink:#121316;--muted:#62666b;--line:#d5d0c5;--accent:#d84315}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans SC",sans-serif}a{color:inherit;text-decoration:none}header{border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;padding:20px 5vw;font:600 14px ui-monospace,monospace}header span{color:var(--accent)}main{max-width:1180px;margin:auto;padding:70px 28px}small,.eyebrow{font:500 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.05em;line-height:1.15;margin:24px 0}h1 em{font-style:normal;color:var(--accent)}.intro{max-width:740px;font-size:18px;color:var(--muted)}.stats{display:flex;gap:50px;padding:30px 0;border-bottom:2px solid var(--ink)}.stats strong{font:500 42px ui-monospace,monospace}.stats span{display:block;font-size:12px;color:var(--muted)}.section-label{display:flex;justify-content:space-between;margin:50px 0 16px;font:500 12px ui-monospace,monospace}.path-card{display:grid;grid-template-columns:80px 1fr 40px;gap:24px;padding:34px 22px;border-top:1px solid var(--line);transition:background .2s}.path-card:hover{background:#eae6dd}.path-num{font:500 40px ui-monospace,monospace;color:var(--accent)}h2{margin:8px 0;font-size:25px}.path-card p{color:var(--muted);max-width:850px;margin:8px 0}.path-meta{font-size:12px}.path-card b{font-size:32px;font-weight:400}.note{border:1px solid var(--line);padding:24px;margin-top:35px}.note h3{margin:0 0 12px}.note p{margin:10px 0;color:var(--muted)}footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:20px;font-size:12px;color:var(--muted)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}@media(max-width:620px){main{padding:40px 20px}.path-card{grid-template-columns:38px 1fr;gap:12px;padding:26px 0}.path-num{font-size:25px}.path-card b{display:none}.stats{gap:25px}.stats strong{font-size:32px}h2{font-size:22px}.section-label span:last-child{display:none}}

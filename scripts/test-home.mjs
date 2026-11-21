@@ -42,14 +42,14 @@ function session(seed={},activity={},signedIn=false,withSync=true,hash=''){
   };
 }
 const s=session(),d=s.document;
-equal(d.querySelectorAll('.course-card').length,9,'all eight original courses plus Spanish remain in DOM');
+equal(d.querySelectorAll('.course-card').length,10,'all course cards are available');
 equal(s.visible('.course-card').length,6,'six course cards shown by default');
 check(!d.querySelector('#show-all-courses').hidden,'show all control available');
-check(d.querySelector('#show-all-courses').textContent.includes('9'),'show all uses the actual course count');
-s.click('#show-all-courses');equal(s.visible('.course-card').length,9,'show all expands');
+check(d.querySelector('#show-all-courses').textContent.includes('10'),'show all uses the actual course count');
+s.click('#show-all-courses');equal(s.visible('.course-card').length,10,'show all expands');
 s.click('#show-all-courses');equal(s.visible('.course-card').length,6,'show all collapses');
 s.click('[data-filter="ai"]');equal(s.visible('.course-card').length,5,'AI filter shows five courses');equal(d.querySelector('[data-filter="ai"]').getAttribute('aria-pressed'),'true','selected filter announced');
-s.click('[data-filter="systems"]');equal(s.visible('.course-card').length,3,'systems filter shows three courses');
+s.click('[data-filter="systems"]');equal(s.visible('.course-card').length,4,'systems filter includes the fabrication course');
 s.click('[data-filter="language"]');equal(s.visible('.course-card').length,1,'language filter isolates the new course');equal(s.visible('.course-card')[0].dataset.course,'spanish-grammar','Spanish is in language category');
 s.click('[data-filter="all"]');
 s.click('#search-toggle');equal(d.querySelector('#search-toggle').getAttribute('aria-expanded'),'true','search opens accessibly');check(!d.querySelector('#search-panel').hidden,'search panel visible');
@@ -59,7 +59,7 @@ s.input('#global-search','gustar');equal(s.visible('.course-card').length,1,'gra
 s.input('#global-search','gradient');check(s.visible('.lab-card').length>0,'search matches experiment');
 s.input('#global-search','__nothing_matches_767__');equal(s.visible('.course-card').length,0,'no unmatched course cards shown');equal(s.visible('.article-row').length,0,'no unmatched articles shown');equal(s.visible('.lab-card').length,0,'no unmatched labs shown');check(!d.querySelector('#global-empty').hidden,'global no-results feedback');
 s.click('#search-clear');check(d.querySelector('#global-empty').hidden,'clear dismisses no-results message');equal(s.visible('.course-card').length,6,'clear restores compact course list');
-const originalHeading=d.querySelector('h1').textContent;s.click('#language-toggle');check(d.querySelector('h1').textContent!==originalHeading,'locale translates heading');check(d.querySelector('[data-course="emp"]').getAttribute('href').startsWith('en/emp/'),'EMP has real English edition');for(const slug of ['cs229','cs230','cme295','cs336','cs329z'])check(d.querySelector(`[data-course="${slug}"]`).getAttribute('href').startsWith('zh/'),'AI courses retain existing Chinese routes');s.click('#language-toggle');equal(d.querySelector('h1').textContent,originalHeading,'locale returns to Chinese');
+const originalHeading=d.querySelector('h1').textContent;s.click('#language-toggle');check(d.querySelector('h1').textContent!==originalHeading,'locale translates heading');check(d.querySelector('[data-course="emp"]').getAttribute('href').startsWith('en/emp/'),'EMP has real English edition');for(const slug of ['cs229','cs230','cme295','cs336','cs329z'])check(d.querySelector(`[data-course="${slug}"]`).getAttribute('href').startsWith('zh/'),'Chinese-language courses retain their chapter routes');s.click('#language-toggle');equal(d.querySelector('h1').textContent,originalHeading,'locale returns to Chinese');
 s.click('#theme-toggle');equal(s.saved.get('open-seei-theme'),'dark','dark theme persisted');s.click('#theme-toggle');equal(s.saved.get('open-seei-theme'),'light','light theme persisted');
 check(d.querySelector('#resume-link').hidden,'no fake resume on empty storage');s.click('#progress-open');check(s.dialog.open,'learning panel opens');s.click('#progress-close');check(!s.dialog.open,'learning panel closes');
 const p=session({'cs336-web-v1':JSON.stringify({obj:{'L01.1':true},resume:'01'})});check(!p.document.querySelector('#resume-link').hidden,'saved course gives resume link');check(p.document.querySelector('#resume-link').getAttribute('href').includes('cs336'),'resume points at saved course');check(p.document.querySelector('#resume-link').getAttribute('href').includes('lesson-01'),'resume points at saved lesson');check(p.document.querySelector('[data-course="cs336"] .progress-label').textContent.trim().length>0,'saved progress visible on course card');p.click('#progress-open');check(p.document.querySelector('#learning-list').textContent.includes('CS336'),'learning panel includes saved course');
@@ -84,6 +84,11 @@ equal(search.document.querySelector('#chapter-links a').getAttribute('href'),'zh
 search.click('[data-filter="language"]');
 check(search.document.querySelector('#chapter-results').hidden,'chapter matches respect the selected category');
 search.click('[data-filter="all"]');
+search.input('#global-search','MIT 按钮');
+check(search.document.querySelector('#chapter-links a[href="zh/htmaa/index.html#lesson-03"]'),'MIT course chapters can be searched by institution and topic');
+const mitProgress=session({'htmaa-web-v1':JSON.stringify({resume:'03',resumeAt:3000,obj:{'L03.1':true}})});
+equal(mitProgress.document.querySelector('#resume-link').getAttribute('href'),'zh/htmaa/index.html#lesson-03','homepage resumes the MIT course');
+check(mitProgress.document.querySelector('[data-course="htmaa"] .progress-label').textContent.includes('2%'),'MIT progress is reflected on the course card');
 search.input('#global-search','Buildroot');
 check(search.document.querySelector('#chapter-links a[href="zh/emp/t1.html"]'),'engineering chapter can be discovered by topic');
 search.click('#language-toggle');
@@ -126,7 +131,7 @@ for(const anchor of d.querySelectorAll('a[href]')){
  if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
  check(fs.existsSync(file),`local destination exists: ${href}`);
 }
-const scriptTag=d.querySelector('script[src="sync.js"]');for(const slug of ['cs229','cs230','cme295','cs336','cs329z','micro','emp','ei'])check(scriptTag.getAttribute('data-cursos').includes(`${slug}:${slug}-web-v1`),`sync/backup covers ${slug}`);
+const scriptTag=d.querySelector('script[src="sync.js"]');for(const slug of ['cs229','cs230','cme295','cs336','cs329z','micro','emp','ei','htmaa'])check(scriptTag.getAttribute('data-cursos').includes(`${slug}:${slug}-web-v1`),`sync/backup covers ${slug}`);
 check(!scriptTag.getAttribute('data-cursos').includes('spanish-grammar'),'Spanish records remain outside cloud sync schema');
 console.log(`PASS homepage: ${assertions} assertions covering compact cards, filters, search, locale, theme, learning state, safe resume and local links.`);
 console.log('DOM only: browser layout, focus placement and external login are not verified.');

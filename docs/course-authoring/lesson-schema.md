@@ -13,6 +13,8 @@
   "subtitle": "…",
   "description": "…",
   "year": "2026 秋季",
+  "institution": "MIT",                      // 按需，覆盖现有 Stanford 课程的默认院校名
+  "category": "工程与计算机",                  // 按需，覆盖首页目录中的 AI 分类
   "sourceUrl": "https://…",                 // 官方课程主页
   "instructors": ["…"],
   "prerequisites": ["…"],
@@ -34,6 +36,7 @@
 |---|---|---|
 | `id` | ✅ | `"01"`、`"02"`…… **不能改** |
 | `module` | ✅ | 对应 `modules[].id` |
+| `date` | 按需 | 官方课表日期（YYYY-MM-DD），显示在目录和讲次页 |
 | `title` | ✅ | 中文标题，反映讲义主题 |
 | `originalTitle` | ✅ | 课表上的英文原标题 |
 | `summary` | ✅ | 一句话：这一讲解决什么问题 |
@@ -96,7 +99,7 @@
 - 引用作业、官方代码仓库时写清楚位置，例如 `HW1 讲义 · Problem 7`、`lecture5-frameworks · lecture5.ipynb · Part 1`
 - 讲义未发布、只能依据课表和阅读材料的讲次，例如 `课表 · 2026-11-09 条目`、`阅读材料 · Zheng et al. 2023 §3`；嘉宾讲座注明讲者，例如 `Guest lecture slides（讲者姓名）· p.12`
 
-`resources` 链接 PDF 讲义时带 `#page=` 锚点；`.py` 讲稿没有页码，链接源码或官方 trace 页即可。
+`resources` 链接 PDF 讲义时带 `#page=` 锚点。HTML 讲义注明小节标题或使用原站已有的锚点。`.py` 讲稿链接源码或官方 trace 页。
 
 ## 交互图示（`visual`）
 

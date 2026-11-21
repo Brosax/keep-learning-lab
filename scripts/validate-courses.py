@@ -32,7 +32,7 @@ for path in sorted((ROOT/'content').glob('*.json')):
     totals['local_resources']+=len(local)
     for name in ['index.html','data.js','sources.json']:
         if not (ROOT/'zh'/slug/name).is_file():errors.append(slug+' missing generated '+name)
-if totals['courses']!=5:errors.append(f'expected 5 courses, got {totals["courses"]}')
+if totals['courses']!=6:errors.append(f'expected 6 courses, got {totals["courses"]}')
 if errors:
     print('\n'.join(errors));sys.exit(1)
 print('PASS',json.dumps(totals,ensure_ascii=False))

@@ -12,12 +12,13 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const {parseHTML}=await import(process.env.OPENSEEI_QA_MODULE || '/tmp/openseei-qa/node_modules/linkedom/esm/index.js');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const slug=process.argv[2]||'cs230';
-assert.ok(['cs229','cs230','cme295','cs336','cs329z'].includes(slug),'supply a reviewed course slug');
+const expectedLessonCounts={cs229:22,cs230:18,cme295:9,cs336:17,cs329z:19,htmaa:15};
+assert.ok(Object.hasOwn(expectedLessonCounts,slug),'supply a reviewed course slug');
 const expectedCourse=JSON.parse(fs.readFileSync(path.join(root,`content/${slug}.json`),'utf8'));
 assert.equal(expectedCourse.experimentsMode,'lesson','course must opt into explicit lesson experiments');
 assert.ok(Array.isArray(expectedCourse.experimentScripts),'course must declare experimentScripts (empty when no lesson has a diagram or code demo)');
 const lessonCount=expectedCourse.lessons.length;
-assert.equal(lessonCount,{cs229:22,cs230:18,cme295:9,cs336:17,cs329z:19}[slug],'review retains the full course');
+assert.equal(lessonCount,expectedLessonCounts[slug],'review retains the full course');
 const experimentFiles=expectedCourse.experimentScripts.map(file=>path.posix.normalize(`zh/${slug}/${file}`));
 const index=fs.readFileSync(path.join(root,`zh/${slug}/index.html`),'utf8');
 const scriptSources=[...index.matchAll(/<script\s+src="([^"]+)"/g)].map(match=>match[1]);
@@ -162,7 +163,7 @@ const answerCounts=[0,0,0,0],questions=new Set();
 for(const lesson of expectedCourse.lessons)for(const question of lesson.quiz){answerCounts[question.answer]++;check(!questions.has(question.question),'quiz questions are not duplicated between chapters');questions.add(question.question);}
 check(Math.max(...answerCounts)-Math.min(...answerCounts)<=2,'correct options are reasonably balanced across positions');
 // A newly reviewed course cannot accidentally ship another course's entire example.
-for(const other of ['cs229','cs230','cme295','cs336','cs329z'].filter(id=>id!==slug)){
+for(const other of Object.keys(expectedLessonCounts).filter(id=>id!==slug)){
  const data=JSON.parse(fs.readFileSync(path.join(root,`content/${other}.json`),'utf8'));
  const registrySources=data.experimentScripts||[];
  if(data.experimentsMode!=='lesson'||!registrySources.length)continue;
