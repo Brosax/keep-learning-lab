@@ -30,7 +30,7 @@ function session(course,storage=new Map(),hash='') {
   class MutationObserver {observe(){} disconnect(){}}
   const context=vm.createContext({window,document,location,localStorage,CustomEvent:window.CustomEvent,MutationObserver,console});
   if (course.experimentsMode === 'lesson') {
-    for (const asset of ['assets/overview.js','assets/studio.js','../ai/assets/references.js']) {
+    for (const asset of ['assets/overview.js','assets/studio.js','assets/motion.js','../ai/assets/references.js']) {
       const file = path.join(root,'zh',course.id,asset);
       if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
     }
@@ -83,6 +83,10 @@ function runCourse(course){
     eq(d.querySelectorAll('.quiz-question').length,lesson.quiz.length,`quizzes ${lesson.id}`);
     eq(d.querySelectorAll('.lesson-section').length,lesson.sections.length,`sections ${lesson.id}`);
     if(lesson.activity)check(!d.querySelector('.activity-body').textContent.includes('互动内容未加载'),lesson.id+' mounts a course activity');
+    if(lesson.motion){
+      check(d.querySelector('.motion-figure button'),lesson.id+' mounts the inline model');
+      eq(d.querySelector('.motion-prompt').textContent,lesson.motion.prompt,lesson.id+' displays the model question');
+    }
     check(d.querySelector('#lesson-note'),'note editor');safeLinks(d);
   }
   s.go('#lesson-'+f.id);

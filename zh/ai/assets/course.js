@@ -519,7 +519,14 @@
     const host = main.querySelector('.activity-body');
     if (host) mountInteractive(window.COURSE_STUDIO, host, lesson);
     const illustration = main.querySelector('.motion-figure');
-    if (illustration) mountInteractive(window.COURSE_MOTION, illustration, lesson);
+    if (illustration) {
+      mountInteractive(window.COURSE_MOTION, illustration, lesson);
+      // The preceding paragraph is above the viewport on a direct /motion visit.
+      const question = document.createElement('h3');
+      question.className = 'motion-prompt';
+      question.textContent = lesson.motion.prompt || lesson.motion.title;
+      illustration.prepend(question);
+    }
     main.querySelectorAll('[data-objective]').forEach(input => input.addEventListener('change', () => {
       state.obj[objKey(lesson, Number(input.dataset.objective))] = input.checked;
       save(); updateProgress();
@@ -610,6 +617,12 @@
       document.title = `${activeLesson ? activeLesson.title : route === 'resources' ? '原始资料库' : course.title} · ${course.code} · Keep Learning Lab`;
     }
     closeMenu();
+    if (activeLesson) {
+      main.querySelectorAll('.lesson-jumps a').forEach(anchor => {
+        if (anchor.getAttribute('href') === location.hash) anchor.setAttribute('aria-current', 'location');
+        else anchor.removeAttribute('aria-current');
+      });
+    }
     if (jump && (activeLesson || route === 'overview')) {
       const focusPart = () => {
         if (location.hash.slice(1) !== hash) return;

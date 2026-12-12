@@ -82,6 +82,10 @@ html { scroll-padding-top: calc(var(--masthead) + 60px); }
 .lesson-content [data-part] { min-width: 0; }
 .inline-source { font: .9em/1.6 var(--mono); background: var(--soft); color: var(--ink); padding: .08em .28em; overflow-wrap: anywhere; }
 .lesson-content .motion-figure { margin: 22px 0 24px; max-width: 100%; }
+.lesson-content .motion-prompt {
+  margin: 0 0 12px; color: var(--ink); font-size: clamp(16px, 2vw, 18px); font-weight: 650;
+  line-height: 1.5; letter-spacing: -.01em; text-wrap: balance;
+}
 .motion-figure:focus { outline: none; }
 .motion-figure :where(button, input) { max-width: 100%; cursor: pointer; }
 .motion-figure :where(button:disabled, input:disabled) { cursor: default; }
@@ -127,7 +131,8 @@ html { scroll-padding-top: calc(var(--masthead) + 60px); }
 .jump-shortcuts { display: flex; align-items: center; gap: clamp(4px, 1vw, 14px); }
 .jump-shortcuts a { display: inline-flex; align-items: center; padding: 9px 5px; color: var(--body); min-height: 42px; white-space: nowrap; }
 .jump-shortcuts a:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--tone); }
-.jump-shortcuts a[href$="/activity"] { color: var(--tone); font-weight: 700; }
+.lesson-jumps a[aria-current="location"] { color: var(--tone); font-weight: 700; }
+.jump-shortcuts a[aria-current="location"] { box-shadow: inset 0 -2px var(--tone); }
 .lesson-aside { top: calc(var(--masthead) + 64px); max-height: calc(100dvh - var(--masthead) - 74px); overflow-y: auto; scrollbar-width: thin; }
 .aside-panel h2 { font-size: 14px; }
 .aside-panel p { margin-bottom: 11px; }

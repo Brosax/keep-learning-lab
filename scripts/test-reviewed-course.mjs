@@ -41,6 +41,9 @@ function createSession({mutateCourse,missingRegistry=false,initialStorage=[]}={}
  // Keep course registries local so a missing script cannot borrow an earlier tab's demos.
  const window=new Proxy(Object.create(null),{get:(target,key)=>key==='window'?window:Object.hasOwn(target,key)?target[key]:dom.window[key],set:(target,key,value)=>{target[key]=value;return true;}});
  const {document}=window;const storage=new Map(initialStorage);
+ // Linkedom omits compatMode. The generated HTML opts into standards mode.
+ check(/^<!doctype html>/i.test(index.trimStart()),'published HTML uses standards mode');
+ Object.defineProperty(document,'compatMode',{value:'CSS1Compat',configurable:true});
  Object.defineProperty(window.HTMLInputElement.prototype,'checked',{configurable:true,get(){return this.hasAttribute('checked');},set(v){this.toggleAttribute('checked',!!v);}});
  const location={hash:'',search:'',pathname:`/zh/${slug}/`,href:`https://example.test/zh/${slug}/`};
  window.location=location;window.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});window.scrollTo=()=>{};
@@ -69,13 +72,14 @@ eq(s.window.COURSE.id,slug,'real generated course has requested identity');
 eq(s.window.COURSE.experimentsMode,'lesson',`${slug} uses explicit lesson experiments`);
 assert.deepEqual(plain(s.window.COURSE),expectedCourse,'generated data.js matches editable course source');checks++;
 eq(s.window.COURSE.lessons.length,lessonCount,'all lessons retained');
-for (const [kind, field, selector] of [['activity', 'activity', '.teaching-activity'], ['visual', 'visual', '.geometry-lab'], ['code', 'codeDemo', '.code-playground']]) {
+for (const [kind, field, selector] of [['activity', 'activity', '.teaching-activity'], ['visual', 'visual', '.geometry-lab'], ['code', 'codeDemo', '.code-playground'], ['motion','motion','.motion-figure']]) {
  const lesson = expectedCourse.lessons.find(item => item[field]);
  if (lesson) {
   const route = `lesson-${lesson.id}/${kind}`;
   s.go('#' + route);
   eq(d.querySelector(selector)?.id, route, `${slug} ${kind} deep link targets the mounted experiment`);
   eq(d.querySelector('.course-nav [aria-current="page"]')?.getAttribute('href'), '#lesson-' + lesson.id, 'experiment route selects the lesson in the sidebar');
+  eq(d.querySelector('.jump-shortcuts [aria-current="location"]')?.getAttribute('href'), '#' + route, 'current shortcut matches the opened model');
  }
  const fallback = expectedCourse.lessons.find(item => !item[field]);
  if (fallback) {
@@ -114,6 +118,7 @@ for(const lesson of s.window.COURSE.lessons){
   const diagram = d.querySelector('[data-part="part-'+section+'"] [data-motion="'+key+'"]');
   check(diagram?.firstElementChild && diagram.querySelector('button'),id+' inline motion is interactive');
   eq(diagram.getAttribute('aria-label'),title,id+' accessible animation title');
+  eq(diagram.querySelector('.motion-prompt')?.textContent,lesson.motion.prompt,id+' question next to the model');
   check(d.querySelector('.jump-shortcuts [href="#lesson-'+lesson.id+'/motion"]'),id+' animation shortcut');
  }
  const order = Array.from(d.querySelectorAll('.lesson-content > [data-part]')).map(el=>el.dataset.part);

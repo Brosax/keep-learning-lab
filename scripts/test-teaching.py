@@ -98,6 +98,9 @@ def navigate(page, slug, lesson, part):
         return panel && panel.contains(document.activeElement);
     }""", arg=route)
     assert page.locator('.lesson-content').get_attribute('data-lesson-id') == lesson['id'], (slug, route)
+    if part in ('activity', 'visual', 'code', 'motion', 'notes', 'quiz'):
+        selected = page.locator('.jump-shortcuts a[aria-current=location]')
+        expect(selected).to_have_attribute('href', '#' + route)
     return page.locator(f'[data-part="{part}"]')
 
 
@@ -125,6 +128,10 @@ def check_motion(page, slug, item):
     block = navigate(page, slug, item, 'motion')
     expect(block).to_be_in_viewport()
     expect(block).to_have_attribute('aria-label', item['motion']['title'])
+    prompt = block.get_by_role('heading', name=item['motion']['prompt'], exact=True)
+    expect(prompt).to_be_in_viewport(ratio=1)
+    nav = page.locator('.lesson-jumps').bounding_box()
+    assert prompt.bounding_box()['y'] >= nav['y'] + nav['height'] - 2, (slug, 'question hidden under navigation')
     assert block.locator('button').count(), slug
     if slug == 'cs229':
         area = block.locator('[data-distortion]')
@@ -366,6 +373,24 @@ def check_portal(browser, base):
         home.locator('#next-labs').click()
     expect(home.locator('#lab-page')).to_have_text('1 / 4')
     assert len({href.split('/zh/')[1].split('/')[0] for href in seen}) == 10
+    home.locator('#search-toggle').click()
+    home.locator('#global-search').fill('动画')
+    matches = home.locator('#chapter-links a[href$="/motion"]')
+    expect(matches).to_have_count(len(ALL_COURSES))
+    opened = set()
+    for href in matches.evaluate_all('links => links.map(el => el.href)'):
+        slug = href.split('/zh/')[1].split('/')[0]
+        course = json.loads((ROOT / f'content/{slug}.json').read_text())
+        lesson = next(item for item in course['lessons'] if item.get('motion'))
+        assert href.endswith(f"#lesson-{lesson['id']}/motion"), href
+        visit(href)
+        expect(reader.locator('.motion-prompt')).to_have_text(lesson['motion']['prompt'])
+        expect(reader.locator('.motion-prompt')).to_be_in_viewport(ratio=1)
+        selected = reader.locator('.jump-shortcuts [aria-current=location]')
+        expect(selected).to_have_text('动画')
+        opened.add(slug)
+    assert opened == set(ALL_COURSES), opened
+    print('PASS mobile search opens six models with visible questions and matching navigation.', flush=True)
     home.goto(base + '/zh/ai/#words')
     for track, initial, changed in [('words', '0.33', '0.38'), ('scores', '71.88%', '88.89%'), ('speed', '10 步', '6 步')]:
         home.locator(f'nav a[href="#{track}"]').click()

@@ -108,7 +108,7 @@ for path in sorted((ROOT/'content').glob('*.json')):
         if 'motion' in lesson:
             motion = lesson['motion']
             totals['motions'] += 1
-            if not all(motion.get(k) for k in ('id', 'title')) or type(motion.get('section')) is not int or not 1 <= motion['section'] <= len(lesson['sections']):
+            if not all(motion.get(k) for k in ('id', 'title', 'prompt')) or type(motion.get('section')) is not int or not 1 <= motion['section'] <= len(lesson['sections']):
                 errors.append(tag+' invalid inline animation')
             if not (ROOT/'zh'/slug/'assets/motion.js').is_file():
                 errors.append(tag+' missing animation script')

@@ -47,7 +47,7 @@
 | `sourceStatus` | 按需 | 讲义没公开、不完整，或者用的是往年讲义时**必须**写，会作为提示框显示在讲次页头。要写成给读者看的完整句子；讲义已正常发布时**不要写这个字段**（不要写 `"published"` 这类标记）。有替代资料时，各段仍然要写 `source` |
 | `activity` | 按需 | 章节互动。包含专属的 `title`、`source`、整数 `after` 和本课需要的配置 |
 | `notePrompt` | 有章节互动时 | 围绕这个实验留一个问题，给学习者一个值得记录的观察 |
-| `motion` | 按需 | 讲义某段内部的动态插图。`{id, section, title}` 对应标识、从 1 起的小节序号和无公式标题 |
+| `motion` | 按需 | 讲义某段内部的动态插图。`{id, section, title, prompt}` 对应标识、从 1 起的小节序号、目录标题和图旁的预测问题 |
 | `visualAfter` / `codeAfter` | 按需 | 分步图、代码实验前已经读完的小节数 |
 | `visual` | 按需 | 交互图示的键，固定为 `"<课程>-<id>"` |
 | `codeDemo` | 按需 | 可运行代码的键，固定为 `"<课程>-<id>"` |
@@ -70,7 +70,7 @@
 
 - `activity.after` 为 0 时可以直接动手。需要先理解两段背景就填 2。`visualAfter` 和 `codeAfter` 规则相同，省略时分步图在最前，代码在正文末尾。
 - 课程开场放在 `assets/overview.js`，注册 `window.COURSE_OVERVIEW.mount(host, course)`。各讲的 `assets/studio.js` 注册 `window.COURSE_STUDIO.mount(host, lesson)`。可按讲次 ID 或 `activity.kind` 选择模型。相关样式写在同目录同名 CSS 中。
-- 例题里的动画使用 `assets/motion.js` 和 `window.COURSE_MOTION.mount(host, lesson)`。例如 `{"id":"bridge","section":3,"title":"翻转底座，逐层检查桥接"}` 将它放在第 3 节首段后。变换前后的量应当可读，允许暂停和手动检查。优先支持键盘操作和减少动态效果设置。
+- 例题里的动画使用 `assets/motion.js` 和 `window.COURSE_MOTION.mount(host, lesson)`。例如 `{"id":"bridge","section":3,"title":"翻转底座，逐层检查桥接","prompt":"底座怎么摆，第 7 层才不用跨过槽口？"}` 将它放在第 3 节首段后。读者从搜索直达画面时，应当能从问题看出要观察什么。变换前后的量应当可读，允许暂停和手动检查。优先支持键盘操作和减少动态效果设置。
 - 每个 `mount` 可返回清理函数。离开这讲时取消动画、计时器和外部事件监听。同讲跳转共用已经显示的模型，保留编辑器内容。交互故障时，正文、资料和笔记仍能阅读。
 - 课堂入口 `#lesson-04` 后面可加 `/activity`、`/motion`、`/visual`、`/code`、`/part-3`、`/notes`、`/quiz`、`/exercise`、`/materials` 或 `/review`。只链接实际存在的内容。`#overview/path` 直达课程目录。
 - 对正文已经给出数据的地方，可把表格变成就地对照。CS230 的 `section.interactiveTable` 在 `studio.js` 找到对应的 `batch-stats`、`cost` 或 `case-mix`，屏幕下加入可变参数，打印时仍显示原表。

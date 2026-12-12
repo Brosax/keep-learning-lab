@@ -4752,7 +4752,8 @@
       "motion": {
         "id": "pipeline",
         "section": 9,
-        "title": "跟着微批次穿过四张 GPU"
+        "title": "跟着微批次穿过四张 GPU",
+        "prompt": "至少切成几份，四张 GPU 才能同时开工？"
       }
     },
     {
