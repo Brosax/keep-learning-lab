@@ -374,7 +374,7 @@
           "local": "materials/fall26-cme295-lecture1.pdf"
         },
         {
-          "title": "2026 第 1 讲官方录像",
+          "title": "2026 第 1 讲官方录像 · 9 月 25 日 · 1:44:28",
           "url": "https://www.youtube.com/watch?v=114i2Kz-LZA",
           "type": "video"
         },
@@ -383,6 +383,18 @@
           "url": "https://cme295.stanford.edu/slides/fall25-cme295-lecture1.pdf",
           "type": "slides",
           "local": "materials/fall25-cme295-lecture1.pdf"
+        },
+        {
+          "title": "2026 期中试卷 · I Transformer（第 1 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=1",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm.pdf"
+        },
+        {
+          "title": "2026 期中解析 · I Transformer（第 1 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=1",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm-solutions.pdf"
         }
       ],
       "notePrompt": "从 teddy bear 指向 reading 的线什么时候消失？写下一个权重变了、value 没变的例子。",
@@ -913,7 +925,7 @@
           "local": "materials/fall26-cme295-lecture2.pdf"
         },
         {
-          "title": "2026 第 2 讲官方录像",
+          "title": "2026 第 2 讲官方录像 · 10 月 2 日 · 1:43:15",
           "url": "https://www.youtube.com/watch?v=GaIeu3npx04",
           "type": "video"
         },
@@ -928,6 +940,18 @@
           "url": "https://cme295.stanford.edu/slides/fall25-cme295-lecture3.pdf",
           "type": "slides",
           "local": "materials/fall25-cme295-lecture3.pdf"
+        },
+        {
+          "title": "2026 期中试卷 · II 大语言模型（第 5 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=5",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm.pdf"
+        },
+        {
+          "title": "2026 期中解析 · II 大语言模型（第 5 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=5",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm-solutions.pdf"
         }
       ],
       "visual": "cme295-02",
@@ -1350,9 +1374,27 @@
           "local": "materials/fall26-cme295-lecture3.pdf"
         },
         {
-          "title": "2026 第 3 讲官方录像",
+          "title": "2026 第 3 讲官方录像 · 10 月 9 日 · 1:44:32",
           "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s",
           "type": "video"
+        },
+        {
+          "title": "2026 期中试卷 · III 模型训练（第 9 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=9",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm.pdf"
+        },
+        {
+          "title": "2026 期中解析 · III 模型训练（第 9 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=9",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm-solutions.pdf"
+        },
+        {
+          "title": "2025 往年期末 · I 微调（第 1 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=1",
+          "type": "exam",
+          "local": "materials/fall25-cme295-final.pdf"
         }
       ],
       "notePrompt": "选出一个能被注意力读取、却没有直接计入回答损失的位置。模型还能通过什么途径学到它？",
@@ -1897,9 +1939,27 @@
           "local": "materials/fall26-cme295-lecture4.pdf"
         },
         {
-          "title": "2026 第 4 讲官方录像",
+          "title": "2026 第 4 讲官方录像 · 10 月 16 日 · 1:43:27",
           "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4",
           "type": "video"
+        },
+        {
+          "title": "2026 期中试卷 · IV 强化学习（第 13 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=13",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm.pdf"
+        },
+        {
+          "title": "2026 期中解析 · IV 强化学习（第 13 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=13",
+          "type": "exam",
+          "local": "materials/fall26-cme295-midterm-solutions.pdf"
+        },
+        {
+          "title": "2025 往年期末 · II 推理（第 4 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=4",
+          "type": "exam",
+          "local": "materials/fall25-cme295-final.pdf"
         }
       ],
       "visual": "cme295-04",
@@ -2367,7 +2427,7 @@
           "local": "materials/fall26-cme295-lecture5.pdf"
         },
         {
-          "title": "2026 第 5 讲官方录像",
+          "title": "2026 第 5 讲官方录像 · 10 月 30 日 · 1:47:01",
           "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg",
           "type": "video"
         }
@@ -2785,9 +2845,15 @@
           "local": "materials/fall26-cme295-lecture6.pdf"
         },
         {
-          "title": "2026 第 6 讲官方录像",
+          "title": "2026 第 6 讲官方录像 · 11 月 6 日 · 1:40:44",
           "url": "https://www.youtube.com/watch?v=nU2a2lm6vDE",
           "type": "video"
+        },
+        {
+          "title": "2025 往年期末 · III 智能体（第 6 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=6",
+          "type": "exam",
+          "local": "materials/fall25-cme295-final.pdf"
         }
       ],
       "notePrompt": "当初筛漏掉一段关键材料，重排还能把 Recall@2 提到多少？再写一个必须从工具返回值才能确认的事实。",
@@ -2884,11 +2950,18 @@
           "title": "读排行榜时，把成本和对手也放回图里",
           "body": [
             "综合基准把不同能力的得分按指定权重聚合。权重、模型可用的工具、每题的时间预算都会改变排名的含义。对照具体应用时，先列出最相关的任务，再比较相同条件下的分项表现。讲义还列出为榜单特化、基准质量与版本变化等风险。",
+            "试一试第 115 页的两处改动。2026-11-13T16:00:00-08:00 和 2026-11-14T00:00:00Z 看起来隔了一天。把前者换算成 UTC，正好就是后者。再看 Report_Name.xml 和 report_name.xml。在区分大小写的文件系统里，两者却可能指向不同文件。",
+            "仿照 MaxxBench 做一组对照练习。先要求智能体输出同一时刻，此时两种写法都应通过。再把题目改成「用 UTC 表示，且以 Z 结尾」。这次若保留原来的偏移量就不合格。逐对检查哪些任务从通过变成失败，你就知道总分掩盖了哪些条件变化。",
             "如果两个模型质量相当，较便宜的方案更有吸引力。质量与成本同时改进时，就能淘汰被全面超过的点。留下的帕累托前沿提示了哪些选择仍要取舍。",
             "真实用户做两两比较可以补充固定题库。只看胜率会漏掉对手强弱。Elo 将预期胜率和实际结果的差用于更新分数，击败强对手会带来更大的调整；同时要留意愿意投票的用户与实际用户群是否相似。",
             "站内例。三次测量的（每次成本，正确率）分别是（1，80%）、（2，80%）、（3，85%）。第二个点要多花一倍才能达到同样质量，可以先划掉它。剩下的两个点都值得保留，预算变化会改变选择。"
           ],
-          "source": "Lecture 7 (2026) · p.85–158"
+          "source": "Lecture 7 (2026) · p.85–158",
+          "sourceRef": {
+            "ref": "materials/fall26-cme295-lecture7.pdf",
+            "page": 115,
+            "label": "对照 MaxxBench 原例"
+          }
         },
         {
           "title": "把一项产品需求改写为可复测的指标",
@@ -2961,7 +3034,7 @@
           "local": "materials/fall26-cme295-lecture7.pdf"
         },
         {
-          "title": "2026 第 7 讲官方录像",
+          "title": "2026 第 7 讲官方录像 · 11 月 13 日 · 1:45:00",
           "url": "https://www.youtube.com/watch?v=uoSynlTDyMs",
           "type": "video"
         },
@@ -2970,6 +3043,12 @@
           "url": "https://cme295.stanford.edu/slides/fall25-cme295-lecture8.pdf#page=153",
           "type": "slides",
           "local": "materials/fall25-cme295-lecture8.pdf"
+        },
+        {
+          "title": "2025 往年期末 · IV 评测（第 9 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=9",
+          "type": "exam",
+          "local": "materials/fall25-cme295-final.pdf"
         }
       ],
       "notePrompt": "给你的应用写一条验收规则。谁能看见候选？谁负责挑出正确的一个？如果没人挑，pass@k 还有什么用？",
@@ -3050,6 +3129,124 @@
             "站内估算。若一次完整去噪相当于 6 次缓存后的单词解码，4 轮就要花 24 个解码单位。生成 40 个词可能省时，生成 12 个词却可能更慢。这个估算只比较生成阶段，真实单轮耗时会随提示长度、硬件和批次改变。"
           ],
           "source": "Lecture 8 (2026) · p.108–153"
+        },
+        {
+          "title": "扩散训练的算力真是自回归的 16 倍吗？",
+          "source": "Lecture 8 (2026) · p.133–141。Guanghan Wang 等 (2026) v2，第 3–6 页，表 1–2。倍数按论文的拟合结果列出。",
+          "sourceRef": {
+            "ref": "materials/diffusion-scaling-2610.17590v2.pdf",
+            "page": 6,
+            "label": "核对论文表 1–2"
+          },
+          "body": [
+            "给自动续写模型和填空模型各一张考卷，要求它们给同一句话打分。前者从左到右读，后者可能先认出 bear 和 is，再补 teddy。若强行按随机顺序揭开空格，我们衡量的还是部署时的那种生成顺序吗？",
+            "早期工作报告过约 16 倍的训练算力差距。Wang 等用自己的实验重新估计。全句遮罩模型 MDM 若用负 ELBO 评分，估计为 17.8 倍。对同一批模型按 DUEL 评分，变成 12.8 倍。检查点完全没换，训练时已经付出的算力也没变。",
+            "负 ELBO 给出负对数似然的上界。这里的 DUEL 每一步按模型当前的置信度选一个位置，记下真词的概率，然后填入真词再决定下一格。由于选顺序时只用了已经可见的信息，可以沿这条路径累加负对数概率，得到这条确定规则对应的精确负对数似然。",
+            "再动第二个开关。BD3LM 按块自回归，块内用扩散。E2D2 先把干净前缀交给编码器，解码器负责块内去噪。固定同一把评分尺再缩短块长，才能看清改变结构带来的差别。",
+            "图中每一项都先固定扩散模型的训练预算为 \\(10^{20}\\) FLOPs，再从拟合曲线上找出自回归模型达到相同损失所需的预算。若倍数为 4.6，自回归模型的对应预算就是 \\(10^{20}/4.6\\approx2.17\\times10^{19}\\) FLOPs。不同设置对应的损失可以不同，图中倍数不能用来预测一次请求要等多久。"
+          ],
+          "table": {
+            "columns": [
+              "扩散模型",
+              "块长",
+              "DUEL",
+              "负 ELBO"
+            ],
+            "rows": [
+              [
+                "MDM",
+                "整句",
+                "12.8×",
+                "17.8×"
+              ],
+              [
+                "BD3LM",
+                "4",
+                "4.1×",
+                "6.3×"
+              ],
+              [
+                "BD3LM",
+                "8",
+                "5.9×",
+                "10.1×"
+              ],
+              [
+                "BD3LM",
+                "16",
+                "7.8×",
+                "13.6×"
+              ],
+              [
+                "BD3LM",
+                "32",
+                "9.6×",
+                "16.5×"
+              ],
+              [
+                "E2D2",
+                "4",
+                "3.0×",
+                "4.2×"
+              ],
+              [
+                "E2D2",
+                "8",
+                "4.6×",
+                "7.1×"
+              ],
+              [
+                "E2D2",
+                "16",
+                "6.3×",
+                "9.8×"
+              ],
+              [
+                "E2D2",
+                "32",
+                "7.8×",
+                "12.0×"
+              ]
+            ]
+          },
+          "interactiveTable": "cm-budget"
+        },
+        {
+          "title": "DFlash 一轮能推进几个词元？",
+          "source": "Lecture 8 (2026) · p.143–147。Jian Chen 等 (2026) v2，第 3 页式 (1)、第 4 页图 2、第 6 页表 1。",
+          "sourceRef": {
+            "ref": "materials/dflash-2602.06036v2.pdf",
+            "page": 6,
+            "label": "核对 DFlash 表 1"
+          },
+          "body": [
+            "把第 5 讲的推测解码换一个起草者。DFlash 取目标模型多层的隐藏表示，合并成上下文线索，让小型扩散模型一次并行猜出一块草稿。自回归目标模型再核验这块草稿，决定沿用到哪里。",
+            "站内例。草稿给出 teddy / bears / are / reading。贪心核验时，目标模型同意 teddy，第二个位置却要用 bear。于是这轮先写入 teddy bear。后两个词依赖已被替换的 bears，不能接着原样采用。",
+            "把起草和核验的耗时相加，除以每轮平均前进的词元数 \\(\\tau\\)，就得到每词元的平均耗时。\\(\\tau\\) 包括目标模型额外给出的一个词元。块长 16 只说明一次提出多长的草稿，并不保证每次都能前进 16 步。",
+            "论文用 Qwen3-8B 关闭思考模式，在 H200 上测试，扩散块长 16，最多生成 2048 个词元。固定温度为 0，对比下表的数学题与对话。同一套推理程序能保留的草稿长度发生了什么变化？给聊天服务估算容量时，应该取哪一行？"
+          ],
+          "math": [
+            "L=\\frac{T_{\\mathrm{draft}}+T_{\\mathrm{verify}}}{\\tau}"
+          ],
+          "table": {
+            "columns": [
+              "任务",
+              "每轮平均前进",
+              "相对自回归解码的加速比"
+            ],
+            "rows": [
+              [
+                "MATH-500",
+                "7.87 个词元",
+                "6.08×"
+              ],
+              [
+                "MT-Bench",
+                "4.24 个词元",
+                "2.75×"
+              ]
+            ]
+          }
         }
       ],
       "quiz": [
@@ -3113,12 +3310,30 @@
           "local": "materials/fall26-cme295-lecture8.pdf"
         },
         {
-          "title": "2026 第 8 讲官方录像",
+          "title": "2026 第 8 讲官方课件 · 训练算力与并行草稿",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture8.pdf#page=133",
+          "type": "slides",
+          "local": "materials/fall26-cme295-lecture8.pdf"
+        },
+        {
+          "title": "2026 第 8 讲官方录像 · 11 月 20 日 · 1:48:07",
           "url": "https://www.youtube.com/watch?v=rkByitBwAQo",
           "type": "video"
+        },
+        {
+          "title": "预训练算力差距 · 评分方式和块大小 · 第 6 页",
+          "url": "https://arxiv.org/pdf/2610.17590v2#page=6",
+          "type": "paper",
+          "local": "materials/diffusion-scaling-2610.17590v2.pdf"
+        },
+        {
+          "title": "DFlash · 接受长度和实测加速比 · 第 6 页",
+          "url": "https://arxiv.org/pdf/2602.06036v2#page=6",
+          "type": "paper",
+          "local": "materials/dflash-2602.06036v2.pdf"
         }
       ],
-      "notePrompt": "记下提交时和重读时的两组最低分。若要让 bears 留下来，下一轮只改哪个词就能恢复主谓一致？",
+      "notePrompt": "要让 bears 留下来，下一轮只改哪个词就能恢复主谓一致？再从第 7 节和第 8 节各挑一个倍数，分别写清它的分母。",
       "activity": {
         "title": "把旧分数和重读后的分数叠在同一句话上",
         "after": 4,
@@ -3306,12 +3521,19 @@
         },
         {
           "title": "同一组层多走几次，参数也会增加吗？",
-          "source": "Lecture 9 (2026) · p.100–111（Looped Transformers / Research directions）",
+          "source": "Lecture 9 (2026) · p.100–111。Sangmin Bae 等 (2025) v3，第 4 页图 2 与第 5 页表 2。六个词元为站内算例。",
           "body": [
             "前面遇到的 MoE 把不同词元送往不同专家。循环 Transformer 还可以让词元重复经过一组共享层。第 104–106 页讨论了让中间层循环，以及为不同词元分配不同循环次数的做法。",
             "站内例把模型拆为 2 层入口、4 层共享中段和 2 层出口。中段走三次，执行的层次数为 2 + 3 × 4 + 2 = 16，独立层仍有 8 层。重复计算增加了推理成本，参数复用也不会自动写入新事实。是否改善推理要在相同预算下实测。",
+            "第 106 页的 Mixture-of-Recursions 还让词元分批离开循环。照论文图 2 画 6 个词元，第一轮全处理，第二轮留下 4 个，最后一轮只剩 2 个。每轮由路由器挑选继续的词元，或在入口一次定好每个词元的深度，都能排出这张表。两种路径各做 6 + 4 + 2 = 12 次词元处理。若每个词元都跑 3 轮则要做 18 次。",
+            "只剩 2 个词元时，还需读取多少个键？按轮缓存，只保留这一轮选中的键。若跨轮共享第一轮的键和值，仍可访问最初那 6 个位置中因果掩码允许的部分。计算次数、存储量和读取量要分别核对。",
             "第 107–111 页还提出了几种研究问题。可以观察神经元怎样影响输出，研究直接读写权重，或把长上下文拆成递归子任务。各自需要不同的验证方法，不能只比较模型总参数量。"
-          ]
+          ],
+          "sourceRef": {
+            "ref": "materials/mixture-of-recursions-2507.10524v3.pdf",
+            "page": 4,
+            "label": "核对两种路由与缓存"
+          }
         },
         {
           "title": "给编程助手写一条可检验的结课任务",
@@ -3413,6 +3635,88 @@
             ]
           },
           "source": "Lecture 9 (2026) · p.155–162，Lecture 9 (2025) · p.116–126"
+        },
+        {
+          "title": "模型说有九成把握，二十次里该对几次？",
+          "source": "Lecture 9 (2026) · p.79–82、91–95。温度缩放见 Guo 等 (2017) 第 6 页式 (9)。两组标签是站内构造的练习数据。",
+          "body": [
+            "把第 7 节的 yes 和 no 移到能核实的任务上。假设模型对 20 张照片都回答「有书」，每张图上的 yes 和 no 分数分别为 3.7 和 1.2。它预计自己能答对几张？再和人工核对的结果比一比。",
+            "先选「按校准组拟合」，再切到「新照片」。模型在校准组答对 15 次，新照片只答对 12 次。换组时温度没有变。你愿意把第一组调到的概率直接写在第二组的报告上吗？",
+            "固定二选一的候选集合，温度 \\(T>0\\) 时，yes 的权重为 \\(\\sigma((3.7-1.2)/T)\\)。两个分数同时除以正数，排在前面的依旧是 yes。因此只按最大分数选答案，调温不会改对哪怕一张照片。",
+            "校准要改变的是报出的把握。真实标签为 yes 的比例记作 \\(r\\)。在这个等分数的特例里，平均负对数似然在 \\(p=r\\) 时最小。代入校准组 \\(r=15/20\\)，得到 \\(T=2.5/\\ln3\\approx2.28\\)。实际模型每个样本分数不同，通常在独立校准集上为全部样本拟合一个温度，并另留数据评测。",
+            "回看讲义里的「熊可爱吗」。以下三个数字恰好都在零和一之间，测量的量各不相同。尤其是四次采样中的 75%，与这组照片的 75% 命中率来自两种实验。"
+          ],
+          "math": [
+            "\\ell(p)=-r\\ln p-(1-r)\\ln(1-p)"
+          ],
+          "table": {
+            "columns": [
+              "讲义的例子",
+              "数值",
+              "怎么得到"
+            ],
+            "rows": [
+              [
+                "第 79 页",
+                "95%",
+                "模型把置信度写进文本"
+              ],
+              [
+                "第 80 页",
+                "75%",
+                "同一问题采样四次，三次答 yes"
+              ],
+              [
+                "第 82 页",
+                "约 92.4%",
+                "只取 yes 与 no 的分数，在 T = 1 时归一化"
+              ]
+            ]
+          },
+          "interactiveTable": "cm-calibration"
+        },
+        {
+          "title": "交换「棕色」和「米色」，分数应该跟谁走？",
+          "source": "Lecture 9 (2026) · p.87、92–94。Zexiao Wang 等 (2026) 第 5–7 页，Jonathan Geuter 等 (2026) v2 第 2 页图 1。下列数字为站内练习。",
+          "sourceRef": {
+            "ref": "materials/chinese-jev-2609.36965v1.pdf",
+            "page": 7,
+            "label": "核对 Chinese-Jev 图 4"
+          },
+          "body": [
+            "看一眼熊的照片。第一版选项是 A 棕、B 米、C 黑，模型给 A 分了 0.7。调换前两个选项，再问一遍。如果它认的是棕色，这一大份权重应该跟着谁走？",
+            "第 92 页让中文问题和候选一起通过编码器，每个候选前有一个标记。Chinese-Jev 在这些位置读出候选表示，用共享打分器分别给分。第 93 页展示另一条路，先把候选标上字母，再从语言模型最后一个位置取 A、B、C 对应的分数，只在这些字母之间做 softmax。",
+            "核对时按颜色对齐两次结果。第一版的 A 应该对照第二版的 B。即使获胜颜色一样，也要比较同一颜色的概率变化。题目正确性、顺序敏感程度和置信度校准分别需要不同的证据。",
+            "把问题改成磨损程度时，0、1、2、3 级有天然顺序。若概率依次为 0.1、0.2、0.6、0.1，最可能的等级是 2。若按等间隔等级取期望，则得到 1.7。这个数可以给同一刻度的物品排序，不能用来给三种颜色取平均。"
+          ],
+          "table": {
+            "columns": [
+              "按颜色核查",
+              "第一版",
+              "交换 A、B 后",
+              "变化"
+            ],
+            "rows": [
+              [
+                "棕",
+                "A · 0.70",
+                "B · 0.55",
+                "−0.15"
+              ],
+              [
+                "米",
+                "B · 0.20",
+                "A · 0.35",
+                "+0.15"
+              ],
+              [
+                "黑",
+                "C · 0.10",
+                "C · 0.10",
+                "0"
+              ]
+            ]
+          }
         }
       ],
       "quiz": [
@@ -3459,6 +3763,12 @@
           "local": "materials/fall26-cme295-lecture9.pdf"
         },
         {
+          "title": "2026 第 9 讲官方课件 · 决策模型的温度缩放",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=95",
+          "type": "slides",
+          "local": "materials/fall26-cme295-lecture9.pdf"
+        },
+        {
           "title": "2026 第 9 讲官方课件 · 循环 Transformer 与研究方向",
           "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=100",
           "type": "slides",
@@ -3471,7 +3781,7 @@
           "local": "materials/fall26-cme295-lecture9.pdf"
         },
         {
-          "title": "2026 第 9 讲官方录像",
+          "title": "2026 第 9 讲官方录像 · 12 月 4 日 · 1:45:13",
           "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY",
           "type": "video"
         },
@@ -3498,9 +3808,36 @@
           "url": "https://cme295.stanford.edu/slides/fall25-cme295-lecture9.pdf#page=100",
           "type": "slides",
           "local": "materials/fall25-cme295-lecture9.pdf"
+        },
+        {
+          "title": "Xiong 等 · 模型自报的置信度可靠吗？",
+          "url": "https://arxiv.org/pdf/2306.13063v2#page=1",
+          "type": "paper"
+        },
+        {
+          "title": "Guo 等 · 温度缩放公式与验证集 · 第 6 页",
+          "url": "https://arxiv.org/pdf/1706.04599v2#page=6",
+          "type": "paper"
+        },
+        {
+          "title": "Chinese-Jev · 选择、判断和有序评分 · 第 7 页",
+          "url": "https://arxiv.org/pdf/2609.36965v1#page=7",
+          "type": "paper",
+          "local": "materials/chinese-jev-2609.36965v1.pdf"
+        },
+        {
+          "title": "Geuter 等 · 从选项字母提取分数 · 第 2 页",
+          "url": "https://arxiv.org/pdf/2610.17205v2#page=2",
+          "type": "paper"
+        },
+        {
+          "title": "Mixture-of-Recursions · 词元路由与缓存 · 第 4 页",
+          "url": "https://arxiv.org/pdf/2507.10524v3#page=4",
+          "type": "paper",
+          "local": "materials/mixture-of-recursions-2507.10524v3.pdf"
         }
       ],
-      "notePrompt": "把每边的块数从 3 增到 6。用 10 和 37 检查注意力分数的增幅。若要判断熊在做什么，图像表示还能从哪里进入语言模型？",
+      "notePrompt": "从照片和判断里各留一个数。每边 6 块时每个头要算几个分数？在第 13 节拟合温度后，换到新照片，预报和实测相差几个百分点？",
       "activity": {
         "title": "把一张读书照排成一列词元",
         "after": 0,
@@ -3512,17 +3849,22 @@
     {
       "title": "2026 期中试卷（官方已公开）",
       "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf",
-      "description": "覆盖前四讲；先独立作答，再对照官方解析。CME295 没有常规家庭作业。注意：第 02 讲的温度与 top-p 图示和自测题沿用了期中 II.5 的数字。"
+      "description": "10 月 23 日的闭卷期中考共 90 分钟。四部分各 25 分，分别从第 1、5、9、13 页开始。第 2 讲的采样例子用到 II.5 的数字。"
     },
     {
       "title": "2026 期中试卷解析（官方）",
       "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf",
-      "description": "用于核对推导步骤；不要把阅读解析等同于独立掌握。"
+      "description": "做完一部分再核对解析。特别标出自己选对了、却说不出推导理由的题。"
     },
     {
-      "title": "2025 完整课程与期中/期末试题入口",
+      "title": "2026 期末 · 官方日程",
+      "url": "https://cme295.stanford.edu/faq/",
+      "description": "本季没有常规作业。官方课表列出 12 月 9 日的期末考，截至 2026 年 12 月 12 日，仍未列出当季期末卷或解析链接。"
+    },
+    {
+      "title": "2025 往年卷 · 按主题交叉复习",
       "url": "https://cme295.stanford.edu/syllabus/2025/",
-      "description": "旧学期有完整九讲、公开视频和考试资料，主题顺序与 2026 不完全相同。"
+      "description": "2025 期末的四部分是微调、推理、智能体、评测，可对照本季第 3、4、6、7 讲。另用今年的第 8、9 讲练习扩散与决策模型。"
     }
   ],
   "resources": [
@@ -3723,27 +4065,27 @@
       "type": "license"
     },
     {
-      "title": "fall25-cme295-midterm",
+      "title": "2025 往年期中试卷",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-midterm.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-midterm.pdf"
     },
     {
-      "title": "fall25-cme295-midterm-solutions",
+      "title": "2025 往年期中解析",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-midterm-solutions.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-midterm-solutions.pdf"
     },
     {
-      "title": "fall25-cme295-final",
+      "title": "2025 往年期末试卷",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-final.pdf"
     },
     {
-      "title": "fall25-cme295-final-solutions",
+      "title": "2025 往年期末解析",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-final-solutions.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-final-solutions.pdf"
     },
     {
@@ -3751,6 +4093,68 @@
       "url": "https://codeload.github.com/afshinea/stanford-cme-295-transformers-large-language-models/zip/refs/heads/main",
       "type": "code",
       "local": "materials/stanford-cme-295-transformers-large-language-models.zip"
+    },
+    {
+      "title": "教师常见问题 · 课堂形式和考试日程",
+      "url": "https://cme295.stanford.edu/faq/",
+      "type": "website"
+    },
+    {
+      "title": "教师速查表目录 · 15 种语言",
+      "url": "https://cme295.stanford.edu/cheatsheet/",
+      "type": "website"
+    },
+    {
+      "title": "预训练算力差距 · 评分方式和块大小",
+      "url": "https://arxiv.org/pdf/2610.17590v2",
+      "type": "paper",
+      "note": "2026 第 8 讲第 135 页引文。Guanghan Wang 等 (2026), Revisiting the 16x Pretraining Compute Gap between Diffusion and Autoregressive Language Models, v2。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "local": "materials/diffusion-scaling-2610.17590v2.pdf"
+    },
+    {
+      "title": "DFlash · 接受长度和实测加速比",
+      "url": "https://arxiv.org/pdf/2602.06036v2",
+      "type": "paper",
+      "note": "2026 第 8 讲第 146 页引文。Jian Chen、Yesheng Liang、Zhijian Liu (2026), DFlash: Block Diffusion for Flash Speculative Decoding, v2。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "local": "materials/dflash-2602.06036v2.pdf"
+    },
+    {
+      "title": "Xiong 等 · 模型自报的置信度可靠吗？",
+      "url": "https://arxiv.org/pdf/2306.13063v2",
+      "type": "paper",
+      "note": "2026 第 9 讲第 79 页引文。Miao Xiong 等 (ICLR 2024), Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs, v2。"
+    },
+    {
+      "title": "Guo 等 · 温度缩放公式与验证集",
+      "url": "https://arxiv.org/pdf/1706.04599v2",
+      "type": "paper",
+      "note": "2026 第 9 讲第 91 页引文。Chuan Guo 等 (2017), On Calibration of Modern Neural Networks, v2。"
+    },
+    {
+      "title": "Chinese-Jev · 选择、判断和有序评分",
+      "url": "https://arxiv.org/pdf/2609.36965v1",
+      "type": "paper",
+      "note": "2026 第 9 讲第 92 页引文。Zexiao Wang 等 (2026), Chinese-Jev: Bringing System One Model to Chinese-Language Tasks, v1。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "local": "materials/chinese-jev-2609.36965v1.pdf"
+    },
+    {
+      "title": "Geuter 等 · 从选项字母提取分数",
+      "url": "https://arxiv.org/pdf/2610.17205v2",
+      "type": "paper",
+      "note": "2026 第 9 讲第 93 页引文。Jonathan Geuter 等 (2026), Releasing the Inner Jev: A Simple Recipe for Open Decision Models, v2。"
+    },
+    {
+      "title": "Mixture-of-Recursions · 词元路由与缓存",
+      "url": "https://arxiv.org/pdf/2507.10524v3",
+      "type": "paper",
+      "note": "2026 第 9 讲第 106 页引文。Sangmin Bae 等 (2025), Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation, v3。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "local": "materials/mixture-of-recursions-2507.10524v3.pdf"
+    },
+    {
+      "title": "第 8、9 讲四篇延伸论文的 CC BY 4.0 许可",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "website",
+      "note": "仅适用于标明此许可的四篇原文。原作者和论文链接见各自的资料卡。"
     }
   ],
   "notice": "Keep Learning Lab 依据 Stanford 2026 年秋季 CME295 的 9 份讲义编写中文导学。各讲可按 PDF 页码查阅原文，也可打开课程大纲列出的录像。2025 年的内容单独标注。互动中的自拟数值用于解释原理，原始讲义、录像和试题的版权归各自作者。",

@@ -127,6 +127,18 @@ for path in sorted((ROOT/'content').glob('*.json')):
         for field, marker in [('activity', (activity or {}).get('after',0)), ('visual', lesson.get('visualAfter',0)), ('codeDemo',lesson.get('codeAfter',0))]:
             if field in lesson and (type(marker) is not int or not 0 <= marker <= len(lesson.get('sections', []))):
                 errors.append(f'{tag} invalid {field} position {marker!r}')
+        readings = {v for r in lesson.get('resources', []) for v in (r.get('local'), r.get('url')) if v}
+        for item in [*lesson.get('sections', []), activity or {}]:
+            if 'sourceRef' not in item:
+                continue
+            ref = item['sourceRef']
+            if not isinstance(ref, dict) or not item.get('source') or not isinstance(ref.get('ref'), str) or ref['ref'] not in readings:
+                errors.append(f'{tag} sourceRef must name an exact reading listed in this lesson: {ref}')
+                continue
+            if 'page' in ref and (type(ref['page']) is not int or ref['page'] < 1):
+                errors.append(f'{tag} invalid sourceRef page {ref}')
+            if 'label' in ref and (not isinstance(ref['label'], str) or not ref['label'].strip()):
+                errors.append(f'{tag} invalid sourceRef label {ref}')
         for section in lesson.get('sections', []):
             for fig in section.get('figures', [section.get('figure')]):
                 if not fig:

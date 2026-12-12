@@ -25,6 +25,8 @@
 .cell.m { border-top: 3px solid var(--muted); }
 </style>
 <link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../zh/emp/assets/timerfd.css?v=7c718af4bf55" rel="stylesheet"/>
+<script src="../../zh/emp/assets/timerfd.js?v=b942cd01dc70" defer></script>
 </head>
 <body>
 
@@ -58,7 +60,7 @@
 </div>
 <p class="lede">The log shows starts at 0, 64, 128 and 192 ms. The thread asks to sleep for 50 ms. Where do the extra 14 ms come from? Adjust the work and wake-up delays, then track the gap between a timer expiring and a thread actually running.</p>
 <nav class="em-jump" aria-label="Chapter shortcuts">
-<a href="#lab">Try it</a><a href="#sc-drift">Drift replay</a><a href="#objetivos">Review</a><a href="#quiz">Self-test</a>
+<a href="#lab">Try it</a><a href="#timerfd">Count expirations</a><a href="#sc-drift">Drift replay</a><a href="#objetivos">Review</a><a href="#quiz">Self-test</a>
 </nav>
 </section>
 
@@ -649,6 +651,38 @@
 </div>
 
 </section>
+
+<article id="timerfd" aria-labelledby="tfd-title">
+  <small>POSIX.1-2024　/　Linux man-pages 6.19</small>
+  <h3 id="tfd-title">Three expirations. Why do the counts differ by one?</h3>
+  <p>Start two independent 50 ms timers at 0 ms for the same temperature logger. One queues a blocked POSIX signal for synchronous acceptance. The other is a nonblocking Linux timerfd. The process is busy until 160 ms. Predict the two results, collect both, then collect again without advancing time.</p>
+  <div class="tfd-face">
+    <div class="tfd-head"><strong data-now>160 ms</strong><span>Pending expirations <b data-unread>3</b></span></div>
+    <div class="tfd-track" aria-hidden="true"><div class="tfd-events"></div></div>
+    <div class="tfd-controls">
+      <button type="button" data-take>Collect both</button>
+      <button type="button" data-tick="10">+10 ms</button><button type="button" data-tick="50">+50 ms</button>
+      <button type="button" data-rewind>Start at 0</button>
+      <button type="button" data-restore>↺ 160 ms</button>
+    </div>
+    <div class="tfd-output">
+      <div><i>POSIX · signal</i><span>Extra expirations</span><strong data-sig>—</strong></div>
+      <div><i>Linux · timerfd</i><span>Counter in buffer</span><strong data-fd>—</strong></div>
+    </div>
+    <p class="tfd-explain" role="status" aria-atomic="true"></p>
+  </div>
+  <p>A single signal can be pending per POSIX timer. After accepting it, <code>timer_getoverrun()</code> counts only subsequent expirations while that signal was pending. On the right, a successful <code>read()</code> returns 8 bytes and stores a <code>uint64_t</code> with all expirations since the last successful read or timer setting. At a shared timestamp this model records the expiration first.</p>
+  <details>
+    <summary>Run the timerfd example on Linux</summary>
+    <p>The program exercises only the Linux side. It usually reports 3 followed by EAGAIN. Scheduling delays may increase the first count or allow another tick between reads.</p>
+    <pre class="code"><code>cc -std=c11 -O2 -Wall -Wextra timerfd-count.c -o timerfd-count
+./timerfd-count</code></pre>
+  </details>
+  <p class="tfd-more"><a href="../../zh/emp/materials/timerfd-count.c" download>↓ timerfd-count.c</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/timer_getoverrun.html">POSIX · timer_getoverrun ↗</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://man7.org/linux/man-pages/man2/timerfd_create.2.html">Linux · timerfd_create(2) ↗</a>
+  </p>
+</article>
 
 <section class="sec" id="s7">
 <h2><span class="n">§7</span>Drift: Relative vs. Absolute Time <span class="tag">T3.10</span></h2>

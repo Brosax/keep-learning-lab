@@ -1861,6 +1861,33 @@
                 "两把"
               ]
             ]
+          },
+          "usage": {
+            "topic": "se entrevistó 和 se publicaron",
+            "reference": "se § 2.2",
+            "url": "https://www.rae.es/dpd/se",
+            "title": "招聘公告省掉了谁，动词还跟谁配合？",
+            "prompt": "公告都没写出执行者。先看面试记录，再换到结果公告。注意 a 和后面的名词怎样一起改变结构。",
+            "cases": [
+              {
+                "label": "面试两位候选人",
+                "es": "Se [entrevistó] [a las dos candidatas].",
+                "zh": "两位候选人都接受了面试。",
+                "note": "a 引出特指人的直接宾语。按通行规范，这里是无人称 se，动词保持第三人称单数。"
+              },
+              {
+                "label": "公布一份名单",
+                "es": "Se [publicó] [la lista].",
+                "zh": "名单公布了。",
+                "note": "换成名单，它可以充当被动 se 的主语。la lista 是单数，先保留 publicó，再试下一条公告。"
+              },
+              {
+                "label": "公布两份名单",
+                "es": "Se [publicaron] [las dos listas].",
+                "zh": "两份名单都公布了。",
+                "note": "在这种被动 se 结构里，las dos listas 是复数主语。用 publicaron，就能看出它和第一句里带 a 的宾语有何不同。"
+              }
+            ]
           }
         }
       ]
@@ -2730,6 +2757,33 @@
                 "es": "Al final [acabé corriendo] todos los días.",
                 "zh": "到后来我竟然每天都跑步。",
                 "note": "acabé 后直接接副动词 corriendo，交代事情最后发展成了什么样子。"
+              }
+            ]
+          },
+          "usage": {
+            "topic": "deber 和 deber de",
+            "reference": "deber § 2a–b",
+            "url": "https://www.rae.es/dpd/deber",
+            "title": "门口的牌子和窗里的灯，各能告诉你什么？",
+            "prompt": "你快到图书馆了。判断说话人是在宣布开门规定，还是根据灯光猜测开门时间。",
+            "cases": [
+              {
+                "label": "读值班规定",
+                "es": "Según el reglamento, la biblioteca [debe abrir] a las ocho.",
+                "zh": "按规定，图书馆应在八点开门。",
+                "note": "规章给出义务。表达规定时通常用 deber 加不定式，句首的 según el reglamento 也在提示读法。"
+              },
+              {
+                "label": "根据灯光猜测",
+                "es": "Hay luz dentro. La biblioteca [debe de estar] abierta.",
+                "zh": "里面亮着灯，图书馆大概开着。",
+                "note": "从灯光推测，常用 deber de 加不定式。你没有直接看到门是否开着，可以用 probablemente 改述。"
+              },
+              {
+                "label": "同一推测，省掉 de",
+                "es": "Hay luz dentro. La biblioteca [debe estar] abierta.",
+                "zh": "里面亮着灯，图书馆应该开着。",
+                "note": "省去 de 也可以表达推测。DPD 说的是使用倾向，两种形式的意义有重叠。判断时要读前一句给出的线索。"
               }
             ]
           }

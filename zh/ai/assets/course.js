@@ -196,6 +196,7 @@
         <a href="#overview/path">全部 ${lessons.length} 讲 ↓</a>
         <a href="#resources">原始资料 <span>${resources.length}</span></a>
       </div>
+      ${document.getElementById('update-index')?.innerHTML || ''}
       ${window.COURSE_OVERVIEW ? '<div class="course-opening"></div>' : ''}
       <details class="course-background">
         <summary>先修知识与课程出处</summary>
@@ -375,7 +376,7 @@
     const flow = Array.isArray(section.flow) && section.flow.length ? `<ol class="section-flow" aria-label="${esc(String(section.title).replace(/\\\(|\\\)/g, ''))}：流程">${section.flow.map(step => `<li>${rich(step)}</li>`).join('')}</ol>` : '';
     const math = Array.isArray(section.math) && section.math.length ? `<div class="math-block">${section.math.map(line => `<div class="math-line">${tex(line, true)}</div>`).join('')}</div>` : '';
     const table = section.table?.columns?.length ? `<div class="section-table"${section.interactiveTable ? ` data-interactive-table="${esc(section.interactiveTable)}"` : ''}><table><thead><tr>${section.table.columns.map(cell => `<th scope="col">${rich(cell)}</th>`).join('')}</tr></thead><tbody>${(section.table.rows || []).map(row => `<tr>${row.map(cell => `<td>${rich(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-    const source = sourceMarkup(section.source, lesson);
+    const source = sourceMarkup(section, lesson);
     const illustration = motion ? `<div class="motion-figure" data-motion="${esc(motion.id)}" data-part="motion" role="group" aria-label="${esc(motion.title)}"></div>` : '';
     const prose = paragraphs.map((paragraph,i) =>
       `<p>${rich(paragraph)}</p>` + (i === 0 ? illustration : '')
@@ -416,9 +417,9 @@
     }
   }
 
-  function sourceMarkup(source, lesson) {
+  function sourceMarkup({source, sourceRef}, lesson) {
     if (!source) return '';
-    const reading = window.lessonReading?.(course.id, lesson, source);
+    const reading = window.lessonReading?.(course.id, lesson, source, sourceRef);
     return `<p class="section-source"><span>${reading ? `<a href="${esc(safeUrl(reading.href))}" target="_blank" rel="noopener noreferrer">${esc(reading.label)} ↗</a>` : '出处'}</span>${esc(source)}</p>`;
   }
 
@@ -431,7 +432,7 @@
     const insertActivities = index => {
       if (activity && index === (activity.after ?? 0)) {
         parts.push({id: 'activity', title: activity.title, shortcut: '动手试', markup:
-          `<section class="teaching-activity"><h2>${rich(activity.title)}</h2><div class="activity-body"></div>${sourceMarkup(activity.source, lesson)}</section>`});
+          `<section class="teaching-activity"><h2>${rich(activity.title)}</h2><div class="activity-body"></div>${sourceMarkup(activity, lesson)}</section>`});
       }
       if (visual && index === (lesson.visualAfter ?? 0)) {
         parts.push({id: 'visual', title: visual.title, shortcut: '图解', markup: '<div data-visual-slot></div>'});

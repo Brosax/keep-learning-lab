@@ -128,3 +128,34 @@ html[data-theme="dark"] .fab-bench {
   .fab-bench { break-inside: avoid; }
   .fab-bench .fab-actions, .fab-bench .fab-controls { display: none; }
 }
+
+/* Worked examples in the 2026 recitation and final-project sections. */
+.fab-example { margin: 20px 0 24px; padding-block: 16px; border-block: 1px solid var(--line); }
+.fab-example .fab-bench { gap: 12px; }
+.fab-example .fab-bench > p:not(.fab-caption) { font-size: 15px; }
+.fab-clocks { display: grid; gap: 13px; padding: 16px; background: var(--fab-sheet); }
+.fab-clock > div:first-child {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 9px;
+  margin-bottom: 4px; font-size: 14px; color: var(--fab-dark);
+}
+.fab-clock { --bar: var(--fab-b); }
+.fab-clock[data-ok="true"] { --bar: var(--fab-a); }
+.fab-clock span { color: var(--bar); font-family: var(--mono); font-size: 13px; }
+.fab-clock > div:last-child { position: relative; height: 15px; background: var(--fab-rule); }
+.fab-clock i { display: block; height: 100%; background: var(--bar); }
+.fab-clock[data-full="true"] i {
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);
+}
+.fab-clock em {
+  position: absolute; top: -3px; bottom: -3px; width: 2px;
+  transform: translateX(-1px); background: var(--fab-dark); box-shadow: 0 0 0 1px var(--fab-sheet);
+}
+@container (max-width: 380px) {
+  .fab-clocks { padding: 12px; }
+  .fab-clock > div:first-child { font-size: 13px; }
+  .fab-clock span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fab-clock i { transition: width .22s ease-out; }
+  .fab-clock em { transition: left .22s ease-out; }
+}

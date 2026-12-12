@@ -48,6 +48,7 @@
 <p class="lede">一场短雨只下了十分钟。部署在葡萄园的五个节点如果每小时醒一次，可能一滴都没记到。城市里密集上报的电表，能给这片田提供怎样的参照？</p>
 <nav class="ei-route" aria-label="本章入口">
 <a href="#ei-lab">在葡萄园布一张采样时间表 <span aria-hidden="true">↓</span></a>
+<a href="#meter-units">辨认 W 与 Wh</a>
 <a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
 </nav>
 <details class="ei-index"><summary>本章目录 · 6 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>Contador inteligente：电网的末梢</a>
@@ -666,6 +667,17 @@
 </ul>
 </div>
 <p class="aside">补充：在 SmartHouse/SmartGrid 项目的 Mannheim 试点里，smart meter 负责数字化地测量用电，开关家用电器则由另一台设备（Energy Butler 加 switchbox）完成。电表负责“量”，不负责“控”。</p>
+
+<article id="meter-units" class="note" style="scroll-margin-top:85px">
+  <h3>同一盏灯，为什么有两个读数？</h3>
+  <p>给<a href="m34.html#matter-lux">阅览室台灯</a>接一只分表。18 时开灯，表的 <code>ActivePower</code> 读到 12000。Matter 1.6.1 的电功率测量簇 <code>0x0090</code> 用毫瓦表示这个值。此刻灯从电网取用 12 W。到 18 时 30 分，灯灭了，功率回到 0。</p>
+  <p>同一时段里，电能测量簇 <code>0x0091</code> 的 <code>CumulativeEnergyImported</code> 记录中，<code>Energy</code> 从 35000 变到 41000 mWh。假设电表没重置，负载也只有这盏灯。</p>
+  <details>
+    <summary>半小时用了多少电？展开核对两种算法</summary>
+    <p>两次累计值相减，得 6000 mWh，即 6 Wh。假设灯亮时功率稳定，12 W 乘 0.5 h 也得到 6 Wh，合 0.006 kWh。结束时的 0 W 只描述读表的那一刻。若灯在调光，应该逐段累加功率乘时间，或直接用两次电能读数之差。</p>
+  </details>
+  <p class="aside">Matter 1.6.1 · <a target="_blank" rel="noopener noreferrer" href="https://csa-iot.org/wp-content/uploads/2026/09/23-27350-011_Matter-1.6.1-Application-Cluster-Specification.pdf#page=255">§2.13.6.9 有功功率 ↗</a>　<a target="_blank" rel="noopener noreferrer" href="https://csa-iot.org/wp-content/uploads/2026/09/23-27350-011_Matter-1.6.1-Application-Cluster-Specification.pdf#page=240">§2.12.6.2 累计输入电能 ↗</a>。数值为站内算例。</p>
+</article>
 
 </section>
 

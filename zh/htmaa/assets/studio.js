@@ -970,6 +970,195 @@
     });
   }
 
+
+  // Erik Strand's 2026 Embedded AI slide data, slides 38–39. Times in
+  // hundredths of one millisecond, [float32, W8A8 QAT] for each memory.
+  function latency(host) {
+    const boards = [
+      {chip:'ESP32-S3', ram:[13449,16218], flash:[13755,16217]},
+      {chip:'RP2040',   ram:[329020,47107],flash:[347201,47726]},
+      {chip:'RP2350',   ram:[22555,22678], flash:[45479,23768]}
+    ];
+    let weight='ram', format=0, hop=100;
+    const ui=bench(host,'先保留 100 ms 的步长，看看哪块板从量化中获益最多。再把权重换到闪存，找出变化最大的一行。',
+      panel(
+        choices('precision','权重与激活',[[0,'float32'],[1,'W8A8 QAT']])+
+        choices('memory','权重放在',[['ram','RAM'],['flash','闪存']])+
+        choices('hop','窗口步长',[[100,'100 ms'],[250,'250 ms'],[500,'500 ms']])
+      )+
+      `<div class="fab-clocks">${boards.map(({chip})=>`
+        <div class="fab-clock">
+          <div><b>${chip}</b><span></span></div>
+          <div aria-hidden="true"><i></i><em></em></div>
+        </div>`).join('')}</div>`+
+      reading+caption('竖线标出下一窗口的到达时刻。图中每行最多画 500 ms，超出时用箭头标明。推理时延取自公开辅导数据，250 和 500 ms 是站内对照。'));
+    const clocks=host.querySelectorAll('.fab-clock');
+    function paint() {
+      ui.press('precision',format);
+      ui.press('memory',weight);
+      ui.press('hop',hop);
+      let ready=0;
+      const latency=boards.map(board=>board[weight][format]);
+      clocks.forEach((clock,i)=>{
+        const time=latency[i], pass=time<=hop*100;
+        if(pass) ++ready;
+        clock.querySelector('span').textContent=`${(time/100).toFixed(2)} ms · ${pass?'赶上':'超时'}`;
+        clock.querySelector('i').style.width=`${Math.min(100,time/500)}%`;
+        clock.querySelector('em').style.left=`${hop/5}%`;
+        clock.dataset.full=String(time>50000);
+        clock.dataset.ok=String(pass);
+      });
+      const late=Math.max(0, Math.ceil(latency[1]/(hop*100))-1);
+      const note=late>0 ? `RP2040 算完一次，已有 ${late} 个新窗口抵达。` :
+        `RP2040 在下一个窗口抵达前只剩 ${(hop-latency[1]/100).toFixed(2)} ms。`;
+      ui.report(`${ready} / 3 块板能在 ${hop} ms 内完成一次推理`, note+
+        (weight==='flash'&&!format?'关注 RP2350，浮点计算从 RAM 的 225.55 ms 变为闪存的 454.79 ms。':
+          format?'对照 ESP32-S3，降低位宽没有缩短这次推理。':'换成 W8A8 QAT，比较三块板各自的变化。'),ready===0);
+    }
+    paint();
+    return ui.handle((key,val)=>{
+      if(key==='precision') format=Number(val);
+      if(key==='memory') weight=val;
+      if(key==='hop') hop=Number(val);
+      paint();
+    });
+  }
+
+  // The handout's limit is approximate. Use decimal units and count the
+  // streams only; a real file has a container and potentially variable rates.
+  function clipBudget(host) {
+    const ui=bench(host,'先按固定码率示例估算。把视频调到 4000 kb/s，再试试只拿掉音轨。',
+      scene+panel(
+        slider('film','短片时长',30,75,1,56)+
+        choices('video','视频 kb/s',[[1000,'1000'],[3200,'3200'],[4000,'4000']])+
+        choices('audio','音频 kb/s',[[256,'256'],[128,'128'],[0,'无声']])
+      )+reading+caption('青色是视频，蓝色是音频。25 MB 和一分钟是原讲义的近似参考值。估算不含 MP4 封装开销。'));
+    let film=56,video=1000,audio=256;
+    function paint() {
+      ui.press('video',video);
+      ui.press('audio',audio);
+      ui.position('film',film+' 秒');
+      const v=film*video/8000,a=film*audio/8000,mb=film*(video+audio)/8000;
+      const headroom=(25-mb).toFixed(2), over=mb>=25;
+      // The largest combination is 39.9 MB. Keep the 25 MB line fixed.
+      const x=30,k=10.5,cut=x+25*k;
+      const body=label(x,28,`${film} 秒`,dim,'start',16)+
+        label(cut,28,'25 MB',copper,'middle',16)+
+        rect(x,48,k*40,35,sheet,rule,2)+rect(x,48,k*v,35,teal)+
+        rect(x+k*v,48,k*a,35,blue)+line(cut,35,cut,98,copper,2.4,'5 4')+
+        label(x,122,`视频 ${v.toFixed(2)} MB`,teal,'start',17)+
+        label(x+k*40,122,`音频 ${a.toFixed(2)} MB`,blue,'end',17);
+      ui.draw(144,`视频 ${v.toFixed(2)} MB，音频 ${a.toFixed(2)} MB，总计约 ${mb.toFixed(2)} MB。`,body);
+      ui.report(`约 ${mb.toFixed(2)} MB · ${video+audio} kb/s × ${film} 秒 ÷ 8000`,
+        (mb===25?'两路数据已用满 25 MB，另留空间给封装。':over?`已超过参考大小 ${(mb-25).toFixed(2)} MB。${audio===0?'无声仍超出，试试降低视频码率或剪短片段。':'试试降低视频码率或缩短片段。'}`:
+          `余量约 ${headroom} MB。${mb>24?'留给封装的空间已经很小。':'导出后再确认字幕和小字仍然清楚。'}`)+
+        (film>=60?'时长达到或超过一分钟，可再剪掉一段准备画面。':''),over||film>=60);
+    }
+    paint();
+    return ui.handle((key,val)=>{
+      if(key==='film') film=val;
+      if(key==='video') video=Number(val);
+      if(key==='audio') audio=Number(val);
+      paint();
+    });
+  }
+
+  // Use one gap between scheduled starts, without assigning it all to speech.
+  function slot(host) {
+    const ui=bench(host,'把短片、实物演示、换场和问答放到同一条时间线上。先按一次「多演示 30 秒」，再决定保留哪段画面。',
+      scene+panel(
+        choices('short','短片',[[56,'完整版 56 秒'],[30,'节选 30 秒'],[0,'只演示实物']])+
+        slider('demo','实物演示',30,210,5,120)+
+        slider('reserve','换场和问答',15,90,5,60)
+      )+actions(action('delay','多演示 30 秒','fab-do')+
+        action('reset-slot','恢复示例','fab-plain')+action('plan','下载彩排单 ↓'))+
+      reading+caption('13:30 和 13:34 是官网列出的前两个开始时刻。这份彩排单只给自学使用，现场请遵循课程团队的实际安排。'));
+    let clip=56,demo=120,reserve=60;
+    const initial=13*3600+30*60;
+    function clock(seconds) {
+      const t=initial+seconds;
+      return [Math.floor(t/3600), Math.floor(t/60)%60, t%60].map(n=>String(n).padStart(2,'0')).join(':');
+    }
+    function stages(){
+      return [['短片',clip,blue],['实物演示',demo,teal],['换场和问答',reserve,copper]];
+    }
+    function exportPlan() {
+      let at=0;
+      const rows=stages().map(([name,length])=>{
+        const start=clock(at);
+        at+=length;
+        return `| ${name} | ${length} | ${start} | ${clock(at)} | |`;
+      });
+      const lines=[
+        '# 桌面提示器彩排单','',
+        'Keep Learning Lab 自学练习。借用 2026 年 12 月 15 日前两个展示时段的起始时刻。仅供彩排，现场分配以课程团队为准。','',
+        '| 环节 | 计划秒数 | 开始 | 结束 | 实际秒数 |',
+        '| --- | ---: | --- | --- | ---: |',...rows,'',
+        `总计 ${at} 秒。${at>240?'超出 '+(at-240):'剩余 '+(240-at)} 秒。`,'',
+        '- 哪个输入会让灯改变状态',
+        '- 如何证明读数过期',
+        '- 观众可以核对的文件或测量',
+        '- 模拟数据与尚未验证的限制','',
+        '[原始排程](https://pub.cba.mit.edu/863.26/site/timing.html)',''
+      ];
+      save('htmaa-rehearsal.md','text/markdown',lines.join('\n'));
+    }
+    function paint() {
+      ui.press('short',clip);
+      ui.find('#fab-demo').value=String(demo);
+      ui.find('#fab-reserve').value=String(reserve);
+      ui.position('demo',demo+' 秒');
+      ui.position('reserve',reserve+' 秒');
+      ui.find('[data-fab="delay"]').disabled=demo>180;
+      const total=clip+demo+reserve, remain=240-total, x=t=>26+428*t/360;
+      let body=label(x(0),25,'13:30',dim,'start',16)+
+        label(x(240),25,'13:34 下一场',copper,'middle',16)+
+        rect(26,46,428,32,sheet,rule,2);
+      let at=0;
+      stages().forEach(([name,seconds,color],i)=>{
+        if(seconds) body+=rect(x(at),46,x(seconds)-26,32,color);
+        at+=seconds;
+        const left=26+[0,125,276][i];
+        body+=rect(left,100,12,12,color)+label(left+18,112,name,color,'start',16)+
+          label(left+18,137,seconds+' 秒',dark,'start',18);
+      });
+      body+=line(x(240),33,x(240),90,copper,2.6,'5 3')+
+        line(x(total),44,x(total),80,dark,2);
+      ui.draw(156,`计划用时 ${total} 秒，结束时刻 ${clock(total)}，${remain<0?'超时':'剩余'} ${Math.abs(remain)} 秒。`,body);
+      ui.report(`${clock(total)} 结束 · ${remain<0?`超出 ${-remain} 秒`:remain?`剩余 ${remain} 秒`:'正好用满 240 秒'}`,
+        `四分钟扣除短片与换场问答，实物演示能用 ${240-clip-reserve} 秒。`+
+        (remain<0?clip===56&&remain>=-26?'把短片改成 30 秒节选，看能否赶上。':'先保留一次可观察的输入变化，把长日志留到项目页。':
+          remain<10?'余量很少，请把设备恢复到初始状态的时间也算进去。':'试着把一次观众提问放进余量。'),remain<0);
+    }
+    paint();
+    return ui.handle((key,val)=>{
+      if(key==='plan') return exportPlan();
+      if(key==='short') clip=Number(val);
+      if(key==='demo') demo=val;
+      if(key==='reserve') reserve=val;
+      if(key==='delay') demo=Math.min(210,demo+30);
+      if(key==='reset-slot'){clip=56;demo=120;reserve=60;}
+      paint();
+    });
+  }
+
+  const supplements = {
+    '08':['edge-latency',latency],
+    '14':['clip-budget',clipBudget],
+    '15':['final-slot',slot]
+  };
+  function mountSupplement(host,lesson) {
+    const extra=supplements[lesson.id];
+    if(!extra) return;
+    const [kind,setup]=extra;
+    const first=host.closest('.lesson-content')?.querySelector(`.kind-${kind} > p`);
+    if(!first) return;
+    const example=document.createElement('div');
+    example.className='fab-example';
+    first.after(example);
+    return setup(example);
+  }
+
   const stations={
     '01':housing,'02':coupon,'03':buttonTrace,'04':scan,'05':schematic,
     '06':layers,'07':corner,'08':lightSamples,'09':meter,'10':backlash,
@@ -978,7 +1167,9 @@
   window.COURSE_STUDIO = {
     mount(host,lesson) {
       const station=stations[lesson.id];
-      if(station) return station(host);
+      const main=station?.(host);
+      const supplement=mountSupplement(host,lesson);
+      return ()=>{main?.();supplement?.();};
     }
   };
 })();

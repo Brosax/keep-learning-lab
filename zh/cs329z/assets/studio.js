@@ -715,6 +715,84 @@
     });
   }
 
+  // The final project compares two reminder policies on the same observations.
+  // Read the rows published in the lesson so the calculation can be reproduced
+  // with the table alone. No event handler or user data leaves this element.
+  function replay(host, lesson) {
+    const target = host.closest('.lesson-content')?.querySelector('[data-interactive-table="agent-replay"]');
+    const sample = lesson.sections?.find(item => item.interactiveTable === 'agent-replay');
+    if (!target || !sample) return;
+    const cases = sample.table.rows.map(([minutes, scene, wanted]) =>
+      ({minutes: Number(minutes), scene, wanted: wanted === '需要'}));
+    const box = document.createElement('div');
+    box.className = 'z-desk z-replay';
+    box.innerHTML = `
+      <div class="z-switch" role="group" aria-label="选取参与评测的记录">
+        <button type="button" data-replay="single">只看演示</button>
+        <button type="button" data-replay="all">重放全部 ${cases.length} 次</button>
+      </div>
+      <label class="z-range">
+        <span>A 提前多久开始提醒 <b data-replay-window></b></span>
+        <input type="range" min="0" max="60" step="1" value="15" aria-label="A 的提醒时间窗">
+      </label>
+      <div class="z-replay-marks" role="img"></div>
+      <div class="z-replay-key">
+        <small>✓ 判断正确　漏 漏报　扰 多打扰</small>
+        <button type="button" data-replay="reset">恢复 15 分钟</button>
+      </div>
+      <div class="z-result" role="status" aria-atomic="true"></div>
+      <small>上排数字为距开场的分钟数，和下表一一对应。每次判断权重相同，B 始终发送提醒。所有情境都是站内模拟。</small>`;
+    target.parentElement.querySelector('p').after(box);
+    const single = box.querySelector('[data-replay="single"]');
+    const all = box.querySelector('[data-replay="all"]');
+    const slider = box.querySelector('input');
+    const current = box.querySelector('[data-replay-window]');
+    const chart = box.querySelector('.z-replay-marks');
+    const status = box.querySelector('.z-result');
+    let allRows = false;
+    function draw() {
+      const limit = Number(slider.value);
+      current.textContent = `${limit} 分钟`;
+      slider.setAttribute('aria-valuetext', current.textContent);
+      single.setAttribute('aria-pressed', String(!allRows));
+      all.setAttribute('aria-pressed', String(allRows));
+      const n = allRows ? cases.length : 1;
+      const outcomes = [
+        cases.map(c => c.minutes <= limit),
+        cases.map(() => true)
+      ].map(predictions => predictions.map((sent,i) =>
+        i >= n ? '—' : sent === cases[i].wanted ? '✓' : sent ? '扰' : '漏'));
+      const count = (row, value) => row.filter(x => x === value).length;
+      const [a,b] = outcomes.map(row => count(row, '✓'));
+      const labels = {'✓':'正确', '漏':'漏报', '扰':'多打扰', '—':'未计入'};
+      const aria = [];
+      const names = ['A','B'];
+      chart.innerHTML = `<span>分钟</span>${cases.map(c=>`<span>${c.minutes}</span>`).join('')}` +
+        outcomes.map((row,i) => {
+          aria.push(`${names[i]} 的判断，${row.slice(0,n).map((mark,j)=>`提前 ${cases[j].minutes} 分钟，${labels[mark]}`).join('，')}`);
+          return `<b>${names[i]}</b>` + row.map(mark =>
+            `<span class="${mark === '—' ? 'z-out' : mark === '✓' ? 'z-hit' : 'z-miss'}">${mark}</span>`).join('');
+        }).join('');
+      chart.setAttribute('aria-label', aria.join('。'));
+      const summary = outcomes.map((row,i) =>
+        `${names[i]} 漏报 ${count(row,'漏')} 次，多打扰 ${count(row,'扰')} 次。`).join('');
+      const gap = a === b ? '两种做法答对的次数一样。' :
+        `${a > b ? 'A' : 'B'} 多判对了 ${Math.abs(a-b)} 次。`;
+      const prompt = limit >= cases[0].minutes ?
+        '换校区的人也收到了提醒。缩回 15 分钟，能少打扰几次？' :
+        '把时间窗拉到 45 分钟，漏报和打扰各变了多少？';
+      const note = allRows ? gap + prompt :
+        `第一条改址距开场 ${cases[0].minutes} 分钟。${a === b ? '两者都发出提醒。' : '只有 B 发出提醒。'}换到八条记录后，结论会变吗？`;
+      status.innerHTML = `<strong>正确次数　A ${a} / ${n}　B ${b} / ${n}</strong>
+        <span>${summary}</span><span>${note}</span>`;
+    }
+    single.addEventListener('click', () => { allRows = false; draw(); });
+    all.addEventListener('click', () => { allRows = true; draw(); });
+    slider.addEventListener('input', draw);
+    box.querySelector('[data-replay="reset"]').addEventListener('click', () => { slider.value = '15'; draw(); });
+    draw();
+  }
+
   const episodes = [
     venue, cache, ranking, toolformer, calendar, schedule, recall, topology, advantage,
     verifier, masking, groups, benchmark, listening, judge, regression, policy,
@@ -728,6 +806,7 @@
       root.className = 'z-desk z-episode-' + lesson.id;
       host.appendChild(root);
       episode(desk(root), lesson);
+      if (lesson.id === '19') replay(host, lesson);
     }
   };
 })();

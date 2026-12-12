@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-12",
+  "summary": {
+    "zh": "CS229 新增 7 讲，10 门课有更新",
+    "en": "7 new CS229 lessons and updates across 10 courses"
+  },
+  "courses": {
+    "cs229": {
+      "label": "CS229",
+      "edition": {"zh": "春季综合讲义 · 2026.08.23 版", "en": "Spring notes · Aug 23, 2026"},
+      "title": {"zh": "一个灰点原来是黑还是白？", "en": "Was that gray pixel black or white?"},
+      "intro": "选读公开综合讲义第 14–18 和 20–21 章。用 7 讲从去噪、微调和检索走到控制与策略优化。讲次由本站编排，夏季课件限校内访问。",
+      "source": "https://cs229.stanford.edu/main_notes.pdf",
+      "target": "index.html#lesson-23/activity",
+      "keywords": "扩散 去噪 黑白 diffusion denoising 2026",
+      "links": {"23":["activity"], "24":["activity"], "25":["activity"], "26":["activity"], "27":["activity"], "28":["activity"], "29":["activity"], "08":[11], "10":[10,11], "14":[9,10], "19":[10], "22":[13]}
+    },
+    "cs329z": {
+      "label": "CS329Z",
+      "edition": {"zh": "2026 秋 · 作业与期末项目", "en": "Fall 2026 · Assignments and final project"},
+      "title": {"zh": "提醒助手赢了一次，重放八次呢？", "en": "One winning demo. What happens after eight runs?"},
+      "intro": "重放八次会场变动，给漏报和打扰分别计价。作业区已同步 11 月 10 日的两个代码包和 HW1 修订版。12 月 2 日后公布的项目节点单列在第 19 讲。",
+      "source": "https://cs329z.stanford.edu/project.html",
+      "target": "index.html#lesson-19/part-8",
+      "keywords": "会场提醒 评估 复现 智能体 助手 LongNAP agent reminders replay",
+      "links": {"19":[8,7,9], "13":[10], "11":[10]}
+    },
+    "cs230": {
+      "label": "CS230",
+      "edition": {"zh": "2026 秋 · 4 份公开助教讲义", "en": "Fall 2026 · Four public TA handouts"},
+      "title": {"zh": "试 100 个模型，挑到 98% 有多难？", "en": "Try 100 models. How surprising is 98%?"},
+      "intro": "从 4 份公开助教讲义抽出调参、选模和项目练习，配一份可打印的四页练习册。课表与助教讲义的展示时间有出入，第 12 讲可以亲自核对。公开视频来自 2018 年。",
+      "source": "https://cs230.stanford.edu/syllabus/",
+      "target": "index.html#lesson-06/part-9",
+      "keywords": "验证集 选模 偏差 验证准确率 选模型 调参 TA section validation model selection",
+      "links": {"06":[9], "01":[9], "02":[16], "04":[14], "07":[12], "10":[25], "12":[14], "15":[8], "18":[7]}
+    },
+    "cme295": {
+      "label": "CME295",
+      "edition": {"zh": "2026 秋 · 第 8、9 讲延伸阅读", "en": "Fall 2026 · Readings for lectures 8 and 9"},
+      "title": {"zh": "模型报 92.4%，换批照片还准吗？", "en": "Will 92.4% confidence hold up on new photos?"},
+      "intro": "用 20 张照片校准模型，再换一批图片检查结果。第 8 讲可切换论文的计分方法，比较扩散模型和自回归模型的训练成本。四篇开放许可论文可在资料区下载。",
+      "source": "https://cme295.stanford.edu/syllabus/",
+      "target": "index.html#lesson-09/part-13",
+      "keywords": "温度缩放 模型校准 置信度 参数 照片 temperature scaling calibration confidence",
+      "links": {"09":[13,14], "08":[7,8]}
+    },
+    "cs336": {
+      "label": "CS336",
+      "edition": {"zh": "2026 春 · 讲稿与运行记录", "en": "Spring 2026 · Lecture code and traces"},
+      "title": {"zh": "GPU 利用率读到 77 亿，先查哪一行？", "en": "The GPU reports 7.7 billion. Which line is wrong?"},
+      "intro": "把第 2 讲的录制版和 H100 记录放在一起，找出让利用率失真的占位值。后续五节继续检查显存、训练预算、数据过滤和强化学习。官网第 18、19 场嘉宾讲座未附公开讲稿。",
+      "source": "https://cs336.stanford.edu/",
+      "target": "index.html#lesson-02/part-19",
+      "keywords": "有效算力 利用率 MFU H100 GPU CPU trace 占位值 运行记录",
+      "links": {"02":[19], "06":[17], "09":[16], "14":[16], "16":[17,18]}
+    },
+    "htmaa": {
+      "label": "MIT MAS.863",
+      "edition": {"zh": "2026 秋 · 12 月 15 日展示预告", "en": "Fall 2026 · Dec 15 showcase schedule"},
+      "title": {"zh": "出场相隔四分钟，短片放完还剩多久？", "en": "Four minutes apart. How much time follows the film?"},
+      "intro": "截至 12 月 9 日，最新公开专题为项目开发。用 12 月 15 日出场表来彩排，四分钟是相邻时段的间隔，个人发言时间以现场安排为准。还可估算短片体积和三块开发板的推理延迟。",
+      "source": "https://pub.cba.mit.edu/863.26/site/timing.html",
+      "target": "index.html#lesson-15/part-4",
+      "keywords": "期末 项目展示 排程 出场 间隔 彩排 展映 timing showcase presentation rehearsal",
+      "links": {"15":[4,5], "14":[4], "08":[5], "12":[5], "13":[4], "04":[5]}
+    },
+    "ei": {
+      "label": "EI",
+      "edition": {"zh": "智能环境 · Matter 1.6.1", "en": "Intelligent Environments · Matter 1.6.1"},
+      "title": {"zh": "传感器上报 20001，教室里有多亮？", "en": "The sensor reports 20001. How bright is the room?"},
+      "source": "https://csa-iot.org/wp-content/uploads/2026/09/23-27350-011_Matter-1.6.1-Application-Cluster-Specification.pdf#page=187",
+      "target": "m34.html#matter-lux",
+      "keywords": "照度 传感器 灯光 0x0400 MeasuredValue lux illuminance logarithm 解码",
+      "more": [
+        {"target": "m36.html#meter-units", "title": {"zh": "一盏 12 W 的灯亮半小时，电表记多少？", "en": "What does a 12 W lamp use in half an hour?"}, "keywords": "电表 功率 电量 能耗 kWh Wh mWh mW energy meter"}
+      ]
+    },
+    "micro": {
+      "label": "MICRO",
+      "edition": {"zh": "微控制器 · ESP-IDF v6.1.1", "en": "Microcontrollers · ESP-IDF v6.1.1"},
+      "title": {"zh": "时钟减半，5 kHz 调光会少几位？", "en": "Halve the clock. How many dimming bits are left?"},
+      "source": "https://docs.espressif.com/projects/esp-idf/zh_CN/v6.1.1/esp32s3/api-reference/peripherals/ledc.html#ledc-api-supported-range-frequency-duty-resolution",
+      "target": "m41.html#ledc",
+      "keywords": "ESP32-S3 PWM LEDC 脉宽 调光 分辨率 分频器 时钟 80 MHz 40 MHz dimming resolution"
+    },
+    "emp": {
+      "label": "EMP",
+      "edition": {"zh": "嵌入式 Linux · man-pages 6.19", "en": "Embedded Linux · man-pages 6.19"},
+      "title": {"zh": "定时器到期三次，为什么一边读到 2？", "en": "Three expirations. Why does one timer report two?"},
+      "source": "https://man7.org/linux/man-pages/man2/timerfd_create.2.html",
+      "target": "t3.html#timerfd",
+      "keywords": "timerfd_create timerfd-count.c timer_getoverrun EAGAIN POSIX.1-2024 非阻塞 信号超限 到期次数 overruns"
+    },
+    "spanish-grammar": {
+      "label": "ES A1–C1",
+      "edition": {"zh": "西语 · DPD 第 2 版 · 10 组辨析", "en": "Spanish · DPD 2nd edition · 10 comparisons"},
+      "title": {"zh": "两列火车，该用 había 还是 habían？", "en": "Two trains. Should you write había or habían?"},
+      "source": "https://www.rae.es/dpd/haber",
+      "target": "index.html#lesson-m18-l1/dpd",
+      "keywords": "无人称 过去完成时 站台 haber had left"
+    }
+  }
+}

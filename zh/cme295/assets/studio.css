@@ -392,3 +392,86 @@
 @media print {
   .cm-studio { break-inside: avoid; print-color-adjust: exact; }
 }
+
+/* Paper figures used inline, alongside the original table of measurements. */
+.cm-inline-model {
+  margin: 20px 0;
+  padding: clamp(10px, 2.5vw, 18px);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.cm-studio.cm-inline-model { line-height: 1.5; }
+.cm-studio.cm-inline-model p { font: 400 14px/1.65 var(--sans); }
+.cm-studio.cm-inline-model .cm-small { font-size: 13px; }
+.cm-inline-model > .cm-inline:first-child { margin-top: 0; }
+.cm-budget-plot { margin: 18px 0 15px; }
+.cm-budget-line {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 52px;
+  align-items: center;
+  column-gap: 8px;
+  font: 550 13px/1.5 var(--mono);
+  margin: 8px 0;
+}
+.cm-budget-line strong { text-align: right; }
+.cm-budget-line .cm-meter {
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  height: 15px;
+}
+.cm-budget-line .cm-meter i { display: block; height: 100%; background: var(--cm-ink); }
+.cm-budget-line:first-child .cm-meter i { background: var(--muted); }
+.cm-budget-line:nth-child(2) .cm-meter i { background: var(--cm-trace); }
+.cm-budget-line:nth-child(3) .cm-meter i {
+  background-image: repeating-linear-gradient(120deg, transparent 0 4px, color-mix(in srgb, var(--paper) 50%, transparent) 4px 6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cm-budget-line .cm-meter i { transition: width 180ms ease-out; }
+}
+.cm-budget-details { margin: 14px 0; }
+.cm-budget-details summary {
+  cursor: pointer;
+  font: 550 14px/1.55 var(--sans);
+  color: var(--tone);
+  padding-block: 8px;
+}
+.cm-budget-details .section-table { margin: 5px 0 10px; }
+.cm-calibrate .cm-prob-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 155px;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+}
+.cm-calibrate svg { width: 100%; max-width: 368px; justify-self: center; }
+.cm-calibrate .cm-prob-label { fill: var(--body); font: 500 11px/1.3 var(--sans); }
+.cm-calibrate .cm-prob-lines { color: var(--cm-line); }
+.cm-calibrate .cm-prob-target { stroke: var(--cm-trace); }
+.cm-calibrate .cm-prob-gap { stroke: var(--cm-ink); }
+.cm-calibrate .cm-prob-dot { fill: var(--cm-ink); stroke: var(--paper); stroke-width: 1.5px; }
+.cm-calibrate .cm-prob-values {
+  display: grid;
+  gap: 13px;
+  font-size: 13px;
+}
+.cm-calibrate .cm-prob-values strong {
+  display: block;
+  font: 600 19px/1.5 var(--mono);
+}
+.cm-calibrate .cm-prob-values .cm-confidence { color: var(--cm-ink); }
+.cm-calibrate .cm-prob-values .cm-hit { color: var(--cm-trace); }
+.cm-calibrate button[data-cm-fit] { border-color: var(--cm-ink); color: var(--cm-ink); }
+@container cme (max-width: 460px) {
+  .cm-calibrate .cm-prob-grid { grid-template-columns: minmax(0, 1fr); }
+  .cm-calibrate .cm-prob-values {
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+    text-align: center;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .cm-calibrate .cm-prob-values strong { font-size: 15px; }
+  .cm-inline-model .cm-choices button { padding: 6px 9px; font-size: 13px; }
+  .cm-budget-line { column-gap: 5px; }
+  .cm-calibrate .cm-prob-values > div:last-child span { display: inline-block; line-height: 1.25; }
+}

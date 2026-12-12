@@ -2,6 +2,7 @@
 """Build the community study courses from tracked JSON; no network required."""
 import json, re, html, hashlib
 from pathlib import Path
+from course_updates import index_chapters, reader_template, render_portal
 ROOT=Path(__file__).resolve().parents[1]
 AI_PATH=['cs229','cs230','cme295','cs336','cs329z']
 COURSES=['cs329z','cs336','cme295','cs229','cs230','htmaa']
@@ -62,6 +63,7 @@ for slug in COURSES:
 <meta name="theme-color" content="#F4F2EC"><link rel="icon" href="../ai/assets/icon.svg" type="image/svg+xml">
 {stylesheets}</head><body>
 <div id="course-app"></div><noscript><main><h1>{title}</h1><p>{html.escape(data['description'])}</p><p>交互学习需要启用 JavaScript。原始资料仍可从 <a href="{html.escape(data['sourceUrl'],quote=True)}">官方课程站</a> 获取。</p><a href="sources.json">下载资料索引</a><ul>{links}</ul></main></noscript>
+{reader_template(data)}
 {scripts}
 </body></html>''')
 # Add courses to the existing catalog, preserving all other data and layout.
@@ -99,7 +101,9 @@ for slug in COURSES:
     if d.get('institution'):
         course['institution']=d['institution']
     catalog['published'].append(course)
+index_chapters(catalog)
 text=text[:m.start(2)]+json.dumps(catalog,ensure_ascii=False)+text[m.end(2):]
+text=render_portal(text,catalog)
 for relative in ('assets/home.js','assets/home.css','sync.js'):
     digest=hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()[:12]
     text=re.sub(re.escape(relative)+r'(?:\?v=[a-f0-9]+)?(?=")',relative+'?v='+digest,text)

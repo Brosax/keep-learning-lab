@@ -1288,5 +1288,282 @@
     draw(state) { return state.view ? release(state) : removal(state.j); }
   };
 
+  // 23–29 · August 23, 2026 edition of the public CS229 notes. All examples
+  // below are constructed for this reader. The page links live with each lesson.
+
+  // Ch.14. A two-point source, P(X0=−1) = P(X0=1) = 1/2. For the posterior
+  // odds the normalizing constant cancels but the plot shows actual densities.
+  experiments.twoTones = {
+    prompt: '金线标出相机读数。向左或向右拖动它，看两条曲线在这里谁更高。把读数留在 0.45，再试着减弱信号。',
+    initial: {retained: .64, gray: .45},
+    controls: choices('retained', '累计保留系数 ᾱ', [[.01, '0.01'], [.36, '0.36'], [.64, '0.64'], [.9, '0.9']]) +
+      range('gray', '相机读数', -2, 2, .05) + actions(button('cross', '移到交点', true), reset),
+    actions: {cross(s) { s.gray = 0; }},
+    drag: x => ({gray: (x - 180) / 77}),
+    draw({retained, gray}) {
+      const mu = Math.sqrt(retained), sd = Math.sqrt(1 - retained);
+      const density = (x, mean) => Math.exp(-.5 * sq((x - mean) / sd)) / (sd * Math.sqrt(2 * Math.PI));
+      const p = logistic(2 * mu * gray / sq(sd)), mean = 2 * p - 1;
+      const best = (gray - mu * mean) / sd;
+      const xx = x => 180 + 77 * x, yy = y => 187 - 115 * y;
+      const graph = label(17, 24, `黑色 −1  ${pct(1 - p, 2)}`, pink, 'start') +
+        label(343, 24, `白色 +1  ${pct(p, 2)}`, aqua, 'end') +
+        rect(17, 33, 326 * (1-p), 7, pink) + rect(17 + 326 * (1-p), 33, 326 * p, 7, aqua) +
+        [0, .5, 1].map(y => line(26, yy(y), 334, yy(y), y ? grid : axis)).join('') +
+        [-2,-1,0,1,2].map(x => label(xx(x), 210, fmt(x))).join('') +
+        curve(-2, 2, x => [xx(x), yy(density(x, -mu))], pink) +
+        curve(-2, 2, x => [xx(x), yy(density(x, mu))], aqua) +
+        line(xx(gray), 49, xx(gray), 187, gold, 1.6, dash) +
+        ring(xx(gray), yy(density(gray, -mu)), 6.6, pink) +
+        circle(xx(gray), yy(density(gray, mu)), 4.1, aqua) +
+        circle(xx(gray), 187, 6, gold, 'class="ml-grip"');
+      return {
+        picture: svg(`读数 ${fmt(gray)} 下，白色的概率 ${pct(p,2)}`,graph,221) +
+          legend([pink, '粉圈 · 原值 −1 的密度'], [aqua, '青点 · 原值 +1 的密度']),
+        equation:`信号系数 ${fmt(mu,3)}　噪声标准差 ${fmt(sd,3)}<br>原色条件均值 <b>${fmt(mean,3)}</b>　噪声条件均值 <b>${fmt(best,3)}</b>`,
+        comment: gray === 0 ? `两条曲线一样高。原色仍只有黑白两种，但最小均方误差下的噪声预测是 0。此时条件均方误差为 ${fmt(retained/(1-retained),3)}。` :
+          `等先验下，拿青点的高度除以两种高度之和，得到原值 +1 的概率 ${pct(p,2)}。概率由两者的相对高度决定，曲线本身的高度是密度。`
+      };
+    }
+  };
+
+  // Ch.15. Columns a,b map the basis vectors to the edges of the transformed square.
+  experiments.lowRankInk = {
+    prompt: '先看方格纸，切到「只看增量」，再把位移加到每个点。注意横向、纵向两根基向量各去了哪里。',
+    initial:{branch:0, scale:1},
+    controls: choices('branch', '看哪一层变换', [[0,'原矩阵'],[1,'只看增量'],[2,'叠加后']]) +
+      range('scale','增量比例 α / r',0,2,.25) + actions(button('init','令增量为零'),reset),
+    actions:{init(s){s.scale=0;s.branch=2;}},
+    draw({branch,scale}) {
+      const base = +(branch!==1), d = branch===0?0:scale;
+      const a = [base+d,d], b = [0,base];
+      const at = (u,v)=>[54+63*(u*a[0]+v*b[0]), 226-63*(u*a[1]+v*b[1])];
+      const det = a[0]*b[1], rank = det?2:d?1:0;
+      const gridLines = join(4,i=> line(54,226-63*i,285,226-63*i,grid) + line(54+63*i,22,54+63*i,226,grid) +
+        label(54+63*i,246,i) + (i?label(38,231-63*i,i,axis,'end'):''));
+      const shape = polygon([at(0,0),at(1,0),at(1,1),at(0,1)],lilac,.23) +
+        join(5,i=>line(...at(i/4,0),...at(i/4,1),lilac,1.3)+line(...at(0,i/4),...at(1,i/4),lilac,1.3)) +
+        join(25,i=>circle(...at((i%5)/4,Math.floor(i/5)/4),2.1,ink)) +
+        arrow(at(0,0),at(1,0),aqua,3) + arrow(at(0,0),at(0,1),gold,3);
+      return {
+        picture: svg(`当前变换的秩为 ${rank}，单位方格面积变为 ${fmt(det)}`,gridLines+shape+
+          label(336,44,`秩 ${rank}`,gold,'end') + label(336,68,`面积 ${fmt(det)}`,ink,'end'),255) +
+          legend([aqua,`横基 → (${a.map(n=>fmt(n)).join(', ')})`],[gold,`纵基 → (${b.map(n=>fmt(n)).join(', ')})`]),
+        equation:`${['W₀','(α / r) BA','W₀ + (α / r) BA'][branch]}　矩阵的两列为<br><b>(${fmt(a[0])}, ${fmt(a[1])})</b> 与 <b>(${fmt(b[0])}, ${fmt(b[1])})</b>`,
+        comment:branch===0?'原矩阵是单位阵。改变比例只会影响低秩分支。切到「只看增量」检查它单独做了什么。':
+          scale===0?(branch===1?'所有点都回到原点，零增量的秩为 0。':'增量消失，变换完整保留了原矩阵。'):
+          branch===1?'同一列的点新增的位移完全相同，五列落在一条直线上。纵向基向量的位移为零。':
+          `将每个位移加回原坐标，纵向基向量不动。平行四边形的水平宽度为 ${fmt(1+scale)}，竖边长为 1，两个方向都还在。`
+      };
+    }
+  };
+
+  // Ch.16. Center-based retrieval. The centers are normalized vector averages.
+  // Estimate relevance with the linear gain in the notes, not 2^grade−1.
+  const shelfDocs = [
+    {name:'A',dir:-60,grade:0,group:0}, {name:'B',dir:-5,grade:3,group:0},
+    {name:'C',dir:12,grade:1,group:1}, {name:'D',dir:28,grade:0,group:1}
+  ];
+  experiments.twoShelves = {
+    prompt: '四页讲义分在甲、乙两个簇。先用 0° 提问，比较检索预算。两簇都读后改到 10°，核对结果总数和先后次序。',
+    initial:{budget:1,angle:0},
+    controls: choices('budget','读取几个簇',[[1,'最近一簇'],[2,'两簇都读']]) +
+      range('angle','同一问题的编码方向（度）',-20,20) + actions(button('tilt','转到 10°',true),reset),
+    actions:{tilt(s){s.angle=10;}},
+    draw({budget,angle}){
+      const rad = a => a * Math.PI / 180;
+      const center = [-32.5,20]; // symmetric pairs on the unit circle
+      const nearby = Math.abs(angle-center[0])<Math.abs(angle-center[1])?0:1;
+      const seen = g => budget===2 || nearby===g;
+      const score = d => Math.cos(rad(d.dir-angle));
+      const docs = shelfDocs.filter(d=>seen(d.group)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name)).slice(0,2);
+      const recall = docs.filter(d=>d.grade>0).length/2;
+      const ndcg = (docs[0].grade+docs[1].grade/Math.log2(3))/(3+1/Math.log2(3));
+      const at = (a,r=149)=>[180+r*Math.sin(rad(a)),205-r*Math.cos(rad(a))];
+      const colors=[aqua,pink];
+      const graph = path(seq(111,i=>at(i-70)),grid,2)+
+        center.map((d,i)=>line(180,205,...at(d),colors[i],1.4,dash)+
+          label(...at(d,99),'甲乙'[i],colors[i],'middle','class="ml-tag"')).join('')+
+        arrow(at(0,0),at(angle,139),gold,3)+
+        shelfDocs.map(d=>{
+          const color=seen(d.group)?colors[d.group]:axis;
+          return circle(...at(d.dir),5,color) + (docs.includes(d)?ring(...at(d.dir),9,color):'') +
+            label(...at(d.dir,172),d.name,color,'middle','font-weight="700"');
+        }).join('')+
+        label(180,231,`查询 ${fmt(angle)}°  ·  质心最近的是${'甲乙'[nearby]}簇`,gold);
+      return {
+        picture:svg(`取回 ${docs[0].name} 和 ${docs[1].name}，召回率 ${pct(recall)}`,graph,241)+
+          legend([aqua,'甲 · A 与 B'],[pink,'乙 · C 与 D'],[ink,'双圈为前两名']),
+        equation:docs.map((d,i)=>`第 ${i+1} 名  <b>${d.name}</b>　内积 ${score(d).toFixed(3)}　等级 ${d.grade}`).join('<br>')+
+          `<br>Recall@2 = <b>${pct(recall)}</b>　NDCG@2 = <b>${ndcg.toFixed(3)}</b>`,
+        comment:budget===1?`读了 2 页。${nearby===1?'等级 3 的 B 在甲簇，根本没进入候选。':'等级 1 的 C 在乙簇，无法和 A、B 一起比较。'}多读一个簇，再看有多少证据进入前两名。`:
+          docs[0].name==='B'?'四页都比较过。B 在 C 前，和人工等级排序一致。两种指标都达到 1。':
+          recall===1?'C 比 B 更靠近查询，较高等级的 B 退到第二。两页仍然都在，只有排序分下降。':
+          '四页都比较过，B 仍被挤出前两名。此时应检查向量表示和相关性标注，仅扩大检索预算已经无用。'
+      };
+    }
+  };
+  // Ch.17. Rows predict the target from an input that is shifted one position.
+  // The prompt probability changes without changing any of the later logits.
+  experiments.lossLedger = {
+    prompt:'先选目标“七”，沿着这一行看它能读哪些输入。换计分方式，再把第一项概率调高。注意蓝色区域有没有变化。',
+    initial:{mode:1,word:3,bits:3},
+    controls:choices('mode','计入平均损失的目标',[[1,'仅回答'],[0,'全序列']])+
+      choices('word','追踪一个预测位置',[[0,'柜'],[1,'号¹'],[2,'？'],[3,'七'],[4,'号²']])+
+      choices('bits','模型给“柜”的概率',[[3,'1 / 8'],[2,'1 / 4'],[1,'1 / 2']])+actions(reset),
+    draw({mode,word,bits}){
+      const tokens=['始','柜','号','？','七','号'];
+      const costs=[bits,2,3,1,2], active=i=>mode===0||i>2;
+      const loss=sum(costs.filter((_,i)=>active(i))), count=mode?2:5;
+      const col=i=>77+i*39, yy=i=>70+38*i;
+      const chart=label(28,33,'目标',ink)+label(305,33,'计分',gold)+
+        join(5,i=>label(col(i),33,tokens[i],i<=word?aqua:axis))+
+        join(5,i=>{
+          const top=yy(i)-19;
+          return (i===word?rect(4,top-1,352,36,grid,'rx="5"'):'')+
+            label(28,yy(i)+4,tokens[i+1],i===word?gold:ink)+
+            join(5,j=>rect(col(j)-16,top+2,32,29,j<=i?'#62c3fa':'none',
+              `rx="4" fill-opacity="${i===word?1:.32}" stroke="${j<=i?'#62c3fa':axis}"`))+
+            rect(270,top+2,70,29,active(i)?gold:'none',`rx="4" stroke="${active(i)?gold:axis}"`)+
+            label(305,yy(i)+4,active(i)?costs[i]+' bit':'—',active(i)?'var(--ml-panel)':ink);
+        });
+      return {
+        picture:svg(`预测${tokens[word+1]}，可见输入为${tokens.slice(0,word+1).join('、')}，${active(word)?'计分':'不计分'}`,chart,248)+
+          legend(['#62c3fa','蓝格 · 可读输入'],[gold,'金格 · 计分目标']),
+        equation:`${active(word)?'本行计入 '+costs[word]+' 比特':'本行不计分'}<br>${mode?'回答':'全序列'}平均损失 = ${loss} / ${count} = <b>${fmt(loss/count)} 比特</b>`,
+        comment:`第 ${word+1} 行用「${tokens.slice(0,word+1).join(' ')}」猜「${tokens[word+1]}」。`+
+          (mode?'起始标记不作为预测目标。“柜号？”能作为上下文，只对“七号”的两项损失求平均。':'保留同一个因果遮罩，对五个目标都计分。模型把“柜”猜得越准，全序列平均损失就越小。')
+      };
+    }
+  };
+
+  // Ch.18. Keep the four submissions fixed; recompute their grades from the
+  // selected verification rule before deriving the relative advantages.
+  experiments.rootJudge = {
+    prompt:'求 x² = 9 的所有实根，顺序不限。四人交卷后，改一次判分规则。检查有没有漏根得满分或答全却拿零分的情况。',
+    initial:{rule:0},
+    controls:choices('rule','选择阅卷规则',[[0,'逐字比对'],[1,'比较集合'],[2,'只检查代入']])+actions(reset),
+    draw({rule}){
+      const submissions=[[-3,3],[3,-3],[3],[-3]];
+      const scores=submissions.map(arr=>+(rule===0?arr.join(',')==='-3,3':
+        rule===1?arr.every(x=>sq(x)===9)&&new Set(arr).size===2:arr.every(x=>sq(x)===9)));
+      const avg=sum(scores)/scores.length;
+      const sd=Math.sqrt(sum(scores.map(r=>sq(r-avg)))/scores.length);
+      const adv=scores.map(r=>(r-avg)/(sd+1e-6));
+      const tally=label(16,26,'答卷',ink,'start')+label(116,26,'奖励',gold)+label(236,26,'组内优势',ink)+
+        line(220,39,220,220,axis,1.3,dash)+join(4,i=>{
+          const y=65+i*43, width=Math.abs(adv[i])*34;
+          const tones=adv[i]<0?pink:aqua;
+          return line(14,y+20,346,y+20,grid) +
+            label(16,y+5,submissions[i].map(n=>fmt(n)).join('，'),ink,'start')+
+            label(116,y+5,scores[i],gold)+
+            (width?rect(220-(adv[i]<0?width:0),y-6,width,12,tones,'rx="2"'):circle(220,y,3,ink))+
+            label(346,y+5,(adv[i]>0?'+':'')+fmt(adv[i],3),adv[i]?tones:ink,'end');
+        });
+      return {
+        picture:svg(`四份奖励为 ${scores.join('、')}，组内优势为 ${adv.map(v=>fmt(v,3)).join('、')}`,tally,230)+
+          legend([pink,'负优势向左'],[aqua,'正优势向右']),
+        equation:`通过 <b>${sum(scores)} / 4</b>　平均奖励 ${fmt(avg)}　标准差 ${fmt(sd,3)}<br>优势 = (奖励 − ${fmt(avg)}) / (${fmt(sd,3)} + 10⁻⁶)`,
+        comment:[
+          '标准串为“−3，3”。第二份列出了同样两个根，只因顺序不同就被判错。它的负优势会让训练误伤一份正确答案。',
+          '两份答案完整，两份各漏掉一个根。验算集合与题目要求一致，正负两组的优势绝对值都接近 1。',
+          '每人写下的数字都能通过代入，但后两份各少一个根。四个奖励完全相同，组内优势全部为 0。'
+        ][rule]
+      };
+    }
+  };
+
+  // Ch.20. Noiseless scalar dynamics x' = x + u, quadratic stage cost and
+  // terminal cost x². Draw actual positions from the computed feedback law.
+  function railPlan(horizon, price){
+    const costs=Array(horizon+1), gains=[], positions=[13], moves=[], bills=[];
+    costs[horizon]=1;
+    for(let i=horizon-1;i>=0;i--){
+      gains[i]=costs[i+1]/(price+costs[i+1]);
+      costs[i]=1+price*gains[i];
+    }
+    for(let i=0;i<horizon;i++){
+      moves.push(-gains[i]*positions[i]);
+      bills.push(sq(positions[i])+price*sq(moves[i]));
+      positions.push(positions[i]+moves[i]);
+    }
+    bills.push(sq(positions[horizon]));
+    return {positions,moves,gains,bills};
+  }
+  experiments.cameraRail = {
+    prompt:'让相机从右边的 13 格处回到中心。点「走一步」查看剩余偏移和这一步的账单。改变移动的单价，比较同样步数的动作。',
+    initial:{horizon:3,price:1,stage:0},
+    controls:choices('horizon','拍照前可用的调整次数',[[1,'一次'],[3,'三次'],[5,'五次']])+
+      choices('price','每单位动作平方的价格 r',[[.25,'0.25'],[1,'1'],[4,'4']])+
+      actions(button('step','走一步',true),button('back','退一步'),reset),
+    actions:{step(s){s.stage=Math.min(s.horizon,s.stage+1);},back(s){s.stage=Math.max(0,s.stage-1);}},
+    change(s){s.stage=0;},
+    draw({horizon,price,stage}){
+      const {positions,moves,gains,bills}=railPlan(horizon,price);
+      const pos=positions[stage], end=stage===horizon;
+      const x=v=>30+22*v;
+      const bars=positions.map((v,i)=>{
+        const h=156+27*i, tone=i===stage?gold:i<stage?aqua:axis;
+        return label(16,h+5,i===horizon?'终':i,tone)+
+          rect(33,h-5,Math.max(0,v*17),10,tone,'rx="2"')+
+          label(341,h+5,fmt(v,3)+' 格',tone,'end');
+      }).join('');
+      const scene=label(16,24,end?'拍照时刻':`还可调 ${horizon-stage} 次`,ink,'start')+
+        label(343,24,`偏移 ${fmt(pos,3)}`,gold,'end')+
+        line(x(0),47,x(0),103,aqua,2.2,dash)+line(20,87,338,87,axis,4)+
+        join(14,i=>line(x(i),88,x(i),96,axis)+(i%3===0?label(x(i),115,i):''))+
+        rect(x(pos)-16,52,32,25,gold,'rx="3"')+rect(x(pos)-11,46,12,7,gold)+
+        circle(x(pos),64,9,grid)+circle(x(pos),64,5,aqua)+
+        (end?'':arrow([x(pos),85],[x(positions[stage+1]),85],pink,3))+
+        line(16,132,344,132,grid)+bars;
+      return {
+        picture:svg(`时刻 ${stage}，偏移 ${fmt(pos,3)}，${end?'拍照':`下一步移动 ${fmt(moves[stage],3)}`}`,scene,176+27*horizon)+
+          legend([aqua,'已走'],[gold,'当前偏移'],[axis,'后续计划']),
+        equation:(end?`终点代价 = ${fmt(pos,3)}² ≈ <b>${fmt(bills[stage],3)}</b>`:
+          `K = ${fmt(gains[stage],4)}　下一步 u ≈ <b>${fmt(moves[stage],3)}</b><br>这一步的偏移费与动作费 ≈ ${fmt(bills[stage],3)}`)+
+          `<br>整段最小代价 ≈ <b>${fmt(sum(bills),3)}</b>`,
+        comment:end?`最后偏移 ${fmt(pos,3)} 格。每一步都按偏移和移动的平方收费，终点只收偏移费。切换价格再观察最后一次应该走多远。`:
+          `向左移动 ${fmt(-moves[stage],3)} 格，预计下一次偏移为 ${fmt(positions[stage+1],3)} 格。图中各行都从同一个原点量起。`,
+        disabled:[...(end?['step']:[]),...(stage===0?['back']:[])]
+      };
+    }
+  };
+
+  // Ch.21. Plot the quantity to maximize, i.e. the negative of the loss.
+  experiments.ppoShelf = {
+    prompt:'回报固定为 3。把基线从 2 换成 4，先猜哪一侧会变平。再移动金点，检查裁剪到底有没有改变这一项。',
+    initial:{baseline:2,ratio:1.4,width:.2},
+    controls:choices('baseline','状态基线',[[2,'2 分'],[4,'4 分']])+
+      range('ratio','新旧动作概率比 r',.25,1.75,.05)+
+      choices('width','裁剪宽度 ε',[[.1,'0.1'],[.2,'0.2'],[.4,'0.4']])+
+      actions(button('mirror','移到另一侧',true),reset),
+    drag:x=>({ratio:(x-43)/184+.25}),
+    actions:{mirror(s){s.ratio=+(2-s.ratio).toFixed(2);}},
+    draw({baseline,ratio,width}){
+      const advantage=3-baseline,lo=1-width,hi=1+width;
+      const term=r=>Math.min(r*advantage,Math.max(lo,Math.min(hi,r))*advantage);
+      const value=term(ratio), raw=ratio*advantage;
+      const x=r=>43+184*(r-.25), y=v=>128-v*54;
+      const flat=Math.abs(value-raw)>1e-8, boundary=Math.abs(ratio-(advantage>0?hi:lo))<1e-8;
+      const graph=rect(x(lo),29,x(hi)-x(lo),198,grid,'opacity=".72"')+
+        line(35,128,337,128,axis)+line(35,26,35,227,axis)+
+        [-1,0,1].map(a=>label(26,y(a)+5,fmt(a),ink,'end')).join('')+
+        [lo,hi].map(r=>line(x(r),29,x(r),228,lilac,1.5,dash)+label(x(r),247,fmt(r),lilac)).join('')+
+        line(x(.25),y(.25*advantage),x(1.75),y(1.75*advantage),pink,2.4,dash)+
+        path([.25,lo,hi,1.75].map(r=>[x(r),y(term(r))]),aqua,3.8)+
+        line(x(ratio),y(raw),x(ratio),y(value),gold,1.7)+
+        ring(x(ratio),y(raw),7,pink)+circle(x(ratio),y(value),5,gold,'class="ml-grip"')+
+        label(18,19,`优势 ${advantage>0?'+1':'−1'}`,ink,'start')+label(341,19,`r = ${fmt(ratio)}`,gold,'end')+
+        label(335,247,'r',ink);
+      return {
+        picture:svg(`优势 ${advantage}，比率 ${fmt(ratio)}，最大化贡献为 ${fmt(value)}`,graph,256)+legend([pink,'粉圈 · 原贡献'],[aqua,'实线 · 取较小值后'],[gold,'金点 · 当前值']),
+        equation:`旧概率 0.4 → 新概率 ${fmt(.4*ratio)}<br>rA = ${fmt(raw)}　裁剪后的贡献 C = <b>${fmt(value)}</b>`,
+        comment:boundary?'正好位于折点。朝平台方向多移一格，再看贡献是否变化。':
+          flat?`曲线已变平。继续${advantage>0?'增加':'减小'}该动作的概率，不再为这一项增加收益。`:
+          `这一项仍沿斜线变化。优势${advantage>0?'为正，比率超过 '+fmt(hi):'为负，比率低于 '+fmt(lo)} 才进入平台。`
+      };
+    }
+  };
+
   window.COURSE_STUDIO = { mount };
 })();

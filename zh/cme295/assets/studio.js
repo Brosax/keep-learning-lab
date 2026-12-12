@@ -617,12 +617,142 @@
     draw();
   }
 
+  // The article owns the paper's Table 2 values. The chart and accessible
+  // raw table read from the same cells, including the unblocked MDM row.
+  function trainingBudget(table) {
+    const rows = Array.from(table.querySelectorAll('tbody tr'), row =>
+      Array.from(row.children, cell => cell.textContent.trim()));
+    const host = document.createElement('div');
+    host.className = 'cm-budget cm-inline-model';
+    table.parentElement.querySelector('p').after(host);
+    const blocks = [4, 8, 16, 32];
+    let size = 8, metric = 0;
+    const methods = [['arm','自回归'],['mdm','MDM'],['bd3lm','BD3LM'],['e2d2','E2D2']];
+    const view = panel(host, `
+      <div class="cm-inline"><span>评分方式</span>${choices('metric','选择评分方式',['DUEL','负 ELBO'])}</div>
+      <div class="cm-inline"><span>每块词元数</span>${choices('block','选择扩散块长',blocks,1)}</div>
+      <div class="cm-budget-plot" role="group" aria-label="达到同等损失所需的预训练算力，以自回归模型为 1">
+        ${methods.map(([id,label]) => `<div class="cm-budget-line">
+          <span>${label}</span>
+          <div class="cm-meter" aria-hidden="true"><i></i></div>
+          <strong data-result="${id}"></strong>
+        </div>`).join('')}
+      </div>
+      <p class="cm-small">条越长，达到相同损失所需的训练算力越多。MDM 处理整句，调块长只影响下面两行。</p>
+      <p class="cm-result" role="status" aria-atomic="true"></p>`);
+    const detail = document.createElement('details');
+    detail.className = 'cm-budget-details';
+    detail.innerHTML = '<summary>核对论文中的九组数据</summary>';
+    table.before(detail);
+    detail.append(table);
+    const bars = view.all('.cm-meter i');
+    function update() {
+      const values = methods.map(([id, name]) => {
+        if (id === 'arm') return 1;
+        const row = rows.find(([family, block]) => family === name && (block === '整句' || Number(block) === size));
+        return parseFloat(row[metric + 2]);
+      });
+      values.forEach((v, i) => {
+        bars[i].style.width = `${v / 18 * 100}%`;
+        view.text(`[data-result="${methods[i][0]}"]`, fixed(v, 1) + '×');
+      });
+      const comparison = `块长 ${size} 时，BD3LM 约需 ${fixed(values[2], 1)} 倍，E2D2 约需 ${fixed(values[3], 1)} 倍。`;
+      view.text('.cm-result', comparison + (metric === 0 ?
+        '试试只换成负 ELBO。哪些条会变长？' : '现在按上界评分。换回 DUEL 只改变估计，训练过的模型保持原样。'));
+    }
+    view.onChoice('metric', value => { metric = value; update(); });
+    view.onChoice('block', value => { size = blocks[value]; update(); });
+    update();
+  }
+
+  // Lecture 9, pages 79–82 and 95. Both validation and test examples are
+  // invented to isolate a reporting change from an accuracy change.
+  function calibrate(table) {
+    const host = document.createElement('div');
+    host.className = 'cm-calibrate cm-inline-model';
+    table.parentElement.querySelector('p').after(host);
+    const total = 20;
+    const hits = [15, 12];
+    const delta = 3.7 - 1.2;
+    const fit = Math.round(delta / Math.log(hits[0] / (total - hits[0])) * 100) / 100;
+    let group = 0, temp = 1;
+    const view = panel(host, `
+      ${choices('split', '显示哪一组照片', ['校准组', '新照片'])}
+      <div class="cm-prob-grid">
+        <svg viewBox="0 0 256 193" role="img" aria-label="单组校准图">
+          <g class="cm-prob-lines" fill="none" stroke="currentColor">
+            <path d="M47 25 H235 V151 H47 Z M47 88 H235 M141 25 V151"/>
+          </g>
+          <g class="cm-prob-label" text-anchor="end">
+            <text x="40" y="29">100%</text><text x="40" y="92">75%</text>
+            <text x="40" y="155">50%</text><text x="47" y="13" text-anchor="start">实测命中率 ↑</text>
+          </g>
+          <g class="cm-prob-label" text-anchor="middle">
+            <text x="47" y="168">50%</text><text x="141" y="168">75%</text>
+            <text x="235" y="168">100%</text><text x="141" y="188">模型置信度 →</text>
+          </g>
+          <path class="cm-prob-target" d="M47 151 L235 25" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path class="cm-prob-gap" stroke-width="3" stroke-linecap="round"/>
+          <circle class="cm-prob-dot" r="5.5"/>
+        </svg>
+        <div class="cm-prob-values">
+          <div><span>模型置信度</span><strong class="cm-confidence"></strong></div>
+          <div><span>实测命中率</span><strong class="cm-hit"></strong></div>
+          <div><span>平均负对数似然</span><strong class="cm-nll"></strong></div>
+        </div>
+      </div>
+      ${range('temperature','温度 T',0.5,5,0.01,1)}
+      <div class="cm-choices">
+        <button type="button" data-cm-fit>按校准组拟合</button>
+        <button type="button" data-cm-reset>恢复 T = 1</button>
+      </div>
+      <p role="status" aria-atomic="true" class="cm-result"></p>
+      <p class="cm-small">虚线表示预报和实测相等。每组只画一个点，因为组内 20 次预测的分数都一样。用自然对数计算每张照片的平均损失。两组均为站内示例。</p>`);
+    const svg = view.find('svg');
+    view.find('[data-cm-out="temperature"]').setAttribute('aria-hidden', 'true');
+    function update() {
+      const p = 1 / (1 + Math.exp(-delta/temp));
+      const rate = hits[group]/total;
+      const loss = -(rate * Math.log(p) + (1-rate)*Math.log1p(-p));
+      const x = 47 + 188 * (p - 0.5) * 2;
+      const y = 151 - 126 * (rate - 0.5) * 2;
+      const target = 151 - 126 * (p - 0.5) * 2;
+      const dot = view.find('.cm-prob-dot');
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      view.find('.cm-prob-gap').setAttribute('d', `M${x} ${y} V${target}`);
+      view.text('.cm-confidence', percent(p));
+      view.text('.cm-hit', `${hits[group]} / ${total}`);
+      view.text('.cm-nll', fixed(loss, 3));
+      view.setRange('temperature',temp,fixed(temp, 2));
+      const diff = (p-rate)*100;
+      const label = Math.abs(diff) < 0.05 ? '预报与实测基本重合。' :
+        `模型报${diff>0?'高':'低'}了 ${fixed(Math.abs(diff),1)} 个百分点。`;
+      const summary = `置信度 ${percent(p)}，预计答对 ${fixed(total*p,1)} 张。实际命中率 ${percent(rate)}。${label}`;
+      svg.setAttribute('aria-label',`单组校准图。${summary}`);
+      const hint = group ? '温度只用第一组拟合，换组后保留原值。' :
+        temp === fit ? '保持温度不动，切到新照片。' : '移动温度，紫点能和虚线重合吗？';
+      view.text('.cm-result', summary+hint);
+    }
+    view.onChoice('split', value => { group = value; update(); });
+    view.onRange('temperature', value => { temp = value; update(); });
+    view.find('[data-cm-fit]').addEventListener('click', () => { temp = fit; update(); });
+    view.find('[data-cm-reset]').addEventListener('click', () => { temp = 1; update(); });
+    update();
+  }
+
   const lessons = {'01':attention, '02':beam, '03':loss, '04':clipping,
     '05':cache, '06':ranking, '07':pass, '08':remask, '09':patches};
 
   window.COURSE_STUDIO = {
     mount(host, lesson) {
       lessons[lesson.id](host);
+      const article = host.closest('.lesson-content');
+      if (!article) return;
+      const budget = article.querySelector('[data-interactive-table="cm-budget"]');
+      const calibration = article.querySelector('[data-interactive-table="cm-calibration"]');
+      if (budget) trainingBudget(budget);
+      if (calibration) calibrate(calibration);
     }
   };
 })();

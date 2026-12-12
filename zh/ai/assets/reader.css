@@ -232,3 +232,13 @@ html:has(.course-intro) { scroll-padding-top:calc(var(--masthead) + 18px); }
   .geometry-heading { gap:0 10px; padding:14px; }
   .geometry-heading h2 { margin:0; }
 }
+.reader-update { margin:0 0 20px; font-size:14px; color:var(--body); border-block:1px solid var(--line); }
+.reader-update summary { cursor:pointer; padding:12px 0; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+.reader-update summary span { color:var(--tone); margin-right:12px; font-weight:650; }
+.reader-update p { font-size:14px; margin:0 0 16px; max-width:48em; }
+.reader-update > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:0 24px; }
+.reader-update > div a { border-top:1px solid var(--line); display:flex; gap:10px; padding:10px 0; line-height:1.65; }
+.reader-update > div a span { color:var(--tone); font:600 12px/1.9 var(--mono); }
+.reader-update a:hover { color:var(--tone); text-decoration:underline; text-underline-offset:3px; }
+.reader-update footer { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; padding:10px 0 16px; }
+.reader-update footer time { font:12px var(--mono); }

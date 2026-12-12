@@ -308,3 +308,40 @@ html[data-theme="dark"] .z-desk {
 @media (prefers-reduced-motion: reduce) {
   .z-desk button { transition:none; }
 }
+
+/* Final project. Each column represents the same event for both strategies. */
+.z-replay {
+  margin-block: 18px 24px;
+  padding: clamp(10px, 3%, 20px);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+.z-replay .z-replay-marks {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 2.2em repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  font-size: 13px;
+  text-align: center;
+  align-items: center;
+}
+.z-replay-marks :is(.z-hit, .z-miss, .z-out) {
+  padding: 6px 0;
+  font-weight: 650;
+  font-size: 15px;
+}
+.z-replay-marks .z-hit { color: var(--z-main); background: var(--z-main-bg); }
+.z-replay-marks .z-miss { color: var(--z-amber); background: var(--accent-soft); }
+.z-replay-marks .z-out { color: var(--z-glyph); background: var(--soft); }
+.z-replay-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.z-replay-key button { padding: 5px 8px; font-size: 13px; }
+@container (max-width: 360px) {
+  .z-replay .z-replay-marks { gap: 3px; }
+  .z-replay-marks :is(.z-hit, .z-miss, .z-out) { font-size: 13px; }
+}

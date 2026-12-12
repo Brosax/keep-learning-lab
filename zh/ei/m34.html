@@ -35,6 +35,8 @@
 .m34-arr.on .s-line { stroke: var(--signal); stroke-width: 2; }
 </style>
 <link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/illuminance.css?v=1ca3a366604b" rel="stylesheet"/>
+<script defer src="assets/illuminance.js?v=8001a1feee7d"></script>
 </head>
 <body>
 <header class="topbar">
@@ -58,6 +60,7 @@
 <p class="lede">阅览室换了照明控制器。旧灯能收到它发来的消息，却不会调暗。包装上的标准名字完全相同，你还要向厂商要哪几份证据？</p>
 <nav class="ei-route" aria-label="本章入口">
 <a href="#ei-lab">给一对照明设备做互通验收 <span aria-hidden="true">↓</span></a>
+<a href="#matter-lux">解码照度</a>
 <a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
 </nav>
 <details class="ei-index"><summary>本章目录 · 9 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>标准是什么，为什么需要</a>
@@ -526,6 +529,59 @@
 </table>
 </div>
 <p class="aside">编号里的 TS = Technical Specification（技术规范），TR = Technical Report（技术报告），RFC = Request for Comments。两份 ETSI 文件在 §7 的 ETSI M2M 文件图里也能找到（切到 ETSI TC M2M 那一栏）。</p>
+
+<article id="matter-lux" class="lux-demo" aria-labelledby="lux-heading">
+  <small>Matter 1.6.1 · 2026 年 9 月 16 日</small>
+  <h3 id="lux-heading">窗边传来 20001，台灯该不该亮？</h3>
+  <p>回到<a href="./#reading-room">阅览室</a>。读者坐在桌前，控制器要在自然照度低于 300 lx 时开灯。传感器上报的整数看起来很大，直接和 300 比，灯就灭了。试着把读数从 10001 调到 20001，看看窗外的光变成了几倍。</p>
+  <div class="lux-meter">
+    <svg viewBox="0 0 310 141" aria-hidden="true">
+      <defs>
+        <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#7ed2dc"/><stop offset="1" stop-color="#fff5c3"/></linearGradient>
+        <radialGradient id="halo"><stop stop-color="#ffd969" stop-opacity=".85"/><stop offset="1" stop-color="#ffd969" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="310" height="141" fill="#192f40" rx="6"/>
+      <g data-daylight>
+        <rect x="16" y="12" width="147" height="96" fill="url(#glass)"/>
+        <circle cx="127" cy="37" r="13" fill="#ffefac"/>
+        <path d="M16 87L45 56L66 74L100 50L163 86V108H16Z" fill="#497681"/>
+        <path d="M16 97Q51 72 92 86T163 72V108H16Z" fill="#194b58"/>
+      </g>
+      <path d="M89 12V108M16 63H163" stroke="#1b3648" stroke-width="4"/>
+      <rect x="11" y="108" width="157" height="5" rx="1" fill="#79919c"/>
+      <path d="M107 123H299V130H107Z" fill="#b68e64"/>
+      <path d="M124 130V141M283 130V141" stroke="#b68e64" stroke-width="7"/>
+      <g data-lamp>
+        <ellipse cx="204" cy="78" rx="85" ry="64" fill="url(#halo)"/>
+        <path d="M196 60L155 123H245L214 60Z" fill="#ffdb78" opacity=".27"/>
+        <circle cx="205" cy="59" r="8" fill="#fff3ab"/>
+      </g>
+      <path d="M255 120L273 67L238 28L205 48M236 120H276" stroke-width="5" fill="none" stroke="#b7c8c8" stroke-linecap="round"/>
+      <circle cx="273" cy="68" r="6" fill="#dc8141"/>
+      <path d="M182 61Q205 21 228 61Z" fill="#ea8744"/>
+      <path d="M166 114L204 117L236 112L247 122H151Z" fill="#e1dfc6"/>
+      <path d="M204 117V123" stroke="#85765f" stroke-width="2"/>
+      <text x="185" y="23" fill="#fff9dd" font-size="12" font-weight="600" data-lamp-caption>开灯</text>
+    </svg>
+    <div>
+      <div class="lux-label"><label for="lux-raw">设备读数</label><b id="lux-count">20001</b></div>
+      <input id="lux-raw" type="range" min="1" max="30001" value="20001" step="1"/>
+      <div class="lux-ticks"><span>1</span><span>10001</span><span>20001</span><span>30001</span></div>
+      <div class="lux-label"><span>还原照度</span><b id="lux-value">100 lx</b></div>
+      <div class="lux-line" aria-hidden="true"><div></div></div>
+      <div class="lux-axis"><span>0</span><span>300 lx</span><span>1000</span></div>
+    </div>
+  </div>
+  <div class="lux-samples" role="group" aria-label="试读一条消息">
+    <button type="button" value="10001">10001</button><button type="button" value="20001">20001</button>
+    <button type="button" value="24772">24772</button><button type="button" value="24773">24773</button>
+    <button type="button" value="0">0</button><button type="button" value="null">null</button>
+  </div>
+  <p class="lux-feedback" role="status" aria-atomic="true"></p>
+  <p>先查设备类型 <code>0x0106</code>，再找照度测量簇 <code>0x0400</code> 下的属性 <code>0x0000</code>。正常读数满足 <code>M = 10000 × log₁₀(lx) + 1</code>。把这条式子倒过来，每增加 10000，照度就乘 10。比较时要保留精度，试试只差 1 的 24772 和 24773。</p>
+  <p class="aside">这里假设设备量程为 1–1000 lx，窗景只示意明暗。300 lx 和无效读数时保留上次灯态是本教室的控制策略。规范定义了设备怎样报告数据。</p>
+  <p class="aside">核对 Matter 1.6.1 原文　<a href="https://csa-iot.org/wp-content/uploads/2026/09/23-27351-011_Matter-1.6.1-Device-Library-Specification.pdf#page=88" target="_blank" rel="noopener noreferrer">设备库 §7.2 ↗</a>　<a href="https://csa-iot.org/wp-content/uploads/2026/09/23-27350-011_Matter-1.6.1-Application-Cluster-Specification.pdf#page=187" target="_blank" rel="noopener noreferrer">应用簇 §2.2.5.1 ↗</a>　<a href="m36.html#meter-units">下一步，读电表 →</a></p>
+</article>
 
 </section>
 

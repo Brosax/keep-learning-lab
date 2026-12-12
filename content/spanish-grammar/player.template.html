@@ -108,6 +108,47 @@ __SCENE_CSS__
     return item;
   }
 __SCENE_JS__
+  function buildUsage(lesson) {
+    const usage = lesson.usage;
+    const panel = element('section','usage');
+    panel.id = 'lesson-' + lesson.id + '/dpd';
+    const heading = element('h3','',usage.title);
+    heading.id = 'usage-title';
+    panel.setAttribute('aria-labelledby',heading.id);
+    const ref = element('a','',usage.reference + ' ↗');
+    ref.href = usage.url;
+    ref.target = '_blank';
+    ref.rel = 'noopener noreferrer';
+    const credit = element('div','usage-credit');
+    credit.append(element('span','','用法对照 · DPD 第 2 版'),ref);
+    const controls = element('div','usage-choices');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','变换情境或并排比较');
+    const responses = element('div','usage-lines');
+    responses.setAttribute('aria-live','polite');
+    responses.setAttribute('aria-atomic','true');
+    const rows = usage.cases.map(item => {
+      const line = element('div','usage-line');
+      line.append(element('b','usage-label',item.label),markedSentence(item.es),element('p','zh',item.zh),
+        element('p','usage-note',item.note),speechButton(item.es));
+      responses.append(line);
+      return line;
+    });
+    const choices = [...usage.cases.map(row => row.label),'一起看'].map((label,index) => {
+      const choice = button(label,'',() => show(index));
+      controls.append(choice);
+      return choice;
+    });
+    function show(index) {
+      stopReading();
+      choices.forEach((choice,i) => choice.setAttribute('aria-pressed',String(i === index)));
+      rows.forEach((row,i) => { row.hidden = i !== index && index < rows.length; });
+      responses.classList.toggle('compare',index === rows.length);
+    }
+    show(0);
+    panel.append(credit,heading,element('p','usage-prompt',usage.prompt),controls,responses);
+    return panel;
+  }
   function normalize(value) {
     return String(value).normalize('NFC').toLocaleLowerCase('es').trim()
       .replace(/^[¿¡!?。.！]+|[¿¡!?。.！]+$/gu, '').trim().replace(/\s+/g,' ');
@@ -180,6 +221,17 @@ __SCENE_JS__
       });
       (levelGroups.get(module.level) || nav).append(group);
     });
+    const topics = lessons.filter(lesson => lesson.usage);
+    if (topics.length) {
+      const list = element('details','usage-index');
+      list.append(element('summary','','用法对照 · DPD 词典选读（' + topics.length + '）'));
+      for (const lesson of topics) {
+        const link = element('a','',lesson.module.level + '　' + lesson.usage.topic);
+        link.href = '#lesson-' + lesson.id + '/dpd';
+        list.append(link);
+      }
+      nav.append(list);
+    }
   }
   function levelOf(lessonId) {
     return lessons.find(lesson => lesson.id === lessonId)?.module.level;
@@ -240,17 +292,19 @@ __SCENE_JS__
       else location.hash = hash;
     }
   }
-  function navigate(id,questionId,startFresh = false) {
+  function navigate(id,questionId,startFresh = false,part = '') {
     if (questionId && startFresh) practiceRounds.set(questionId,freshRound());
     state.currentLesson = id;
     state.resumeAt = Date.now();
     openLevels.add(levelOf(id));
-    setRoute('#lesson-' + id);
+    setRoute('#lesson-' + id + part);
     view = 'lesson';
     save(); renderLesson(); refreshProgress();
     byId('sidebar-content').classList.add('mobile-closed');
     byId('sidebar-toggle').setAttribute('aria-expanded','false');
-    if (questionId) {
+    if (part === '/dpd') {
+      focusUsage();
+    } else if (questionId) {
       const target = byId(questionId);
       target.tabIndex = -1;
       target.focus({preventScroll:true});
@@ -391,6 +445,8 @@ __SCENE_JS__
     navigation.setAttribute('aria-label','课内导航');
     const scene = buildScene(lesson.scene, lesson.id);
     content.append(navigation,scene);
+    const usage = lesson.usage ? buildUsage(lesson) : null;
+    if (usage) content.append(usage);
     const observe = element('details','extra-observation');
     observe.append(element('summary','','再读一组课文例句'));
     observe.open = !!state.observed[lesson.id];
@@ -441,7 +497,8 @@ __SCENE_JS__
     model.append(element('summary','','查看参考表达（可与自己的表达比较）'),modelText);
     model.addEventListener('toggle',() => {if (model.open) {record.modelViewed = true;save();}});
     taskCard.append(rubric,model);task.append(taskCard);content.append(task);
-    for (const [label,part] of [['情境',scene],['规则',learn],['练习',practise],['表达',task]]) {
+    for (const [label,part] of [['情境',scene],['辨析',usage],['规则',learn],['练习',practise],['表达',task]]) {
+      if (!part) continue;
       part.tabIndex = -1;
       navigation.append(button(label,'',() => {
         part.focus({preventScroll:true});
@@ -501,8 +558,16 @@ __SCENE_JS__
   byId('course-subtitle').textContent = course.subtitle;
   if (course.scope) byId('course-subtitle').append(document.createElement('br'),document.createTextNode(course.scope));
   function lessonFromHash() {
-    const id = location.hash.replace(/^#lesson-/, '');
-    return lessons.some(lesson => lesson.id === id) ? id : null;
+    const match = /^#lesson-(m\d+-l\d+)(\/dpd)?$/.exec(location.hash);
+    if (!match) return null;
+    const lesson = lessons.find(entry => entry.id === match[1]);
+    return lesson && (!match[2] || lesson.usage) ? lesson.id : null;
+  }
+  function focusUsage() {
+    const target = byId(location.hash.slice(1));
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
   }
   const requestedLesson = lessonFromHash();
   if (requestedLesson) state.currentLesson = requestedLesson;
@@ -511,7 +576,7 @@ __SCENE_JS__
     if (location.hash === '#review') renderReview();
     else {
       const id = lessonFromHash();
-      if (id) navigate(id);
+      if (id) navigate(id,null,false,location.hash.endsWith('/dpd') ? '/dpd' : '');
     }
   });
   if (location.hash === '#review') renderReview();
@@ -519,6 +584,7 @@ __SCENE_JS__
     state.resumeAt = Date.now();
     if (!location.hash) setRoute('#lesson-' + state.currentLesson,true);
     renderLesson();refreshProgress();save();
+    if (requestedLesson && location.hash.endsWith('/dpd')) focusUsage();
   }
 })();
 </script>

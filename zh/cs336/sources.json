@@ -1,9 +1,9 @@
 {
   "course": "cs336",
   "title": "从零构建语言模型",
-  "offering": "2026",
+  "offering": "Spring 2026",
   "source_url": "https://cs336.stanford.edu/",
-  "verified_at": "2026-11-06T17:32:06.802808+00:00",
+  "verified_at": "2026-12-12T21:34:14.599092+00:00",
   "scope": "Official publicly accessible course materials discovered from course pages and official repositories; videos and restricted materials remain source links. See discovery metadata for crawl scope and failures.",
   "resources": [
     {
@@ -14,7 +14,7 @@
       "lesson_references": []
     },
     {
-      "title": "2026 官方公开视频播放列表",
+      "title": "2026 春季官网列出的课程录像播放列表",
       "url": "https://www.youtube.com/watch?v=JuoVZkPBiKk&list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
       "type": "video",
       "status": "external_link",
@@ -35,14 +35,14 @@
       "lesson_references": []
     },
     {
-      "title": "第18/19讲嘉宾日程：Daniel Selsam / Dan Fu（官网未链接讲义）",
+      "title": "第 18、19 场嘉宾日程 · 6 月 1 日 Daniel Selsam、6 月 3 日 Dan Fu",
       "url": "https://cs336.stanford.edu/#schedule",
       "type": "website",
       "status": "external_link",
       "lesson_references": []
     },
     {
-      "title": "2026 作业5 可选补充：Safety / RLHF",
+      "title": "2026 作业 5 可选补充 · 安全与人类反馈强化学习",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf",
       "type": "pdf",
       "local": "materials/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf",
@@ -160,7 +160,7 @@
       "lesson_references": []
     },
     {
-      "title": "cs336 spring2025 assignment5 alignment",
+      "title": "2025 作业 5 · 对齐（往期参考）",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/master/cs336_spring2025_assignment5_alignment.pdf",
       "type": "pdf",
       "local": "materials/cs336_spring2025_assignment5_alignment.pdf",
@@ -170,7 +170,7 @@
       "lesson_references": []
     },
     {
-      "title": "cs336 assignment1 basics",
+      "title": "2026 作业 1 · 分词、架构与训练基础",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment1_basics.pdf",
@@ -187,6 +187,11 @@
           "lesson_id": "01",
           "title": "作业 1 · Problem (train_bpe) 与 Problem (tokenizer)",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf#page=9"
+        },
+        {
+          "lesson_id": "01",
+          "title": "作业 1 · §7.5 限时训练与排行榜规则",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf#page=45"
         },
         {
           "lesson_id": "02",
@@ -211,7 +216,7 @@
       ]
     },
     {
-      "title": "cs336 assignment2 systems",
+      "title": "2026 作业 2 · 系统性能与并行训练",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment2_systems.pdf",
@@ -235,6 +240,11 @@
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf#page=16"
         },
         {
+          "lesson_id": "06",
+          "title": "作业 2 · 第 47 页，长序列训练的输出层与损失",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf#page=47"
+        },
+        {
           "lesson_id": "07",
           "title": "作业 2 · p.30–33 单机分布式通信与朴素 DDP（distributed_communication_single_node / naive_ddp）",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf#page=30"
@@ -252,7 +262,7 @@
       ]
     },
     {
-      "title": "cs336 assignment3 scaling",
+      "title": "2026 作业 3 · 缩放律与 B200 预算",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment3_scaling.pdf",
@@ -264,6 +274,11 @@
           "lesson_id": "09",
           "title": "作业 3 · §2.1 IsoFLOP 剖面与 Problem (chinchilla_isoflops)",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf#page=2"
+        },
+        {
+          "lesson_id": "09",
+          "title": "作业 3 · 第 4 页起，实验预算、运行状态与验证记录",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf#page=4"
         },
         {
           "lesson_id": "11",
@@ -278,7 +293,7 @@
       ]
     },
     {
-      "title": "cs336 assignment4 data",
+      "title": "2026 作业 4 · 网页过滤与语言建模",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment4_data.pdf",
@@ -300,11 +315,16 @@
           "lesson_id": "14",
           "title": "作业 4 · p.9–12 精确行去重与 MinHash + LSH 文档去重",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf#page=9"
+        },
+        {
+          "lesson_id": "14",
+          "title": "作业 4 · 第 15 页，分词后的数据量和固定训练步数",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf#page=15"
         }
       ]
     },
     {
-      "title": "cs336 spring2026 assignment5 alignment",
+      "title": "2026 作业 5 · 数学推理与强化学习",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf",
       "type": "pdf",
       "local": "materials/cs336_spring2026_assignment5_alignment.pdf",
@@ -326,19 +346,29 @@
           "lesson_id": "16",
           "title": "作业 5 讲义 · §5 RL 算法变体（Dr. GRPO、RFT、MaxRL）",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf#page=26"
+        },
+        {
+          "lesson_id": "16",
+          "title": "作业 5 · §5.3，MaxRL 的组均值归一化",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf#page=28"
+        },
+        {
+          "lesson_id": "16",
+          "title": "作业 5 · §6.3–6.4，GSPO 与离策略训练",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf#page=36"
         }
       ]
     },
     {
-      "title": "lectures",
+      "title": "2026 讲义与可执行代码 · 官方仓库 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/lectures/zip/refs/heads/main",
       "type": "code",
-      "note": "完整仓库已下载归档；大文件通过官方源下载。",
+      "note": "大文件从 Stanford 课程团队的 GitHub 仓库下载。",
       "status": "external_link",
       "lesson_references": []
     },
     {
-      "title": "assignment1-basics",
+      "title": "2026 作业 1 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment1-basics/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment1-basics.zip",
@@ -348,7 +378,7 @@
       "lesson_references": []
     },
     {
-      "title": "assignment2-systems",
+      "title": "2026 作业 2 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment2-systems/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment2-systems.zip",
@@ -358,7 +388,7 @@
       "lesson_references": []
     },
     {
-      "title": "assignment3-scaling",
+      "title": "2026 作业 3 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment3-scaling/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment3-scaling.zip",
@@ -368,7 +398,7 @@
       "lesson_references": []
     },
     {
-      "title": "assignment4-data",
+      "title": "2026 作业 4 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment4-data/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment4-data.zip",
@@ -378,15 +408,15 @@
       "lesson_references": []
     },
     {
-      "title": "assignment5-alignment",
+      "title": "2026 作业 5 · 配套代码与数据 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment5-alignment/zip/refs/heads/main",
       "type": "code",
-      "note": "完整仓库已下载归档；大文件通过官方源下载。",
+      "note": "大文件从 Stanford 课程团队的 GitHub 仓库下载。",
       "status": "external_link",
       "lesson_references": []
     },
     {
-      "title": "lecture util.py",
+      "title": "2026 讲稿辅助函数 · lecture_util.py",
       "url": "https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_util.py",
       "type": "code",
       "local": "materials/lecture_util.py",
@@ -406,7 +436,12 @@
           "title": "2026 第 1 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_01"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_01.json",
+        "sha256": "6f3fdd61e5f87be9284e3c04bef9173ac2ea0b300ed06e83109a787999c47104",
+        "steps": 617
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -435,7 +470,12 @@
           "title": "2026 第 2 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_02.json",
+        "sha256": "dea0edc07279ec3469c8d9f2e48165d5c0eca362c82b3243b5c33bc829505486",
+        "steps": 955
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -542,7 +582,12 @@
           "title": "2026 第 6 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_06"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_06.json",
+        "sha256": "13fe17130634f625c838a3715b3f201d59a1d29540babd661450a61d63ded48f",
+        "steps": 442
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -571,7 +616,12 @@
           "title": "2026 第 7 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_07"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_07.json",
+        "sha256": "5e17a63a09248fc194d5f63680681dc855cf956eac5c2b25215f69429f336968",
+        "steps": 633
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -657,7 +707,12 @@
           "title": "2026 第 10 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_10"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_10.json",
+        "sha256": "b9229447c3042f34bd6e307c2f2c34ba294d10708f208e8d1237be080d683cb6",
+        "steps": 437
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -712,7 +767,12 @@
           "title": "2026 第 12 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_12"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_12.json",
+        "sha256": "1f71bd19541b5902c35cc4ead4442ec6e25445e442ac746029558ad55259b35f",
+        "steps": 313
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -741,7 +801,12 @@
           "title": "2026 第 13 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_13"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_13.json",
+        "sha256": "8b756902b42c9d775292840ad04eb008df815f86c438bba1795beb3830cec373",
+        "steps": 489
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -770,7 +835,12 @@
           "title": "2026 第 14 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_14"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_14.json",
+        "sha256": "08f5e49a794a94e20423eb4edf7908f3b0b8969c3d0c31fa7d3c6b176aa0bddb",
+        "steps": 406
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -851,7 +921,12 @@
           "title": "2026 第 17 讲官方代码讲义 / Trace",
           "url": "https://cs336.stanford.edu/lectures/?trace=lecture_17"
         }
-      ]
+      ],
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_17.json",
+        "sha256": "4eb3419ca93a62d70d88c06a89e0e12b2b48984e1020f1e1020ec65f199887d2",
+        "steps": 235
+      }
     },
     {
       "title": "2026 官方代码讲义 Python 源文件",
@@ -1101,6 +1176,60 @@
           "lesson_id": "17",
           "title": "Wang 等（2024）· Qwen2-VL 图像合并与首尾标记，第 4 页",
           "url": "https://arxiv.org/pdf/2409.12191#page=4"
+        }
+      ]
+    },
+    {
+      "title": "常规版运行快照 · 微批大小与 8 MiB 的来历",
+      "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02&step=919",
+      "type": "code",
+      "status": "external_link",
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_02.json",
+        "sha256": "dea0edc07279ec3469c8d9f2e48165d5c0eca362c82b3243b5c33bc829505486",
+        "steps": 955
+      },
+      "lesson_references": [
+        {
+          "lesson_id": "02",
+          "title": "常规版运行快照 · 微批大小与 8 MiB 的来历",
+          "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02&step=919"
+        }
+      ]
+    },
+    {
+      "title": "录制版执行记录 · 从异常的 mfu 回查设备峰值",
+      "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=235",
+      "type": "code",
+      "status": "external_link",
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_02_recording.json",
+        "sha256": "90a7c53791b2317d945a4126520f518131131ae11e2f9019c863f5ec9d26504e",
+        "steps": 992
+      },
+      "lesson_references": [
+        {
+          "lesson_id": "02",
+          "title": "录制版执行记录 · 从异常的 mfu 回查设备峰值",
+          "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=235"
+        }
+      ]
+    },
+    {
+      "title": "第 6 讲运行记录 · 6 组方阵的 CUDA 事件计时",
+      "url": "https://cs336.stanford.edu/lectures/?trace=lecture_06&step=159",
+      "type": "code",
+      "status": "external_link",
+      "trace_snapshot": {
+        "url": "https://cs336.stanford.edu/lectures/var/traces/lecture_06.json",
+        "sha256": "13fe17130634f625c838a3715b3f201d59a1d29540babd661450a61d63ded48f",
+        "steps": 442
+      },
+      "lesson_references": [
+        {
+          "lesson_id": "06",
+          "title": "第 6 讲运行记录 · 6 组方阵的 CUDA 事件计时",
+          "url": "https://cs336.stanford.edu/lectures/?trace=lecture_06&step=159"
         }
       ]
     }
@@ -1471,7 +1600,7 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-12-12T05:06:13+00:00",
+  "lesson_references_updated_at": "2026-12-12T21:34:14.599092+00:00",
   "local_files_verification": {
     "verified_at": "2026-11-06T21:08:02.432361+00:00",
     "algorithm": "SHA-256",
@@ -1484,5 +1613,55 @@
     ],
     "newly_archived_files": [],
     "result": "All 37 published files have verified sizes and hashes; 39 historical downloads retain matching metadata. Discovery-only files are not counted as published course resources."
+  },
+  "official_schedule_snapshot": {
+    "term": "Spring 2026",
+    "source": "https://cs336.stanford.edu/#schedule",
+    "checked_at": "2026-12-12T21:34:14.599092+00:00",
+    "lecture_files": 17,
+    "guest_sessions_without_linked_materials": [
+      {
+        "session": 18,
+        "date": "2026-06-01",
+        "guest": "Daniel Selsam"
+      },
+      {
+        "session": 19,
+        "date": "2026-06-03",
+        "guest": "Dan Fu"
+      }
+    ],
+    "official_main_branches": {
+      "lectures": {
+        "url": "https://github.com/stanford-cs336/lectures/commit/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e",
+        "committed_at": "2026-09-12T21:34:48Z"
+      },
+      "assignment1-basics": {
+        "url": "https://github.com/stanford-cs336/assignment1-basics/commit/a158843b20107949f1a8d7df1b05cd33b9166712",
+        "committed_at": "2026-04-07T20:49:07Z"
+      },
+      "assignment2-systems": {
+        "url": "https://github.com/stanford-cs336/assignment2-systems/commit/ca8bc81a59b70516f7ebb2da4808daade877c736",
+        "committed_at": "2026-05-01T16:36:13Z"
+      },
+      "assignment3-scaling": {
+        "url": "https://github.com/stanford-cs336/assignment3-scaling/commit/03e9372992e913061b9e78b5cfcb62ad8a87de35",
+        "committed_at": "2026-05-08T21:11:41Z"
+      },
+      "assignment4-data": {
+        "url": "https://github.com/stanford-cs336/assignment4-data/commit/0555bea66369872d912652debf10b115ca0688c8",
+        "committed_at": "2026-05-07T23:37:19Z"
+      },
+      "assignment5-alignment": {
+        "url": "https://github.com/stanford-cs336/assignment5-alignment/commit/c2734a26308710949fe13226960a1e8cece94b7e",
+        "committed_at": "2026-06-04T07:22:05Z"
+      }
+    },
+    "checks": [
+      "Nine Python scripts and eight slide PDFs match the Git blobs in the official lectures repository. Verified the ten trace JSON files served by the course site against the same commit, including the separately listed Lecture 2 recording version.",
+      "Lecture 2 standard trace retained 10 training steps and a fixed micro-batch of 256. Its current source specifies 3 steps and B / 4. The recording trace is a different no-CUDA run.",
+      "The first four local assignment archives carry the current main commit IDs. Their PDF handouts match the embedded files. Both Spring 2026 assignment 5 PDFs match the official repository blobs.",
+      "The schedule links to the old 2025 filename for the optional supplement. Use the existing 2026 file listed in assignment5-alignment. The external recording playlist is listed as published, without assuming coverage of particular guest sessions."
+    ]
   }
 }

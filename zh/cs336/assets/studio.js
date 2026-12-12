@@ -661,11 +661,166 @@
     showFrame('full');
   }
 
+  // Experiments in the source discussion. Keep each one next to its cited
+  // measurement. They never submit jobs or run code on the instructor's GPU.
+  const examples = {};
+  const runURL = (trace, step, label) =>
+    `<a href="https://cs336.stanford.edu/lectures/?trace=lecture_${trace}&amp;step=${step}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fixed(Math.abs(n), 3);
+
+  // Values come from the env objects in the public CS336 Trace Viewer.
+  // The recording run uses 1 and 0 as sentinels. Do not turn them into
+  // a hardware rating or a measured amount of memory.
+  examples['trace-audit'] = host => desk(host, {run:0, metric:0},
+    buttons('run','选择第 2 讲执行记录',[[0,'录制版 · 无 CUDA'],[1,'常规版 · H100']])+
+    buttons('metric','核对哪一项',[[0,'矩阵乘法'],[1,'显存峰值']])+
+    slot('measure')+note+slot('link'),
+    ({run,metric},show) => {
+      const file = run ? '02' : '02_recording';
+      let steps;
+      if (!metric) {
+        const [b,d,k,seconds,peak] = run ?
+          [16384,32768,8192,0.16473602780000007,67.5e12] :
+          [1024,256,64,0.004330188792664558,1];
+        const ops = 2*b*d*k, rate = ops/seconds;
+        const throughput = run ? `${(rate/1e12).toFixed(2)} TFLOP/s` : `${(rate/1e9).toFixed(2)} GFLOP/s`;
+        show('measure',`<div class="s-line"><b>2 × ${b} × ${d} × ${k}</b><span>${(seconds*1000).toFixed(2)} ms</span></div>`+
+          facts(value('计算吞吐量',throughput),value('代码取到的峰值',run?'67.5 TFLOP/s':'1（占位）'))+
+          `<div class="sx-result"><span>mfu 字段</span><b>${(rate/peak).toLocaleString('en-US',{maximumFractionDigits:run?4:3})}</b></div>`);
+        show('note',run ?
+          `可以核对的比值。FP32 的矩阵乘法约用了峰值的 ${percent(rate/peak)}。换到录制版，分母从哪里来？`:
+          '吞吐量可用，利用率无法计算。检查峰值函数，无 CUDA 时它直接返回了 1。');
+        steps = run ? [248,252] : [231,235];
+      } else {
+        const raw = run ? [202114048,202900480] : [0,0];
+        const display = bytes => run ? fixed(bytes/2**20,3)+' MiB' : '0（未测）';
+        show('measure',`<div class="s-line"><b>16 层 × 64 个样本</b><span>宽度 1024</span></div>`+
+          facts(value('普通前向与反向',display(raw[0])),value('逐层检查点',display(raw[1])))+
+          `<div class="sx-result"><span>记录中的峰值差</span><b>${run?signed((raw[1]-raw[0])/2**20)+' MiB':'未知'}</b></div>`);
+        show('note',run ?
+          '这次分配器的总峰值略高。先核对模型、已有分配和检查点开销，不能直接推出所有模型用检查点都更耗显存。':
+          '两个 0 都表示没有测到。切到常规版，比较同样形状下实际记录的两次峰值。');
+        steps = run ? [933,941] : [970,978];
+      }
+      show('link',`<div class="sx-links">${runURL(file,steps[0],metric?'普通模型':'查看分母')}${runURL(file,steps[1],metric?'检查点模型':'查看读数')}</div>`);
+    });
+
+  // Lecture 6, step=159. Each number is the mean of three CUDA event timings
+  // in milliseconds. Use a linear scale for the bars, starting at zero.
+  examples['matmul-timing'] = host => {
+    const ms = [0.7438933253288269,0.6991466681162516,0.7078079978624979,
+      0.7564266721407572,2.6289066473642984,17.650890986124676];
+    desk(host,{larger:1},'<div class="s-line"><b>方阵边长</b><span>平均用时（毫秒）</span></div>'+
+      slot('bars')+slider('larger','比较第几次翻倍',1,5)+note,
+      ({larger},show)=>{
+        show('bars',ms.map((time,i)=>`<div class="sx-time ${i===larger?'s-sea':i===larger-1?'s-iris':''}">
+          <span>${256*2**i}</span><div aria-hidden="true"><i style="width:${100*time/ms[5]}%"></i></div><b>${time.toFixed(3)}</b></div>`).join(''));
+        show('note',`边长从 ${256*2**(larger-1)} 变到 ${256*2**larger}，运算量约为原来的 8 倍，用时是原来的 ${(ms[larger]/ms[larger-1]).toFixed(2)} 倍。`);
+      });
+  };
+
+  examples['logit-tile'] = host => desk(host,{chunks:1},
+    '<b>把位置分几次算完？</b>'+
+    buttons('chunks','计算输出表的分段数',[[1,'整张表'],[4,'4 段'],[16,'16 段'],[64,'64 段']])+
+    slot('tiles')+note,
+    ({chunks},show)=>{
+      const rows = 2*32768/chunks;
+      const bytes = rows*151936*2;
+      show('tiles',`<div class="sx-tiles" aria-hidden="true">${sequence(64,i=>`<i class="${i<64/chunks?'sx-filled':''}"></i>`)}</div>`+
+        '<small>一格代表 1024 个位置。绿色为同时保存的行。</small>'+
+        facts(value('这一段的位置数',rows.toLocaleString('en-US')),value('这段分数的大小',bytes>=2**30 ? fixed(bytes/2**30,3)+' GiB' : fixed(bytes/2**20,2)+' MiB')));
+      show('note',chunks===1 ?
+        '每行都要记 151,936 项。试试只留一段的位置，词表的列数会一起变小吗？' :
+        `每行仍有 151,936 项。单段只占原表的 1/${chunks}，但若把所有段留到最后才算损失，整张表仍占约 18.55 GiB。`);
+    });
+
+  // A local illustration of reservation accounting, in minutes. This does
+  // not simulate elapsed queue time, which is not the reserved runtime.
+  examples.reservation = host => desk(host,{stage:0,ask:20},
+    buttons('stage','甲的运行状态',[[0,'排队中'],[1,'12 分钟完成'],[2,'30 分钟超时']])+
+    slot('timeline')+slider('ask','乙申请几分钟',5,45,5)+note,
+    ({stage,ask},show)=>{
+      const used = stage===1?12:30, left = 45-used;
+      const blocked = ask>left;
+      show('timeline',`<div class="sx-minutes" aria-hidden="true">${sequence(45,i=>
+        `<i class="${i<used?'s-tone-2':i<used+ask?'s-tone-0':''}"></i>`)}</div>`+
+        `<div class="s-line"><span class="s-iris">甲${stage===0?'预留':'扣除'} ${used} 分钟</span><span class="s-sea">乙能申请至多 ${left} 分钟</span></div>`+
+        '<small>每一格是 1 分钟。绿色只画得下剩余额度允许的部分。</small>');
+      show('note',blocked ? `乙还差 ${ask-left} 分钟。`+(stage===0?'排队已经占用额度，看看甲提前完成会怎样。':'这次不能再预留这么多时间。') :
+        `可以预留，之后还剩 ${left-ask} 分钟。`+(stage===1?'甲提前完成，未用的 18 分钟已经退回。':''));
+    });
+
+  examples['corpus-pass'] = host => desk(host,{keep:50},
+    '<b>假设预筛后有 160 亿个 token</b>'+slider('keep','再过滤后保留的百分比',10,100,5)+
+    slot('reads')+note,
+    ({keep},show)=>{
+      const target = 8*128*512*16384, available = 16e9*keep/100, passes=target/available;
+      show('reads',`<div class="sx-copies" aria-hidden="true">${sequence(6,i=>
+        `<div><i style="width:${Math.min(1,Math.max(0,passes-i))*100}%"></i></div>`)}</div>`+
+        '<small>每格表示一份过滤后的库存。填色表示训练所需的总量。</small>'+
+        facts(value('剩余 token',`${fixed(available/1e8)} 亿`),value('相当于读了',`${passes.toFixed(2)} 遍`)));
+      show('note',passes>1?
+        `至少要重复取用约 ${fixed((target-available)/1e8,1)} 亿个位置。把保留比例往上调，看看什么时候一份库存就够了。`:
+        `库存比预算多约 ${fixed((available-target)/1e8,1)} 亿个位置。总量足够，随机取样仍可能重复。`);
+    });
+
+  examples.maxrl = host => desk(host,{hits:1,miss:0},
+    slider('hits','八份里答对几份',0,8)+slot('answers')+
+    buttons('miss','看哪一种回答的优势',[[0,'正确回答'],[1,'错误回答']])+
+    slot('weights')+note,
+    ({hits,miss},show)=>{
+      const mean = hits/8, delta = (1-miss)-mean, exists = miss ? hits<8 : hits>0;
+      const sampleSD = Math.sqrt(mean*(1-mean)*8/7);
+      const scores = [['Dr. GRPO',delta],['GRPO',delta/(sampleSD+1e-6)],['MaxRL',delta/(mean+1e-6)]];
+      show('answers',`<div class="sx-answers" aria-hidden="true">${sequence(8,i=>i<hits?'<i class="sx-hit">✓</i>':'<i>×</i>')}</div>
+        <div class="s-line">组均值 ${mean}<span>样本标准差 ${sampleSD.toFixed(3)}</span></div>`);
+      show('weights',scores.map(([name,v])=>`<div class="sx-weight"><span>${name}</span>
+        <div aria-hidden="true"><i style="width:${exists?Math.abs(v)/7*50:0}%;${v<0?'right':'left'}:50%" class="${v<0?'s-tone-1':'s-tone-0'}"></i></div>
+        <b>${exists?signed(v):'—'}</b></div>`).join('')+
+        '<small>中线是 0，向右为正，向左为负。GRPO 和 MaxRL 的分母都加 0.000001。</small>');
+      show('note',!exists ? `组内没有${miss?'错误':'正确'}回答。换一边看，或调节答对数。` :
+        hits===8 || hits===0 ? '八份回答同分。减去均值后，每条回答的系数都是 0。' :
+        `奖励减去均值得 ${signed(delta)}。MaxRL 再除以 ${fixed(mean+1e-6,6)}，得到 ${signed(scores[2][1])}。`);
+    });
+
+  // Compare changes to the clipped objective. Equality at a boundary leaves
+  // the objective unchanged, irrespective of how a backend defines a subgradient.
+  examples.gspo = host => desk(host,{ratio:0.8,sign:1},
+    '<b>第一个概率比固定为 1.25，第二个呢？</b>'+
+    buttons('ratio','第二个位置的概率比',[[0.64,'0.64'],[0.8,'0.80'],[0.81,'0.81'],[1.04,'1.04']])+
+    buttons('sign','回答的优势',[[1,'优势 +1'],[-1,'优势 −1']])+
+    slot('compare')+note,
+    ({ratio,sign},show)=>{
+      const gm = Math.exp((Math.log(1.25)+Math.log(ratio))/2);
+      const changed = (r,eps) => sign>0?r>1+eps:r<1-eps;
+      const affected = [1.25,ratio].filter(r=>changed(r,0.2)).length;
+      const whole = changed(gm,3e-4);
+      const cell = (name,val,eps) =>
+        `<div class="sx-ratio ${changed(val,eps)?'sx-clipped':''}"><span>${name}</span><b>${val.toFixed(4)}</b><span>${changed(val,eps)?'触发裁剪':'保持原值'}</span></div>`;
+      show('compare',`<div class="sx-clip">${cell('位置 1',1.25,0.2)}${cell('位置 2',ratio,0.2)}${cell('GSPO 整句',gm,3e-4)}</div>
+        <div class="s-line"><b>√(1.25 × ${ratio}) = ${gm.toFixed(4)}</b><span>${sign>0?'上限 1.2 与 1.0003':'下限 0.8 与 0.9997'}</span></div>`);
+      show('note',`逐位置看，有 ${affected} 个位置的目标值因裁剪改变。整句的几何平均比${whole?'越过了这一侧的界限。':'没有越过这一侧的界限。'}`+
+        (ratio===0.8?'两个概率比正好互为倒数。':'两个方法使用的裁剪宽度也不同。'));
+    });
+
   window.COURSE_STUDIO = {
     mount(host, lesson) {
       const render = lessons[lesson.id];
       if (render) render(host);
-      const table = host.closest('.lesson-content').querySelector('[data-interactive-table="clip-frame"]');
+      const page = host.closest('.lesson-content');
+      lesson.sections.forEach((section,index) => {
+        if (!Object.hasOwn(examples,section.experiment)) return;
+        const paragraph = page.querySelector(`[data-part="part-${index+1}"] .lesson-section p`);
+        if (!paragraph) return;
+        const panel = document.createElement('div');
+        panel.className = 'sx-reading';
+        panel.setAttribute('role','group');
+        panel.setAttribute('aria-label',section.title);
+        panel.dataset.example = section.experiment;
+        paragraph.after(panel);
+        examples[section.experiment](panel);
+      });
+      const table = page.querySelector('[data-interactive-table="clip-frame"]');
       if (table) panorama(table);
     }
   };

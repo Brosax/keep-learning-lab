@@ -1726,6 +1726,33 @@
               ]
             ],
             "picture": "distance"
+          },
+          "usage": {
+            "topic": "esto 和 estas",
+            "reference": "tilde § 3.4",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "刚捡到的东西，该用 esto 还是 esta？",
+            "prompt": "你在失物招领处。先隔着袋子看，再取出里面的钥匙。每次都指着近处的东西说一句话。",
+            "cases": [
+              {
+                "label": "看不清是什么",
+                "es": "¿Qué es [esto]?",
+                "zh": "这是什么？",
+                "note": "还说不出物品的名称，用中性代词 esto。它可以单独指代眼前的东西，永远不写重音符号。"
+              },
+              {
+                "label": "认出一把钥匙",
+                "es": "[Esta] llave es de Eva.",
+                "zh": "这把钥匙是埃娃的。",
+                "note": "现在说出了阴性单数名词 llave，跟它搭配的是 esta。把 esto 直接放在 llave 前面行不通。"
+              },
+              {
+                "label": "认出一串钥匙",
+                "es": "[Estas] son de Eva.",
+                "zh": "这些是埃娃的。",
+                "note": "已经说过 las llaves，就能省掉名词。estas 仍保留阴性复数，句意清楚时不写重音符号。"
+              }
+            ]
           }
         },
         {
@@ -2316,6 +2343,33 @@
                 "咖啡",
                 "饼干"
               ]
+            ]
+          },
+          "usage": {
+            "topic": "me gusta 和 les gustan",
+            "reference": "gustar § 1a",
+            "url": "https://www.rae.es/dpd/gustar",
+            "title": "谁在听歌，谁让动词变了？",
+            "prompt": "乐队演完后做采访。先把一个听众换成两个人，再把一首歌换成两首歌。",
+            "cases": [
+              {
+                "label": "我，一首歌",
+                "es": "[Me] [gusta] esta canción.",
+                "zh": "我喜欢这首歌。",
+                "note": "me 指听歌的我。esta canción 是让人喜欢的事物，也是单数主语，所以动词用 gusta。"
+              },
+              {
+                "label": "他们，一首歌",
+                "es": "A Luis y a Hugo [les] [gusta] esta canción.",
+                "zh": "路易斯和乌戈喜欢这首歌。",
+                "note": "喜欢这首歌的有两个人，间接宾语代词变成 les。歌曲仍只有一首，动词保留 gusta。"
+              },
+              {
+                "label": "他们，两首歌",
+                "es": "A Luis y a Hugo [les] [gustan] estas dos canciones.",
+                "zh": "路易斯和乌戈喜欢这两首歌。",
+                "note": "两位听众仍由 les 指代。这次主语变成 estas dos canciones，动词才跟着变成复数 gustan。"
+              }
             ]
           }
         }

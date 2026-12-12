@@ -25,6 +25,8 @@
 .cell.m { border-top: 3px solid var(--muted); }
 </style>
 <link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/timerfd.css?v=7c718af4bf55" rel="stylesheet"/>
+<script src="assets/timerfd.js?v=b942cd01dc70" defer></script>
 </head>
 <body>
 
@@ -57,7 +59,7 @@
 </div>
 <p class="lede">日志里的起点依次是 0、64、128、192 ms。程序明明写着睡眠 50 ms，多出的 14 ms 从哪里来？先改工作时长和唤醒延迟。再看信号何时产生、何时真正投递，拆开“定时器到期”和“任务开始运行”这两个时刻。</p>
 <nav class="em-jump" aria-label="跳到本章内容">
-<a href="#lab">动手试</a><a href="#sc-drift">回放漂移</a><a href="#objetivos">回看要点</a><a href="#quiz">自测</a>
+<a href="#lab">动手试</a><a href="#timerfd">读到期次数</a><a href="#sc-drift">回放漂移</a><a href="#objetivos">回看要点</a><a href="#quiz">自测</a>
 </nav>
 </section>
 
@@ -648,6 +650,38 @@
 </div>
 
 </section>
+
+<article id="timerfd" aria-labelledby="tfd-title">
+  <small>POSIX.1-2024　/　Linux man-pages 6.19</small>
+  <h3 id="tfd-title">三次到期，为什么一个读到 2，另一个读到 3？</h3>
+  <p>给测温器接上两只独立的周期定时器，都从 0 ms 开始，每 50 ms 到期一次。一只用 POSIX 信号通知，先阻塞信号，准备同步取走。另一只用 Linux 的非阻塞 timerfd。程序忙到第 160 ms，先猜两个结果，再取一次，接着原地再取一次。</p>
+  <div class="tfd-face">
+    <div class="tfd-head"><strong data-now>160 ms</strong><span>待处理的到期次数 <b data-unread>3</b></span></div>
+    <div class="tfd-track" aria-hidden="true"><div class="tfd-events"></div></div>
+    <div class="tfd-controls">
+      <button type="button" data-take>同时取走</button>
+      <button type="button" data-tick="10">+10 ms</button><button type="button" data-tick="50">+50 ms</button>
+      <button type="button" data-rewind>从 0 开始</button>
+      <button type="button" data-restore>↺ 160 ms</button>
+    </div>
+    <div class="tfd-output">
+      <div><i>POSIX · signal</i><span>额外到期</span><strong data-sig>—</strong></div>
+      <div><i>Linux · timerfd</i><span>缓冲区的计数</span><strong data-fd>—</strong></div>
+    </div>
+    <p class="tfd-explain" role="status" aria-atomic="true"></p>
+  </div>
+  <p>左边每次只接受一条待取信号。第一次到期占了这个位置，<code>timer_getoverrun()</code> 只数同一只定时器在这期间额外到期了几次。右边的 <code>read()</code> 成功时返回字节数 8，写入一个 <code>uint64_t</code>，其中是从上次成功读取或重新设定以来的全部到期次数。两边都按到期瞬间先记一笔，再处理读取。</p>
+  <details>
+    <summary>在 Linux 上跑一次 timerfd</summary>
+    <p>示例只运行右边的 Linux 接口。通常先读到 3 次，再读时没有新到期。调度延迟可能使第一次读到更多，或让第二次恰好碰到新的到期。</p>
+    <pre class="code"><code>cc -std=c11 -O2 -Wall -Wextra timerfd-count.c -o timerfd-count
+./timerfd-count</code></pre>
+  </details>
+  <p class="tfd-more"><a href="materials/timerfd-count.c" download>↓ timerfd-count.c</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/timer_getoverrun.html">POSIX · timer_getoverrun ↗</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://man7.org/linux/man-pages/man2/timerfd_create.2.html">Linux · timerfd_create(2) ↗</a>
+  </p>
+</article>
 
 <section class="sec" id="s7">
 <h2><span class="n">§7</span>漂移：相对时间与绝对时间 <span class="tag">T3.10</span></h2>

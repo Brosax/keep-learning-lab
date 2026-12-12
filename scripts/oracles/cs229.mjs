@@ -1,6 +1,7 @@
 /** Independent numerical checks for CS229's lecture-aligned modules:
  * 02 visual (notes1 batch LMS), 06 code (main_notes §5.3 kernel LMS), 07 visual (notes3 margins), 12 code (notes6 perceptron bound),
  * 13 code (notes7a k-means), 14 visual (notes7b/8 EM), 16 visual (notes10 PCA), 18 code (notes12 value/policy iteration).
+ * 23 code (main_notes §14.1 diffusion), 28 code (main_notes §20.2 finite horizon LQR).
  * Expected values are derived by hand or separately in NumPy, never by re-running the lab code. */
 export default function verify({metrics,logged,outputObjects,check,eq,close,deep,mark}){
  let m;
@@ -107,4 +108,28 @@ m=logged('18','Vsync');eq(m.gamma,.9,'18 default discount');
  m=logged('18','Vpi');m.Vpi.forEach((v,s)=>close(v,expected[s],1e-4,`18 policy iteration V^π(${s})`));
  eq(m.piIters,4,'18 policy evaluations until the policy is stable');deep(m.policyHistory,['←←←','←←→','←→→','→→→'],'18 greedy improvements spread from the big reward');
  deep(m.optimalPolicy,['→','→','→'],'18 optimal policy heads to the reward 10');check(m.maxGap<1e-9,'18 value and policy iteration agree');
+
+ // 23. main_notes §14.1. In two steps x₂ = 4 x₀/5 + 2 ε₁/5 + ε₂/√5.
+ mark('23');
+ m=logged('23','signal');
+ close(m.signal,4/5,1e-12,'23 retained signal after two steps');
+ close(m.noiseVariance,9/25,1e-12,'23 total variance from independent increments');
+ close(m.combined,(4-Math.sqrt(5))/6,1e-12,'23 standardized aggregate noise');
+ m=logged('23','twoSteps');
+ close(m.twoSteps,6/5-1/Math.sqrt(20),1e-12,'23 sequentially noised pixel');
+ close(m.direct,6/5-1/Math.sqrt(20),1e-12,'23 coupled direct sample');
+ close(m.gap,0,1e-12,'23 pathwise equality for the coupled draw');
+
+ // 28. main_notes §20.2. The positive definite trajectory objective has
+ // stationarity equations 3x₁−x₂=13, −x₁+3x₂−x₃=0, −x₂+2x₃=0.
+ mark('28');
+ m=logged('28','positions');
+ eq(m.moves.length,3,'28 three actions');eq(m.positions.length,4,'28 include terminal position');
+ [13,5,2,1].forEach((v,i)=>close(m.positions[i],v,1e-12,`28 x_${i}`));
+ [-8,-3,-1].forEach((v,i)=>close(m.moves[i],v,1e-12,`28 u_${i}`));
+ [8/13,3/5,1/2].forEach((v,i)=>close(m.gain[i],v,1e-12,`28 feedback at time ${i}`));
+ m=logged('28','cost');
+ close(m.cost,233+34+5+1,1e-10,'28 realized cost including terminal penalty');
+ close(m.backward,273,1e-10,'28 predicted optimum');
+ close(m.immediate,338,1e-10,'28 immediate centering cost');
 }

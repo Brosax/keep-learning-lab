@@ -125,6 +125,33 @@
 .escena-time .escena-options button { flex: 0 1 32%; text-wrap: balance; min-width: 0; }
 .escena-time input { width: calc(68% + 15px); }
 .escena .escena-options button, .escena .escena-words button { overflow-wrap: anywhere; }
+.usage-index { font-size: .82rem; padding: 14px 0 2px; }
+.usage-index summary { cursor: pointer; font-weight: 650; color: var(--green); }
+.usage-index a { display: block; padding: 9px 0; text-decoration-thickness: 1px; text-underline-offset: .21em; }
+.usage { scroll-margin-block-start: 64px; margin-block: 26px 8px; overflow-wrap: anywhere; container-type: inline-size; }
+.usage:focus { outline: none; }
+.usage-credit { color: var(--terra); display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: .81rem; font-weight: 620; }
+.usage-credit a { text-underline-offset: 3px; }
+.usage h3 { margin: 6px 0; line-height: 1.4; font-size: clamp(20px,3cqw,26px); text-wrap: pretty; }
+.usage-prompt { margin: 6px 0 14px; font-size: 15px; max-width: 46em; }
+.usage-choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.usage-choices button, .usage .escena-speak { font-size: 14px; padding: 6px 12px; min-height: 39px; }
+.usage-choices button[aria-pressed=true] { color: var(--card); background: var(--green); border-color: var(--green); }
+.usage-choices button:hover { border-color: var(--green); }
+.usage-lines { display: grid; gap: 12px; margin: 12px 0 18px; }
+.usage-line { padding: clamp(16px,2.4cqw,24px); background: var(--card); border-left: 3px solid var(--terra); }
+.usage-line .zh { font-size: 15px; }
+.usage-label { display: none; }
+.usage-note { border-top: 1px solid var(--line); padding-top: 11px; margin: 13px 0 0; font-size: 15px; max-width: 46em; }
+.usage .escena-speak { margin-top: 12px; }
+.usage-lines.compare { grid-template-columns: repeat(auto-fit,minmax(min(224px,100%),1fr)); }
+.compare .escena-es { font-size: 21px; }
+.compare .usage-label { display: block; margin-bottom: 7px; color: var(--green); font-size: .87rem; }
+@media print {
+  .usage-choices,.usage .escena-speak { display: none; }
+  .usage-lines { display: block; }
+  .usage-line, .usage-line[hidden], .usage-label { display: block !important; break-inside: avoid; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media screen {
   :root { color-scheme: light; }

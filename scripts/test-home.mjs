@@ -122,6 +122,31 @@ equal(search.document.querySelectorAll('#chapter-links a').length,17,'all chapte
 search.input('#global-search','');
 check(search.document.querySelector('#chapter-results').hidden,'clearing search restores compact home');
 const catalog=JSON.parse(d.querySelector('#catalog-data').textContent);
+const editions = session({}, {}, false, true, '#updates');
+const index = editions.document;
+check(index.querySelector('#updates').open, 'shared course updates link opens its index');
+equal(index.querySelectorAll('.update-link').length,10,'the reading index covers all ten subjects');
+for (const course of catalog.published) {
+ const card = index.querySelector('.course-card[data-course="' + course.slug + '"]');
+ equal(Number(card.querySelector('.card-bottom span span').textContent),course.chapters.length,'homepage counts follow ' + course.slug);
+ const featured = index.querySelector('.update-link[href^="zh/' + course.slug + '/"]');
+ const target = featured.getAttribute('href').replace('zh/' + course.slug + '/', '');
+ check(course.chapters.some(ch=>ch.readings?.some(r=>r.target===target)), 'featured reading in search index for '+course.slug);
+}
+for(const [term,href] of [
+ ['timerfd','zh/emp/t3.html#timerfd'], ['ESP-IDF v6.1.1','zh/micro/m41.html#ledc'],
+ ['Matter 1.6.1 照度','zh/ei/m34.html#matter-lux'], ['EI mWh','zh/ei/m36.html#meter-units'],
+ ['DPD haber','zh/spanish-grammar/index.html#lesson-m18-l1/dpd'], ['leísmo','zh/spanish-grammar/index.html#lesson-m12-l1/dpd'],
+ ['CS230 选模','zh/cs230/index.html#lesson-06/part-9'], ['CS336 77 亿','zh/cs336/index.html#lesson-02/part-19'],
+ ['DFlash','zh/cme295/index.html#lesson-08/part-8'],['MIT 彩排','zh/htmaa/index.html#lesson-15/part-4']]){
+ editions.input('#global-search',term);
+ check(index.querySelector('#updates').hidden, 'keep focus on search matches');
+ check(index.querySelector('#chapter-links a[href="'+href+'"]'),'direct update search for '+term);
+}
+editions.input('#global-search','');
+editions.click('#language-toggle');
+check(index.querySelector('.update-link[href="en/emp/t3.html#timerfd"]'), 'English timerfd exercise opens in English');
+check(index.querySelector('#updates').open && !index.querySelector('#updates').hidden,'restore the open update list when search is cleared');
 for(const card of d.querySelectorAll('.lab-card')){
  const href=card.getAttribute('href');
  const [file,fragment]=href.split('#');

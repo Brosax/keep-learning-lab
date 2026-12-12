@@ -36,8 +36,19 @@
     if (slug === 'cs329z') return `lecture${number.padStart(2, '0')}`;
   }
 
-  window.lessonReading = (slug, lesson, source) => {
+  window.lessonReading = (slug, lesson, source, sourceRef) => {
     const items = lesson.resources || [];
+    // Prefer a specific reading chosen by the author. A title alone cannot
+    // distinguish an erratum, a recording or another edition of the same PDF.
+    if (sourceRef !== undefined) {
+      const {ref, page, label} = sourceRef || {};
+      if (!ref || !items.some(item => item.local === ref || item.url === ref)) return;
+      if (page !== undefined && (!Number.isSafeInteger(page) || page < 1)) return;
+      return {
+        href: page ? ref.split('#')[0] + '#page=' + page : ref,
+        label: label || (page ? '打开第 ' + page + ' 页' : '读原文')
+      };
+    }
     const citation = source.split(' · ')[0].trim();
     if (slug === 'htmaa') {
       const topic = mitTopics.get(citation);

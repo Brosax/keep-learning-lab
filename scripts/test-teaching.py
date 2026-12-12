@@ -186,6 +186,35 @@ def check_motion(page, slug, item):
 def check_examples(page, slug, item):
     if not any(section.get('interactiveTable') for section in item['sections']):
         return
+    if slug == 'cs329z' and item['id'] == '19':
+        box = page.locator('.z-replay')
+        result = box.get_by_role('status')
+        for mode, a, b in [('single', '0 / 1', '1 / 1'), ('all', '6 / 8', '3 / 8'), ('single', '0 / 1', '1 / 1')]:
+            box.locator(f'[data-replay="{mode}"]').click()
+            expect(result).to_contain_text('A ' + a)
+            expect(result).to_contain_text('B ' + b)
+        return
+    if slug == 'cme295' and item['id'] == '08':
+        chart = page.locator('.cm-budget')
+        for metric, expected in enumerate([[3.0, 4.6, 6.3, 7.8], [4.2, 7.1, 9.8, 12.0]]):
+            chart.locator('[data-cm-group="metric"] button').nth(metric).click()
+            for block, cost in enumerate(expected):
+                chart.locator('[data-cm-group="block"] button').nth(block).click()
+                expect(chart.locator('[data-result="e2d2"]')).to_have_text(f'{cost:.1f}×')
+        return
+    if slug == 'cme295' and item['id'] == '09':
+        chart = page.locator('.cm-calibrate')
+        for temperature in [1, 2, 2.28, 3]:
+            chart.get_by_role('slider').fill(str(temperature))
+            confidence = 1 / (1 + math.exp(-2.5/temperature))
+            expect(chart.locator('.cm-confidence')).to_have_text(f'{confidence:.1%}')
+        chart.locator('[data-cm-fit]').click()
+        expect(chart.locator('.cm-confidence')).to_have_text('75.0%')
+        expect(chart.locator('.cm-hit')).to_have_text('15 / 20')
+        chart.locator('[data-cm-group="split"] button').last.click()
+        expect(chart.locator('.cm-hit')).to_have_text('12 / 20')
+        expect(chart.locator('.cm-confidence')).to_have_text('75.0%')
+        return
     if slug == 'cs336' and item['id'] == '17':
         picture = page.locator('.s-panorama')
         picture.locator('[data-framing=clip]').click()
@@ -433,15 +462,194 @@ def check_portal(browser, base):
     print(f'PASS {total} engineering links including three Linux locales, {math_pages} local MathJax pages.', flush=True)
 
 
+def check_timers(page):
+    timer = page.locator('#timerfd')
+    def collect(total):
+        expect(timer.locator('[data-unread]')).to_have_text(str(total))
+        timer.locator('[data-take]').click()
+        expect(timer.locator('[data-unread]')).to_have_text('0')
+        expect(timer.locator('[data-fd]')).to_have_text(str(total) if total else 'EAGAIN')
+        if total:
+            expect(timer.locator('[data-sig]')).to_have_text(str(total - 1))
+    collect(3)
+    collect(0)
+    timer.locator('[data-rewind]').click()
+    for _ in range(4):
+        timer.locator('[data-tick="10"]').click()
+    collect(0)
+    timer.locator('[data-tick="10"]').click()
+    collect(1)
+    for _ in range(5):
+        timer.locator('[data-tick="50"]').click()
+    expect(timer.locator('[data-now]')).to_have_text('300 ms')
+    expect(timer.locator('[data-tick="10"]')).to_be_disabled()
+    collect(5)
+    timer.locator('[data-restore]').click()
+    collect(3)
+    assert timer.locator('a[download]').get_attribute('href').endswith('timerfd-count.c')
+
+
+def check_feature(page, slug):
+    if slug == 'cs229':
+        panel = page.locator('[data-part="activity"]')
+        panel.locator('[data-ml-do="cross"]').click()
+        expect(panel.locator('[data-ml-range="gray"]')).to_have_value('0')
+        expect(panel).to_contain_text('两条曲线一样高')
+        panel.locator('[data-ml-range="gray"]').fill('0.45')
+        expect(panel).to_contain_text('88.08%')
+    elif slug == 'cs230':
+        panel = page.locator('[data-study230="selection"]')
+        expect(panel.locator('[data-chance]')).to_have_text('25.25%')
+        panel.get_by_role('slider').fill('500')
+        expect(panel.locator('[data-chance]')).to_have_text('76.66%')
+        panel.locator('button[value="same"]').click()
+        expect(panel.locator('[data-chance]')).to_have_text('0.29%')
+    elif slug == 'cs336':
+        panel = page.locator('[data-example="trace-audit"]')
+        expect(panel).to_contain_text('占位')
+        panel.locator('[data-pick="run"][data-value="1"]').click()
+        expect(panel).to_contain_text('79.1%')
+        panel.locator('[data-pick="metric"][data-value="1"]').click()
+        expect(panel).to_contain_text('0.75 MiB')
+    elif slug == 'cs329z':
+        panel = page.locator('.z-replay')
+        panel.locator('[data-replay="all"]').click()
+        expect(panel.get_by_role('status')).to_contain_text('A 6 / 8')
+        expect(panel.get_by_role('status')).to_contain_text('B 3 / 8')
+    elif slug == 'cme295':
+        panel = page.locator('.cm-calibrate')
+        expect(panel.locator('.cm-confidence')).to_have_text('92.4%')
+        panel.locator('[data-cm-fit]').click()
+        expect(panel.locator('.cm-confidence')).to_have_text('75.0%')
+        panel.locator('[data-cm-group="split"] button').last.click()
+        expect(panel.locator('.cm-hit')).to_have_text('12 / 20')
+    elif slug == 'htmaa':
+        panel = page.locator('[data-part="part-4"]')
+        expect(panel).to_contain_text('剩余 4 秒')
+        panel.locator('[data-fab="delay"]').click()
+        expect(panel).to_contain_text('超出 26 秒')
+        panel.locator('[data-fab="short"][data-val="30"]').click()
+        expect(panel).to_contain_text('正好用满 240 秒')
+        with page.expect_download() as downloaded:
+            panel.locator('[data-fab="plan"]').click()
+        plan = downloaded.value.path().read_text()
+        assert '总计 240 秒' in plan and '13:34:00' in plan and 'timing.html' in plan
+    elif slug == 'ei':
+        panel = page.locator('#matter-lux')
+        for raw in [1, 10001, 20001, 24772, 24773, 30001]:
+            panel.locator('#lux-raw').fill(str(raw))
+            observed = float(panel.locator('#lux-value').inner_text().split()[0])
+            assert abs(observed - 10 ** ((raw - 1) / 10000)) < .00051
+            expect(panel.locator('[data-lamp]')).to_have_attribute('opacity', '1' if raw <= 24772 else '0')
+        for raw, lit in [('null', '0'), ('0', '1'), ('null', '1')]:
+            panel.locator(f'button[value="{raw}"]').click()
+            expect(panel.locator('[data-lamp]')).to_have_attribute('opacity', lit)
+            expect(panel.locator('#lux-count')).to_have_text(raw)
+    elif slug == 'micro':
+        panel = page.locator('#ledc')
+        bits = panel.locator('#pwm-bits')
+        for clock in (80, 40):
+            panel.locator(f'[data-pwm-clock] button[value="{clock}"]').click()
+            for frequency in (1000, 5000, 20000000, 40000000):
+                panel.locator(f'[data-pwm-freq] button[value="{frequency}"]').click()
+                states = bits.evaluate("""el => Array.from({length:14}, (_, i) => {
+                    el.value = i + 1;
+                    el.dispatchEvent(new Event('input'));
+                    return el.closest('article').dataset.valid;
+                })""")
+                count = clock * 1000000 / frequency
+                assert states == [str(1 <= count / 2**k < 1024).lower() for k in range(1, 15)]
+                best = min(14, math.floor(math.log2(count)))
+                expect(panel.locator('[data-pwm-best]')).to_have_attribute('data-limit', str(best))
+        panel.locator('[data-pwm-best]').click()
+        expect(bits).to_have_value('1')
+        expect(panel.locator('[data-level]')).to_contain_text('50%')
+    elif slug == 'emp':
+        check_timers(page)
+    elif slug == 'spanish-grammar':
+        page.locator('.usage-choices button').last.click()
+        expect(page.locator('.usage-line:visible')).to_have_count(3)
+        expect(page.locator('.usage-line').last).to_contain_text('habían salido')
+    else:
+        raise AssertionError(slug)
+
+
+def check_updates(browser, base):
+    edition = json.loads((ROOT / 'content/updates/latest.json').read_text())
+    context = browser.new_context(viewport={'width': 320, 'height': 820}, reduced_motion='reduce')
+    context.route('https://fonts.googleapis.com/**',
+                  lambda route: route.fulfill(status=200, content_type='text/css', body=''))
+    context.route('**/api/progress/**',
+                  lambda route: route.fulfill(status=200, json={'configured': False}))
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('response', lambda r: errors.append(f'{r.status} {r.url}') if r.status >= 400 else None)
+    page.goto(base + '/')
+    expect(page.locator('.update-link:visible')).to_have_count(0)
+    page.locator('#updates summary').press('Enter')
+    expect(page.locator('.update-link:visible')).to_have_count(len(edition['courses']))
+    page.locator('#updates summary').press('Enter')
+    opened = 0
+    for width in [320, 1280]:
+        page.set_viewport_size({'width':width, 'height':820})
+        page.emulate_media(color_scheme='dark' if width == 320 else 'light')
+        for slug, entry in edition['courses'].items():
+            page.goto(base + '/#updates')
+            link = page.locator(f'.update-link[href^="zh/{slug}/"]')
+            expect(link).to_be_visible()
+            expect(link).to_contain_text(entry['title']['zh'])
+            expect(link.locator('..').locator('.update-source')).to_have_attribute('href',entry['source'])
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            link.click()
+            fragment = entry['target'].split('#')[1]
+            page.wait_for_url('**#' + fragment)
+            page.evaluate('document.fonts.ready')
+            target = page.locator(f'[id="{fragment}"]')
+            expect(target).to_be_in_viewport(timeout=5000)
+            check_feature(page, slug)
+            opened += 1
+            assert not errors, (slug, errors[:4])
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, slug)
+        print(f'PASS {width}px · all {len(edition["courses"])} published update links and examples.', flush=True)
+    for lang in ['en', 'es']:
+        page.goto(f'{base}/{lang}/emp/t3.html#timerfd')
+        check_timers(page)
+    page.goto(base + '/zh/ei/m36.html#meter-units')
+    page.locator('#meter-units summary').click()
+    expect(page.locator('#meter-units details p')).to_contain_text('0.006 kWh')
+    shortcuts = 0
+    for slug in ALL_COURSES:
+        page.goto(f'{base}/zh/{slug}/')
+        page.locator('.reader-update summary').click()
+        readings = page.locator('.reader-update > div a')
+        expected_links = sum(len(parts) for parts in edition['courses'][slug]['links'].values())
+        expect(readings).to_have_count(expected_links)
+        routes = readings.evaluate_all('a => a.map(item=>item.hash)')
+        assert len(set(routes)) == len(routes)
+        for route in routes:
+            page.evaluate("hash => location.hash = hash",route)
+            target = page.locator('[id="' + route[1:] + '"]')
+            expect(target).to_be_in_viewport()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (slug, route)
+            shortcuts += 1
+    assert not errors, errors[:4]
+    context.close()
+    print(f'PASS {opened} homepage trials, {shortcuts} reader shortcuts, energy units and all timer locales.', flush=True)
+
+
 if __name__ == '__main__':
-    choices = ALL_COURSES + ["portal"]
+    choices = ALL_COURSES + ["portal", "updates"]
     targets = sys.argv[1:] or choices
     assert set(targets) <= set(choices)
     with site() as origin, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'), args=['--no-sandbox'])
         try:
             for target in targets:
-                if target == "portal":
+                if target == "updates":
+                    check_updates(browser, origin)
+                elif target == "portal":
                     check_portal(browser, origin)
                 else:
                     check(browser, origin, target)

@@ -1,0 +1,4 @@
+# Preserve original course materials and their checksums on every platform.
+*.pdf binary
+*.docx binary
+*.zip binary

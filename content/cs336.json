@@ -150,7 +150,7 @@
         {
           "title": "一张 B200 上的 45 分钟训练赛",
           "body": [
-            "作业 1 的排行榜给一张 B200 和 45 分钟，比较模型在 OpenWebText 上的困惑度。把词表做大、把网络加深、把批次增大，都可能挤占同一笔预算。读下面五行时，给每个选择找一个要付出的代价。",
+            "作业 1 的排行榜限定一张 B200，只用原课提供的 OpenWebText 训练集，最长跑 45 分钟。比较时要看最后一次验证损失。两条曲线如果只标训练步数，很难判断谁先用完了这 45 分钟。把横轴换成实际经过的分钟数，再看每种架构的代价。",
             "把规模推到 700 亿参数和 1 万亿个训练 token，按每个参数每个 token 约需 6 次浮点运算估算，一次稠密训练要做 4.2 × 10²³ 次。即便一张 B200 始终跑满 BF16 稠密峰值 2.25 PFLOP/s，也要接近 6 年。还得考虑模型能否放得下，以及 8 TB/s 的显存带宽来不来得及送数。"
           ],
           "table": {
@@ -183,11 +183,16 @@
               [
                 "alignment",
                 "用弱监督进一步改进模型",
-                "用 GRPO 训练数学解题模型，比较奖励、更新与采样方法"
+                "比较 GRPO、MaxRL 和 GSPO 的奖励归一化与采样权重"
               ]
             ]
           },
-          "source": "lecture_01.py · course_syllabus() / basics() / systems() / scaling_laws() / data() / alignment()"
+          "source": "lecture_01.py · course_syllabus() / basics() / systems() / scaling_laws() / data() / alignment() · 作业 1（2026）§7.5，第 45–46 页",
+          "sourceRef": {
+            "ref": "materials/cs336_assignment1_basics.pdf",
+            "page": 45,
+            "label": "查看作业 1 第 45 页"
+          }
         },
         {
           "title": "同样跑 45 分钟，模型读到了多少原文？",
@@ -454,6 +459,12 @@
         {
           "title": "作业 1 · Problem (train_bpe) 与 Problem (tokenizer)",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf#page=9",
+          "type": "pdf",
+          "local": "materials/cs336_assignment1_basics.pdf"
+        },
+        {
+          "title": "作业 1 · §7.5 限时训练与排行榜规则",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf#page=45",
           "type": "pdf",
           "local": "materials/cs336_assignment1_basics.pdf"
         }
@@ -822,7 +833,7 @@
           "body": [
             "做一个答案已知的回归实验。取权重 [0, 1, …, 15]，每批随机生成 4 行 16 维输入。标签 y = x @ true_w，形状为 (4,)。两层 DeepNetwork 的输出却是 (4, 16)，每个样本还有 16 个数。",
             "这里藏着一个可以亲自排查的细节。原程序写 model(x).mean()，把 4 个样本一起压成一个数。均方误差会把它广播给 4 个标签。若目标是逐样本预测，可以用 mean(dim=-1) 保留批维。若还要拟合负值，末尾应允许带符号的输出，例如接一个不带 ReLU 的线性读出层。",
-            "示例用学习率 0.01 的 AdaGrad 走三步，目的是观察训练循环。跟踪下列五个动作时，分别标出激活、梯度和优化器状态从哪一步开始出现、什么时候能释放。"
+            "下载的 Python 源码用学习率 0.01 的 AdaGrad 走三步，两个网页执行记录都保留了十步的旧设置，目的是观察训练循环。跟踪下列五个动作时，分别标出激活、梯度和优化器状态从哪一步开始出现、什么时候能释放。"
           ],
           "flow": [
             "get_batch：取一批 (x, y)",
@@ -839,13 +850,18 @@
           "body": [
             "回到 16 层、宽度 1024 的显存实验。一次处理 64 个样本，每层为每个样本保存 1024 个 BF16 激活。合计 2 × 64 × 1024 × 16 = 2,097,152 字节，恰好是 2 MiB。",
             "把 64 个样本切成四份，每次只做 16 个样本的前向和反向。上一份的激活用完即可释放，梯度却要一直累加到第 4 份结束，才更新一次参数并清零。这叫梯度累积。此时同时保留的激活只要 524,288 字节，也就是 0.5 MiB。",
-            "四个等大的微批若各自计算平均损失，通常还要把每份损失除以 4 再反传，才能得到整批平均梯度。注意这里只省了同时驻留的激活。按前面的 Adam 口径，整步从 194 MiB 降到 192.5 MiB。即使再拆，光参数、梯度和状态就有 192 MiB，依然超过 190 MiB。"
+            "四个等大的微批若各自计算平均损失，通常还要把每份损失除以 4 再反传，才能得到整批平均梯度。注意这里只省了同时驻留的激活。按前面的 Adam 口径，整步从 194 MiB 降到 192.5 MiB。即使再拆，光参数、梯度和状态就有 192 MiB，依然超过 190 MiB。",
+            "打开常规版执行记录，最后居然显示 8 MiB。往前退一步，会看到这里保留了另一份代码，整批 B = 64，微批却写成了 256。程序只在做乘法，没检查微批能否装进整批。现在下载的 lecture_02.py 已写成 B / 4。代入之前先核对微批大小，这就解释了 8 MiB 和 0.5 MiB 的差别。"
           ],
           "math": [
             "\\text{激活显存} = 2\\times B\\times D\\times L",
             "B = 64\\ \\text{时}\\ 2{,}097{,}152\\ \\text{字节；微批 16 时}\\ 524{,}288\\ \\text{字节}"
           ],
-          "source": "lecture_02.py · gradient_accumulation() · 末段为等大微批、损失可按样本相加时的站内复算"
+          "source": "lecture_02.py · gradient_accumulation()，对照常规版执行记录第 729–730 行。梯度平均的讨论假定微批等大且损失可按样本相加。",
+          "sourceRef": {
+            "ref": "https://cs336.stanford.edu/lectures/?trace=lecture_02&step=919",
+            "label": "核对执行记录"
+          }
         },
         {
           "title": "激活检查点只留在每四层的交界处",
@@ -891,6 +907,22 @@
             "梯度累积沿样本分批，激活检查点沿网络分段。两者优先节省的都是激活。"
           ],
           "source": "lecture_02.py · main()（Summary）"
+        },
+        {
+          "title": "利用率读到 77 亿，先查哪一行？",
+          "kind": "worked-example",
+          "body": [
+            "第 2 讲有两份公开的运行记录。录制版的 mfu 一栏写着 7,748,953,592.241。先核对乘法次数和秒数，再决定这张成绩单上哪些数值得保留。",
+            "录制版走的是无 CUDA 分支。程序仍然做了乘法，约 4.33 毫秒完成 3355 万次浮点运算，吞吐量约 7.75 GFLOP/s。取设备峰值的函数却直接返回了占位数 1。除以 1 只会把吞吐量原样抄到 mfu 栏，无法给出可信的利用率。",
+            "常规版换成了大得多的矩阵。8.80 万亿次运算花了约 164.74 毫秒，得到 53.40 TFLOP/s。记录里命中 H100 的 FP32 分支，除以 67.5 TFLOP/s 得 79.1%。这只描述本次矩阵乘法。两次实验的输入规模和设备都变了，不能拿 164.74 与 4.33 的比值给两台机器排速度名次。",
+            "同样的陷阱也藏在显存栏。录制版没有 CUDA 时，测峰值的函数直接返回 0，连待测函数都没有调用。常规版读到的则是分配器记录的总峰值，包含仍然存活的张量。只算激活的 2 MiB 无法预测整个进程的峰值。"
+          ],
+          "source": "2026 第 2 讲 · 两版 tensor_operations_flops()、get_promised_flop_per_sec() 与 activation_checkpointing() 的实际输出。图中只重放记录。",
+          "sourceRef": {
+            "ref": "https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=235",
+            "label": "核对执行记录"
+          },
+          "experiment": "trace-audit"
         }
       ],
       "exercise": {
@@ -961,6 +993,16 @@
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf#page=27",
           "type": "pdf",
           "local": "materials/cs336_assignment1_basics.pdf"
+        },
+        {
+          "title": "常规版运行快照 · 微批大小与 8 MiB 的来历",
+          "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02&step=919",
+          "type": "code"
+        },
+        {
+          "title": "录制版执行记录 · 从异常的 mfu 回查设备峰值",
+          "url": "https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=235",
+          "type": "code"
         }
       ],
       "visual": "cs336-02",
@@ -3182,12 +3224,17 @@
         {
           "title": "秒表停在提交时，还是完成时？",
           "body": [
-            "提交后停表，读数是 1 ms。等设备完成再停，读数是 5 ms。打开前面实验里的首次准备，二者会变为 8 ms 和 12 ms，设备真正执行的那段仍然只有 4 ms。若要比较两个内核在反复调用时的开销，至少得把这 7 ms 的首次准备单独记录。",
+            "前面的时间线里，提交后停表只读到 1 ms，等设备完成才读到 5 ms。打开首次准备，二者变为 8 ms 和 12 ms，设备真正执行的那段仍然只有 4 ms。现在把那 7 ms 的首次准备单独记账，换成讲稿实测的六组方阵乘法。拖动滑块，找出哪一次边长翻倍后，用时最接近原来的八倍。",
             "下面的 benchmark() 先预热并同步，排除首次编译等一次性工作。随后在同一条 CUDA 流中记录开始事件、调用待测函数、记录结束事件。torch.cuda.synchronize() 等到事件完成，elapsed_time 才能给出两个事件间隔的毫秒数。默认重复 3 次取平均，实际测量还要留意流上的其他工作和主机提交间隙。",
-            "把方阵边长从 256 逐次翻倍到 8192。课堂测量中，小矩阵耗时接近不变，大矩阵才逐渐呈三次方增长。如果边长翻倍后时间也逼近原来的 8 倍，就有理由继续检查乘加计算占了多少时间。"
+            "从 256 到 512，乘加次数变成 8 倍，三次测量的平均时间却由 0.744 毫秒变成了 0.699 毫秒。单凭这点差别，还分不清测量波动与固定开销。再看最后一跳，4096 到 8192 的用时变成约 6.71 倍，更接近运算量增长的幅度。"
           ],
           "code": "for _ in range(num_warmups):\n    run()\ntorch.cuda.synchronize()\nfor trial in range(num_trials):\n    start_event = torch.cuda.Event(enable_timing=True)\n    end_event = torch.cuda.Event(enable_timing=True)\n    start_event.record()\n    run()\n    end_event.record()\n    torch.cuda.synchronize()\n    times.append(start_event.elapsed_time(end_event))",
-          "source": "lecture_06.py · benchmarking_and_profiling() / benchmarking() / benchmark() · 首段为站内时序例"
+          "source": "lecture_06.py · benchmarking() 与 benchmark()。图中六个均值来自课程仓库 2026 年 9 月 12 日版本的运行记录，开场时间线为站内示例。",
+          "experiment": "matmul-timing",
+          "sourceRef": {
+            "ref": "https://cs336.stanford.edu/lectures/?trace=lecture_06&step=159",
+            "label": "核对执行记录"
+          }
         },
         {
           "title": "从 profiler 的内核名读出分块形状",
@@ -3484,6 +3531,22 @@
             ]
           },
           "source": "lecture_06.py · main()（Summary）"
+        },
+        {
+          "title": "注意力已经分块，为什么输出还要占 18 GiB？",
+          "kind": "worked-example",
+          "body": [
+            "把作业 2 的长上下文配置写在纸上。一个批次 2 条序列，每条 32,768 个位置，词表有 151,936 项。假设先生成一整张 BF16 输出分数表，再计算交叉熵。把注意力内部的临时矩阵省掉后，这张表还在。",
+            "每个位置要存 151,936 个分数。把 65,536 行全部写出，就是 19,914,555,392 字节，约 18.55 GiB。模型预测的是整个词表，直到计算损失才会用到每行的正确答案。",
+            "如果处理一小段位置就立刻把它归约成损失，临时分数表可以短得多。代价可能是更多次调度，反向时还要决定保存什么、重算什么。这里量的是一张逻辑表，实际到每张卡的开销还取决于并行切分、精度和其他同时存活的张量。"
+          ],
+          "source": "CS336 作业 2（2026）· 第 46–47 页，长序列计时配置与输出层融合提示。分行方式为站内估算。",
+          "sourceRef": {
+            "ref": "materials/cs336_assignment2_systems.pdf",
+            "page": 47,
+            "label": "查看作业 2 第 47 页"
+          },
+          "experiment": "logit-tile"
         }
       ],
       "exercise": {
@@ -3552,6 +3615,17 @@
         {
           "title": "作业 2 · p.16–28 torch.compile、Triton 加权和示例与 FlashAttention-2（torch_compile / flash_forward）",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf#page=16",
+          "type": "pdf",
+          "local": "materials/cs336_assignment2_systems.pdf"
+        },
+        {
+          "title": "第 6 讲运行记录 · 6 组方阵的 CUDA 事件计时",
+          "url": "https://cs336.stanford.edu/lectures/?trace=lecture_06&step=159",
+          "type": "code"
+        },
+        {
+          "title": "作业 2 · 第 47 页，长序列训练的输出层与损失",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf#page=47",
           "type": "pdf",
           "local": "materials/cs336_assignment2_systems.pdf"
         }
@@ -5097,6 +5171,22 @@
             "先拿每参数 20 个 token 的 Chinchilla 自检。代入 \\(C\\approx6N(20N)\\)，应该恰好得到 \\(N/N_{20}=1\\)。"
           ],
           "source": "Lecture 9 (2026) · p.54–57（Important note – train-optimal is likely not what you want / Isoflops everywhere / Scaling laws for models and compute / Recap: scaling laws – surprising and useful!）"
+        },
+        {
+          "title": "只剩 45 分钟，排队中的实验也要算吗？",
+          "kind": "worked-example",
+          "body": [
+            "作业 3 先给 12 个 B200 卡时做小实验，最后预测单卡训练 48 小时的结果。想象已经花了 11 小时 15 分钟。甲申请 30 分钟，乙想再申请 20 分钟。选择甲的状态，看看什么时候能把乙送进队列。",
+            "排队和运行中的任务按申请上限预留时间。甲若 12 分钟就完成，另外 18 分钟会退回，还能申请 33 分钟。甲若超时，30 分钟会全部扣除。超时任务可能留下中途的验证损失，但不能把它当成跑完计划步数的最终值。",
+            "拟合时还要核对横轴。两次实验用同样的卡时，可能训练了不同数量的 token。用时、计算量和 token 数各记一列。原课数据顺序固定，改变 model_seed 只改变初始化，无法替代一次重新洗牌的实验。"
+          ],
+          "source": "CS336 作业 3（2026）· §3.1、§3.2 及第 8 页。甲乙的排队顺序与剩余时间为站内情境，未连接训练服务。",
+          "sourceRef": {
+            "ref": "materials/cs336_assignment3_scaling.pdf",
+            "page": 4,
+            "label": "查看作业 3 第 4 页"
+          },
+          "experiment": "reservation"
         }
       ],
       "exercise": {
@@ -5166,6 +5256,12 @@
         {
           "title": "作业 3 · §2.1 IsoFLOP 剖面与 Problem (chinchilla_isoflops)",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf#page=2",
+          "type": "pdf",
+          "local": "materials/cs336_assignment3_scaling.pdf"
+        },
+        {
+          "title": "作业 3 · 第 4 页起，实验预算、运行状态与验证记录",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf#page=4",
           "type": "pdf",
           "local": "materials/cs336_assignment3_scaling.pdf"
         }
@@ -7735,6 +7831,22 @@
             "给不同来源分配训练权重时，按仓库、按任务、按轨迹采样，会让同一个项目出现不同次数。可以把它代回上面的轮数公式。"
           ],
           "source": "lecture_14.py · post_training_data()（SWE-smith / SWE-Zero / SWE-rebench / SWE-ZERO-12M-trajectories / Summary） / main()（Summary）"
+        },
+        {
+          "title": "过滤更严，为什么同一批文字反而被读得更多？",
+          "kind": "worked-example",
+          "body": [
+            "作业 4 的起点是从 2,500 个原始 WET 文件预筛出的英文网页。终点固定为 8 张 B200，每张卡每步 128 条序列，每条 512 个位置，共训练 16,384 步。决定每步读什么的是你留下的语料。",
+            "这套配置总共要取 8,589,934,592 个 token，约 85.9 亿。把这个数除以过滤后的 token 库存，得到相当于把库存完整读了几遍。它是一个比值。若随机抽样，个别段落可能读了好几次，另一些还没有被读到。",
+            "抽查留下的段落，也要抽查被丢掉的段落。一条误删短公式的规则可能只损失很少的 token，却改变了整个主题的覆盖率。把保留的文档比例、保留的 token 比例和 C4 100 domains 的验证损失并排记录，才能判断哪种过滤值得保留。"
+          ],
+          "source": "CS336 作业 4（2026）· 第 14–16 页，过滤、序列化与固定训练设置。原始 token 数和保留率为站内假设。",
+          "sourceRef": {
+            "ref": "materials/cs336_assignment4_data.pdf",
+            "page": 15,
+            "label": "查看作业 4 第 15 页"
+          },
+          "experiment": "corpus-pass"
         }
       ],
       "exercise": {
@@ -7802,6 +7914,12 @@
         {
           "title": "作业 4 · p.9–12 精确行去重与 MinHash + LSH 文档去重",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf#page=9",
+          "type": "pdf",
+          "local": "materials/cs336_assignment4_data.pdf"
+        },
+        {
+          "title": "作业 4 · 第 15 页，分词后的数据量和固定训练步数",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf#page=15",
           "type": "pdf",
           "local": "materials/cs336_assignment4_data.pdf"
         }
@@ -8791,6 +8909,42 @@
             "回看开头的八次尝试。GRPO 负责比较这八个分数，实验设计者仍要负责证明那一个 1 的确值得奖励。"
           ],
           "source": "Lecture 16 (2026) · p.55–61（Agentic RL / Midtraining / Expert models / Web dev / UX / QA expert / Agent environment construction / Agent RL / Recap for today）"
+        },
+        {
+          "title": "八份答案只对一次，MaxRL 给这一次多大权重？",
+          "kind": "worked-example",
+          "body": [
+            "先固定一道题的八份回答。每份正确得 1，错误得 0。三种方法都减去组均值，区别在于接下来除以什么。把答对数从 1 调到 4，再推到 8，看看哪些方法还会给正确回答正的系数。",
+            "若只有一份答对，均值是 1/8。这份回答减去均值还剩 7/8。Dr. GRPO 保留这个数，作业里的 MaxRL 再除以 1/8，系数约为 7。若四份答对，MaxRL 的正系数降到约 1。这里固定了损失的总体归一化，只比较乘在分数函数梯度前的优势。",
+            "全错时分母会碰到 0。作业要求加一个很小的正数来稳定计算。全对和全错的组里，每条回答减去均值后都等于 0。若有对有错，正负系数加起来仍为 0。它们分别乘在不同方向的梯度上，更新量却未必为 0。"
+          ],
+          "source": "CS336 作业 5（2026）· §5.3–5.4，第 28–31 页。站内二元奖励样例，固定总归一化。",
+          "sourceRef": {
+            "ref": "materials/cs336_spring2026_assignment5_alignment.pdf",
+            "page": 28,
+            "label": "查看作业 5 第 28 页"
+          },
+          "experiment": "maxrl"
+        },
+        {
+          "title": "两个 token 一升一降，整句还会被裁剪吗？",
+          "kind": "worked-example",
+          "body": [
+            "复用旧策略生成的一条回答。它只有两个 token。第一个在新策略下的条件概率变成旧值的 1.25 倍，第二个变成 0.8 倍。先把它们相乘，再和逐个位置检查概率比的结果对照。",
+            "整句的概率比等于两个条件概率比相乘，1.25 × 0.8 = 1。GSPO 取这个乘积的平方根，整句仍然得到 1。对正优势而言，若按位置用 0.2 的裁剪宽度，第一个比值超过 1.2，目标不再鼓励它继续增长。整句却没有越界。",
+            "用长回答时，直接连乘很容易得到过小或过大的数。把每个位置的新旧对数概率之差求平均，再取指数，就得到每个位置共用的几何平均比。裁剪是否生效还取决于优势的正负，负优势限制的是过低的一侧。",
+            "实验建议把同一批 256 份回答拆成 32 次更新，每次用 8 份。用到最后 8 份时，当前策略已经比生成这批回答的旧策略多走了 31 步。比较时同时报告裁剪比例、验证奖励和 4 次独立运行的波动，避免只挑最好的一条曲线。"
+          ],
+          "source": "CS336 作业 5（2026）· §6.3–6.4，第 36–38 页。概率比为站内样例，两个默认裁剪宽度取自第 37 页。",
+          "sourceRef": {
+            "ref": "materials/cs336_spring2026_assignment5_alignment.pdf",
+            "page": 36,
+            "label": "查看作业 5 第 36 页"
+          },
+          "experiment": "gspo",
+          "math": [
+            "s=\\exp\\!\\left[\\frac1L \\sum_{t=1}^{L}\\bigl(\\log\\pi_{\\text{新},t}-\\log\\pi_{\\text{旧},t}\\bigr)\\right]"
+          ]
         }
       ],
       "exercise": {
@@ -8866,6 +9020,18 @@
         {
           "title": "作业 5 讲义 · §5 RL 算法变体（Dr. GRPO、RFT、MaxRL）",
           "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf#page=26",
+          "type": "pdf",
+          "local": "materials/cs336_spring2026_assignment5_alignment.pdf"
+        },
+        {
+          "title": "作业 5 · §5.3，MaxRL 的组均值归一化",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf#page=28",
+          "type": "pdf",
+          "local": "materials/cs336_spring2026_assignment5_alignment.pdf"
+        },
+        {
+          "title": "作业 5 · §6.3–6.4，GSPO 与离策略训练",
+          "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf#page=36",
           "type": "pdf",
           "local": "materials/cs336_spring2026_assignment5_alignment.pdf"
         }
@@ -9312,27 +9478,27 @@
     {
       "title": "Assignment 1 · Basics",
       "url": "https://github.com/stanford-cs336/assignment1-basics/tree/main",
-      "description": "独立实现分词器、Transformer和优化器，训练最小语言模型。"
+      "description": "用自己实现的分词器、Transformer 和 AdamW 训练模型。排行榜限定一张 B200，最多 45 分钟，比较最终验证损失。"
     },
     {
       "title": "Assignment 2 · Systems",
       "url": "https://github.com/stanford-cs336/assignment2-systems/tree/main",
-      "description": "性能分析、Triton注意力优化与节省内存的分布式训练。"
+      "description": "从单卡计时、Triton 注意力到多卡训练。第 6 讲末尾估算 32,768 个位置的输出表会占多少显存。"
     },
     {
       "title": "Assignment 3 · Scaling",
       "url": "https://github.com/stanford-cs336/assignment3-scaling/tree/main",
-      "description": "分析模型组件并拟合规模规律，预测计算预算分配。"
+      "description": "用单张 B200 上合计 12 小时的试跑，预测 48 小时训练的配置和验证损失。第 9 讲可以模拟排队、完成和超时。"
     },
     {
       "title": "Assignment 4 · Data",
       "url": "https://github.com/stanford-cs336/assignment4-data/tree/main",
-      "description": "处理Common Crawl，完成过滤、去重和数据质量实验。"
+      "description": "固定 8 张 B200 和 16,384 步，比较不同网页过滤方案。第 14 讲可切换保留比例，核算语料会被读多少遍。"
     },
     {
       "title": "Assignment 5 · Alignment and Reasoning RL",
       "url": "https://github.com/stanford-cs336/assignment5-alignment/tree/main",
-      "description": "用监督微调与强化学习训练数学推理；可选安全与RLHF补充采用官方仓库内2026版本。"
+      "description": "比较数学推理中的 GRPO、MaxRL 和 GSPO，观察多次运行的波动。第 16 讲末尾有组内归一化和序列裁剪实验。"
     }
   ],
   "resources": [
@@ -9342,7 +9508,7 @@
       "type": "website"
     },
     {
-      "title": "2026 官方公开视频播放列表",
+      "title": "2026 春季官网列出的课程录像播放列表",
       "url": "https://www.youtube.com/watch?v=JuoVZkPBiKk&list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
       "type": "video"
     },
@@ -9357,12 +9523,12 @@
       "type": "archive"
     },
     {
-      "title": "第18/19讲嘉宾日程：Daniel Selsam / Dan Fu（官网未链接讲义）",
+      "title": "第 18、19 场嘉宾日程 · 6 月 1 日 Daniel Selsam、6 月 3 日 Dan Fu",
       "url": "https://cs336.stanford.edu/#schedule",
       "type": "website"
     },
     {
-      "title": "2026 作业5 可选补充：Safety / RLHF",
+      "title": "2026 作业 5 可选补充 · 安全与人类反馈强化学习",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf",
       "type": "pdf",
       "local": "materials/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf"
@@ -9416,85 +9582,85 @@
       "local": "materials/2025 Lecture 16 - RLVR.pdf"
     },
     {
-      "title": "cs336 spring2025 assignment5 alignment",
+      "title": "2025 作业 5 · 对齐（往期参考）",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/master/cs336_spring2025_assignment5_alignment.pdf",
       "type": "pdf",
       "local": "materials/cs336_spring2025_assignment5_alignment.pdf"
     },
     {
-      "title": "cs336 assignment1 basics",
+      "title": "2026 作业 1 · 分词、架构与训练基础",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment1-basics/main/cs336_assignment1_basics.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment1_basics.pdf"
     },
     {
-      "title": "cs336 assignment2 systems",
+      "title": "2026 作业 2 · 系统性能与并行训练",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment2-systems/main/cs336_assignment2_systems.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment2_systems.pdf"
     },
     {
-      "title": "cs336 assignment3 scaling",
+      "title": "2026 作业 3 · 缩放律与 B200 预算",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment3_scaling.pdf"
     },
     {
-      "title": "cs336 assignment4 data",
+      "title": "2026 作业 4 · 网页过滤与语言建模",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf",
       "type": "pdf",
       "local": "materials/cs336_assignment4_data.pdf"
     },
     {
-      "title": "cs336 spring2026 assignment5 alignment",
+      "title": "2026 作业 5 · 数学推理与强化学习",
       "url": "https://raw.githubusercontent.com/stanford-cs336/assignment5-alignment/main/cs336_spring2026_assignment5_alignment.pdf",
       "type": "pdf",
       "local": "materials/cs336_spring2026_assignment5_alignment.pdf"
     },
     {
-      "title": "lectures",
+      "title": "2026 讲义与可执行代码 · 官方仓库 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/lectures/zip/refs/heads/main",
       "type": "code",
-      "note": "完整仓库已下载归档；大文件通过官方源下载。"
+      "note": "大文件从 Stanford 课程团队的 GitHub 仓库下载。"
     },
     {
-      "title": "assignment1-basics",
+      "title": "2026 作业 1 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment1-basics/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment1-basics.zip"
     },
     {
-      "title": "assignment2-systems",
+      "title": "2026 作业 2 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment2-systems/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment2-systems.zip"
     },
     {
-      "title": "assignment3-scaling",
+      "title": "2026 作业 3 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment3-scaling/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment3-scaling.zip"
     },
     {
-      "title": "assignment4-data",
+      "title": "2026 作业 4 · 配套代码 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment4-data/zip/refs/heads/main",
       "type": "code",
       "local": "materials/assignment4-data.zip"
     },
     {
-      "title": "assignment5-alignment",
+      "title": "2026 作业 5 · 配套代码与数据 ZIP",
       "url": "https://codeload.github.com/stanford-cs336/assignment5-alignment/zip/refs/heads/main",
       "type": "code",
-      "note": "完整仓库已下载归档；大文件通过官方源下载。"
+      "note": "大文件从 Stanford 课程团队的 GitHub 仓库下载。"
     },
     {
-      "title": "lecture util.py",
+      "title": "2026 讲稿辅助函数 · lecture_util.py",
       "url": "https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_util.py",
       "type": "code",
       "local": "materials/lecture_util.py"
     }
   ],
-  "notice": "Keep Learning Lab 中文导学，不是 Stanford 官方课程或译本。正文依据 CS336 2026 春季官方公开讲义整理：第 01、02、06、07、10、12、13、14、17 讲的讲稿是可执行的 Python 文件，出处写函数名；其余各讲是 PDF 幻灯片，出处写页码；个别处引用 2025 年讲义时注明年份。第 18、19 讲是嘉宾讲座，官网没有链接讲义，本站不收录。官方作业请按课程学术规范独立完成，本站的练习是额外任务，不提供官方作业解答。原始讲义、视频和作业的版权归各自作者。",
+  "notice": "Keep Learning Lab 依据 Stanford CS336 2026 春季公开材料独立整理。9 份 Python 讲稿可对照代码和执行记录，8 份 PDF 按文件页序引用。第 2 讲的录制版、网页运行快照和当前源码有差异，见本讲第 16、19 节。2026 年 12 月 12 日核对时，第 18、19 场只列了嘉宾 Daniel Selsam 和 Dan Fu 的姓名与日期，未链接讲稿。原课作业须独立完成。站内实验只用浏览器模拟或重放公开测量，不会调用付费训练服务。讲义、录像和作业归各自作者所有。",
   "lectureAligned": true,
   "experimentsMode": "lesson",
   "experimentScripts": [

@@ -827,7 +827,186 @@
     }
   }
 
+  // The Fall 2026 course schedule and the 18 self-study chapters have different
+  // numbering. Keep normal tables in the text, including when printing.
+  function autumnCalendar(root, table) {
+    const destinations = {
+      '10/27 · 6': {'15': '/part-8'},
+      '11/17 · 8': {'12': '/part-14'},
+      '12/1 · 9': {'18': '/part-6'}
+    };
+    root.classList.add('d230-autumn');
+    const heading = document.createElement('strong');
+    heading.textContent = '月日 · 课次　/　面授与线上模块　/　站内讲次';
+    root.append(heading);
+    for (const [date, topic, modules, chapters] of table.rows) {
+      const row = document.createElement('div');
+      row.className = 'd230-school-day';
+      const when = document.createElement('b');
+      const what = document.createElement('span');
+      const online = document.createElement('small');
+      when.textContent = date;
+      what.textContent = topic;
+      online.textContent = modules === '无' ? '无课前模块' : modules;
+      what.append(online);
+      const routes = document.createElement('div');
+      for (const id of chapters.split('、')) {
+        const link = document.createElement('a');
+        link.href = '#lesson-' + id + (destinations[date]?.[id] || '');
+        link.textContent = id;
+        link.setAttribute('aria-label', topic + '，本站第 ' + id + ' 讲');
+        routes.append(link);
+      }
+      row.append(when, what, routes);
+      root.append(row);
+    }
+  }
+
+  function lossGrid(root, table) {
+    const columns = table.columns.slice(1);
+    const decay = table.rows.map(row => row[0]);
+    const values = table.rows.map(row => row.slice(1).map(Number));
+    const losses = values.flat();
+    const low = Math.min(...losses), high = Math.max(...losses);
+    root.innerHTML = `<div class="d230-chart-title"><strong>学习率 →</strong><span>底色越浓，验证损失越小</span></div>
+      <div class="d230-search-grid" role="group" aria-label="按衰减行、学习率列查看验证损失"><b>衰减↓</b></div>
+      <div class="d230-report" role="status" aria-atomic="true"></div>`;
+    const grid = root.querySelector('.d230-search-grid');
+    const buttons = [];
+    function label(value) {
+      const cell = document.createElement('b');
+      cell.textContent = value;
+      grid.append(cell);
+    }
+    function choose(i, j) {
+      const selected = values[i][j];
+      buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i * columns.length + j)));
+      const info = `学习率 ${columns[j]}，权重衰减 ${decay[i]}。验证损失 ${selected.toFixed(2)}。`;
+      const dx = (delta) => delta > 0 ? `增加 ${delta.toFixed(2)}` : `降低 ${Math.abs(delta).toFixed(2)}`;
+      const changes = [];
+      if (j) changes.push('学习率除以 10，损失' + dx(values[i][j - 1] - selected));
+      if (i + 1 < values.length) changes.push('衰减除以 10，损失' + dx(values[i + 1][j] - selected));
+      if (!changes.length) changes.push('两个量都已最小。试着把学习率放大十倍');
+      if (selected === low) changes.unshift('这是表中最低值');
+      root.querySelector('[role=status]').textContent = info + changes.join('。') + '。';
+    }
+    columns.forEach(label);
+    values.forEach((row, i) => {
+      label(decay[i]);
+      row.forEach((loss, j) => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.textContent = loss.toFixed(2);
+        cell.setAttribute('aria-label', `学习率 ${columns[j]}，衰减 ${decay[i]}，损失 ${cell.textContent}`);
+        cell.style.setProperty('--strength', (4 + 30 * Math.log(high / loss) / Math.log(high / low)) + '%');
+        cell.addEventListener('click', () => choose(i, j));
+        buttons.push(cell);
+        grid.append(cell);
+      });
+    });
+    choose(1, 2);
+  }
+
+  function selectionChance(root) {
+    // At least 49 correct on 50 independent examples. Plot two limiting cases
+    // of dependence *between* models, with identical marginal accuracy.
+    const one = 0.85 ** 50 + 50 * 0.15 * 0.85 ** 49;
+    const chance = k => -Math.expm1(k * Math.log1p(-one));
+    const percent = p => (p * 100).toFixed(2) + '%';
+    const X = k => 44 + 292 * (k - 1) / 499;
+    const Y = p => 166 - 150 * p;
+    const points = times(500, i => [+X(i + 1).toFixed(2), +Y(chance(i + 1)).toFixed(2)]);
+    root.innerHTML = `<div class="d230-chart-title"><strong>至少一次达到 98% 的概率</strong><b data-chance></b></div>
+      <div class="d230-chance-plot">${diagram(196, '横轴为候选模型数，纵轴为验证至少答对 49 张的概率。',
+        [0, .25, .5, .75, 1].map(p => line(X(1), Y(p), X(500), Y(p)) + text(37, Y(p) + 4, p * 100 + '%', 'end')).join('') +
+        [1,100,200,300,400,500].map(k => text(X(k), 187, k)).join('') +
+        path(points,'blue') + line(X(1),Y(one),X(500),Y(one),'orange') +
+        '<line class="d230-guide" stroke-dasharray="3 3" y2="166"/><circle class="d230-spot" r="5"/>', 354)}</div>
+      <label class="d230-range">候选模型数 <b data-count></b>
+        <input aria-label="候选模型数" type="range" min="1" max="500" step="1" value="100">
+      </label>
+      <div class="d230-options" role="group" aria-label="不同模型的预测之间的关系">
+        <button type="button" value="independent">各模型独立</button>
+        <button type="button" value="same">重复同一份预测</button>
+      </div>
+      <div role="status" class="d230-report" aria-atomic="true"></div>`;
+    const input = root.querySelector('input');
+    const cursor = root.querySelector('.d230-guide');
+    const point = root.querySelector('circle');
+    const controls = root.querySelectorAll('button');
+    let identical = false;
+    function draw() {
+      const k = Number(input.value);
+      const probability = identical ? one : chance(k);
+      const x = X(k), y = Y(probability);
+      root.querySelector('[data-count]').textContent = k;
+      root.querySelector('[data-chance]').textContent = percent(probability);
+      input.setAttribute('aria-valuetext', `${k} 个候选，过线概率 ${percent(probability)}`);
+      controls.forEach(button => button.setAttribute('aria-pressed', String(identical === (button.value === 'same'))));
+      root.querySelector('.d230-blue').style.opacity = identical ? '.18' : '1';
+      root.querySelector('.d230-orange').style.opacity = identical ? '1' : '.18';
+      cursor.setAttribute('x1',x); cursor.setAttribute('x2',x); cursor.setAttribute('y1',y);
+      point.setAttribute('cx',x); point.setAttribute('cy',y);
+      const why = k === 1 ? '只有一次机会，两种设置给出同一结果。' :
+        identical ? '每张图上的对错都一样，候选再多也只相当于试了一次。' :
+        '独立的候选越多，越容易至少挑出一个验证高分。每个模型的真实准确率仍设为 85%。';
+      root.querySelector('[role=status]').textContent = `试 ${k} 个候选，至少一次答对 49 张或更多的概率为 ${percent(probability)}。` + why;
+    }
+    input.addEventListener('input',draw);
+    controls.forEach(button => button.addEventListener('click', () => { identical = button.value === 'same'; draw(); }));
+    draw();
+  }
+
+  function eventEvidence(root) {
+    const sources = [
+      ['助教课第 11 页', '12:15–15:15'],
+      ['官网项目页', '08:30–11:30'],
+      ['官网课表', '08:30–11:30']
+    ];
+    const responses = [
+      '只有一页幻灯片。可以引述这页的时段，还不足以断言最终安排。去找公布活动要求的项目页。',
+      '两份材料的日期相同，时间却相差数小时。它们都用加州当地时间，换时区解释不了。需要再查当季课表。',
+      '项目页和课表相符。按两页公布的安排回答上午 8:30 至 11:30，并保留第 11 页存在冲突的说明。'
+    ];
+    root.innerHTML = `<div class="d230-chart-title"><strong>2026 年 12 月 9 日 · 加州时间</strong></div>
+      <div class="d230-options" role="group" aria-label="加入下一份材料">
+        <button type="button">只读幻灯片</button><button type="button">加读项目页</button><button type="button">再查课表</button>
+      </div>
+      <div class="d230-sources">${sources.map(([name,time]) => `<div><span>${name}</span><b>${time}</b></div>`).join('')}</div>
+      <div class="d230-report" role="status" aria-atomic="true"></div>`;
+    const rows = root.querySelectorAll('.d230-sources div');
+    const tabs = root.querySelectorAll('button');
+    function select(index) {
+      rows.forEach((row, i) => { row.hidden = i > index; });
+      tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(index === i)));
+      root.querySelector('[role=status]').textContent = responses[index];
+    }
+    tabs.forEach((tab,i) => tab.addEventListener('click', () => select(i)));
+    select(0);
+  }
+
+  function autumnStudies(content, lesson) {
+    const models = {calendar:autumnCalendar, tuning:lossGrid, selection:selectionChance, evidence:eventEvidence};
+    lesson.sections.forEach(({study230, table}, i) => {
+      if (!Object.hasOwn(models, study230)) return;
+      const section = content.querySelector(`[data-part="part-${i + 1}"] .lesson-section`);
+      const intro = section?.querySelector('p');
+      if (!intro) return;
+      const block = document.createElement('div');
+      block.className = 'dl230 d230-inline';
+      block.dataset.study230 = study230;
+      models[study230](block, table);
+      if (table) {
+        const source = section.querySelector('.section-table');
+        source.classList.add('d230-print-table');
+        if (study230 === 'calendar') { source.before(block); return; }
+      }
+      intro.after(block);
+    });
+  }
+
   function mount(host, lesson) {
+    autumnStudies(host.closest('.lesson-content'), lesson);
     enhanceTables(host.closest('.lesson-content'));
     const create = activities[lesson.activity.kind];
     if (!create) return;

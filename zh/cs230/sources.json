@@ -1,9 +1,9 @@
 {
   "course": "cs230",
   "title": "深度学习：从神经网络到完整项目",
-  "offering": "公开资料合集 · 视频 Fall 2018 / 讲义多学期",
+  "offering": "2026 秋季课表与公开助教课 · 在线模块含 2025 归档 · 录像 Fall 2018",
   "source_url": "https://cs230.stanford.edu/",
-  "verified_at": "2026-11-06T17:32:06.431309+00:00",
+  "verified_at": "2026-12-12T21:36:48+00:00",
   "scope": "Official publicly accessible course materials discovered from course pages and official repositories; videos and restricted materials remain source links. See discovery metadata for crawl scope and failures.",
   "resources": [
     {
@@ -423,18 +423,30 @@
       "status": "external_link",
       "lesson_references": [
         {
+          "lesson_id": "01",
+          "title": "官方项目要求",
+          "url": "https://cs230.stanford.edu/project/"
+        },
+        {
+          "lesson_id": "12",
+          "title": "官方项目要求",
+          "url": "https://cs230.stanford.edu/project/"
+        },
+        {
           "lesson_id": "18",
           "title": "官方项目要求",
           "url": "https://cs230.stanford.edu/project/"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "课程当前主页与访问说明",
       "url": "https://cs230.stanford.edu/",
       "type": "notes",
       "status": "external_link",
-      "lesson_references": []
+      "lesson_references": [],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "12447290",
@@ -806,7 +818,8 @@
           "title": "模块讲义 C1M1 · Why is Deep Learning taking off?",
           "url": "https://cs230.stanford.edu/files/C1M1.pdf#page=13"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C1M2 · Neural Network Basics",
@@ -829,7 +842,8 @@
           "title": "模块讲义 C1M2 · 计算图与逻辑回归的梯度",
           "url": "https://cs230.stanford.edu/files/C1M2.pdf#page=17"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C1M3 · Shallow Neural Network",
@@ -857,7 +871,8 @@
           "title": "模块讲义 C1M3 · Random Initialization",
           "url": "https://cs230.stanford.edu/files/C1M3.pdf#page=34"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C1M4 · Deep Neural Networks",
@@ -880,7 +895,8 @@
           "title": "模块讲义 C1M4 · 前向与反向的积木",
           "url": "https://cs230.stanford.edu/files/C1M4.pdf#page=13"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C2M1 · Practical aspects of deep learning",
@@ -913,7 +929,8 @@
           "title": "模块讲义 C2M1 · Train/dev/test sets 与 Bias/Variance",
           "url": "https://cs230.stanford.edu/files/C2M1.pdf#page=2"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C2M2 · Optimization algorithms",
@@ -936,7 +953,8 @@
           "title": "模块讲义 C2M2 · Momentum / RMSprop / Adam",
           "url": "https://cs230.stanford.edu/files/C2M2.pdf#page=18"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C2M3 · Hyperparameter Tuning, Batch Normalization",
@@ -969,7 +987,8 @@
           "title": "模块讲义 C2M3 · Deep Learning frameworks",
           "url": "https://cs230.stanford.edu/files/C2M3.pdf#page=28"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C3M1 · ML Strategy (1)",
@@ -1007,7 +1026,8 @@
           "title": "模块讲义 C3M1 · 医疗影像的人类水平误差",
           "url": "https://cs230.stanford.edu/files/C3M1.pdf#page=32"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C3M2 · ML Strategy (2)",
@@ -1040,7 +1060,8 @@
           "title": "模块讲义 C3M2 · End-to-end deep learning",
           "url": "https://cs230.stanford.edu/files/C3M2.pdf#page=29"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C4M1 · Foundations of Convolutional Neural Networks",
@@ -1058,7 +1079,8 @@
           "title": "模块讲义 C4M1 · 卷积网络基础",
           "url": "https://cs230.stanford.edu/files/C4M1.pdf#page=5"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C4M2 · Deep Convolutional Models: case studies",
@@ -1081,7 +1103,8 @@
           "title": "模块讲义 C4M2 · Transfer Learning",
           "url": "https://cs230.stanford.edu/files/C4M2.pdf#page=42"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C4M3 · ConvNets Applications (1): Object detection",
@@ -1104,7 +1127,8 @@
           "title": "模块讲义 C4M3 · U-Net 的医学影像动机",
           "url": "https://cs230.stanford.edu/files/C4M3.pdf#page=39"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C4M4 · ConvNets Applications (2): Face recognition & neural style transfer",
@@ -1132,7 +1156,8 @@
           "title": "模块讲义 C4M4 · 一维与三维卷积",
           "url": "https://cs230.stanford.edu/files/C4M4.pdf#page=41"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C5M1 · Recurrent Neural Networks",
@@ -1155,7 +1180,8 @@
           "title": "模块讲义 C5M1 · GRU 与 LSTM",
           "url": "https://cs230.stanford.edu/files/C5M1.pdf#page=31"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C5M2 · Natural Language Processing and Word Embeddings",
@@ -1173,7 +1199,8 @@
           "title": "模块讲义 C5M2 · Word embeddings",
           "url": "https://cs230.stanford.edu/files/C5M2.pdf#page=2"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C5M3 · Sequence models & Attention mechanism",
@@ -1196,7 +1223,8 @@
           "title": "模块讲义 C5M3 · Attention model",
           "url": "https://cs230.stanford.edu/files/C5M3.pdf#page=25"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "模块讲义 C5M4 · Transformer network",
@@ -1214,7 +1242,8 @@
           "title": "模块讲义 C5M4 · Transformer network",
           "url": "https://cs230.stanford.edu/syllabus/fall_2025/10/C5_W4.pdf#page=2"
         }
-      ]
+      ],
+      "checked_at": "2026-12-12T21:36:48+00:00"
     },
     {
       "title": "Papineni et al. (2002) · BLEU · 短句惩罚与总分，第 5 页",
@@ -1386,6 +1415,286 @@
           "lesson_id": "17",
           "title": "DeepMind · Specification gaming，奖励塑形与竞速游戏",
           "url": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+        }
+      ]
+    },
+    {
+      "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+      "type": "notes",
+      "local": "materials/cs230-autumn-2026.pdf",
+      "note": "Keep Learning Lab 自编。附官方助教课入口、调参网格、验证集概率图和项目记录页，适合打印。",
+      "status": "original",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "bytes": 777926,
+      "sha256": "b7d129b29b0dadbf1c22cb99bda2c44b92220be1570178fcbfd90cf43fe5d332",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "url": ""
+        },
+        {
+          "lesson_id": "04",
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "url": ""
+        },
+        {
+          "lesson_id": "06",
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "url": ""
+        },
+        {
+          "lesson_id": "18",
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "CS230 · 2026 秋季公开课表与模块安排",
+      "url": "https://cs230.stanford.edu/syllabus/",
+      "type": "syllabus",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "CS230 · 2026 秋季公开课表与模块安排",
+          "url": "https://cs230.stanford.edu/syllabus/"
+        },
+        {
+          "lesson_id": "12",
+          "title": "CS230 · 2026 秋季公开课表与模块安排",
+          "url": "https://cs230.stanford.edu/syllabus/"
+        },
+        {
+          "lesson_id": "15",
+          "title": "CS230 · 2026 秋季公开课表与模块安排",
+          "url": "https://cs230.stanford.edu/syllabus/"
+        }
+      ]
+    },
+    {
+      "title": "官方公开视频目录 · Fall 2018 及当季录像访问说明",
+      "url": "https://cs230.stanford.edu/lecture/",
+      "type": "website",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "官方公开视频目录 · Fall 2018 及当季录像访问说明",
+          "url": "https://cs230.stanford.edu/lecture/"
+        }
+      ]
+    },
+    {
+      "title": "往届项目档案 · 含 2021 秋季学生报告",
+      "url": "https://cs230.stanford.edu/past-projects/",
+      "type": "website",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "18",
+          "title": "往届项目档案 · 含 2021 秋季学生报告",
+          "url": "https://cs230.stanford.edu/past-projects/"
+        }
+      ]
+    },
+    {
+      "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+      "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "view_url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/htmlpresent",
+      "published_on_schedule": "2026-09-25",
+      "pages": 37,
+      "access": "public_export",
+      "verified_as": "application/pdf",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+          "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf"
+        },
+        {
+          "lesson_id": "12",
+          "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+          "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf"
+        },
+        {
+          "lesson_id": "18",
+          "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+          "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf"
+        }
+      ]
+    },
+    {
+      "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/htmlpresent",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "pages": 37,
+      "access": "public_html"
+    },
+    {
+      "title": "2026 秋 · Section 3 · 梯度、初始化与 KL 散度（PDF，11 页）",
+      "url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/export/pdf",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "view_url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/htmlpresent",
+      "published_on_schedule": "2026-10-09",
+      "pages": 11,
+      "access": "public_export",
+      "verified_as": "application/pdf",
+      "lesson_references": [
+        {
+          "lesson_id": "02",
+          "title": "2026 秋 · Section 3 · 梯度、初始化与 KL 散度（PDF，11 页）",
+          "url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/export/pdf"
+        }
+      ]
+    },
+    {
+      "title": "2026 秋 · Section 3 · 梯度、初始化与 KL 散度（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/htmlpresent",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "pages": 11,
+      "access": "public_html"
+    },
+    {
+      "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（PDF，9 页）",
+      "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "view_url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/htmlpresent",
+      "published_on_schedule": "2026-10-16",
+      "pages": 9,
+      "access": "public_export",
+      "verified_as": "application/pdf",
+      "lesson_references": [
+        {
+          "lesson_id": "04",
+          "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（PDF，9 页）",
+          "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf"
+        },
+        {
+          "lesson_id": "07",
+          "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（PDF，9 页）",
+          "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf"
+        }
+      ]
+    },
+    {
+      "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/htmlpresent",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "pages": 9,
+      "access": "public_html"
+    },
+    {
+      "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（PDF，22 页）",
+      "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "view_url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/htmlpresent",
+      "published_on_schedule": "2026-10-23",
+      "pages": 22,
+      "access": "public_export",
+      "verified_as": "application/pdf",
+      "lesson_references": [
+        {
+          "lesson_id": "06",
+          "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（PDF，22 页）",
+          "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf"
+        },
+        {
+          "lesson_id": "10",
+          "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（PDF，22 页）",
+          "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf"
+        }
+      ]
+    },
+    {
+      "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/htmlpresent",
+      "type": "slides",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "linked_from": "https://cs230.stanford.edu/syllabus/",
+      "pages": 22,
+      "access": "public_html"
+    },
+    {
+      "title": "Lewis 等 · RAG 的检索器与生成器，图 1",
+      "url": "https://arxiv.org/pdf/2005.11401#page=2",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "Lewis 等 · RAG 的检索器与生成器，图 1",
+          "url": "https://arxiv.org/pdf/2005.11401#page=2"
+        }
+      ]
+    },
+    {
+      "title": "Yao 等 · ReAct 的行动与观察，图 1",
+      "url": "https://arxiv.org/pdf/2210.03629#page=2",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "Yao 等 · ReAct 的行动与观察，图 1",
+          "url": "https://arxiv.org/pdf/2210.03629#page=2"
+        }
+      ]
+    },
+    {
+      "title": "Liu 等 · LLaVA 怎样接入视觉特征，图 1",
+      "url": "https://arxiv.org/pdf/2304.08485#page=4",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "Liu 等 · LLaVA 怎样接入视觉特征，图 1",
+          "url": "https://arxiv.org/pdf/2304.08485#page=4"
+        }
+      ]
+    },
+    {
+      "title": "Mitchell 等 · Model Cards for Model Reporting，按组报告性能",
+      "url": "https://arxiv.org/pdf/1810.03993#page=6",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T21:36:48+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "Mitchell 等 · Model Cards for Model Reporting，按组报告性能",
+          "url": "https://arxiv.org/pdf/1810.03993#page=6"
         }
       ]
     }
@@ -1736,16 +2045,74 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-12-12T05:02:20+00:00",
+  "lesson_references_updated_at": "2026-12-12T21:36:48+00:00",
   "local_files_verification": {
-    "verified_at": "2026-12-12T04:43:01+00:00",
+    "verified_at": "2026-12-12T21:36:48+00:00",
     "algorithm": "SHA-256",
-    "published_files": 50,
-    "published_bytes": 199862142,
+    "published_files": 51,
+    "published_bytes": 200640068,
     "discovery_only_files": [
       "materials/batch-normalization-ioffe2015.pdf",
       "materials/calibration-guo2017.pdf"
     ],
-    "result": "All 50 published files match the archived byte counts and hashes. Other entries reflect previous discovery and are not linked by this course."
+    "result": "All 51 published files match the archived byte counts and hashes. Other entries reflect previous discovery and are not linked by this course."
+  },
+  "official_schedule_snapshot": {
+    "checked_at": "2026-12-12T21:36:48+00:00",
+    "url": "https://cs230.stanford.edu/syllabus/",
+    "term": "Fall 2026",
+    "class_count": 9,
+    "last_class": "2026-12-01",
+    "online_modules": {
+      "count": 17,
+      "sha256_matches_archived_files": 17,
+      "c5m4_url": "https://cs230.stanford.edu/syllabus/fall_2025/10/C5_W4.pdf"
+    },
+    "sections": [
+      {
+        "number": 1,
+        "scheduled": "2026-09-25",
+        "pages": 37,
+        "html": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/htmlpresent",
+        "pdf": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf"
+      },
+      {
+        "number": 3,
+        "scheduled": "2026-10-09",
+        "pages": 11,
+        "html": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/htmlpresent",
+        "pdf": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/export/pdf"
+      },
+      {
+        "number": 4,
+        "scheduled": "2026-10-16",
+        "pages": 9,
+        "html": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/htmlpresent",
+        "pdf": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf"
+      },
+      {
+        "number": 5,
+        "scheduled": "2026-10-23",
+        "pages": 22,
+        "html": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/htmlpresent",
+        "pdf": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf"
+      }
+    ],
+    "anonymous_access": {
+      "syllabus_html": 200,
+      "sheet_link_from_home": 401,
+      "lecture_decks_1_2_4": 401,
+      "section_2_deck_and_worksheet": 401,
+      "section_6_to_9": "Slides/Recording marked TBD on the HTML schedule.",
+      "recordings": "The public lecture page lists ten Fall 2018 videos. Current videos are in Canvas for enrolled students."
+    },
+    "project": {
+      "url": "https://cs230.stanford.edu/project/",
+      "proposal": "2026-10-13",
+      "milestone": "2026-11-10",
+      "final_report": "2026-12-04",
+      "poster": "2026-12-09 08:30–11:30 PST",
+      "note": "Official project page and HTML schedule agree. Section 1 p.11 lists a different poster time of 12:15–15:15 PT."
+    }
   }
 }

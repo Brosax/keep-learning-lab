@@ -230,3 +230,45 @@ html[data-theme="dark"] .dl230 { --signal: #80d5e0; --contrast: #ffa38d; }
 }
 @media screen { .lesson-section .section-table.d230-print-table { display: none; } }
 @media print { .dl230.d230-inline { display: none; } }
+
+/* Worked examples from the public 2026 TA sections. */
+.d230-school-day {
+  display: grid; grid-template-columns: 90px minmax(0,1fr) max-content; gap: 5px 12px;
+  align-items: center; padding: 10px 0; border-top: 1px solid var(--grid);
+}
+.d230-school-day b { font-size: 13px; color: var(--signal); }
+.d230-school-day small { display: block; color: var(--muted); font-size: 12px; }
+.d230-school-day > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.d230-school-day a { min-height: 36px; min-width: 36px; padding: 5px; font-family: var(--mono); color: var(--signal); }
+.d230-autumn > strong { display: block; font-size: 12px; margin: 8px 0; }
+.d230-chart-title {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  margin: 10px 0; gap: 4px; font-size: 14px;
+}
+.d230-chart-title span { font-size: 12px; color: var(--muted); }
+.d230-chart-title b { color: var(--signal); font-size: 20px; font-family: var(--mono); }
+.d230-search-grid {
+  display: grid; grid-template-columns: 46px repeat(5, minmax(0, 1fr));
+  align-items: center; gap: 4px; text-align: center;
+}
+.d230-search-grid b { font-size: 13px; }
+.d230-search-grid button { font: 550 14px/1.6 var(--mono); padding: 6px 0; border-radius: 2px; }
+.d230-search-grid button[aria-pressed] {
+  background: color-mix(in srgb, var(--signal) var(--strength), var(--surface)); border-color: transparent; color: var(--ink);
+}
+.d230-search-grid button[aria-pressed=true] { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--surface), 0 0 0 1px var(--signal); }
+.d230-search-grid button:hover { border-color: var(--signal); }
+.d230-chance-plot { max-width: 510px; margin: 0 auto; }
+.d230-chance-plot svg .d230-spot { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
+.d230-sources { display: grid; gap: 6px; }
+.d230-sources > div { display: flex; justify-content: space-between; flex-wrap: wrap; padding: 7px 12px; background: var(--signal-bg); }
+.d230-sources > div:first-child { background: var(--contrast-bg); }
+@container dl230 (max-width: 510px) {
+  .d230-school-day { grid-template-columns: 75px minmax(0,1fr); gap: 2px 6px; align-items: baseline; }
+  .d230-school-day > div { grid-column: 2; }
+  .d230-school-day > span { font-size: 13px; }
+}
+@container dl230 (max-width: 360px) {
+  .d230-search-grid { grid-template-columns: 38px repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .d230-search-grid b, .d230-search-grid button { font-size: 12px; }
+}

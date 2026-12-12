@@ -23,7 +23,7 @@
         "title": "实验室答疑"
       }
     ],
-    "source_status": "2026 年 12 月 12 日核对原课课表及所列讲义。11 月 30 日网状网络辅导、12 月 2 日系统集成专题、12 月 9 日应用与影响及项目开发、12 月 15 日终期排程均可公开访问。Edge AI 辅导的代码库匿名访问返回 404，保留原站幻灯片和延伸阅读。",
+    "source_status": "2026 年 12 月 12 日复核。12 月 9 日专题与 12 月 15 日终期排程已公开，后者为未来活动安排。10 月 29 日 Embedded AI 与 11 月 12 日 Machine Week 两个 Forge 仓库都返回浏览器验证页，未将验证页视为可读代码。",
     "course_dates": [
       {
         "lessonId": "01",
@@ -115,7 +115,49 @@
         "title": "Project Presentation",
         "status": "preview"
       }
-    ]
+    ],
+    "final_schedule": {
+      "date": "2026-12-15",
+      "url": "https://pub.cba.mit.edu/863.26/site/timing.html",
+      "timezone": "America/New_York",
+      "as_of": "2026-12-12",
+      "status": "preview",
+      "blocks": [
+        {
+          "start": "09:00",
+          "end": "13:30",
+          "title": "准备"
+        },
+        {
+          "start": "13:30",
+          "end": "14:50",
+          "title": "第一段展示",
+          "slots": 20
+        },
+        {
+          "start": "14:50",
+          "end": "15:02",
+          "title": "休息"
+        },
+        {
+          "start": "15:02",
+          "end": "16:26",
+          "title": "第二段展示",
+          "slots": 21
+        },
+        {
+          "start": "16:26",
+          "end": "17:00",
+          "title": "总结讨论"
+        },
+        {
+          "start": "17:00",
+          "end": "18:30",
+          "title": "开放参观"
+        }
+      ],
+      "note": "每个展示起始时刻相隔 4 分钟。页面中的演练时间分配为本站例题。"
+    }
   },
   "resources": [
     {
@@ -451,12 +493,12 @@
       "date": "2026-10-29",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "08",
-      "note": "已在匿名 Chromium 中验证内容加载。",
+      "note": "原站课件含 46 页。第 9 页说明流式窗口，第 38–39 页对照板上时延及权重存放位置。",
       "lesson_references": [
         {
           "lesson_id": "08",
-          "title": "10 月 29 日辅导课 · Embedded AI",
-          "url": "https://pub.cba.mit.edu/863.26/site/recitations/edge_ai/"
+          "title": "10 月 29 日辅导 · Embedded AI 第 9、38–39 页",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/edge_ai/#/38"
         }
       ]
     },
@@ -651,7 +693,8 @@
           "title": "Fab Academy 2026 · 系统集成、失效与验收",
           "url": "https://fabacademy.org/2026/classes/system_integration/index.html"
         }
-      ]
+      ],
+      "note": "Fab Academy 2026 的平行版本，可对照 MIT 课表直接链接的 CBA 讲义。"
     },
     {
       "title": "应用与影响 · 期末项目要回答哪些问题",
@@ -767,7 +810,14 @@
       "status": "link_only",
       "date": null,
       "license": "未找到该原件明确的再分发授权",
-      "note": "学员允许课堂在注明出处后分享作品，协议未提供资料转载许可。"
+      "note": "学员允许课堂在注明出处后分享作品，协议未提供资料转载许可。",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "MIT 学员协议 · 可复现记录、归属与 AI 使用说明",
+          "url": "https://pub.cba.mit.edu/863.26/site/file/agreement.txt"
+        }
+      ]
     },
     {
       "title": "媒体目录",
@@ -827,14 +877,15 @@
       "status": "link_only",
       "date": "2026-11-12",
       "lessonId": "10",
-      "license": "公开项目页。站内保留原站链接。",
+      "license": "仅保留原站入口。",
       "lesson_references": [
         {
           "lesson_id": "10",
-          "title": "MIT 机器周小组项目资料 · Machine Week 2026",
+          "title": "11 月 12 日机器周项目 · 原仓库需浏览器验证",
           "url": "https://forge.cba.mit.edu/quentin.bolsee/machineweek-2026"
         }
-      ]
+      ],
+      "note": "原课课表入口。本轮访问返回浏览器验证页面，未取得代码内容。"
     },
     {
       "title": "MIT 2026 课表 · 11 月 18 日自选制造周",
@@ -872,14 +923,115 @@
       ]
     },
     {
+      "title": "10 月 1 日 AI 辅导 · 三份讲稿的原始目录",
+      "url": "https://pub.cba.mit.edu/863.26/site/recitations/AI/index.html",
+      "type": "website",
+      "status": "link_only",
+      "date": "2026-10-01",
+      "lessonId": "04",
+      "license": "保留原始资料入口，未转载原件。",
+      "lesson_references": [
+        {
+          "lesson_id": "04",
+          "title": "10 月 1 日 AI 辅导 · 三份讲稿的原始目录",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/AI/index.html"
+        }
+      ]
+    },
+    {
+      "title": "Eitan Wolf · 从图像到三维造型和网格修复",
+      "url": "https://pub.cba.mit.edu/863.26/site/recitations/AI/Eitan.pdf",
+      "type": "slides",
+      "status": "link_only",
+      "date": "2026-10-01",
+      "lessonId": "04",
+      "license": "保留原始资料入口，未转载原件。",
+      "bytes": 7575537,
+      "sha256": "d12bfc1465f492c51be03282d46f6befa478f306010071aa0e88e742db3bd4ae",
+      "lesson_references": [
+        {
+          "lesson_id": "04",
+          "title": "Eitan Wolf · 从图像到三维造型和网格修复",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/AI/Eitan.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Embedded AI 辅导代码 · 原仓库需浏览器验证",
+      "url": "https://forge.cba.mit.edu/erik.strand/embedded_ai",
+      "type": "code",
+      "note": "原课课表入口。本轮访问返回浏览器验证页面，未取得代码内容。",
+      "status": "link_only",
+      "date": "2026-10-29",
+      "lessonId": "08",
+      "license": "仅保留原站入口。",
+      "lesson_references": [
+        {
+          "lesson_id": "08",
+          "title": "Embedded AI 辅导代码 · 原仓库需浏览器验证",
+          "url": "https://forge.cba.mit.edu/erik.strand/embedded_ai"
+        }
+      ]
+    },
+    {
+      "title": "系统集成讲义所引案例 · MIT MTM Snap（2011）",
+      "url": "https://mtm.cba.mit.edu/2011/2011_mtm-snap/mtm_snap-lock/index.html",
+      "type": "reading",
+      "note": "原案例发布于 2011 年。2026 系统集成专题在自定位结构与错位卡滞两处引用该页。",
+      "status": "link_only",
+      "date": "2026-12-02",
+      "lessonId": "13",
+      "license": "保留原始资料入口，未转载原件。",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "系统集成讲义所引案例 · MIT MTM Snap（2011）",
+          "url": "https://mtm.cba.mit.edu/2011/2011_mtm-snap/mtm_snap-lock/index.html"
+        }
+      ]
+    },
+    {
+      "title": "原讲义的 HTML5 MP4 编码示例 · 含固定码率和无声版本",
+      "url": "https://academy.cba.mit.edu/classes/computer_design/video.html",
+      "type": "notes",
+      "status": "link_only",
+      "date": "2026-12-09",
+      "lessonId": "14",
+      "license": "保留原始资料入口，未转载原件。",
+      "lesson_references": [
+        {
+          "lesson_id": "14",
+          "title": "原讲义的 HTML5 MP4 编码示例 · 含固定码率和无声版本",
+          "url": "https://academy.cba.mit.edu/classes/computer_design/video.html"
+        }
+      ]
+    },
+    {
+      "title": "原讲义列出的历届范例 · Fab Academy 2026 作品精选",
+      "url": "https://fabacademy.org/2026/highlights/index.html",
+      "type": "reading",
+      "note": "这是项目开发页列出的范例。MIT 本届终期展示另见第 15 讲。",
+      "status": "link_only",
+      "date": "2026-12-09",
+      "lessonId": "14",
+      "license": "保留原始资料入口，未转载原件。",
+      "lesson_references": [
+        {
+          "lesson_id": "14",
+          "title": "原讲义列出的历届范例 · Fab Academy 2026 作品精选",
+          "url": "https://fabacademy.org/2026/highlights/index.html"
+        }
+      ]
+    },
+    {
       "title": "桌面环境提示器制作记录（Markdown 模板）",
       "type": "notes",
       "local": "materials/build-log.md",
       "note": "Keep Learning Lab 原创。记录试片量测、设计版本、系统测试和演示结果。",
       "status": "original",
       "license": "CC BY-NC-SA 4.0",
-      "bytes": 2977,
-      "sha256": "ece6004727526eb49bd0aa645fd2c7d8bf861ec5d3f59d3206d5bd0c10b2caf4",
+      "bytes": 4130,
+      "sha256": "cb855b1f0882104a8142c8731c3860b5f0015ad95660f2f3597a0afa34c0216f",
       "lesson_references": [
         {
           "lesson_id": "02",
@@ -888,6 +1040,11 @@
         },
         {
           "lesson_id": "14",
+          "title": "桌面环境提示器制作记录（Markdown 模板）",
+          "url": ""
+        },
+        {
+          "lesson_id": "15",
           "title": "桌面环境提示器制作记录（Markdown 模板）",
           "url": ""
         }

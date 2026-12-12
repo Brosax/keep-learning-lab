@@ -113,6 +113,18 @@ def validate(course, strict_sequence=True):
             if not (lesson['title'] and lesson['goal'] and isinstance(lesson.get('minutes'), int)):
                 fail(f'{lid}: needs title, goal and integer minutes')
             check_scene(lesson.get('scene', {}), lid)
+            if 'usage' in lesson:
+                usage = lesson['usage']
+                cases = usage.get('cases', [])
+                if (not all(usage.get(k, '').strip() for k in ('topic', 'title', 'prompt', 'reference'))
+                        or not usage.get('url', '').startswith('https://www.rae.es/dpd/')
+                        or len(cases) < 2):
+                    fail(f'{lid}: check DPD topic, citation and contrasts')
+                check_examples(cases, lid + ' DPD')
+                if (len({case.get('label') for case in cases}) != len(cases) or
+                        any(not case.get('label') or not case.get('note') or '[' not in case['es'] or
+                            re.search(r'[\[\]]', re.sub(r'\[[^\[\]]+\]', '', case['es'])) for case in cases)):
+                    fail(f'{lid}: check contrast labels, explanations and marked words')
             notice = lesson['notice']
             if not (notice['prompt'] and notice['answer']):
                 fail(f'{lid}: notice needs prompt and answer')
@@ -218,6 +230,8 @@ def build_teacher_guide(course):
                       '遇到双轴对照，让一人只换人物，另一人只换数量或条件。时态课由一人移动参照点，'
                       '另一人遮住西文说出动词。对话课可以分角色演两遍，第二遍只改一件事。')
     doc.add_paragraph('设备装有本地西语语音时，课程页可朗读示例。没有这项功能时，教师或同伴可分句示范。')
+    doc.add_paragraph('在目录的“用法对照”中选一组例句。一人读场景，一人先猜变化的词，再选择“一起看”核对三句话。'
+                      '引文编号对应 RAE 与 ASALE 的 DPD 第 2 版。例句为本课编写，辨析活动不计分。')
     doc.add_heading('如何反馈与评价', 1)
     doc.add_paragraph('客观练习：错答先给提示，允许再试；主动查看解析不等于独立掌握。课程分别记录首次答对和练习完成；'
                       '错题复习收录首答错误或看过解析的题。首次正确只能反映本次表现，应结合隔日新题和表达任务判断掌握程度。')
@@ -288,6 +302,17 @@ def build_teacher_guide(course):
                     if case.get('reply'):
                         line.add_run('\n— ' + case['reply'])
                     line.add_run('\n' + case['note'])
+                if 'usage' in lesson:
+                    usage = lesson['usage']
+                    doc.add_heading(usage['title'], 3)
+                    doc.add_paragraph(usage['prompt'])
+                    for case in usage['cases']:
+                        line = doc.add_paragraph()
+                        line.add_run(case['label'] + '   ').bold = True
+                        for segment in re.split(r'(\[[^\]]+\])', case['es']):
+                            line.add_run(segment.strip('[]')).bold = segment.startswith('[')
+                        line.add_run('  ' + case['zh'] + '\n' + case['note'])
+                    doc.add_paragraph(f"DPD 第 2 版 · {usage['reference']} · {usage['url']}")
                 doc.add_heading('观察与发现', 3)
                 doc.add_paragraph(lesson['notice']['prompt'])
                 for example in lesson['notice']['examples']:

@@ -126,6 +126,18 @@
 
 `resources` 链接 PDF 讲义时带 `#page=` 锚点。HTML 讲义注明小节标题或使用原站已有的锚点。`.py` 讲稿链接源码或官方 trace 页。
 
+当同一节有多份年份相近的讲义、课表或勘误时，可在小节或 `activity` 中用 `sourceRef` 指定要打开的版本。`source` 保留可读的出处说明。`ref` 必须与本讲 `resources` 的 `local` 或 `url` 完全相同，`page` 和 `label` 可选。`page` 使用从 1 开始的 PDF 文件页序。
+
+```json
+{
+  "source": "Fall 2025 公开课表 · Lecture 19–20",
+  "sourceRef": {
+    "ref": "https://cs229.stanford.edu/index.html-fall25#schedule",
+    "label": "对照当期课表"
+  }
+}
+```
+
 阅读器通过 `zh/ai/assets/references.js` 将能唯一确定的文字出处关联到 `resources` 中的文件或链接。请核对点击后能到达正确学期、文件和页码。自拟分析、没有可靠页码的补充内容要说清依据，可保留纯文字出处。
 
 ## 交互图示（`visual`）

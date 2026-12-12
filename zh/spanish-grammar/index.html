@@ -154,6 +154,33 @@ try {
 .escena-time .escena-options button { flex: 0 1 32%; text-wrap: balance; min-width: 0; }
 .escena-time input { width: calc(68% + 15px); }
 .escena .escena-options button, .escena .escena-words button { overflow-wrap: anywhere; }
+.usage-index { font-size: .82rem; padding: 14px 0 2px; }
+.usage-index summary { cursor: pointer; font-weight: 650; color: var(--green); }
+.usage-index a { display: block; padding: 9px 0; text-decoration-thickness: 1px; text-underline-offset: .21em; }
+.usage { scroll-margin-block-start: 64px; margin-block: 26px 8px; overflow-wrap: anywhere; container-type: inline-size; }
+.usage:focus { outline: none; }
+.usage-credit { color: var(--terra); display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: .81rem; font-weight: 620; }
+.usage-credit a { text-underline-offset: 3px; }
+.usage h3 { margin: 6px 0; line-height: 1.4; font-size: clamp(20px,3cqw,26px); text-wrap: pretty; }
+.usage-prompt { margin: 6px 0 14px; font-size: 15px; max-width: 46em; }
+.usage-choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.usage-choices button, .usage .escena-speak { font-size: 14px; padding: 6px 12px; min-height: 39px; }
+.usage-choices button[aria-pressed=true] { color: var(--card); background: var(--green); border-color: var(--green); }
+.usage-choices button:hover { border-color: var(--green); }
+.usage-lines { display: grid; gap: 12px; margin: 12px 0 18px; }
+.usage-line { padding: clamp(16px,2.4cqw,24px); background: var(--card); border-left: 3px solid var(--terra); }
+.usage-line .zh { font-size: 15px; }
+.usage-label { display: none; }
+.usage-note { border-top: 1px solid var(--line); padding-top: 11px; margin: 13px 0 0; font-size: 15px; max-width: 46em; }
+.usage .escena-speak { margin-top: 12px; }
+.usage-lines.compare { grid-template-columns: repeat(auto-fit,minmax(min(224px,100%),1fr)); }
+.compare .escena-es { font-size: 21px; }
+.compare .usage-label { display: block; margin-bottom: 7px; color: var(--green); font-size: .87rem; }
+@media print {
+  .usage-choices,.usage .escena-speak { display: none; }
+  .usage-lines { display: block; }
+  .usage-line, .usage-line[hidden], .usage-label { display: block !important; break-inside: avoid; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media screen {
   :root { color-scheme: light; }
@@ -227,6 +254,22 @@ try {
     [
       "塞万提斯学院《课程计划》（Plan Curricular del Instituto Cervantes）各级语法清单：用于确定 A1–C1 的语法点分级",
       "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/"
+    ],
+    [
+      "RAE 与 ASALE《泛西班牙语疑难词典》（DPD）第 2 版 · 10 组用法辨析",
+      "https://www.rae.es/dpd/"
+    ],
+    [
+      "塞万提斯学院《课程计划》语法清单 · A1–A2",
+      "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm"
+    ],
+    [
+      "塞万提斯学院《课程计划》语法清单 · B1–B2",
+      "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm"
+    ],
+    [
+      "塞万提斯学院《课程计划》语法清单 · C1–C2",
+      "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_c1-c2.htm"
     ]
   ],
   "levels": [
@@ -1982,6 +2025,33 @@ try {
               ]
             ],
             "picture": "distance"
+          },
+          "usage": {
+            "topic": "esto 和 estas",
+            "reference": "tilde § 3.4",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "刚捡到的东西，该用 esto 还是 esta？",
+            "prompt": "你在失物招领处。先隔着袋子看，再取出里面的钥匙。每次都指着近处的东西说一句话。",
+            "cases": [
+              {
+                "label": "看不清是什么",
+                "es": "¿Qué es [esto]?",
+                "zh": "这是什么？",
+                "note": "还说不出物品的名称，用中性代词 esto。它可以单独指代眼前的东西，永远不写重音符号。"
+              },
+              {
+                "label": "认出一把钥匙",
+                "es": "[Esta] llave es de Eva.",
+                "zh": "这把钥匙是埃娃的。",
+                "note": "现在说出了阴性单数名词 llave，跟它搭配的是 esta。把 esto 直接放在 llave 前面行不通。"
+              },
+              {
+                "label": "认出一串钥匙",
+                "es": "[Estas] son de Eva.",
+                "zh": "这些是埃娃的。",
+                "note": "已经说过 las llaves，就能省掉名词。estas 仍保留阴性复数，句意清楚时不写重音符号。"
+              }
+            ]
           }
         },
         {
@@ -2572,6 +2642,33 @@ try {
                 "咖啡",
                 "饼干"
               ]
+            ]
+          },
+          "usage": {
+            "topic": "me gusta 和 les gustan",
+            "reference": "gustar § 1a",
+            "url": "https://www.rae.es/dpd/gustar",
+            "title": "谁在听歌，谁让动词变了？",
+            "prompt": "乐队演完后做采访。先把一个听众换成两个人，再把一首歌换成两首歌。",
+            "cases": [
+              {
+                "label": "我，一首歌",
+                "es": "[Me] [gusta] esta canción.",
+                "zh": "我喜欢这首歌。",
+                "note": "me 指听歌的我。esta canción 是让人喜欢的事物，也是单数主语，所以动词用 gusta。"
+              },
+              {
+                "label": "他们，一首歌",
+                "es": "A Luis y a Hugo [les] [gusta] esta canción.",
+                "zh": "路易斯和乌戈喜欢这首歌。",
+                "note": "喜欢这首歌的有两个人，间接宾语代词变成 les。歌曲仍只有一首，动词保留 gusta。"
+              },
+              {
+                "label": "他们，两首歌",
+                "es": "A Luis y a Hugo [les] [gustan] estas dos canciones.",
+                "zh": "路易斯和乌戈喜欢这两首歌。",
+                "note": "两位听众仍由 les 指代。这次主语变成 estas dos canciones，动词才跟着变成复数 gustan。"
+              }
             ]
           }
         }
@@ -5099,6 +5196,33 @@ try {
                 "打算去买"
               ]
             ]
+          },
+          "usage": {
+            "topic": "lo、los 和 leísmo",
+            "reference": "leísmo § 2",
+            "url": "https://www.rae.es/dpd/le%C3%ADsmo",
+            "title": "都说“看见了”，哪一种 le 能解释得通？",
+            "prompt": "站在车站找人，也找行李。试着把刚才见到的对象换掉，听到不同地区的说法时先确定代词指谁。",
+            "cases": [
+              {
+                "label": "找到马科斯",
+                "es": "¿A Marcos? [Lo] vi en la estación.",
+                "zh": "马科斯吗？我在车站见过他。",
+                "note": "lo 是通用的直接宾语形式。这里指一位男性，部分地区也说 Le vi。第二版 DPD 收录了这种可接受的 leísmo。"
+              },
+              {
+                "label": "找到两位男同学",
+                "es": "¿A Marcos y a Leo? [Los] vi en la estación.",
+                "zh": "马科斯和莱奥吗？我在车站见过他们。",
+                "note": "本课练习使用 los。第二版也接受用 les 指代阳性复数的人，这种用法比单数 le 少见。"
+              },
+              {
+                "label": "找到背包",
+                "es": "¿El bolso? [Lo] vi en la estación.",
+                "zh": "那个包吗？我在车站见过。",
+                "note": "换成无生命的包，同为阳性单数也要用 lo。前面指人的地区用法不能照搬到这里。"
+              }
+            ]
           }
         },
         {
@@ -5711,6 +5835,33 @@ try {
               }
             ],
             "opening": "¿Cómo llego a la estación?"
+          },
+          "usage": {
+            "topic": "di、dime 和 dímelo",
+            "reference": "tilde § 5.3",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "为什么加到第二个代词才写重音符号？",
+            "prompt": "请朋友说出一个号码。读出这三句命令，用手打出音节，听最用力的那一拍有没有移动。",
+            "cases": [
+              {
+                "label": "只给命令",
+                "es": "[Di] el número.",
+                "zh": "说出号码。",
+                "note": "di 是一个音节，整句里只有它是动词。这个命令式不写重音符号。"
+              },
+              {
+                "label": "说给我听",
+                "es": "[Dime] el número.",
+                "zh": "把号码告诉我。",
+                "note": "把 me 接在动词后，di-me 有两个音节，重读倒数第二个音节。以元音结尾，按一般规则无需标重音。"
+              },
+              {
+                "label": "把它告诉我",
+                "es": "[Dímelo].",
+                "zh": "告诉我吧。",
+                "note": "lo 指代号码。dí-me-lo 仍重读第一拍，现在它是倒数第三个音节，所以必须写 í。"
+              }
+            ]
           }
         }
       ]
@@ -7968,6 +8119,33 @@ try {
                 "note": "参照点换成过去的 08:10，发车又比它早了五分钟。había salido 标出这层“过去之前”。"
               }
             ]
+          },
+          "usage": {
+            "topic": "había 和 habían",
+            "reference": "haber §§ 3–4",
+            "url": "https://www.rae.es/dpd/haber",
+            "title": "同样有两列火车，为什么只有一句用 habían？",
+            "prompt": "还原到站那一刻。先描述站台上的景象，再追问列车在你抵达之前做了什么。",
+            "cases": [
+              {
+                "label": "站台上有两列",
+                "es": "[Había] dos trenes en el andén.",
+                "zh": "站台上有两列火车。",
+                "note": "这里的 haber 表示存在，句中没有语法主语。正式书面语保留第三人称单数 había，即使站台上有很多列车。"
+              },
+              {
+                "label": "一列已开走",
+                "es": "Cuando llegué, un tren ya [había salido].",
+                "zh": "我到站时，一列火车已经开走了。",
+                "note": "salido 说的是先发生的出发动作。haber 给过去分词当助动词，单数主语 un tren 对应 había。"
+              },
+              {
+                "label": "两列已开走",
+                "es": "Cuando llegué, dos trenes ya [habían salido].",
+                "zh": "我到站时，两列火车已经开走了。",
+                "note": "dos trenes 现在是 salir 的主语。助动词相应变成复数 habían，分词 salido 保持原形。"
+              }
+            ]
           }
         },
         {
@@ -8855,6 +9033,33 @@ try {
               }
             ],
             "original": "«Estoy en casa. ¿Tienes la llave? Llámame.»"
+          },
+          "usage": {
+            "topic": "dónde 和 donde",
+            "reference": "tilde §§ 3.2.1.1b、3.2.2a",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "问号拿掉以后，dónde 还要写重音吗？",
+            "prompt": "同事要找试镜的房间。你可以照读她的问题、转述问题，或直接把房间指给她。",
+            "cases": [
+              {
+                "label": "直接问",
+                "es": "¿[Dónde] es la prueba?",
+                "zh": "试镜在哪里？",
+                "note": "要填的答案是一个地点。直接提问时 dónde 是重读的疑问词。"
+              },
+              {
+                "label": "把问题转告别人",
+                "es": "Marta pregunta [dónde] es la prueba.",
+                "zh": "玛尔塔问试镜在哪里。",
+                "note": "外层是陈述句，里面仍在问地点。可以还原成直接问句，保留 dónde 的重音符号。"
+              },
+              {
+                "label": "指出房间",
+                "es": "Esta es la sala [donde] es la prueba.",
+                "zh": "试镜就在这个房间。",
+                "note": "la sala 已经给出了地点，后面的从句用来说明是哪间房。这里的关系副词 donde 不写重音符号。"
+              }
+            ]
           }
         }
       ]
@@ -10719,6 +10924,33 @@ try {
                 "两把"
               ]
             ]
+          },
+          "usage": {
+            "topic": "se entrevistó 和 se publicaron",
+            "reference": "se § 2.2",
+            "url": "https://www.rae.es/dpd/se",
+            "title": "招聘公告省掉了谁，动词还跟谁配合？",
+            "prompt": "公告都没写出执行者。先看面试记录，再换到结果公告。注意 a 和后面的名词怎样一起改变结构。",
+            "cases": [
+              {
+                "label": "面试两位候选人",
+                "es": "Se [entrevistó] [a las dos candidatas].",
+                "zh": "两位候选人都接受了面试。",
+                "note": "a 引出特指人的直接宾语。按通行规范，这里是无人称 se，动词保持第三人称单数。"
+              },
+              {
+                "label": "公布一份名单",
+                "es": "Se [publicó] [la lista].",
+                "zh": "名单公布了。",
+                "note": "换成名单，它可以充当被动 se 的主语。la lista 是单数，先保留 publicó，再试下一条公告。"
+              },
+              {
+                "label": "公布两份名单",
+                "es": "Se [publicaron] [las dos listas].",
+                "zh": "两份名单都公布了。",
+                "note": "在这种被动 se 结构里，las dos listas 是复数主语。用 publicaron，就能看出它和第一句里带 a 的宾语有何不同。"
+              }
+            ]
           }
         }
       ]
@@ -11590,6 +11822,33 @@ try {
                 "note": "acabé 后直接接副动词 corriendo，交代事情最后发展成了什么样子。"
               }
             ]
+          },
+          "usage": {
+            "topic": "deber 和 deber de",
+            "reference": "deber § 2a–b",
+            "url": "https://www.rae.es/dpd/deber",
+            "title": "门口的牌子和窗里的灯，各能告诉你什么？",
+            "prompt": "你快到图书馆了。判断说话人是在宣布开门规定，还是根据灯光猜测开门时间。",
+            "cases": [
+              {
+                "label": "读值班规定",
+                "es": "Según el reglamento, la biblioteca [debe abrir] a las ocho.",
+                "zh": "按规定，图书馆应在八点开门。",
+                "note": "规章给出义务。表达规定时通常用 deber 加不定式，句首的 según el reglamento 也在提示读法。"
+              },
+              {
+                "label": "根据灯光猜测",
+                "es": "Hay luz dentro. La biblioteca [debe de estar] abierta.",
+                "zh": "里面亮着灯，图书馆大概开着。",
+                "note": "从灯光推测，常用 deber de 加不定式。你没有直接看到门是否开着，可以用 probablemente 改述。"
+              },
+              {
+                "label": "同一推测，省掉 de",
+                "es": "Hay luz dentro. La biblioteca [debe estar] abierta.",
+                "zh": "里面亮着灯，图书馆应该开着。",
+                "note": "省去 de 也可以表达推测。DPD 说的是使用倾向，两种形式的意义有重叠。判断时要读前一句给出的线索。"
+              }
+            ]
           }
         }
       ]
@@ -12313,6 +12572,33 @@ try {
                 "几本书"
               ]
             ]
+          },
+          "usage": {
+            "topic": "cuyo、cuya 和 cuyos",
+            "reference": "cuyo § 1",
+            "url": "https://www.rae.es/dpd/cuyo",
+            "title": "作者一直是同一个人，为什么 cuyo 在变？",
+            "prompt": "给同一位女作家写三条展签。先遮住作家名字，凭作品的名词判断关系词的词尾。",
+            "cases": [
+              {
+                "label": "一部短篇",
+                "es": "Es la autora [cuyo cuento] ganó el premio.",
+                "zh": "她就是那篇获奖短篇小说的作者。",
+                "note": "cuento 是阳性单数。cuyo 一边指回作者，一边和它后面的 cuento 配合。"
+              },
+              {
+                "label": "一部长篇",
+                "es": "Es la autora [cuya novela] ganó el premio.",
+                "zh": "她就是那部获奖长篇小说的作者。",
+                "note": "换成阴性单数 novela，关系词变成 cuya。这里不再给 novela 加冠词。"
+              },
+              {
+                "label": "几部短篇",
+                "es": "Es la autora [cuyos cuentos] ganaron el premio.",
+                "zh": "她就是那几篇获奖短篇小说的作者。",
+                "note": "cuentos 是阳性复数，所以用 cuyos。主语变成复数，从句里的动词也随之变成 ganaron。"
+              }
+            ]
           }
         },
         {
@@ -12879,7 +13165,7 @@ try {
               ],
               "answer": "Aun",
               "hint": "这里的 aun 是“甚至”还是“仍然”？",
-              "explanation": "aun cuando 中的 aun 表示“甚至”，不带重音符号。aún 表示“仍然、还”；aunque cuando 是两个让步／时间连接词的错误叠加。",
+              "explanation": "aun cuando 相当于表示让步的 aunque，aun 不带重音符号。aún 表示“仍然、还”。这里用一个让步连接词就够了。",
               "errorType": "词形变化",
               "id": "m29-l2-q2"
             },
@@ -12959,6 +13245,33 @@ try {
               }
             ],
             "original": "El curso es caro. Voy a matricularme."
+          },
+          "usage": {
+            "topic": "aún 和 aun cuando",
+            "reference": "tilde §§ 4.1a、4.2b",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "一场雨，怎样写出“还在下”和“即使下”？",
+            "prompt": "你负责通知球队训练安排。先试着用 todavía 或 aunque 替换句子开头，再决定要不要写重音。",
+            "cases": [
+              {
+                "label": "雨还没停",
+                "es": "[Aún] llueve.",
+                "zh": "还在下雨。",
+                "note": "换成 Todavía llueve 意思不变。这里说明状态仍在持续，时间副词 aún 要写重音符号。"
+              },
+              {
+                "label": "即使一会儿下雨",
+                "es": "[Aun cuando] llueva, entrenaremos.",
+                "zh": "即使下雨，我们也会训练。",
+                "note": "能换成 aunque，表达让步。这里把降雨设为一种可能，配合虚拟式 llueva。aun 不写重音符号。"
+              },
+              {
+                "label": "尽管当时下着雨",
+                "es": "[Aun cuando] llovía, entrenamos.",
+                "zh": "当时尽管在下雨，我们还是训练了。",
+                "note": "这次把降雨当作当时的实际背景，使用陈述式 llovía。让步关系没变，aun 仍不写重音符号。"
+              }
+            ]
           }
         }
       ]
@@ -14633,6 +14946,47 @@ function buildScene(scene, lessonId) {
   return shell;
 }
 
+  function buildUsage(lesson) {
+    const usage = lesson.usage;
+    const panel = element('section','usage');
+    panel.id = 'lesson-' + lesson.id + '/dpd';
+    const heading = element('h3','',usage.title);
+    heading.id = 'usage-title';
+    panel.setAttribute('aria-labelledby',heading.id);
+    const ref = element('a','',usage.reference + ' ↗');
+    ref.href = usage.url;
+    ref.target = '_blank';
+    ref.rel = 'noopener noreferrer';
+    const credit = element('div','usage-credit');
+    credit.append(element('span','','用法对照 · DPD 第 2 版'),ref);
+    const controls = element('div','usage-choices');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','变换情境或并排比较');
+    const responses = element('div','usage-lines');
+    responses.setAttribute('aria-live','polite');
+    responses.setAttribute('aria-atomic','true');
+    const rows = usage.cases.map(item => {
+      const line = element('div','usage-line');
+      line.append(element('b','usage-label',item.label),markedSentence(item.es),element('p','zh',item.zh),
+        element('p','usage-note',item.note),speechButton(item.es));
+      responses.append(line);
+      return line;
+    });
+    const choices = [...usage.cases.map(row => row.label),'一起看'].map((label,index) => {
+      const choice = button(label,'',() => show(index));
+      controls.append(choice);
+      return choice;
+    });
+    function show(index) {
+      stopReading();
+      choices.forEach((choice,i) => choice.setAttribute('aria-pressed',String(i === index)));
+      rows.forEach((row,i) => { row.hidden = i !== index && index < rows.length; });
+      responses.classList.toggle('compare',index === rows.length);
+    }
+    show(0);
+    panel.append(credit,heading,element('p','usage-prompt',usage.prompt),controls,responses);
+    return panel;
+  }
   function normalize(value) {
     return String(value).normalize('NFC').toLocaleLowerCase('es').trim()
       .replace(/^[¿¡!?。.！]+|[¿¡!?。.！]+$/gu, '').trim().replace(/\s+/g,' ');
@@ -14705,6 +15059,17 @@ function buildScene(scene, lessonId) {
       });
       (levelGroups.get(module.level) || nav).append(group);
     });
+    const topics = lessons.filter(lesson => lesson.usage);
+    if (topics.length) {
+      const list = element('details','usage-index');
+      list.append(element('summary','','用法对照 · DPD 词典选读（' + topics.length + '）'));
+      for (const lesson of topics) {
+        const link = element('a','',lesson.module.level + '　' + lesson.usage.topic);
+        link.href = '#lesson-' + lesson.id + '/dpd';
+        list.append(link);
+      }
+      nav.append(list);
+    }
   }
   function levelOf(lessonId) {
     return lessons.find(lesson => lesson.id === lessonId)?.module.level;
@@ -14765,17 +15130,19 @@ function buildScene(scene, lessonId) {
       else location.hash = hash;
     }
   }
-  function navigate(id,questionId,startFresh = false) {
+  function navigate(id,questionId,startFresh = false,part = '') {
     if (questionId && startFresh) practiceRounds.set(questionId,freshRound());
     state.currentLesson = id;
     state.resumeAt = Date.now();
     openLevels.add(levelOf(id));
-    setRoute('#lesson-' + id);
+    setRoute('#lesson-' + id + part);
     view = 'lesson';
     save(); renderLesson(); refreshProgress();
     byId('sidebar-content').classList.add('mobile-closed');
     byId('sidebar-toggle').setAttribute('aria-expanded','false');
-    if (questionId) {
+    if (part === '/dpd') {
+      focusUsage();
+    } else if (questionId) {
       const target = byId(questionId);
       target.tabIndex = -1;
       target.focus({preventScroll:true});
@@ -14916,6 +15283,8 @@ function buildScene(scene, lessonId) {
     navigation.setAttribute('aria-label','课内导航');
     const scene = buildScene(lesson.scene, lesson.id);
     content.append(navigation,scene);
+    const usage = lesson.usage ? buildUsage(lesson) : null;
+    if (usage) content.append(usage);
     const observe = element('details','extra-observation');
     observe.append(element('summary','','再读一组课文例句'));
     observe.open = !!state.observed[lesson.id];
@@ -14966,7 +15335,8 @@ function buildScene(scene, lessonId) {
     model.append(element('summary','','查看参考表达（可与自己的表达比较）'),modelText);
     model.addEventListener('toggle',() => {if (model.open) {record.modelViewed = true;save();}});
     taskCard.append(rubric,model);task.append(taskCard);content.append(task);
-    for (const [label,part] of [['情境',scene],['规则',learn],['练习',practise],['表达',task]]) {
+    for (const [label,part] of [['情境',scene],['辨析',usage],['规则',learn],['练习',practise],['表达',task]]) {
+      if (!part) continue;
       part.tabIndex = -1;
       navigation.append(button(label,'',() => {
         part.focus({preventScroll:true});
@@ -15026,8 +15396,16 @@ function buildScene(scene, lessonId) {
   byId('course-subtitle').textContent = course.subtitle;
   if (course.scope) byId('course-subtitle').append(document.createElement('br'),document.createTextNode(course.scope));
   function lessonFromHash() {
-    const id = location.hash.replace(/^#lesson-/, '');
-    return lessons.some(lesson => lesson.id === id) ? id : null;
+    const match = /^#lesson-(m\d+-l\d+)(\/dpd)?$/.exec(location.hash);
+    if (!match) return null;
+    const lesson = lessons.find(entry => entry.id === match[1]);
+    return lesson && (!match[2] || lesson.usage) ? lesson.id : null;
+  }
+  function focusUsage() {
+    const target = byId(location.hash.slice(1));
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
   }
   const requestedLesson = lessonFromHash();
   if (requestedLesson) state.currentLesson = requestedLesson;
@@ -15036,7 +15414,7 @@ function buildScene(scene, lessonId) {
     if (location.hash === '#review') renderReview();
     else {
       const id = lessonFromHash();
-      if (id) navigate(id);
+      if (id) navigate(id,null,false,location.hash.endsWith('/dpd') ? '/dpd' : '');
     }
   });
   if (location.hash === '#review') renderReview();
@@ -15044,6 +15422,7 @@ function buildScene(scene, lessonId) {
     state.resumeAt = Date.now();
     if (!location.hash) setRoute('#lesson-' + state.currentLesson,true);
     renderLesson();refreshProgress();save();
+    if (requestedLesson && location.hash.endsWith('/dpd')) focusUsage();
   }
 })();
 </script>

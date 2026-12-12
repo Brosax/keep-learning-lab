@@ -11,6 +11,8 @@
 <link href="assets/style.css" rel="stylesheet"/>
 <link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../zh/emp/assets/timerfd.css?v=7c718af4bf55" rel="stylesheet"/>
+<script src="../../zh/emp/assets/timerfd.js?v=b942cd01dc70" defer></script>
 </head>
 <body>
 
@@ -41,7 +43,7 @@
 </div>
 <p class="lede">El registro muestra inicios en 0, 64, 128 y 192 ms. El hilo pide dormir 50 ms. ¿De dónde salen los otros 14 ms? Varía el tiempo de trabajo y la latencia. Después distingue entre el instante en que vence el temporizador y aquel en que se ejecuta el hilo.</p>
 <nav class="em-jump" aria-label="Accesos del tema">
-<a href="#lab">Experimentar</a><a href="#sc-drift">Ver la deriva</a><a href="#objetivos">Repaso</a><a href="#quiz">Preguntas</a>
+<a href="#lab">Experimentar</a><a href="#timerfd">Contar vencimientos</a><a href="#sc-drift">Ver la deriva</a><a href="#objetivos">Repaso</a><a href="#quiz">Preguntas</a>
 </nav>
 </section>
 
@@ -181,6 +183,38 @@
 <p class="aside">Si el sistema está sobrecargado y expiran varios periodos antes de que el proceso pueda atender la señal, el kernel descarta las señales redundantes pero contabiliza cuántas expiraciones se han acumulado. La función <code>timer_getoverrun(tid)</code> devuelve este recuento de desbordamientos (overruns).</p>
 
 </section>
+
+<article id="timerfd" aria-labelledby="tfd-title">
+  <small>POSIX.1-2024　/　Linux man-pages 6.19</small>
+  <h3 id="tfd-title">Tres vencimientos. ¿Por qué una cuenta da 2 y la otra 3?</h3>
+  <p>Inicia dos temporizadores independientes de 50 ms para el mismo termómetro en el instante 0. Uno envía una señal POSIX que se bloquea para recibirla de forma síncrona. El otro es un timerfd de Linux sin bloqueo. El programa está ocupado hasta los 160 ms. Predice los resultados y lee dos veces sin avanzar el reloj.</p>
+  <div class="tfd-face">
+    <div class="tfd-head"><strong data-now>160 ms</strong><span>Vencimientos pendientes <b data-unread>3</b></span></div>
+    <div class="tfd-track" aria-hidden="true"><div class="tfd-events"></div></div>
+    <div class="tfd-controls">
+      <button type="button" data-take>Leer ambos</button>
+      <button type="button" data-tick="10">+10 ms</button><button type="button" data-tick="50">+50 ms</button>
+      <button type="button" data-rewind>Desde 0</button>
+      <button type="button" data-restore>↺ 160 ms</button>
+    </div>
+    <div class="tfd-output">
+      <div><i>POSIX · signal</i><span>Adicionales</span><strong data-sig>—</strong></div>
+      <div><i>Linux · timerfd</i><span>Valor en el búfer</span><strong data-fd>—</strong></div>
+    </div>
+    <p class="tfd-explain" role="status" aria-atomic="true"></p>
+  </div>
+  <p>Cada temporizador POSIX puede tener una sola señal pendiente. Tras aceptarla, <code>timer_getoverrun()</code> cuenta únicamente los vencimientos adicionales mientras estuvo pendiente. A la derecha, <code>read()</code> devuelve 8 bytes si tiene éxito y escribe un <code>uint64_t</code> con todos los vencimientos desde la última lectura correcta o el último ajuste. Si coinciden en el tiempo, el modelo registra primero el vencimiento.</p>
+  <details>
+    <summary>Prueba timerfd en Linux</summary>
+    <p>El programa solo prueba la parte de Linux. Lo normal es obtener 3 y luego EAGAIN. Si el proceso se retrasa, puede registrar más vencimientos en la primera lectura o uno nuevo entre ambas.</p>
+    <pre class="code"><code>cc -std=c11 -O2 -Wall -Wextra timerfd-count.c -o timerfd-count
+./timerfd-count</code></pre>
+  </details>
+  <p class="tfd-more"><a href="../../zh/emp/materials/timerfd-count.c" download>↓ timerfd-count.c</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/timer_getoverrun.html">POSIX · timer_getoverrun ↗</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://man7.org/linux/man-pages/man2/timerfd_create.2.html">Linux · timerfd_create(2) ↗</a>
+  </p>
+</article>
 
 <section class="sec" id="s7">
 <h2><span class="n">§7</span>Deriva temporal: relativa frente a absoluta <span class="tag">T3.10</span></h2>

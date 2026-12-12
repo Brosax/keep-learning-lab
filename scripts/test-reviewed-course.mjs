@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const {parseHTML}=await import(process.env.OPENSEEI_QA_MODULE || '/tmp/openseei-qa/node_modules/linkedom/esm/index.js');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const slug=process.argv[2]||'cs230';
-const expectedLessonCounts={cs229:22,cs230:18,cme295:9,cs336:17,cs329z:19,htmaa:15};
+const expectedLessonCounts={cs229:29,cs230:18,cme295:9,cs336:17,cs329z:19,htmaa:15};
 assert.ok(Object.hasOwn(expectedLessonCounts,slug),'supply a reviewed course slug');
 const expectedCourse=JSON.parse(fs.readFileSync(path.join(root,`content/${slug}.json`),'utf8'));
 assert.equal(expectedCourse.experimentsMode,'lesson','course must opt into explicit lesson experiments');
@@ -133,6 +133,13 @@ for(const lesson of s.window.COURSE.lessons){
  const citations = [...lesson.sections, lesson.activity].filter(part=>part?.source);
  const links = [...d.querySelectorAll('.lesson-content .section-source a')];
  eq(links.length,citations.length,id+' original notes and worked examples link to their readings');
+ for (const {source,sourceRef} of citations) {
+  if (!sourceRef) continue;
+  const {ref,page,label} = sourceRef;
+  const destination = page ? ref.split('#')[0] + '#page=' + page : ref;
+  check(links.some(link=>link.getAttribute('href')===destination && (!label || link.textContent.includes(label))),id+' source opens the correct version and page for '+source);
+  eq(s.window.lessonReading(slug,lesson,source,{ref:'not-listed.pdf'}),undefined,id+' an invalid source never falls back to another edition');
+ }
  for (const link of links) {
   const href=link.getAttribute('href');
   check(href && href!=='#',id+' citation is usable');

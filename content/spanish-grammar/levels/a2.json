@@ -1770,6 +1770,33 @@
                 "打算去买"
               ]
             ]
+          },
+          "usage": {
+            "topic": "lo、los 和 leísmo",
+            "reference": "leísmo § 2",
+            "url": "https://www.rae.es/dpd/le%C3%ADsmo",
+            "title": "都说“看见了”，哪一种 le 能解释得通？",
+            "prompt": "站在车站找人，也找行李。试着把刚才见到的对象换掉，听到不同地区的说法时先确定代词指谁。",
+            "cases": [
+              {
+                "label": "找到马科斯",
+                "es": "¿A Marcos? [Lo] vi en la estación.",
+                "zh": "马科斯吗？我在车站见过他。",
+                "note": "lo 是通用的直接宾语形式。这里指一位男性，部分地区也说 Le vi。第二版 DPD 收录了这种可接受的 leísmo。"
+              },
+              {
+                "label": "找到两位男同学",
+                "es": "¿A Marcos y a Leo? [Los] vi en la estación.",
+                "zh": "马科斯和莱奥吗？我在车站见过他们。",
+                "note": "本课练习使用 los。第二版也接受用 les 指代阳性复数的人，这种用法比单数 le 少见。"
+              },
+              {
+                "label": "找到背包",
+                "es": "¿El bolso? [Lo] vi en la estación.",
+                "zh": "那个包吗？我在车站见过。",
+                "note": "换成无生命的包，同为阳性单数也要用 lo。前面指人的地区用法不能照搬到这里。"
+              }
+            ]
           }
         },
         {
@@ -2382,6 +2409,33 @@
               }
             ],
             "opening": "¿Cómo llego a la estación?"
+          },
+          "usage": {
+            "topic": "di、dime 和 dímelo",
+            "reference": "tilde § 5.3",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "为什么加到第二个代词才写重音符号？",
+            "prompt": "请朋友说出一个号码。读出这三句命令，用手打出音节，听最用力的那一拍有没有移动。",
+            "cases": [
+              {
+                "label": "只给命令",
+                "es": "[Di] el número.",
+                "zh": "说出号码。",
+                "note": "di 是一个音节，整句里只有它是动词。这个命令式不写重音符号。"
+              },
+              {
+                "label": "说给我听",
+                "es": "[Dime] el número.",
+                "zh": "把号码告诉我。",
+                "note": "把 me 接在动词后，di-me 有两个音节，重读倒数第二个音节。以元音结尾，按一般规则无需标重音。"
+              },
+              {
+                "label": "把它告诉我",
+                "es": "[Dímelo].",
+                "zh": "告诉我吧。",
+                "note": "lo 指代号码。dí-me-lo 仍重读第一拍，现在它是倒数第三个音节，所以必须写 í。"
+              }
+            ]
           }
         }
       ]

@@ -3,8 +3,8 @@
   "code": "CS230",
   "title": "深度学习：从神经网络到完整项目",
   "subtitle": "Deep Learning",
-  "description": "面积更大的房子，成交价却低了。一个只看面积的神经元能同时猜对这两套房吗？从这条折线走到完整项目，你会亲手追踪梯度、挑检查点、找出验证集里混进的熟面孔，最后写下自己能用实验回答的问题。前 13 讲对照 CS230 的在线模块、助教讲义和项目代码，后 5 讲配合公开视频、论文与项目报告研读。",
-  "year": "2026 公开模块讲义 · 助教课讲义多学期 · 课堂视频 Fall 2018",
+  "description": "面积更大的房子，成交价却低了。一个只看面积的神经元能同时猜对这两套房吗？从这条折线走到完整项目，你会亲手追踪梯度、挑检查点、找出验证集里混进的熟面孔，最后写下自己能用实验回答的问题。第 01 讲末尾把 2026 秋季的九次面授和 17 个线上模块对应到本站的 18 讲。",
+  "year": "2026 秋季课表与助教课 · 公开录像 Fall 2018",
   "sourceUrl": "https://cs230.stanford.edu/",
   "instructors": [
     "Andrew Ng",
@@ -47,7 +47,7 @@
       "id": "01",
       "module": "foundations",
       "title": "深度学习导论与项目起步",
-      "originalTitle": "C1M1: Introduction to deep learning · Section 1: Project kickoff (Fall 2025)",
+      "originalTitle": "C1M1: Introduction to deep learning · Section 1: Project kickoff (Fall 2026)",
       "summary": "2104 的房子卖了 40 万美元，2400 的只卖了 36.9 万。把面积当作唯一线索，调一条向上弯折的线，看看哪两次预测会互相牵制。这个小矛盾，就是你第一个研究问题的起点。",
       "objectives": [
         "用房价例子说明神经元、隐藏单元和监督学习里的 \\((x, y)\\) 对，并按数据类型匹配标准神经网络、CNN 和 RNN。",
@@ -158,13 +158,18 @@
           "source": "C1M1 · p.13–15（Why is Deep Learning taking off?）"
         },
         {
-          "title": "Section 1：CS230 项目长什么样",
+          "title": "从一次试验变成一个项目",
           "body": [
             "CS230 的第一次助教课专门讲课程项目。项目分三类：应用型（最常见：选一个应用，研究怎样最好地用学习算法解决它）、算法型（提出新的学习算法或有新意的变体）和理论型（证明有意义的性质，课件说纯理论项目很少）。很多项目会把应用和算法结合起来。",
             "课件展示了几个往届项目：室内照片的写实风格迁移、用 GAN 做人像超分辨率（本站资料库里的 12365342 号报告）、用于机器人状态估计的 normalizing flow。",
-            "Fall 2025 的交付节点是：10/14 提交提案（proposal），11/11 提交中期报告（milestone），12/05 提交最终报告，12/10 海报展示；提案和中期报告之前各要和助教面谈 15 分钟。这些日期属于 2025 年秋季学期，其他学期以课程主页为准。"
+            "这学期的项目要求给出一个很实用的界限。只换几条大模型提示词，得不到可以交付的训练实验。即使拿现有模型起步，也要讲清楚训练了哪部分、与谁比较、结果怎样改变了你对问题的理解。"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 4–10（Goals for today / Types of CS230 projects / What does a CS230 project look like? / Deliverables）"
+          "source": "CS230 2026 秋季 Section 1 · 第 7–10 页。项目示例来自助教课，训练要求见官网 Project 的 Use of LLMs 小节。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 7,
+            "label": "助教课 PDF"
+          }
         },
         {
           "title": "给房价项目写一句能用实验验证的话",
@@ -177,7 +182,12 @@
             "表里同时保留基线与改动后的得分。",
             "即使结果没有改善，也要能说明实验排除了哪种解释。"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 14–15（What makes a good project?）"
+          "source": "CS230 2026 秋季 Section 1 · 第 15–16 页 · 房价对照由本站设计",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 15,
+            "label": "助教课 PDF"
+          }
         },
         {
           "title": "找想法、划定范围、准备数据",
@@ -187,7 +197,96 @@
             "数据是项目成败的关键。要么自己构建（爬取、合成或模拟、亲自采集），要么用现成数据集（Google Dataset Search、Kaggle、斯坦福研究组、公开基准）。还要问：需要多少数据？分布是否多样、均衡？标注是否干净？许可是否允许使用？私有数据的合规由学生自己负责，课程鼓励尽量使用公开数据；外部合作者不能承担代码、报告或关键研究方向等实质贡献。",
             "把刚才的房价猜想落到一项基础目标上。按街区划分数据，在没参与训练的街区比较两组模型的平均绝对误差。一组只看面积，另一组多看卧室数，训练流程保持一致。开头的四行记录只够检验代码，真正回答问题还得收集多个街区的记录。加入更复杂的街区特征可以留作延伸目标。"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 16–22（Coming up with Ideas? / Scoping out an idea / What comes after finding the idea? / More data questions / Data Compliance / Policy on external mentorship） · 末段为站内选题示例"
+          "source": "CS230 2026 秋季 Section 1 · 第 17–23 页 · 末段为站内选题示例",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 17,
+            "label": "助教课 PDF"
+          }
+        },
+        {
+          "title": "2026 秋季课表怎样对应到本站 18 讲",
+          "body": [
+            "想找 Transformer 的课件，查到 12 月 1 日，却发现面授题目是职业建议。两者同时出现在那天的课表上。面授讨论与学生课前完成的线上模块各走一条线。",
+            "C5M4 表示第 5 门线上课的第 4 个模块。它在本季课表里指向 2025 年的原文件。11 月 3 日无面授，C4M3–4 仍列在那一周。11 月 24 日为感恩节假期。",
+            "下表按加州当地日期排列。每行末尾的数字对应本站讲次，一次面授可以对应多讲。公开视频目录中的十段录像属于 2018 年秋季。"
+          ],
+          "table": {
+            "columns": [
+              "月日 · 课次",
+              "面授主题",
+              "线上模块",
+              "站内讲次"
+            ],
+            "rows": [
+              [
+                "9/22 · 1",
+                "课程导论",
+                "无",
+                "01、18"
+              ],
+              [
+                "9/29 · 2",
+                "从案例理解 AI",
+                "C1M1–2",
+                "01、02"
+              ],
+              [
+                "10/6 · 3",
+                "深度学习项目全流程",
+                "C1M3–4",
+                "03、07"
+              ],
+              [
+                "10/13 · 4",
+                "对抗鲁棒性与生成模型",
+                "C2M1–2",
+                "04、05、14"
+              ],
+              [
+                "10/20 · 5",
+                "深度学习策略",
+                "C2M3、C3M1–2",
+                "06、08、09、13"
+              ],
+              [
+                "10/27 · 6",
+                "可解释性、公平与大模型治理",
+                "C4M1–2",
+                "10、15"
+              ],
+              [
+                "11/3 · 休课",
+                "无面授，继续在线模块",
+                "C4M3–4",
+                "10"
+              ],
+              [
+                "11/10 · 7",
+                "强化学习在现代 AI 中的作用",
+                "C5M1",
+                "11、17"
+              ],
+              [
+                "11/17 · 8",
+                "智能体、检索增强生成与多模态",
+                "C5M2–3",
+                "11、12"
+              ],
+              [
+                "12/1 · 9",
+                "职业建议与总结",
+                "C5M4",
+                "12、18"
+              ]
+            ]
+          },
+          "study230": "calendar",
+          "source": "CS230 2026 秋季公开课表 · 9 月 22 日至 12 月 1 日。站内讲次为编辑对照。",
+          "sourceRef": {
+            "ref": "https://cs230.stanford.edu/syllabus/",
+            "label": "核对课表"
+          }
         }
       ],
       "quiz": [
@@ -237,6 +336,32 @@
           "title": "Fall 2018 Lecture 1 · 课程介绍（公开视频）",
           "url": "https://www.youtube.com/watch?v=PySo_6S4ZAg&list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb&index=1",
           "type": "video"
+        },
+        {
+          "title": "CS230 · 2026 秋季公开课表与模块安排",
+          "url": "https://cs230.stanford.edu/syllabus/",
+          "type": "syllabus"
+        },
+        {
+          "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+          "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+          "type": "slides"
+        },
+        {
+          "title": "官方项目要求",
+          "url": "https://cs230.stanford.edu/project/",
+          "type": "notes"
+        },
+        {
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "type": "notes",
+          "local": "materials/cs230-autumn-2026.pdf",
+          "note": "Keep Learning Lab 自编。附官方助教课入口、调参网格、验证集概率图和项目记录页，适合打印。"
+        },
+        {
+          "title": "官方公开视频目录 · Fall 2018 及当季录像访问说明",
+          "url": "https://cs230.stanford.edu/lecture/",
+          "type": "website"
         }
       ],
       "notePrompt": "哪两套房子的价格顺序和面积相反？如果只能再采集一个特征，我会选什么，用什么数据判断它有用？",
@@ -527,6 +652,24 @@
             "a^{[L]}_i = \\frac{e^{z^{[L]}_i}}{\\sum_j e^{z^{[L]}_j}} \\qquad \\text{（补充）}"
           ],
           "source": "C2M3 · p.24–27（Softmax regression）"
+        },
+        {
+          "title": "两张概率表调换位置，多付的代价一样吗？",
+          "body": [
+            "给同一张照片，教师模型对猫和狗的判断是 \\(P=(0.9,0.1)\\)，学生给出 \\(Q=(0.6,0.4)\\)。都把猫排第一，学生却把教师最看好的类别压低了 0.3。若用教师分布做目标，这个变化怎样进入损失？",
+            "用自然对数，从学生对目标的交叉熵里减去目标自身的熵，得到 KL 散度。猫这一项是 \\(0.9\\ln(0.9/0.6)\\approx0.365\\)，狗这一项约为 \\(-0.139\\)。两项相加约为 0.226 nat。单项可以是负数，总和仍非负。",
+            "把两张概率表调换位置，结果约为 0.311 nat。对数内的比值倒了过来，每一项前面的权重也换了。做知识蒸馏时，要先写明谁提供目标。若教师给某类正概率，学生却给这一类精确的零，正向 KL 会发散。"
+          ],
+          "math": [
+            "D_{\\mathrm{KL}}(P\\Vert Q)=\\sum_i P_i \\ln \\frac{P_i}{Q_i}",
+            "H(P,Q)=H(P)+D_{\\mathrm{KL}}(P\\Vert Q)"
+          ],
+          "source": "CS230 2026 秋季 Section 3 · 第 11 页 · KL 散度与蒸馏。猫狗分布及计算为站内例。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/export/pdf",
+            "page": 11,
+            "label": "助教课 PDF"
+          }
         }
       ],
       "quiz": [
@@ -577,6 +720,11 @@
           "url": "https://cs230.stanford.edu/files/C2M3.pdf#page=24",
           "type": "slides",
           "local": "materials/module-C2M3.pdf"
+        },
+        {
+          "title": "2026 秋 · Section 3 · 梯度、初始化与 KL 散度（PDF，11 页）",
+          "url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/export/pdf",
+          "type": "slides"
         }
       ],
       "notePrompt": "在 A.sum(axis=0) 中，哪个维度被消去了？给每个样本加同一列偏置时，分母或偏置在哪个方向复用？",
@@ -1101,6 +1249,65 @@
             "如果算力只够反复训练一个模型，就在日志里同时记下调参时间和验证曲线。若能并行，先把几次运行分散到不同数量级，比较同样训练预算下的验证表现，再把新的预算投到有希望的区间。"
           ],
           "source": "C2M3 · p.10–12（Hyperparameters tuning in practice: Pandas vs. Caviar）"
+        },
+        {
+          "title": "一张热图，下一次先动学习率还是权重衰减？",
+          "body": [
+            "助教课把二十次试验排成一张表。列是学习率，行是权重衰减。以两个值都等于 \\(10^{-3}\\) 的格子起步，验证损失为 0.12。现在只够再跑一次，把哪一个参数除以 10 更值得？先猜一格，再看读数。",
+            "往左一格，学习率减小，损失降到 0.08。往下一格，衰减减小，损失降到 0.06。只准动一个量时，后一步多降低了 0.02。两个都减小，来到表中最低的 0.04。",
+            "这二十个数是助教课的教学示例。它告诉你怎样读一次既有的搜索记录。实际选模型时，在训练集拟合、在验证集比较，先冻结方案，再动用独立测试集。最低的那一格仍有可能受运气影响，第 06 讲会量出这种影响。"
+          ],
+          "table": {
+            "columns": [
+              "衰减 ↓ / 学习率 →",
+              "10⁻⁵",
+              "10⁻⁴",
+              "10⁻³",
+              "10⁻²",
+              "10⁻¹"
+            ],
+            "rows": [
+              [
+                "10⁻²",
+                "0.42",
+                "0.28",
+                "0.30",
+                "0.52",
+                "1.20"
+              ],
+              [
+                "10⁻³",
+                "0.18",
+                "0.08",
+                "0.12",
+                "0.35",
+                "0.80"
+              ],
+              [
+                "10⁻⁴",
+                "0.11",
+                "0.04",
+                "0.06",
+                "0.22",
+                "0.60"
+              ],
+              [
+                "10⁻⁵",
+                "0.15",
+                "0.07",
+                "0.09",
+                "0.31",
+                "0.90"
+              ]
+            ]
+          },
+          "study230": "tuning",
+          "source": "CS230 2026 秋季 Section 4 · 第 9 页 · 验证损失网格来自 How to Actually Tune Hyperparameters，单步选择为站内练习。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf",
+            "page": 9,
+            "label": "助教课 PDF"
+          }
         }
       ],
       "visual": "cs230-04",
@@ -1147,6 +1354,17 @@
           "url": "https://cs230.stanford.edu/files/C2M3.pdf#page=2",
           "type": "slides",
           "local": "materials/module-C2M3.pdf"
+        },
+        {
+          "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（PDF，9 页）",
+          "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf",
+          "type": "slides"
+        },
+        {
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "type": "notes",
+          "local": "materials/cs230-autumn-2026.pdf",
+          "note": "Keep Learning Lab 自编。附官方助教课入口、调参网格、验证集概率图和项目记录页，适合打印。"
         }
       ],
       "notePrompt": "同一个学习率为什么能让一个方向收敛、另一个方向振荡？只有 12 次预算时，我想在哪些数量级留下候选点？",
@@ -1594,6 +1812,22 @@
             "都不是 → 完成"
           ],
           "source": "C2M1 · p.10–11（Basic recipe for machine learning） · 训练记录为站内延伸"
+        },
+        {
+          "title": "验证集 98%，新测试集只剩 85%，高分是怎样挑出来的？",
+          "body": [
+            "助教课的研究者反复看同一份验证集，调整了数百种结构和超参数。最后验证准确率有 98%，新测试集却只有 85%。先做一个更简单的实验。假设每个候选模型真实准确率都相同，随着候选数增加，你挑出一个验证高分的机会会变吗？",
+            "本站先设定真实准确率为 85%，从 50 张独立抽取的图片中答对 49 张，准确率就达到 98%。单个模型过线有两种情况，全对或恰好错 1 张。两者相加，\\(p=0.85^{50}+50\\times 0.15\\times 0.85^{49}\\approx 0.002905\\)。",
+            "若不同模型的过线事件独立，试 \\(K\\) 次都没过线的概率是 \\((1-p)^K\\)。因此试 100 个模型，至少一个达到 98% 的概率约为 25.25%。把同一份预测复制 100 次，这个机会仍约为 0.29%。",
+            "回到助教课。根据验证分改变下一轮结构，已经用到了验证集的信息，即使梯度一直只在训练集上计算。真实模型彼此相关，数据分布也可能变化。题中的 85% 是新测试集的一次测量，不能据此认定每个候选的真实准确率都是 85%。独立评估前先锁定选模规则。"
+          ],
+          "study230": "selection",
+          "source": "CS230 2026 秋季 Section 5 · 第 3–4 页 · 题中分数为 98% 与 85%。50 张样本、真实准确率以及两种相关性假设均为站内演示。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf",
+            "page": 3,
+            "label": "助教课 PDF"
+          }
         }
       ],
       "quiz": [
@@ -1632,6 +1866,17 @@
           "url": "https://cs230.stanford.edu/files/C3M1.pdf#page=12",
           "type": "slides",
           "local": "materials/module-C3M1.pdf"
+        },
+        {
+          "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（PDF，22 页）",
+          "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf",
+          "type": "slides"
+        },
+        {
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "type": "notes",
+          "local": "materials/cs230-autumn-2026.pdf",
+          "note": "Keep Learning Lab 自编。附官方助教课入口、调参网格、验证集概率图和项目记录页，适合打印。"
         }
       ],
       "notePrompt": "我会交哪一轮的权重，依据是哪一组误差？如果线上照片来自手机，验证集只有棚拍照，哪一步判断要重做？",
@@ -1794,6 +2039,44 @@
             "和视觉版相比有三点不同：build_vocab.py 先建立词表，padding 用 <pad>，未知词用 UNK；句子补齐到同一长度，补齐位置的标签设为 −1，loss_fn 用掩码把它们排除在损失和准确率之外；Kaggle 数据按 70/15/15 直接切分，不打乱。训练循环本身（model.train()、zero_grad、backward、step、按验证集保存最好权重）完全一样。"
           ],
           "source": "cs230-code-examples · pytorch/nlp · build_vocab.py、build_kaggle_dataset.py、model/net.py、model/data_loader.py"
+        },
+        {
+          "title": "只改批量，训练日志里少掉的图片去了哪里？",
+          "body": [
+            "助教课第 5 页用 1,000 张训练图演示一轮训练。每批 100 张，一批完成一次前向、反向和更新，一轮正好 10 步。现在把批量改成 128。已处理完 7 批，进度条显示 896 张，剩下的 104 张怎么办？",
+            "保留尾批，更新次数用上取整 \\(\\lceil1000/128\\rceil=8\\)。在普通逐批训练里，最后这 104 张也触发一次更新。设置 PyTorch 的 `drop_last=True` 后，只运行 7 步。若总按固定顺序读取，尾部那 104 张可能一直进不了训练。",
+            "看日志时把“处理过多少样本”和“调用了几次更新”分开。若累积多批梯度再更新，读完一个批次也未必更新一次。汇总平均损失时要按各批的实际样本数加权。"
+          ],
+          "table": {
+            "columns": [
+              "批量和尾批规则",
+              "每轮更新次数",
+              "每轮处理的样本数"
+            ],
+            "rows": [
+              [
+                "100，整除",
+                "10",
+                "1,000"
+              ],
+              [
+                "128，保留尾批",
+                "8",
+                "1,000"
+              ],
+              [
+                "128，丢弃尾批",
+                "7",
+                "896"
+              ]
+            ]
+          },
+          "source": "CS230 2026 秋季 Section 4 · 第 5 页 · 每批 100 张的原例。批量 128 与尾批策略为站内推演。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf",
+            "page": 5,
+            "label": "助教课 PDF"
+          }
         }
       ],
       "exercise": {
@@ -1851,6 +2134,11 @@
           "url": "https://cs230.stanford.edu/files/C2M3.pdf#page=28",
           "type": "slides",
           "local": "materials/module-C2M3.pdf"
+        },
+        {
+          "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（PDF，9 页）",
+          "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf",
+          "type": "slides"
         }
       ],
       "notePrompt": "在 evaluate.py 里，如果最后一批没装满，我怎样改写准确率汇总？检查点比较用的 val_acc 又来自哪个函数？",
@@ -2949,6 +3237,49 @@
             "CT 扫描是一叠二维切片，合起来是三维体数据。三维卷积用三维滤波器：\\(14 \\times 14 \\times 14 \\times 1\\) 的体数据与 16 个 \\(5 \\times 5 \\times 5 \\times 1\\) 的滤波器卷积得到 \\(10 \\times 10 \\times 10 \\times 16\\)，再与 32 个 \\(5 \\times 5 \\times 5 \\times 16\\) 的滤波器卷积得到 \\(6 \\times 6 \\times 6 \\times 32\\)。尺寸公式在每个维度上分别适用。"
           ],
           "source": "C4M4 · p.40–53（1D and 3D generalizations of models）"
+        },
+        {
+          "title": "猫狗图宽高各翻一倍，哪一层的参数跟着涨？",
+          "body": [
+            "第 21 页给出一条两层卷积路线。从 32 × 32 的 RGB 输入开始，两次卷积都用 3 × 3 核、步长 1、补边 1 格，输出通道依次有 32 和 64。每次卷积和 ReLU 后跟一次 2 × 2 最大池化，步长 2。第二次池化后恰好是 8 × 8 × 64。",
+            "展平这 4,096 个数，连接到猫、狗两个输出。算上偏置，最后一层有 8,194 个参数。若输入宽高改为 64，第二次池化后就有 16 × 16 × 64 个数。重新构建的全连接层这次需要 32,770 个参数。两层卷积依旧共用原先大小的核。",
+            "再试一个设计。每个通道先对全部位置取平均，再接两类输出。进入分类器的只剩 64 个数，参数变成 130 个。请指出哪类信息在取平均时被抹去了。两张特征图只要通道内的数相同，哪怕位置完全打乱，平均值也不变。"
+          ],
+          "table": {
+            "columns": [
+              "层",
+              "32 × 32 输入",
+              "64 × 64 输入"
+            ],
+            "rows": [
+              [
+                "卷积 1",
+                "896",
+                "896"
+              ],
+              [
+                "卷积 2",
+                "18,496",
+                "18,496"
+              ],
+              [
+                "展平后接两类输出",
+                "8,194",
+                "32,770"
+              ],
+              [
+                "合计",
+                "27,586",
+                "52,162"
+              ]
+            ]
+          },
+          "source": "CS230 2026 秋季 Section 5 · 第 21 页 · 原例输入为 32 × 32。放大输入与通道平均为站内对照。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf",
+            "page": 21,
+            "label": "助教课 PDF"
+          }
         }
       ],
       "codeDemo": "cs230-10",
@@ -3027,6 +3358,11 @@
           "url": "https://cs230.stanford.edu/section/6/review.pptx",
           "type": "slides",
           "local": "materials/midterm-review-2025.pptx"
+        },
+        {
+          "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（PDF，22 页）",
+          "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf",
+          "type": "slides"
         }
       ],
       "notePrompt": "选一个非零输出，写下它用了哪六个像素。转动滤波器后响应怎样变化？换成三个输入通道，核的参数数目怎样变？",
@@ -3680,6 +4016,21 @@
             "height": 644
           },
           "source": "C5M4 · p.10–11（Transformers）/ Vaswani 等 2017"
+        },
+        {
+          "title": "两份时间表互相矛盾，检索增强生成该相信谁？",
+          "body": [
+            "问助手“2026 秋季 CS230 的海报展示安排在几点？”助教课的幻灯片和项目网页给了不同时间。先读一份，再补第二份。决定还需要查询什么，最后才写答案。",
+            "课表和项目页都列出 12 月 9 日 08:30–11:30 PST。助教课第 11 页写着同一天 12:15–15:15。回顾安排时优先引用负责公布活动信息的两页，同时注明冲突。两页可能来自同一通知，不能简单地把它们算成两张独立选票。这些文件只能证明公布过什么，无法证实当天实际何时开始。",
+            "在检索增强生成（RAG）里，检索器提供候选材料，生成器据此组织回答。Lewis 等论文的图 1 画出了这两步。遇到冲突再去查课表，相当于给系统增加了主动选择下一步查询的能力，可以和 ReAct 图 1 的行动与观察对读。",
+            "如果第一个时段只在海报截图中，系统还要从图像里读取时间、日期和时区。LLaVA 图 1 把视觉编码器的特征投影到语言模型的输入空间。即使成功读出了每个数字，仍要独立检查哪一份记录适用于这个学期。"
+          ],
+          "study230": "evidence",
+          "source": "CS230 2026 秋季第 8 次面授 · 11 月 17 日课表列出智能体、RAG 和多模态。本站据项目页、Section 1 第 11 页和三篇论文设计对照，未使用当季课堂录像。",
+          "sourceRef": {
+            "ref": "https://cs230.stanford.edu/syllabus/",
+            "label": "核对课表"
+          }
         }
       ],
       "codeDemo": "cs230-12",
@@ -3738,6 +4089,36 @@
           "type": "paper",
           "local": "materials/bleu-papineni2002.pdf",
           "note": "Papineni, Roukos, Ward & Zhu (ACL 2002) · https://aclanthology.org/P02-1040/ · CC BY-NC-SA 3.0 · 原文未修改"
+        },
+        {
+          "title": "CS230 · 2026 秋季公开课表与模块安排",
+          "url": "https://cs230.stanford.edu/syllabus/",
+          "type": "syllabus"
+        },
+        {
+          "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+          "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+          "type": "slides"
+        },
+        {
+          "title": "官方项目要求",
+          "url": "https://cs230.stanford.edu/project/",
+          "type": "notes"
+        },
+        {
+          "title": "Lewis 等 · RAG 的检索器与生成器，图 1",
+          "url": "https://arxiv.org/pdf/2005.11401#page=2",
+          "type": "paper"
+        },
+        {
+          "title": "Yao 等 · ReAct 的行动与观察，图 1",
+          "url": "https://arxiv.org/pdf/2210.03629#page=2",
+          "type": "paper"
+        },
+        {
+          "title": "Liu 等 · LLaVA 怎样接入视觉特征，图 1",
+          "url": "https://arxiv.org/pdf/2304.08485#page=4",
+          "type": "paper"
         }
       ],
       "notePrompt": "哪条候选因为第一步概率低被剪掉？输入不变时，增大束宽和改变注意力权重分别会改变什么？",
@@ -4161,7 +4542,7 @@
       "title": "可解释性：网络学到了什么",
       "originalTitle": "Interpretability of neural networks (Fall 2018 Lecture 7) · C4M4: What are deep ConvNets learning?",
       "summary": "两套模型给同一幅帆船图打了相同分数。遮住船帆，一套改口，另一套几乎没动。再盖住海面，试着判断它们分别依赖了什么。",
-      "sourceStatus": "配合 Fall 2018 Lecture 7 阅读。找激活图块的方法有 C4M4 p.21–29 可核对，其他解释方法引自公开论文。2026 年受限课堂幻灯片未收录。",
+      "sourceStatus": "前七节配合 Fall 2018 Lecture 7、C4M4 第 21–29 页和公开论文阅读。最后一节沿 2026 秋季课表的主题设计应用题。当季面授讲稿未收录。",
       "objectives": [
         "按 C4M4 p.22 的方法找出最能激活某个隐藏单元的图像块，并描述从第 1 层到第 5 层特征的变化。",
         "说明显著图、遮挡敏感度和类激活图各自回答什么问题、怎样计算。",
@@ -4241,6 +4622,43 @@
             "写结论时保留干预条件。例如“在这张图上，把海面区域替换为灰块，模型乙的帆船得分下降了 6”是可以重做的观察。由此断言“它只认识海面”还缺少证据，至少应补上不同背景、无船海景和多种遮挡方式的对照。"
           ],
           "source": "背景知识：Adebayo 等 2018（Sanity Checks for Saliency Maps） · 帆船情景为站内例"
+        },
+        {
+          "title": "热图解释了一次判断，谁还在被系统漏掉？",
+          "body": [
+            "假设一个大模型助手从活动海报提取时间。两组海报各 50 张，每张只有一个时段。横排版本答对 48 张，竖排版本答对 32 张。合起来写 80% 看似完整，却没有说竖排版有 18 张会被读错。",
+            "先把两组分别记在模型卡上。横排准确率 96%，竖排 64%，相差 32 个百分点。给一张读错的竖排海报画热图，也无法代表其余 49 张。要验证是否由排版引起，给同一批内容各排一份横版和竖版，保持字号、清晰度、语言和样本来源不变，再逐对比较。",
+            "接下来要问谁会受影响。若某种语言的活动更多使用竖排，这个差距值得再按语言和版式交叉检查。仅凭这里的数字无法认定某个人群受到了不公平待遇。发布前写清可用范围、什么时候转人工核对、由谁复查错误，以及更新后用哪一版数据重测。"
+          ],
+          "table": {
+            "columns": [
+              "版式",
+              "读对 / 总数",
+              "准确率"
+            ],
+            "rows": [
+              [
+                "横排",
+                "48 / 50",
+                "96%"
+              ],
+              [
+                "竖排",
+                "32 / 50",
+                "64%"
+              ],
+              [
+                "合在一起",
+                "80 / 100",
+                "80%"
+              ]
+            ]
+          },
+          "source": "CS230 2026 秋季第 6 次面授 · 10 月 27 日课表列出可解释性、公平和大模型治理。本站结合 Mitchell 等第 6 页设计海报示例，数据为虚构。",
+          "sourceRef": {
+            "ref": "https://arxiv.org/pdf/1810.03993#page=6",
+            "label": "读模型卡论文"
+          }
         }
       ],
       "quiz": [
@@ -4297,6 +4715,16 @@
         {
           "title": "Adebayo et al. (2018) · Sanity Checks for Saliency Maps · 随机化实验，第 4 页",
           "url": "https://arxiv.org/pdf/1810.03292#page=4",
+          "type": "paper"
+        },
+        {
+          "title": "CS230 · 2026 秋季公开课表与模块安排",
+          "url": "https://cs230.stanford.edu/syllabus/",
+          "type": "syllabus"
+        },
+        {
+          "title": "Mitchell 等 · Model Cards for Model Reporting，按组报告性能",
+          "url": "https://arxiv.org/pdf/1810.03993#page=6",
           "type": "paper"
         }
       ],
@@ -4675,9 +5103,9 @@
       "id": "18",
       "module": "project",
       "title": "完成课程项目：文献、提案、报告与展示",
-      "originalTitle": "Capstone: reading papers, proposal & final report (Section 1 Fall 2025 · Fall 2018 Lecture 8)",
+      "originalTitle": "Capstone: proposal & final report (Section 1 Fall 2026 · Fall 2018 Lecture 8)",
       "summary": "把第一讲那两套房再翻出来。“多给模型一个特征会更好吗？”现在请指定基线、独立的验证对象和一种会让你放弃猜想的结果，把一句想法写成可以复查的项目提案。",
-      "sourceStatus": "项目部分依据 Section 1（Fall 2025）、官方项目页面和往届报告。读论文的建议配合 Fall 2018 Lecture 8 使用。本站未收录 2026 年受限课堂幻灯片。",
+      "sourceStatus": "项目部分以 2026 秋季公开助教课 Section 1 和项目要求为准，另附往届学生报告。读论文的建议配合 2018 秋季第 8 次公开视频使用。",
       "objectives": [
         "为一篇论文快速抓住它的问题、方法、实验和结论，并从文献调研中找到可以跑通的基线和起步代码。",
         "按 Section 1 的要求写一份 300–500 个英文单词的项目提案：问题与意义、挑战、数据、方法、相关文献、评估方式。",
@@ -4704,14 +5132,19 @@
             "Section 1 用“假新闻检测”演示文献调研：在 Google Scholar 或 Semantic Scholar 上搜 “fake news deep learning”，找到相关论文；用 site: 限定在 arxiv.org、github.com 或 stanford.edu 里搜；在相关会议里检索；还可以看 CS224N 等课程的往届项目。",
             "可用的资源还包括 Awesome 系列清单（NLP、GAN、深度学习）、arXiv、arxiv-sanity、Papers with Code、GitHub 和博客。调研的目标很明确：找到可以运行的基线（baseline）和起步代码，以及下一步可以尝试的想法。"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 18, 24（What comes after finding the idea? / Lit Review）"
+          "source": "CS230 2026 秋季 Section 1 · 第 19、25 页 · 基线与文献调研",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 19,
+            "label": "助教课 PDF"
+          }
         },
         {
           "title": "六个问题限定一份能检验的计划",
           "body": [
             "先写好实验可能推翻的那句话。以第一讲为例，“在没见过的街区，加入卧室数能降低估价误差”。固定训练与验证街区，保留其余模型设置，报告每个街区的误差变化。这样即使新特征没有帮上忙，也能说明它在哪些条件下没有帮上忙。",
             "把这条主张拆到下方六栏里。数据栏写清按房屋还是按街区划分，方法栏列出两组模型唯一的差异，评价栏约定每个街区怎样算误差、最后怎样汇总。若某个街区只有几条记录，按房源平均和按街区平均就可能给出不同结论。",
-            "Fall 2025 的要求是 300–500 个英文词。下方只检查六段是否填写，无法代替研究评审。先把最有把握的一段写清楚，再用其余五段检查是否具备验证条件。关闭标签页之前可以下载文本草稿。"
+            "2026 秋季的提案说明为 300–500 个英文词。下方只检查六段是否填写，研究问题是否值得做、证据能否支持判断，还要由你来审查。关闭标签页之前可以下载文本草稿。"
           ],
           "bullets": [
             "问题与意义",
@@ -4721,7 +5154,12 @@
             "相关文献",
             "评价：定性 + 定量"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 26（Proposal Requirements: 300–500 words） · 房价问题为站内例"
+          "source": "CS230 2026 秋季 Section 1 · 第 27 页 · 提案所需六项信息。房价问题由本站设计。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 27,
+            "label": "助教课 PDF"
+          }
         },
         {
           "title": "把“用孪生网络”改写成一项语音实验",
@@ -4731,7 +5169,12 @@
             "基线候选是已在 10 万个同词对上训练过的实现。拟议方法用孪生 RNN，并依据音标编辑距离设定间隔，寻找发音相似却并非同一词的困难负样本。在 Switchboard 上改变余弦距离阈值，画精确率与召回率曲线，计算平均精确率（AP），再分析错例和词典外单词。",
             "回看你的提案。如果只写了网络名称，可以借用这个改写思路。“沿用同一套孪生网络，把随机负样本换成难负样本，在相同划分上比较 AP。”若还想扩大训练集，再加一组只增加数据的对照。"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 27–35（Example Proposal） · 末段为站内改写建议"
+          "source": "CS230 2026 秋季 Section 1 · 第 28–36 页 · 语音识别提案示例，末段为站内改写建议。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 28,
+            "label": "助教课 PDF"
+          }
         },
         {
           "title": "往届报告长什么样",
@@ -4742,11 +5185,11 @@
           "source": "CS230 项目报告 15811843 / 15811944 / 12447446"
         },
         {
-          "title": "收尾清单",
+          "title": "四次交付，每一次多回答一个问题",
           "body": [
-            "Section 1 的总结是：记住各个截止日期；定期和助教见面；把精力放在深度学习部分；做一些新的、有意思的东西，不要太担心结果；设一个基础目标和一个延伸目标。课件的政策页还要求把最终代码提交给助教或公开在 GitHub 上，助教可能会运行它；外部合作者不能承担实质性的工作。",
-            "交付前可以逐项检查：报告里写清了问题、数据（划分方式与规模）、基线、方法和你自己的改动；有多组实验和定量、定性结果；有误差分析；代码、配置和随机种子齐全，别人能按说明重新跑出主要结果。正式的要求以当学期的官方项目页面为准。",
-            "检查一次“陌生人能否重做”。只给同学一份仓库和报告，让对方指出训练集如何生成、哪条命令产生最佳权重、表格中每一列来自哪个输出文件。对方需要开口追问的地方，通常就是还没写完整的实验记录。"
+            "2026 秋季项目占课程总评的 45%。把第 01 讲的房价猜想带回来。提案先说清为什么卧室数可能有用，中期至少要交出一次留出集比较。终稿再追问哪些街区的误差没有下降。到展示时，选一对能让旁观者看明白差异的房子。",
+            "项目页要求实质性的深度学习训练工作。单靠调整提示词还不够。中期应报告基线、训练策略、留出数据上的指标和可能推翻方案的初步结果。中期与终稿使用指定模板，终稿沿用中期主题，另在 Gradescope 提交整理好的代码。",
+            "这一学期的课表和项目页对海报时间的记录一致，助教课第 11 页给出的时间不同。下表按项目页列出，日期只用于回顾。正式选课请核对自己学期的通知。"
           ],
           "bullets": [
             "基线 + 你自己的改动",
@@ -4754,17 +5197,64 @@
             "误差分析与失败案例",
             "可运行的代码、配置与随机种子"
           ],
-          "source": "Section 1 (Fall 2025) · 幻灯片 22, 36（Policy on external mentorship / Takeaways）/ 官方项目页面 · 末段为站内复现建议"
+          "source": "CS230 2026 秋季 Project · Evaluation、Proposal、Milestone、Final Report、Poster Session。房价例子为站内练习。",
+          "table": {
+            "columns": [
+              "2026 秋交付",
+              "占总评",
+              "公开要求"
+            ],
+            "rows": [
+              [
+                "10 月 13 日 · 提案",
+                "2%",
+                "最多 2 页，300–500 个英文词。交 PDF 并填项目题目表。"
+              ],
+              [
+                "11 月 10 日 · 中期",
+                "7%",
+                "最多 3 页，参考文献另计。先交已做过的实验。"
+              ],
+              [
+                "12 月 4 日 · 终稿",
+                "30%",
+                "正文最多 5 页，参考文献、贡献与附录另计。"
+              ],
+              [
+                "12 月 9 日 · 展示",
+                "6%",
+                "08:30–11:30 PST，现场海报 20 × 30 英寸。纯 CGOE 团队交视频。"
+              ]
+            ]
+          },
+          "sourceRef": {
+            "ref": "https://cs230.stanford.edu/project/",
+            "label": "核对项目要求"
+          }
+        },
+        {
+          "title": "报告末尾要交代 AI 做了什么",
+          "body": [
+            "只写“使用了 AI”，读者无从判断哪一步需要复核。助教课第 4 页允许把工具用于编程、调试、资料查找和文字润色，要求在报告末尾说明工具名称和具体任务。这段说明不占报告正文页数。作者仍要亲自完成核心分析、结果解释与结论，并对代码与引用负责。",
+            "假设你让工具补了评估函数。抽出两条真实记录手算绝对误差，再检查程序究竟按房源还是按街区平均。说明里写清工具参与的步骤、你实际执行的核对以及改动。没有做过的验证不要写进去。",
+            "最后让同学只拿到仓库和报告。请对方指出训练集怎样生成、哪条命令生成权重、表格中每一列来自哪个输出文件。对方开口追问的地方，往往就是还没写完整的实验记录。"
+          ],
+          "source": "CS230 2026 秋季 Section 1 · 第 4 页 · AI Policy。评估函数复查及复现实验由本站设计。",
+          "sourceRef": {
+            "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+            "page": 4,
+            "label": "助教课 PDF"
+          }
         }
       ],
       "exercise": {
         "title": "写一份 300–500 个英文单词的项目提案",
         "instructions": [
-          "按 Section 1 幻灯片 26 的六项要求写提案，每一项至少一两句话，数据集部分像范例那样写清规模、格式和获取方式。",
+          "对照 2026 秋季 Section 1 第 27 页写清六项信息。说明数据规模、格式、获取方式与使用条件。",
           "列出 2–3 篇相关论文，每篇用一句话写出它的主张和你能用的基线或代码。",
           "写出你的基础目标、延伸目标，以及准备报告的定量指标和定性展示方式；对照第 06 讲写出数据怎样划分。"
         ],
-        "deliverable": "一份 300–500 个英文单词的提案，附相关论文清单与数据划分方案"
+        "deliverable": "一份 300–500 个英文词的提案，附文献清单与数据划分方案。可用打印实验页继续记录中期、终稿和展示证据。"
       },
       "quiz": [
         {
@@ -4824,6 +5314,22 @@
           "url": "http://cs230.stanford.edu/projects_fall_2018/reports/12447446.pdf#page=1",
           "type": "pdf",
           "local": "materials/12447446.pdf"
+        },
+        {
+          "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+          "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+          "type": "slides"
+        },
+        {
+          "title": "往届项目档案 · 含 2021 秋季学生报告",
+          "url": "https://cs230.stanford.edu/past-projects/",
+          "type": "website"
+        },
+        {
+          "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+          "type": "notes",
+          "local": "materials/cs230-autumn-2026.pdf",
+          "note": "Keep Learning Lab 自编。附官方助教课入口、调参网格、验证集概率图和项目记录页，适合打印。"
         }
       ],
       "notePrompt": "如果这个项目没有超过基线，哪张图、哪项对照仍然能回答研究问题？先记下最有把握完成的版本。",
@@ -4831,20 +5337,30 @@
         "title": "把一个猜想写成六段提案草稿",
         "after": 3,
         "kind": "proposal",
-        "source": "Section 1（Fall 2025）幻灯片 26–35。六个写作问题对应原要求，房价提示为站内延伸。正式要求与截止日期请核对所参加学期。"
+        "source": "CS230 2026 秋季 Section 1 · 第 27–36 页 · 六段提纲对应原要求。房价提示为站内延伸。",
+        "sourceRef": {
+          "ref": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+          "page": 27,
+          "label": "助教课 PDF"
+        }
       }
     }
   ],
   "assignments": [
     {
-      "title": "课程项目：从提案到报告",
-      "url": "#lesson-18",
-      "description": "按 Section 1 的要求写一份 300–500 个英文单词的提案，再完成基线、多组实验、误差分析和可复现的代码（第 01、18 讲）。"
+      "title": "2026 秋季课程对照与实验页",
+      "url": "materials/cs230-autumn-2026.pdf",
+      "description": "4 页，可打印。第一张按日期查站内讲次，后面三张可以手算调参损失、验证集高分的概率，再整理项目证据。"
     },
     {
-      "title": "官方项目要求",
+      "title": "从提案写到可复查的报告",
+      "url": "#lesson-18/part-6",
+      "description": "按 2026 秋季项目页核对提案、中期、终稿和展示。第 18 讲还提供六栏提案草稿和 AI 使用说明示例。"
+    },
+    {
+      "title": "2026 秋季项目要求",
       "url": "https://cs230.stanford.edu/project/",
-      "description": "正式课程的要求与截止时间以所参加学期为准。"
+      "description": "项目页列出四次交付、篇幅、代码和海报要求。只修改提示词无法满足课程对训练实验的要求。"
     },
     {
       "title": "官方期中练习与解析",
@@ -5270,9 +5786,90 @@
       "url": "https://codeload.github.com/cs230-stanford/cs230-code-examples/zip/refs/heads/master",
       "type": "code",
       "local": "materials/cs230-code-examples.zip"
+    },
+    {
+      "title": "2026 秋季课程对照与实验页 · 4 页 PDF",
+      "type": "notes",
+      "local": "materials/cs230-autumn-2026.pdf",
+      "note": "Keep Learning Lab 自编。附官方助教课入口、调参网格、验证集概率图和项目记录页，适合打印。"
+    },
+    {
+      "title": "CS230 · 2026 秋季公开课表与模块安排",
+      "url": "https://cs230.stanford.edu/syllabus/",
+      "type": "syllabus"
+    },
+    {
+      "title": "官方公开视频目录 · Fall 2018 及当季录像访问说明",
+      "url": "https://cs230.stanford.edu/lecture/",
+      "type": "website"
+    },
+    {
+      "title": "往届项目档案 · 含 2021 秋季学生报告",
+      "url": "https://cs230.stanford.edu/past-projects/",
+      "type": "website"
+    },
+    {
+      "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（PDF，37 页）",
+      "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/export/pdf",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 1 · 项目选题、AI 使用说明与语音提案（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/1xlpmvxe7GXD3O_Efq4x5_Y2vqJm7GZzJ/htmlpresent",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 3 · 梯度、初始化与 KL 散度（PDF，11 页）",
+      "url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/export/pdf",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 3 · 梯度、初始化与 KL 散度（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/16x-dK_fq86WRSC-t9oaEAkIvtOlBk_cLwSthGygEzAY/htmlpresent",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（PDF，9 页）",
+      "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/export/pdf",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 4 · 怎样训练网络与筛选超参数（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/1zkd4EjO1pJgykqraF8PVbScS84Ig-5lB/htmlpresent",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（PDF，22 页）",
+      "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/export/pdf",
+      "type": "slides"
+    },
+    {
+      "title": "2026 秋 · Section 5 · 验证集选择偏差与卷积结构（在线阅读）",
+      "url": "https://docs.google.com/presentation/d/1BFeS7v4JoGbsjOWcWEmktiPIhvZBkHvFa8XTaC9K9JI/htmlpresent",
+      "type": "slides"
+    },
+    {
+      "title": "Lewis 等 · RAG 的检索器与生成器，图 1",
+      "url": "https://arxiv.org/pdf/2005.11401#page=2",
+      "type": "paper"
+    },
+    {
+      "title": "Yao 等 · ReAct 的行动与观察，图 1",
+      "url": "https://arxiv.org/pdf/2210.03629#page=2",
+      "type": "paper"
+    },
+    {
+      "title": "Liu 等 · LLaVA 怎样接入视觉特征，图 1",
+      "url": "https://arxiv.org/pdf/2304.08485#page=4",
+      "type": "paper"
+    },
+    {
+      "title": "Mitchell 等 · Model Cards for Model Reporting，按组报告性能",
+      "url": "https://arxiv.org/pdf/1810.03993#page=6",
+      "type": "paper"
     }
   ],
-  "notice": "Keep Learning Lab 中文导学，不是 Stanford 官方课程或译本。CS230 采用“课堂讲授 + 在线模块”的形式：第 01–13 讲依据课表公开的在线模块幻灯片（DeepLearning.AI，CC BY-SA 2.0）、助教课讲义（Section 1、2、4 及练习题，2020–2025 多个学期）和官方项目代码整理，每段注明页码或文件；幻灯片上的笔误在正文中如实指出。2026 年的课堂幻灯片需要 Stanford 账号才能访问，本站未收录；第 14–18 讲依据 2018 年秋季公开课堂视频的主题和公开论文写成看视频的提纲，见各讲的提示。原始资料版权归各自作者。核实日期：2026-11-07。",
+  "notice": "Keep Learning Lab 中文导学。2026 年 12 月 12 日核对了公开课表、17 份线上模块讲义、当季 Section 1、3、4、5 和项目要求。课表中的 C5M4 沿用 2025 版课件。公开课堂录像属于 2018 秋季，当季录像在 Canvas，面授课件链接和 Section 2 材料需要登录。面授主题对应的站内例题与论文导读均单独标注。原始资料归各作者所有。",
   "lectureAligned": true,
   "experimentsMode": "lesson",
   "experimentScripts": [

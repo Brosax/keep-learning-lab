@@ -3,7 +3,7 @@
   "title": "AI 智能体工程",
   "offering": "2026 秋季",
   "source_url": "https://cs329z.stanford.edu/",
-  "verified_at": "2026-12-12T04:24:51.039772+00:00",
+  "verified_at": "2026-12-12T21:34:37+00:00",
   "scope": "Official publicly accessible course materials discovered from course pages and official repositories; videos and restricted materials remain source links. See discovery metadata for crawl scope and failures.",
   "resources": [
     {
@@ -21,41 +21,65 @@
           "lesson_id": "16",
           "title": "课程官网与讲者介绍",
           "url": "https://cs329z.stanford.edu/"
+        },
+        {
+          "lesson_id": "19",
+          "title": "2026 秋季课程 · 项目与作业截止时间",
+          "url": "https://cs329z.stanford.edu/#deadlines"
         }
       ]
     },
     {
       "title": "课程安排与修读说明",
-      "url": "https://cs329z.stanford.edu/logistics",
+      "url": "https://cs329z.stanford.edu/logistics.html",
       "type": "website",
       "status": "external_link",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "19",
+          "title": "课程政策 · 项目报告中的 AI 使用边界",
+          "url": "https://cs329z.stanford.edu/logistics.html#logistics"
+        }
+      ]
     },
     {
-      "title": "学期项目说明",
+      "title": "学期项目 · 报告要求、评分与复现检查",
       "url": "https://cs329z.stanford.edu/project.html",
       "type": "assignment",
       "status": "external_link",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "19",
+          "title": "期末项目 · 评测、演示和可复现性要求",
+          "url": "https://cs329z.stanford.edu/project.html"
+        }
+      ]
     },
     {
-      "title": "HW1 官方作业讲义",
+      "title": "HW1 · Building an Agent Harness（26.1.0，修订排版）",
       "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/main/cs329z_assignment1_harness.pdf",
       "type": "pdf",
       "local": "materials/cs329z_assignment1_harness.pdf",
       "status": "downloaded",
-      "bytes": 420885,
-      "sha256": "20f29273fb63672f470fd0ecd2499ce95ffcf0a03c5d1e5b1370a36aae53eb8d",
-      "lesson_references": []
+      "bytes": 432209,
+      "sha256": "304eb36ef7bedbb88e288ffd2acf68e96e665872da0a61f4a3c20c1b9eb23888",
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "HW1 · 20 位模拟用户如何评分（第 22–23 页）",
+          "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/main/cs329z_assignment1_harness.pdf#page=22"
+        }
+      ],
+      "note": "2026 年 11 月 10 日的仓库修订恢复了命令里的双连字符和直引号。许可见 HW1 代码包中的 LICENSE。"
     },
     {
-      "title": "HW1 起始代码",
+      "title": "HW1 · 智能体起始代码与模拟用户",
       "url": "https://github.com/cs329z/assignment1-harness",
       "type": "code",
       "local": "materials/assignment1-harness.zip",
       "status": "downloaded",
-      "bytes": 19892026,
-      "sha256": "abace0aa9068a981d99a39ed68d6eeacffd4a3266e32041a28119b67cac9698e",
+      "bytes": 20967022,
+      "sha256": "3f7fc5a6205445cc237a5cf8ed3d9d87ad00b86ce1021f8c82dcd12db654d044",
       "alternate_sources": [
         {
           "title": "assignment1-harness",
@@ -63,30 +87,44 @@
           "type": "code",
           "local": "materials/assignment1-harness.zip",
           "status": "downloaded",
-          "bytes": 19892026,
-          "sha256": "abace0aa9068a981d99a39ed68d6eeacffd4a3266e32041a28119b67cac9698e"
+          "bytes": 20967022,
+          "sha256": "3f7fc5a6205445cc237a5cf8ed3d9d87ad00b86ce1021f8c82dcd12db654d044"
         }
       ],
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "HW1 · 模拟用户与运行说明（95f4cb7）",
+          "url": "https://github.com/cs329z/assignment1-harness"
+        }
+      ],
+      "note": "官方快照 95f4cb7，含新版作业手册与 20 个公开模拟用户。"
     },
     {
-      "title": "HW2 官方作业讲义",
+      "title": "HW2 · Building an Evaluation Task（任务与互评说明）",
       "url": "https://raw.githubusercontent.com/cs329z/assignment2-evals/main/cs329z_assignment2_evaluation.pdf",
       "type": "pdf",
       "local": "materials/cs329z_assignment2_evaluation.pdf",
       "status": "downloaded",
       "bytes": 1740882,
       "sha256": "294491b79a0f8b76f3db7293dcc2ae147a0573a6368693799b7f162552b743b5",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "HW2 · 从任务设计到互评（第 12–15 页）",
+          "url": "https://raw.githubusercontent.com/cs329z/assignment2-evals/main/cs329z_assignment2_evaluation.pdf#page=12"
+        }
+      ],
+      "note": "第 12–15 页列出任务要求、五次试验和同伴复查方式。许可见 HW2 代码包中的 LICENSE。"
     },
     {
-      "title": "HW2 起始代码",
+      "title": "HW2 · 评测起始代码与任务样例",
       "url": "https://github.com/cs329z/assignment2-evals",
       "type": "code",
       "local": "materials/assignment2-evals.zip",
       "status": "downloaded",
-      "bytes": 1813320,
-      "sha256": "13e815a86056d971b09d3c63b72afbe2e1201c07c3b98ffa43201f16d92b5e44",
+      "bytes": 2882372,
+      "sha256": "3f8a4f3a2a886c7c393aabe360a1f9301628f69b36ca5dea07d094235c6c7925",
       "alternate_sources": [
         {
           "title": "assignment2-evals",
@@ -94,11 +132,18 @@
           "type": "code",
           "local": "materials/assignment2-evals.zip",
           "status": "downloaded",
-          "bytes": 1813320,
-          "sha256": "13e815a86056d971b09d3c63b72afbe2e1201c07c3b98ffa43201f16d92b5e44"
+          "bytes": 2882372,
+          "sha256": "3f8a4f3a2a886c7c393aabe360a1f9301628f69b36ca5dea07d094235c6c7925"
         }
       ],
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "HW2 · Harbor 样例、报告模板和检查工具（3a649d8）",
+          "url": "https://github.com/cs329z/assignment2-evals"
+        }
+      ],
+      "note": "官方快照 3a649d8。本次更新了 README 配图，手册和评测程序未变。"
     },
     {
       "title": "论文视频作业说明",
@@ -1400,6 +1445,20 @@
           "url": "https://youtu.be/qGPH0rxoBwE"
         }
       ]
+    },
+    {
+      "title": "HW2 · 互评任务库（仅限本班学生）",
+      "url": "https://cs329z.stanford.edu/hw2-submissions/",
+      "type": "assignment",
+      "status": "restricted",
+      "note": "按官方页面提示，需使用 Ed 公布的课程密码。本站不提供学生提交物。",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "HW2 · 互评任务库（仅限本班学生）",
+          "url": "https://cs329z.stanford.edu/hw2-submissions/"
+        }
+      ]
     }
   ],
   "discovery": {
@@ -1573,24 +1632,29 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-12-12T04:24:51.039772+00:00",
+  "lesson_references_updated_at": "2026-12-12T21:34:37+00:00",
   "local_files_verification": {
-    "verified_at": "2026-12-12T04:24:51.039772+00:00",
+    "verified_at": "2026-12-12T21:34:37+00:00",
     "algorithm": "SHA-256",
     "published_files": 23,
-    "published_bytes": 228247732,
-    "verified_historical_downloads": 19,
+    "published_bytes": 230403104,
+    "verified_historical_downloads": 16,
     "discovery_only_files": [],
+    "replaced_files": [
+      "materials/cs329z_assignment1_harness.pdf",
+      "materials/assignment1-harness.zip",
+      "materials/assignment2-evals.zip"
+    ],
     "newly_archived_files": [
       "materials/lecture15.pdf",
       "materials/lecture17.pdf",
       "materials/lecture18.pdf",
       "materials/lecture19.pdf"
     ],
-    "result": "All 23 published files have verified sizes and hashes. The 19 original archive entries match their discovery metadata. The 4 additional files are lectures 15, 17, 18 and 19."
+    "result": "All 23 local files match current official downloads. Sixteen archived files match the original discovery. The two starter archives and HW1 handout now match the November 10 repository updates, and lectures 15, 17, 18 and 19 were added after discovery."
   },
   "official_schedule_snapshot": {
-    "checked_at": "2026-12-12T04:24:51.039772+00:00",
+    "checked_at": "2026-12-12T21:34:37+00:00",
     "url": "https://cs329z.stanford.edu/",
     "slides": [
       "01",
@@ -1632,6 +1696,36 @@
       "18",
       "19"
     ],
-    "verification": "All 17 lecture PDFs matched the files served by Stanford. Video URLs were checked against the official schedule. Recordings were not downloaded."
-  }
+    "verification": "The 17 slide decks matched Stanford byte for byte. All 19 video links matched the schedule. YouTube was not reachable for playback checks. Lectures 14 and 16 have no slide links on this schedule. The later demo and report are project milestones.",
+    "project": "https://cs329z.stanford.edu/project.html",
+    "logistics": "https://cs329z.stanford.edu/logistics.html",
+    "last_scheduled_lecture": "2026-12-02",
+    "final_demo_date": "2026-12-09",
+    "final_report_due": "2026-12-11T23:59:00-08:00",
+    "site_commit": "https://github.com/cs329z/cs329z.github.io/commit/66530abdde1b2ebf6b8214c3d5f959d2f7395e13",
+    "site_commit_date": "2026-12-04T21:15:23Z",
+    "hw2_task_gallery": {
+      "url": "https://cs329z.stanford.edu/hw2-submissions/",
+      "status": "restricted",
+      "verification": "The gallery requires a class password announced on Ed. No submissions were accessed or mirrored."
+    }
+  },
+  "assignment_snapshots": [
+    {
+      "commit_url": "https://github.com/cs329z/assignment1-harness/commit/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+      "commit_date": "2026-11-10T01:50:52Z",
+      "archive": "materials/assignment1-harness.zip",
+      "handout": "materials/cs329z_assignment1_harness.pdf",
+      "note": "The revised handout restores --slice, --only and straight quotes in code examples. The underlying tasks are unchanged.",
+      "license": "MIT License\n\nCopyright (c) 2026 cs329z\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "commit_url": "https://github.com/cs329z/assignment2-evals/commit/3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db",
+      "commit_date": "2026-11-10T02:05:14Z",
+      "archive": "materials/assignment2-evals.zip",
+      "handout": "materials/cs329z_assignment2_evaluation.pdf",
+      "note": "README artwork update only. The handout, example task and evaluator match the earlier snapshot.",
+      "license": "MIT License\n\nCopyright (c) 2026 Stanford CS329Z course staff\n(Michael Ryan, John Yang, and Diyi Yang)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ]
 }

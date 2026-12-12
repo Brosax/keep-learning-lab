@@ -720,6 +720,33 @@
                 "几本书"
               ]
             ]
+          },
+          "usage": {
+            "topic": "cuyo、cuya 和 cuyos",
+            "reference": "cuyo § 1",
+            "url": "https://www.rae.es/dpd/cuyo",
+            "title": "作者一直是同一个人，为什么 cuyo 在变？",
+            "prompt": "给同一位女作家写三条展签。先遮住作家名字，凭作品的名词判断关系词的词尾。",
+            "cases": [
+              {
+                "label": "一部短篇",
+                "es": "Es la autora [cuyo cuento] ganó el premio.",
+                "zh": "她就是那篇获奖短篇小说的作者。",
+                "note": "cuento 是阳性单数。cuyo 一边指回作者，一边和它后面的 cuento 配合。"
+              },
+              {
+                "label": "一部长篇",
+                "es": "Es la autora [cuya novela] ganó el premio.",
+                "zh": "她就是那部获奖长篇小说的作者。",
+                "note": "换成阴性单数 novela，关系词变成 cuya。这里不再给 novela 加冠词。"
+              },
+              {
+                "label": "几部短篇",
+                "es": "Es la autora [cuyos cuentos] ganaron el premio.",
+                "zh": "她就是那几篇获奖短篇小说的作者。",
+                "note": "cuentos 是阳性复数，所以用 cuyos。主语变成复数，从句里的动词也随之变成 ganaron。"
+              }
+            ]
           }
         },
         {
@@ -1286,7 +1313,7 @@
               ],
               "answer": "Aun",
               "hint": "这里的 aun 是“甚至”还是“仍然”？",
-              "explanation": "aun cuando 中的 aun 表示“甚至”，不带重音符号。aún 表示“仍然、还”；aunque cuando 是两个让步／时间连接词的错误叠加。",
+              "explanation": "aun cuando 相当于表示让步的 aunque，aun 不带重音符号。aún 表示“仍然、还”。这里用一个让步连接词就够了。",
               "errorType": "词形变化",
               "id": "m29-l2-q2"
             },
@@ -1366,6 +1393,33 @@
               }
             ],
             "original": "El curso es caro. Voy a matricularme."
+          },
+          "usage": {
+            "topic": "aún 和 aun cuando",
+            "reference": "tilde §§ 4.1a、4.2b",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "一场雨，怎样写出“还在下”和“即使下”？",
+            "prompt": "你负责通知球队训练安排。先试着用 todavía 或 aunque 替换句子开头，再决定要不要写重音。",
+            "cases": [
+              {
+                "label": "雨还没停",
+                "es": "[Aún] llueve.",
+                "zh": "还在下雨。",
+                "note": "换成 Todavía llueve 意思不变。这里说明状态仍在持续，时间副词 aún 要写重音符号。"
+              },
+              {
+                "label": "即使一会儿下雨",
+                "es": "[Aun cuando] llueva, entrenaremos.",
+                "zh": "即使下雨，我们也会训练。",
+                "note": "能换成 aunque，表达让步。这里把降雨设为一种可能，配合虚拟式 llueva。aun 不写重音符号。"
+              },
+              {
+                "label": "尽管当时下着雨",
+                "es": "[Aun cuando] llovía, entrenamos.",
+                "zh": "当时尽管在下雨，我们还是训练了。",
+                "note": "这次把降雨当作当时的实际背景，使用陈述式 llovía。让步关系没变，aun 仍不写重音符号。"
+              }
+            ]
           }
         }
       ]

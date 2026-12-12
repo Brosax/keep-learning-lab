@@ -36,6 +36,8 @@ h3[id] { scroll-margin-top: 80px; }
 .tt td:last-child { font-family: var(--f-body); font-size: 14px; }
 </style>
 <link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/ledc.css?v=bcce5c6b5f13" rel="stylesheet"/>
+<script defer src="assets/ledc.js?v=8cc9f421a1b7"></script>
 </head>
 <body>
 
@@ -74,6 +76,7 @@ h3[id] { scroll-margin-top: 80px; }
 <nav class="lab-links" aria-label="本章动手与回顾">
 <a href="#m41-ap-sim">重演 BOOT 和 RST</a>
 <a href="#m41-sc-nest" data-at="4">分辨两个 USB 口</a>
+<a href="#ledc">分配 PWM 节拍</a>
 <a href="#m41-sc-flow" data-at="3">追踪烧录流程</a>
 <a href="#objetivos">要点回顾</a>
 </nav>
@@ -639,14 +642,50 @@ h3[id] { scroll-margin-top: 80px; }
 <li><b>Espressif-IDE 4.3.0</b>：前提是 Git、Python 和 Java 21+；第一次启动时激活 v6.0.2（以后在 Espressif → ESP-IDF Manager 里切换）。</li>
 </ul>
 </div>
-<div class="note alert">
-<span class="lbl">注意 · Python 版本</span>
-<p>安装指南前后两处对 Python 版本的要求不一样（&gt; 3.10 和 &gt; 3.12）；手动安装时按较高的要求。EIM 会自动检查并安装 Python。</p>
-</div>
 <div class="note">
-<span class="lbl">vault 的约定</span>
-<p>ESP-IDF 不支持路径里有空格，而这个 vault 的路径里有空格。所以 ESP32 工程不放在 vault 里，放到像 <code>SEEI-code\</code> 这样不带空格的文件夹，笔记里链接过去。</p>
+<span class="lbl">沿用课程环境，还是跟新版指南？</span>
+<p>复现实验时可以保留上面的 6.0.x 工程。2026 年 12 月 12 日核对的<a href="https://docs.espressif.com/projects/esp-idf/zh_CN/v6.1.1/esp32s3/get-started/index.html" rel="noopener noreferrer" target="_blank">稳定版快速入门</a>指向 v6.1.1，推荐用安装管理器 EIM 配置工具链。该版本自带的 <a href="https://github.com/espressif/esp-idf/blob/v6.1.1/tools/python_version_checker.py" rel="noopener noreferrer" target="_blank">Python 检查脚本</a>把下限定在 3.10。先用 <code>idf.py --version</code> 确认当前终端启用的版本，再选对应文档，工程目录尽量使用不带空格的路径。</p>
 </div>
+<article id="ledc" aria-labelledby="ledc-title">
+  <small>ESP32-S3　/　ESP-IDF v6.1.1</small>
+  <h3 id="ledc-title">同样是 5 kHz，为什么换个时钟就调不出 13 位？</h3>
+  <p>给指示灯设定 37.5% 的高电平时间。先保持 5 kHz，把 LEDC 从 APB 换到晶振。计数器每走完一轮，至少要向时钟借多少个节拍？</p>
+  <div class="pwm-choices">
+    <div role="group" aria-label="时钟源" data-pwm-clock>
+      <button value="80" type="button" aria-pressed="true">APB · 80 MHz</button>
+      <button value="40" type="button" aria-pressed="false">XTAL · 40 MHz</button>
+    </div>
+    <div role="group" aria-label="目标 PWM 频率" data-pwm-freq>
+      <button value="1000" type="button">1 kHz</button><button value="5000" type="button" aria-pressed="true">5 kHz</button>
+      <button value="20000000" type="button">20 MHz</button><button value="40000000" type="button">40 MHz</button>
+    </div>
+  </div>
+  <div class="pwm-control"><label for="pwm-bits">分辨率</label><input id="pwm-bits" type="range" min="1" max="14" value="13"/><b data-pwm-r>13 位</b></div>
+  <div class="pwm-strip">
+    <div class="pwm-bars" aria-hidden="true">
+      <div>每周期可用 <b data-beats>16000</b></div><div><i></i></div>
+      <div>最少需要 <b data-slots>8192</b></div><div><i></i></div>
+    </div>
+    <div class="pwm-scope">
+      <svg viewBox="0 0 304 78" role="img" aria-label="两个周期的 PWM 输出">
+        <path d="M2 62H302M2 16H302M152 5V74M77 5V74M227 5V74" stroke="#698093" stroke-dasharray="3 5"/>
+        <path data-wave fill="none" stroke="#62e3bd" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <span data-level></span>
+    </div>
+  </div>
+  <div class="pwm-response">
+    <div role="status" aria-atomic="true"></div>
+    <button type="button" data-pwm-best>取最高分辨率</button>
+  </div>
+  <p>一个周期要走完 <code>2<sup>R</sup></code> 个计数位置。以 80 MHz 和 5 kHz 为例，时钟给出 16000 拍，13 位要 8192 拍，14 位却要 16384 拍。分频能放慢计数，无法补上少掉的时钟拍。再试试指南里的 20 MHz 和 3 位组合，看看为什么降到 2 位就够了。</p>
+  <details>
+    <summary>这个模型怎样对照芯片和驱动？</summary>
+    <p>ESP32-S3 的 8 个 LEDC 通道只用低速模式，定时器共用时钟源。分辨率上限是 14 位。把源频率除以目标频率和每周期计数位置的乘积，得到分频系数 D。驱动用 8 位小数存它，编码范围为 256 到 262143，即 1 到约 1023.996。D 太大也会失败。例子选取了能逐项验算的频率，切换选项后都重新检查这两个边界。</p>
+    <p>两周期波形按周期宽度归一化。仅演示有高低变化的脉冲，37.5% 会取到最近的可用计数，恰好居中时向上取整。若设成最大位数，不要写入等于 2 的该次幂的占空比计数，芯片的计数器会溢出。</p>
+  </details>
+  <p class="pwm-refs">查原文　<a href="https://docs.espressif.com/projects/esp-idf/zh_CN/v6.1.1/esp32s3/api-reference/peripherals/ledc.html#ledc-api-supported-range-frequency-duty-resolution" target="_blank" rel="noopener noreferrer">LEDC 指南 ↗</a>　<a href="https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=57" target="_blank" rel="noopener noreferrer">芯片手册 v2.2 第 57 页 ↗</a>　<a href="https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_driver_ledc/src/ledc.c#L1196-L1213" target="_blank" rel="noopener noreferrer">驱动的分辨率选择函数 ↗</a></p>
+</article>
 
 </section>
 

@@ -70,6 +70,28 @@ def check_scene(page, lesson):
     return len(scene['cases'])
 
 
+def check_usage(page, lesson):
+    source = lesson['usage']
+    page.goto(origin + '/zh/spanish-grammar/#lesson-' + lesson['id'] + '/dpd')
+    panel = page.locator('.usage')
+    expect(panel).to_be_focused()
+    expect(panel.locator('h3')).to_have_text(source['title'])
+    expect(panel.locator('.usage-credit a')).to_have_attribute('href', source['url'])
+    buttons = panel.locator('.usage-choices button')
+    visible = panel.locator('.usage-line:visible')
+    for i, example in enumerate(source['cases']):
+        buttons.nth(i).press('Enter')
+        expect(buttons.nth(i)).to_have_attribute('aria-pressed', 'true')
+        expect(visible).to_have_count(1)
+        expect(visible.locator('.escena-es')).to_have_text(example['es'].replace('[','').replace(']',''))
+        expect(visible.locator('.usage-note')).to_have_text(example['note'])
+        expect(visible.locator('mark').first).to_be_visible()
+    buttons.last.click()
+    expect(visible).to_have_count(len(source['cases']))
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    return len(source['cases'])
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -187,6 +209,11 @@ try:
         page.emulate_media(color_scheme='dark')
         lessons = [lesson for module in embedded['modules'] for lesson in module['lessons']]
         cases = sum(check_scene(page, lesson) for lesson in lessons)
+        comparisons = [lesson for lesson in lessons if lesson.get('usage')]
+        assert len(comparisons) >= 10
+        expect(page.locator('.usage-index a')).to_have_count(len(comparisons))
+        contrasts = sum(check_usage(page, lesson) for lesson in comparisons)
+        print(f'PASS Spanish usage: {len(comparisons)} DPD entries, {contrasts} examples and deep links.')
         expect(page.locator('#solved-metric')).to_have_text(f'0 / {total}')
         print(f'PASS Spanish scenes: {len(lessons)} lessons, {cases} branches, wrong orders, keyboard, dark mode and 320px layout.')
 
@@ -201,6 +228,10 @@ try:
             offline_q.get_by_role('radio', name=mc['answer'], exact=True).check()
             offline_q.locator('[data-action=check]').click()
             expect(offline_q.locator('.feedback')).to_contain_text('回答正确')
+            offline_page.locator('.usage-index summary').click()
+            offline_page.locator('.usage-index a[href="#lesson-m18-l1/dpd"]').click()
+            offline_page.locator('.usage-choices button').nth(2).click()
+            expect(offline_page.locator('.usage-line:visible .escena-es')).to_contain_text('habían salido')
         offline.close()
         assert not errors, errors
         browser.close()

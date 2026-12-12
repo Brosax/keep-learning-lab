@@ -98,7 +98,7 @@
 <p>按 <a href="https://www.ti.com/lit/ug/slau533d/slau533d.pdf">LaunchPad 用户指南 SLAU533D</a> 的原理图简化绘制。P1.1 开内部上拉，S2 按下接地，P1.0 通过 JP8 驱动 LED1。这里只记录一次干净的低脉冲，检测到按键后就点亮 LED 并保持，忽略机械抖动。</p>
 <p>黄点标出轮询读取或中断服务的时刻。中断模式下 P1IE.1 与 GIE 已打开，按下时置 P1IFG.1，下一格在中断服务程序中清标志并点灯。图中一格 1 ms，方便观察先后顺序，实际响应时间取决于时钟、指令与中断状态。</p></details>
 </section>
-<nav class="bench-path" aria-label="跟着按键信号学"><a href="m11.html">从内存开始 →</a><a href="m14.html#m14-sim">配置上拉</a><a href="m21.html#sc-chain">关掉 GIE</a><a href="m28.html#m28-sim">测任务延迟</a></nav>
+<nav class="bench-path" aria-label="跟着按键信号学"><a href="m11.html">从内存开始 →</a><a href="m14.html#m14-sim">配置上拉</a><a href="m21.html#sc-chain">关掉 GIE</a><a href="m28.html#m28-sim">测任务延迟</a><a href="m41.html#ledc">用 PWM 调节灯光</a></nav>
 <section class="tema" id="bloque1">
 <div class="tema-hd">
 <div><span class="eyebrow">Bloque 1 · M11–M16</span><h2>从内存到按钮</h2></div>

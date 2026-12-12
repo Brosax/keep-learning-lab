@@ -3,7 +3,7 @@
   "title": "Transformer 与大语言模型",
   "offering": "2026 秋季 · 2025 完整资料补充",
   "source_url": "https://cme295.stanford.edu/syllabus/",
-  "verified_at": "2026-12-12T04:08:49.735382+00:00",
+  "verified_at": "2026-12-12T21:33:43+00:00",
   "scope": "Official publicly accessible course materials discovered from course pages and official repositories; videos and restricted materials remain source links. See discovery metadata for crawl scope and failures.",
   "resources": [
     {
@@ -42,7 +42,28 @@
       "status": "downloaded",
       "bytes": 169111,
       "sha256": "9e5dad1e270308efb4ee300688e2d33824b059ffc5440b27c2304aa762f13202",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "2026 期中试卷 · I Transformer（第 1 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=1"
+        },
+        {
+          "lesson_id": "02",
+          "title": "2026 期中试卷 · II 大语言模型（第 5 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=5"
+        },
+        {
+          "lesson_id": "03",
+          "title": "2026 期中试卷 · III 模型训练（第 9 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=9"
+        },
+        {
+          "lesson_id": "04",
+          "title": "2026 期中试卷 · IV 强化学习（第 13 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf#page=13"
+        }
+      ]
     },
     {
       "title": "2026 期中试卷解析",
@@ -52,7 +73,28 @@
       "status": "downloaded",
       "bytes": 177280,
       "sha256": "04515d1f637d213d8874ac509f38a789ccf475d64777bb1aa4b8aa8fbb18f133",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "2026 期中解析 · I Transformer（第 1 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=1"
+        },
+        {
+          "lesson_id": "02",
+          "title": "2026 期中解析 · II 大语言模型（第 5 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=5"
+        },
+        {
+          "lesson_id": "03",
+          "title": "2026 期中解析 · III 模型训练（第 9 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=9"
+        },
+        {
+          "lesson_id": "04",
+          "title": "2026 期中解析 · IV 强化学习（第 13 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf#page=13"
+        }
+      ]
     },
     {
       "title": "2025 第 1 讲 · Transformer（完整旧版）",
@@ -357,9 +399,9 @@
       "lesson_references": []
     },
     {
-      "title": "fall25-cme295-midterm",
+      "title": "2025 往年期中试卷",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-midterm.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-midterm.pdf",
       "status": "downloaded",
       "bytes": 117412,
@@ -367,9 +409,9 @@
       "lesson_references": []
     },
     {
-      "title": "fall25-cme295-midterm-solutions",
+      "title": "2025 往年期中解析",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-midterm-solutions.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-midterm-solutions.pdf",
       "status": "downloaded",
       "bytes": 145082,
@@ -377,19 +419,40 @@
       "lesson_references": []
     },
     {
-      "title": "fall25-cme295-final",
+      "title": "2025 往年期末试卷",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-final.pdf",
       "status": "downloaded",
       "bytes": 129702,
       "sha256": "b72ecf7b2bab594f817b618b9e21e438aa73188740729af658e083964378ab7e",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "03",
+          "title": "2025 往年期末 · I 微调（第 1 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=1"
+        },
+        {
+          "lesson_id": "04",
+          "title": "2025 往年期末 · II 推理（第 4 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=4"
+        },
+        {
+          "lesson_id": "06",
+          "title": "2025 往年期末 · III 智能体（第 6 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=6"
+        },
+        {
+          "lesson_id": "07",
+          "title": "2025 往年期末 · IV 评测（第 9 页起）",
+          "url": "https://cme295.stanford.edu/exams/fall25-cme295-final.pdf#page=9"
+        }
+      ]
     },
     {
-      "title": "fall25-cme295-final-solutions",
+      "title": "2025 往年期末解析",
       "url": "https://cme295.stanford.edu/exams/fall25-cme295-final-solutions.pdf",
-      "type": "pdf",
+      "type": "exam",
       "local": "materials/fall25-cme295-final-solutions.pdf",
       "status": "downloaded",
       "bytes": 151655,
@@ -433,17 +496,19 @@
       ]
     },
     {
-      "title": "2026 第 1 讲官方录像",
+      "title": "2026 第 1 讲官方录像 · 9 月 25 日 · 1:44:28",
       "url": "https://www.youtube.com/watch?v=114i2Kz-LZA",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "01",
-          "title": "2026 第 1 讲官方录像",
+          "title": "2026 第 1 讲官方录像 · 9 月 25 日 · 1:44:28",
           "url": "https://www.youtube.com/watch?v=114i2Kz-LZA"
         }
-      ]
+      ],
+      "lecture_date": "2026-09-25",
+      "duration": "1:44:28"
     },
     {
       "title": "2026 第 2 讲官方课件 · Large Language Models",
@@ -472,17 +537,19 @@
       ]
     },
     {
-      "title": "2026 第 2 讲官方录像",
+      "title": "2026 第 2 讲官方录像 · 10 月 2 日 · 1:43:15",
       "url": "https://www.youtube.com/watch?v=GaIeu3npx04",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "02",
-          "title": "2026 第 2 讲官方录像",
+          "title": "2026 第 2 讲官方录像 · 10 月 2 日 · 1:43:15",
           "url": "https://www.youtube.com/watch?v=GaIeu3npx04"
         }
-      ]
+      ],
+      "lecture_date": "2026-10-02",
+      "duration": "1:43:15"
     },
     {
       "title": "2026 第 3 讲官方课件 · LLM training",
@@ -511,17 +578,19 @@
       ]
     },
     {
-      "title": "2026 第 3 讲官方录像",
+      "title": "2026 第 3 讲官方录像 · 10 月 9 日 · 1:44:32",
       "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "03",
-          "title": "2026 第 3 讲官方录像",
+          "title": "2026 第 3 讲官方录像 · 10 月 9 日 · 1:44:32",
           "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s"
         }
-      ]
+      ],
+      "lecture_date": "2026-10-09",
+      "duration": "1:44:32"
     },
     {
       "title": "2026 第 4 讲官方课件 · Reinforcement learning with LLMs",
@@ -550,17 +619,19 @@
       ]
     },
     {
-      "title": "2026 第 4 讲官方录像",
+      "title": "2026 第 4 讲官方录像 · 10 月 16 日 · 1:43:27",
       "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "04",
-          "title": "2026 第 4 讲官方录像",
+          "title": "2026 第 4 讲官方录像 · 10 月 16 日 · 1:43:27",
           "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4"
         }
-      ]
+      ],
+      "lecture_date": "2026-10-16",
+      "duration": "1:43:27"
     },
     {
       "title": "2026 第 5 讲官方课件 · LLM systems",
@@ -589,17 +660,19 @@
       ]
     },
     {
-      "title": "2026 第 5 讲官方录像",
+      "title": "2026 第 5 讲官方录像 · 10 月 30 日 · 1:47:01",
       "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "05",
-          "title": "2026 第 5 讲官方录像",
+          "title": "2026 第 5 讲官方录像 · 10 月 30 日 · 1:47:01",
           "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg"
         }
-      ]
+      ],
+      "lecture_date": "2026-10-30",
+      "duration": "1:47:01"
     },
     {
       "title": "2026 第 6 讲官方课件 · AI Agents",
@@ -658,17 +731,19 @@
       "lesson_references": []
     },
     {
-      "title": "2026 第 6 讲官方录像",
+      "title": "2026 第 6 讲官方录像 · 11 月 6 日 · 1:40:44",
       "url": "https://www.youtube.com/watch?v=nU2a2lm6vDE",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "06",
-          "title": "2026 第 6 讲官方录像",
+          "title": "2026 第 6 讲官方录像 · 11 月 6 日 · 1:40:44",
           "url": "https://www.youtube.com/watch?v=nU2a2lm6vDE"
         }
-      ]
+      ],
+      "lecture_date": "2026-11-06",
+      "duration": "1:40:44"
     },
     {
       "title": "2026 第 7 讲官方课件 · LLM evaluation",
@@ -729,34 +804,43 @@
           "lesson_id": "08",
           "title": "2026 第 8 讲官方课件 · 生成速度与缓存",
           "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture8.pdf#page=108"
+        },
+        {
+          "lesson_id": "08",
+          "title": "2026 第 8 讲官方课件 · 训练算力与并行草稿",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture8.pdf#page=133"
         }
       ]
     },
     {
-      "title": "2026 第 7 讲官方录像",
+      "title": "2026 第 7 讲官方录像 · 11 月 13 日 · 1:45:00",
       "url": "https://www.youtube.com/watch?v=uoSynlTDyMs",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "07",
-          "title": "2026 第 7 讲官方录像",
+          "title": "2026 第 7 讲官方录像 · 11 月 13 日 · 1:45:00",
           "url": "https://www.youtube.com/watch?v=uoSynlTDyMs"
         }
-      ]
+      ],
+      "lecture_date": "2026-11-13",
+      "duration": "1:45:00"
     },
     {
-      "title": "2026 第 8 讲官方录像",
+      "title": "2026 第 8 讲官方录像 · 11 月 20 日 · 1:48:07",
       "url": "https://www.youtube.com/watch?v=rkByitBwAQo",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "08",
-          "title": "2026 第 8 讲官方录像",
+          "title": "2026 第 8 讲官方录像 · 11 月 20 日 · 1:48:07",
           "url": "https://www.youtube.com/watch?v=rkByitBwAQo"
         }
-      ]
+      ],
+      "lecture_date": "2026-11-20",
+      "duration": "1:48:07"
     },
     {
       "title": "2026 第 9 讲官方课件 · Trending topics",
@@ -784,6 +868,11 @@
         },
         {
           "lesson_id": "09",
+          "title": "2026 第 9 讲官方课件 · 决策模型的温度缩放",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=95"
+        },
+        {
+          "lesson_id": "09",
           "title": "2026 第 9 讲官方课件 · 循环 Transformer 与研究方向",
           "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=100"
         },
@@ -795,17 +884,198 @@
       ]
     },
     {
-      "title": "2026 第 9 讲官方录像",
+      "title": "2026 第 9 讲官方录像 · 12 月 4 日 · 1:45:13",
       "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY",
       "type": "video",
       "status": "external_link",
       "lesson_references": [
         {
           "lesson_id": "09",
-          "title": "2026 第 9 讲官方录像",
+          "title": "2026 第 9 讲官方录像 · 12 月 4 日 · 1:45:13",
           "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY"
         }
-      ]
+      ],
+      "lecture_date": "2026-12-04",
+      "duration": "1:45:13"
+    },
+    {
+      "title": "教师常见问题 · 课堂形式和考试日程",
+      "url": "https://cme295.stanford.edu/faq/",
+      "type": "website",
+      "status": "external_link",
+      "lesson_references": []
+    },
+    {
+      "title": "教师速查表目录 · 15 种语言",
+      "url": "https://cme295.stanford.edu/cheatsheet/",
+      "type": "website",
+      "status": "external_link",
+      "lesson_references": []
+    },
+    {
+      "title": "预训练算力差距 · 评分方式和块大小",
+      "url": "https://arxiv.org/pdf/2610.17590v2",
+      "type": "paper",
+      "note": "2026 第 8 讲第 135 页引文。Guanghan Wang 等 (2026), Revisiting the 16x Pretraining Compute Gap between Diffusion and Autoregressive Language Models, v2。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "status": "downloaded",
+      "lesson_references": [
+        {
+          "lesson_id": "08",
+          "title": "预训练算力差距 · 评分方式和块大小 · 第 6 页",
+          "url": "https://arxiv.org/pdf/2610.17590v2#page=6"
+        }
+      ],
+      "source_page": 135,
+      "lecture": "08",
+      "arxiv": "https://arxiv.org/abs/2610.17590v2",
+      "citation": "Guanghan Wang 等 (2026), Revisiting the 16x Pretraining Compute Gap between Diffusion and Autoregressive Language Models, v2",
+      "checked_at": "2026-12-12T21:33:43+00:00",
+      "local": "materials/diffusion-scaling-2610.17590v2.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "bytes": 687916,
+      "sha256": "213a97ca6a6b1d6447cb030abb2377755cfe6e09827f32c4e4b2c1e678016778"
+    },
+    {
+      "title": "DFlash · 接受长度和实测加速比",
+      "url": "https://arxiv.org/pdf/2602.06036v2",
+      "type": "paper",
+      "note": "2026 第 8 讲第 146 页引文。Jian Chen、Yesheng Liang、Zhijian Liu (2026), DFlash: Block Diffusion for Flash Speculative Decoding, v2。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "status": "downloaded",
+      "lesson_references": [
+        {
+          "lesson_id": "08",
+          "title": "DFlash · 接受长度和实测加速比 · 第 6 页",
+          "url": "https://arxiv.org/pdf/2602.06036v2#page=6"
+        }
+      ],
+      "source_page": 146,
+      "lecture": "08",
+      "arxiv": "https://arxiv.org/abs/2602.06036v2",
+      "citation": "Jian Chen、Yesheng Liang、Zhijian Liu (2026), DFlash: Block Diffusion for Flash Speculative Decoding, v2",
+      "checked_at": "2026-12-12T21:33:43+00:00",
+      "local": "materials/dflash-2602.06036v2.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "bytes": 499459,
+      "sha256": "ffa514e6ce180eb1f7a39c49372f3b8170b99f8bc142d4a4daa0f087bf2ceb91"
+    },
+    {
+      "title": "Xiong 等 · 模型自报的置信度可靠吗？",
+      "url": "https://arxiv.org/pdf/2306.13063v2",
+      "type": "paper",
+      "note": "2026 第 9 讲第 79 页引文。Miao Xiong 等 (ICLR 2024), Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs, v2。",
+      "status": "external_link",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "Xiong 等 · 模型自报的置信度可靠吗？",
+          "url": "https://arxiv.org/pdf/2306.13063v2#page=1"
+        }
+      ],
+      "source_page": 79,
+      "lecture": "09",
+      "arxiv": "https://arxiv.org/abs/2306.13063v2",
+      "citation": "Miao Xiong 等 (ICLR 2024), Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs, v2",
+      "checked_at": "2026-12-12T21:33:43+00:00"
+    },
+    {
+      "title": "Guo 等 · 温度缩放公式与验证集",
+      "url": "https://arxiv.org/pdf/1706.04599v2",
+      "type": "paper",
+      "note": "2026 第 9 讲第 91 页引文。Chuan Guo 等 (2017), On Calibration of Modern Neural Networks, v2。",
+      "status": "external_link",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "Guo 等 · 温度缩放公式与验证集 · 第 6 页",
+          "url": "https://arxiv.org/pdf/1706.04599v2#page=6"
+        }
+      ],
+      "source_page": 91,
+      "lecture": "09",
+      "arxiv": "https://arxiv.org/abs/1706.04599v2",
+      "citation": "Chuan Guo 等 (2017), On Calibration of Modern Neural Networks, v2",
+      "checked_at": "2026-12-12T21:33:43+00:00"
+    },
+    {
+      "title": "Chinese-Jev · 选择、判断和有序评分",
+      "url": "https://arxiv.org/pdf/2609.36965v1",
+      "type": "paper",
+      "note": "2026 第 9 讲第 92 页引文。Zexiao Wang 等 (2026), Chinese-Jev: Bringing System One Model to Chinese-Language Tasks, v1。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "status": "downloaded",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "Chinese-Jev · 选择、判断和有序评分 · 第 7 页",
+          "url": "https://arxiv.org/pdf/2609.36965v1#page=7"
+        }
+      ],
+      "source_page": 92,
+      "lecture": "09",
+      "arxiv": "https://arxiv.org/abs/2609.36965v1",
+      "citation": "Zexiao Wang 等 (2026), Chinese-Jev: Bringing System One Model to Chinese-Language Tasks, v1",
+      "checked_at": "2026-12-12T21:33:43+00:00",
+      "local": "materials/chinese-jev-2609.36965v1.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "bytes": 662639,
+      "sha256": "04bea4e23959d5a29c124bf90a2728048b43bdce01ace838ab5b598b2a59a073"
+    },
+    {
+      "title": "Geuter 等 · 从选项字母提取分数",
+      "url": "https://arxiv.org/pdf/2610.17205v2",
+      "type": "paper",
+      "note": "2026 第 9 讲第 93 页引文。Jonathan Geuter 等 (2026), Releasing the Inner Jev: A Simple Recipe for Open Decision Models, v2。",
+      "status": "external_link",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "Geuter 等 · 从选项字母提取分数 · 第 2 页",
+          "url": "https://arxiv.org/pdf/2610.17205v2#page=2"
+        }
+      ],
+      "source_page": 93,
+      "lecture": "09",
+      "arxiv": "https://arxiv.org/abs/2610.17205v2",
+      "citation": "Jonathan Geuter 等 (2026), Releasing the Inner Jev: A Simple Recipe for Open Decision Models, v2",
+      "checked_at": "2026-12-12T21:33:43+00:00"
+    },
+    {
+      "title": "Mixture-of-Recursions · 词元路由与缓存",
+      "url": "https://arxiv.org/pdf/2507.10524v3",
+      "type": "paper",
+      "note": "2026 第 9 讲第 106 页引文。Sangmin Bae 等 (2025), Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation, v3。原文未经修改，CC BY 4.0，许可链接见资料库。",
+      "status": "downloaded",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "Mixture-of-Recursions · 词元路由与缓存 · 第 4 页",
+          "url": "https://arxiv.org/pdf/2507.10524v3#page=4"
+        }
+      ],
+      "source_page": 106,
+      "lecture": "09",
+      "arxiv": "https://arxiv.org/abs/2507.10524v3",
+      "citation": "Sangmin Bae 等 (2025), Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation, v3",
+      "checked_at": "2026-12-12T21:33:43+00:00",
+      "local": "materials/mixture-of-recursions-2507.10524v3.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "bytes": 1691376,
+      "sha256": "040b9467356aee6f30f27901eef06cb65738f362ad9054ca4b1ba5f408700b69"
+    },
+    {
+      "title": "第 8、9 讲四篇延伸论文的 CC BY 4.0 许可",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "website",
+      "note": "仅适用于标明此许可的四篇原文。原作者和论文链接见各自的资料卡。",
+      "status": "external_link",
+      "lesson_references": []
     }
   ],
   "discovery": {
@@ -1134,24 +1404,28 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-12-12T04:08:49.735382+00:00",
+  "lesson_references_updated_at": "2026-12-12T21:33:43+00:00",
   "local_files_verification": {
-    "verified_at": "2026-12-12T04:08:49.735382+00:00",
+    "verified_at": "2026-12-12T21:33:43+00:00",
     "algorithm": "SHA-256",
-    "published_files": 41,
-    "published_bytes": 128975510,
+    "published_files": 45,
+    "published_bytes": 132516900,
     "verified_historical_downloads": 37,
     "discovery_only_files": [],
     "newly_archived_files": [
       "materials/clip-radford2021.pdf",
       "materials/fall26-cme295-lecture7.pdf",
       "materials/fall26-cme295-lecture8.pdf",
-      "materials/fall26-cme295-lecture9.pdf"
+      "materials/fall26-cme295-lecture9.pdf",
+      "materials/chinese-jev-2609.36965v1.pdf",
+      "materials/dflash-2602.06036v2.pdf",
+      "materials/diffusion-scaling-2610.17590v2.pdf",
+      "materials/mixture-of-recursions-2507.10524v3.pdf"
     ],
-    "result": "All 41 published files have verified sizes and hashes; 37 historical downloads retain matching metadata."
+    "result": "All 45 published files have verified sizes and hashes. The 37 historical downloads retain matching metadata. Four papers cited by Fall 2026 lectures 8 and 9 were added under CC BY 4.0."
   },
   "official_schedule_snapshot": {
-    "checked_at": "2026-12-12T04:08:49.735382+00:00",
+    "checked_at": "2026-12-12T21:33:43+00:00",
     "url": "https://cme295.stanford.edu/syllabus/",
     "slides": [
       "01",
@@ -1175,6 +1449,100 @@
       "08",
       "09"
     ],
-    "verification": "All nine current slide files match the public Stanford syllabus downloads. Video IDs are those listed in the syllabus. Playback was not tested."
+    "verification": "All nine Fall 2026 slide PDFs and both midterm files match the live Stanford downloads byte for byte. The dates, video IDs and durations come from the public schedule. Video playback was not checked. The final row contains a date but no paper or solutions.",
+    "lectures": [
+      {
+        "lecture": "01",
+        "date": "2026-09-25",
+        "duration": "1:44:28",
+        "video": "https://www.youtube.com/watch?v=114i2Kz-LZA"
+      },
+      {
+        "lecture": "02",
+        "date": "2026-10-02",
+        "duration": "1:43:15",
+        "video": "https://www.youtube.com/watch?v=GaIeu3npx04"
+      },
+      {
+        "lecture": "03",
+        "date": "2026-10-09",
+        "duration": "1:44:32",
+        "video": "https://www.youtube.com/watch?v=S3bCDcJhz4s"
+      },
+      {
+        "lecture": "04",
+        "date": "2026-10-16",
+        "duration": "1:43:27",
+        "video": "https://www.youtube.com/watch?v=3Vaj0Oka_t4"
+      },
+      {
+        "lecture": "05",
+        "date": "2026-10-30",
+        "duration": "1:47:01",
+        "video": "https://www.youtube.com/watch?v=25KIyaeI_Fg"
+      },
+      {
+        "lecture": "06",
+        "date": "2026-11-06",
+        "duration": "1:40:44",
+        "video": "https://www.youtube.com/watch?v=nU2a2lm6vDE"
+      },
+      {
+        "lecture": "07",
+        "date": "2026-11-13",
+        "duration": "1:45:00",
+        "video": "https://www.youtube.com/watch?v=uoSynlTDyMs"
+      },
+      {
+        "lecture": "08",
+        "date": "2026-11-20",
+        "duration": "1:48:07",
+        "video": "https://www.youtube.com/watch?v=rkByitBwAQo"
+      },
+      {
+        "lecture": "09",
+        "date": "2026-12-04",
+        "duration": "1:45:13",
+        "video": "https://www.youtube.com/watch?v=gx4J9WvG1cY"
+      }
+    ],
+    "syllabus_sha256": "7e6607f02acb8bde382b6d6bfb3734631f8bc8af9c2fbd6a20e28d57a0383c56",
+    "exam_schedule_url": "https://cme295.stanford.edu/faq/",
+    "exams": [
+      {
+        "date": "2026-10-23",
+        "title": "Midterm",
+        "syllabus_links": [
+          "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf",
+          "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "title": "Final",
+        "syllabus_links": []
+      }
+    ],
+    "cheatsheets": {
+      "index": "https://cme295.stanford.edu/cheatsheet/",
+      "repository": "https://github.com/afshinea/stanford-cme-295-transformers-large-language-models",
+      "verified_blob_ids": {
+        "ar": "ecd968350e8ad0fcfe7420596c535f2ffc9afb4f",
+        "cs": "c43c8e05aac8b5416c2d763b7931a60f27dff8e7",
+        "en": "447e73c8781cf5db9e1ec055aea3a03db6d05013",
+        "es": "aa54293b8f64dd8e1cbd85e29ee856ef8c5719b7",
+        "fa": "4342c5b377102579f5c43fd84b0dbde57d3c2f71",
+        "fr": "d0ff6770b0993b098315bc5c469bdf21a0ecc823",
+        "it": "8f00c57b773fd3927a40f8864bb1bb57e83332b7",
+        "ja": "b4d19ae6799e960516dfa9d9fa20828fb26c2de0",
+        "ko": "d5780fdb14aac108514d6c2920a8eb8628247e71",
+        "pt": "27b3735ed3d5b0c4d6458a97b7ee489ce596ae96",
+        "ru": "0bcb5ac1b1e701c41fe60bb4432f5c856529ddeb",
+        "sr": "0d67aad119e2b3cea00be883d42e5ee5b279e169",
+        "th": "d31ec9c87083e109820bdbd571df872c6319c6b6",
+        "tr": "efa333abd6e3b3fcb7e88a65acee5c82755bbbdf",
+        "zh": "1e6e63d87a672407827e7d9dcdc3a8311be825ce"
+      }
+    }
   }
 }

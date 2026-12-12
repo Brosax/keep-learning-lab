@@ -1701,6 +1701,33 @@
                 "note": "参照点换成过去的 08:10，发车又比它早了五分钟。había salido 标出这层“过去之前”。"
               }
             ]
+          },
+          "usage": {
+            "topic": "había 和 habían",
+            "reference": "haber §§ 3–4",
+            "url": "https://www.rae.es/dpd/haber",
+            "title": "同样有两列火车，为什么只有一句用 habían？",
+            "prompt": "还原到站那一刻。先描述站台上的景象，再追问列车在你抵达之前做了什么。",
+            "cases": [
+              {
+                "label": "站台上有两列",
+                "es": "[Había] dos trenes en el andén.",
+                "zh": "站台上有两列火车。",
+                "note": "这里的 haber 表示存在，句中没有语法主语。正式书面语保留第三人称单数 había，即使站台上有很多列车。"
+              },
+              {
+                "label": "一列已开走",
+                "es": "Cuando llegué, un tren ya [había salido].",
+                "zh": "我到站时，一列火车已经开走了。",
+                "note": "salido 说的是先发生的出发动作。haber 给过去分词当助动词，单数主语 un tren 对应 había。"
+              },
+              {
+                "label": "两列已开走",
+                "es": "Cuando llegué, dos trenes ya [habían salido].",
+                "zh": "我到站时，两列火车已经开走了。",
+                "note": "dos trenes 现在是 salir 的主语。助动词相应变成复数 habían，分词 salido 保持原形。"
+              }
+            ]
           }
         },
         {
@@ -2588,6 +2615,33 @@
               }
             ],
             "original": "«Estoy en casa. ¿Tienes la llave? Llámame.»"
+          },
+          "usage": {
+            "topic": "dónde 和 donde",
+            "reference": "tilde §§ 3.2.1.1b、3.2.2a",
+            "url": "https://www.rae.es/dpd/tilde",
+            "title": "问号拿掉以后，dónde 还要写重音吗？",
+            "prompt": "同事要找试镜的房间。你可以照读她的问题、转述问题，或直接把房间指给她。",
+            "cases": [
+              {
+                "label": "直接问",
+                "es": "¿[Dónde] es la prueba?",
+                "zh": "试镜在哪里？",
+                "note": "要填的答案是一个地点。直接提问时 dónde 是重读的疑问词。"
+              },
+              {
+                "label": "把问题转告别人",
+                "es": "Marta pregunta [dónde] es la prueba.",
+                "zh": "玛尔塔问试镜在哪里。",
+                "note": "外层是陈述句，里面仍在问地点。可以还原成直接问句，保留 dónde 的重音符号。"
+              },
+              {
+                "label": "指出房间",
+                "es": "Esta es la sala [donde] es la prueba.",
+                "zh": "试镜就在这个房间。",
+                "note": "la sala 已经给出了地点，后面的从句用来说明是哪间房。这里的关系副词 donde 不写重音符号。"
+              }
+            ]
           }
         }
       ]

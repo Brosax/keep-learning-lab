@@ -32,15 +32,21 @@ const chapterIndex = courses.flatMap(course => {
   const titleWords = normalize([course.code, course.slug, course.institution, chapter.code, chapter.zh, chapter.es, chapter.en_desc, course.en_chapters?.[chapter.code]].join(' '));
   const practice = normalize([chapter.activity,chapter.activityEn].join(' '));
   const motion = chapter.motion ? normalize('动画 animation ' + chapter.motion) : '';
-  return {course, chapter, category, titleWords, practice, motion, keywords: [titleWords,practice,motion].join(' ')};
+  const readings = (chapter.readings || []).map(item => ({...item,
+   terms:normalize([item.title.zh,item.title.en,item.keywords].join(' '))}));
+  return {course,chapter,category,titleWords,practice,motion,readings,keywords:[titleWords,practice,motion].join(' ')};
  });
 });
 function showChapterResults(matches) {
  const section = $('chapter-results');
  section.hidden = !matches.length;
- $('chapter-count').textContent = matches.length ? (lang === 'zh' ? matches.length + ' 节' : matches.length + (matches.length === 1 ? ' lesson' : ' lessons')) : '';
+ $('chapter-count').textContent = matches.length ? (lang === 'zh' ? matches.length + ' 处' : matches.length + (matches.length === 1 ? ' match' : ' matches')) : '';
  const words = normalize(query.trim()).split(/\s+/);
- $('chapter-links').innerHTML = matches.slice(0, chapterLimit).map(({course, chapter, titleWords, practice, motion}) => {
+ $('chapter-links').innerHTML = matches.slice(0, chapterLimit).map(({course, chapter, titleWords, practice, motion, reading}) => {
+  if (reading) {
+   const label = lang === 'zh' ? '新内容' : 'Update';
+   return `<a class="chapter-result" href="${esc(courseLink(course) + reading.target)}"><small>${esc(course.code)} · ${esc(chapter.code)} · ${label}</small><span>${esc(reading.title[lang] || reading.title.zh)}</span></a>`;
+  }
   // A match on the activity alone goes straight to the experiment. A
   // course- or lesson-name match should still start with that lesson.
   const animate = motion && words.some(word => !titleWords.includes(word) && !practice.includes(word) && motion.includes(word));
@@ -64,7 +70,7 @@ function setLanguage(){
  document.title=lang==='zh'?'Keep Learning Lab · 开放课程与学习笔记':'Keep Learning Lab · Open courses & learning notes';
  document.querySelector('.brand-note').textContent=lang==='zh'?'学习笔记':'Learning notes';
  cards.forEach(el=>{const c=courses.find(c=>c.slug===el.dataset.course);if(c)el.href=courseLink(c);});
- [...articles,...labs].forEach(el=>{
+ [...articles,...labs,...document.querySelectorAll('.update-link')].forEach(el=>{
   const href=el.getAttribute('href');
   if (href.includes('/emp/')) el.href=href.replace(/^(zh|en)\//,lang==='en'?'en/':'zh/');
  });
@@ -90,7 +96,20 @@ function matchesQuestion(title, query) {
 function renderResults(){
  const q = normalize(query.trim());
  const words = q ? q.split(/\s+/) : [];
- const matches = words.length ? chapterIndex.filter(item => (filter === 'all' || item.category === filter) && words.every(word => item.keywords.includes(word) || matchesQuestion(item.chapter.activity,word))) : [];
+ const matches = [];
+ $('updates').hidden = !!q;
+ if (words.length) for (const item of chapterIndex) {
+  if (filter !== 'all' && item.category !== filter) continue;
+  const normal = words.every(word => item.keywords.includes(word) || matchesQuestion(item.chapter.activity,word));
+  if (normal) matches.push(item);
+  if (words.every(word => item.titleWords.includes(word))) continue;
+  // Keep the terms on one reading. Combining unrelated subsections would
+  // promise a match that the destination cannot show.
+  for (const reading of item.readings) {
+   if (normal && reading.target === item.chapter.activityFile) continue;
+   if (words.every(word => reading.terms.includes(word) || item.titleWords.includes(word))) matches.push({...item,reading});
+  }
+ }
  showChapterResults(matches);
  const matchingCourses = new Set(matches.map(item => item.course.slug));
  let visible=0,courseMatches=0;
@@ -227,7 +246,14 @@ $('theme-toggle').addEventListener('click',()=>{const next=document.documentElem
 $('language-toggle').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('open-seei-home-lang',lang);}catch{}setLanguage();});
 document.addEventListener('seei-sync-state',updateSync);document.addEventListener('seei-sync',renderProgress);window.addEventListener('storage',renderProgress);window.addEventListener('pageshow',renderProgress);
 window.addEventListener('hashchange',openLinkedSync);
+function openUpdates() {
+ if (location.hash !== '#updates') return;
+ if (query) clearSearch();
+ $('updates').open = true;
+}
+window.addEventListener('hashchange',openUpdates);
 setLanguage();
+openUpdates();
 openLinkedSync();
 })();
 

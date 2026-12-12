@@ -3805,6 +3805,43 @@
             "教师要靠实验选，不能只看教师自身的分数。"
           ],
           "source": "Lecture 11 · p.69–75（Overfit to Harness / Training Trends / Takeaways）"
+        },
+        {
+          "title": "同样只试三个人，能发现同一个错误吗",
+          "body": [
+            "助手刚改了记忆模块。你会挑前三位用户试一遍，还是专挑上次讲过、这次又改口的人？官方 HW1 恰好可以取两组各三人的样本。打开代码包中的 `tests/fixtures/personas/`，从文件名就能先检验覆盖范围。",
+            "第 1、2、3 号分别要查文档、做编程任务和跨邮件找信息。即使三次都成功，跨会话保留信息的能力仍然没有受到直接检验。换到第 4、11、17 号，三人都需要跨会话记忆。第 17 号尤其值得查，因为先说的数字后来被纠正了。",
+            "下次看到“三次都通过”，先问是哪三次。正式评测还会换一批同样构成的 20 位用户。每场都要同时满足三个条件，程序正常结束、确定性检查全过、裁判按该用户的标准判为通过。公开样本适合定位问题，不能拿来代替留出的测试结果。"
+          ],
+          "table": {
+            "columns": [
+              "运行参数",
+              "公开用户编号",
+              "可以观察什么"
+            ],
+            "rows": [
+              [
+                "`--slice 3`",
+                "01、02、03",
+                "三类任务是否都能跑通"
+              ],
+              [
+                "`--only memory`",
+                "04、11、17",
+                "隔一次会话能否记住并纠正事实"
+              ]
+            ]
+          },
+          "bullets": [
+            "两个参数都用两个半角连字符。11 月 10 日修订版修正了旧 PDF 的排版。",
+            "查看样本不需要模型调用。真正发起在线模拟时，用户、助手和裁判都可能产生费用。"
+          ],
+          "source": "CS329Z HW1 · p.22–23，§5.11。筛选示例见官方仓库 95f4cb7 的 cs329z_hw1/simulation/README.md 与 personas 目录。",
+          "sourceRef": {
+            "ref": "materials/cs329z_assignment1_harness.pdf",
+            "label": "读模拟用户评测规则",
+            "page": 22
+          }
         }
       ],
       "quiz": [
@@ -3863,6 +3900,18 @@
           "title": "Tan et al. \"Large Language Models for Data Annotation and Synthesis: A Survey.\" EMNLP (2024).",
           "url": "https://aclanthology.org/2024.emnlp-main.54/",
           "type": "reading"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/main/cs329z_assignment1_harness.pdf#page=22",
+          "type": "pdf",
+          "local": "materials/cs329z_assignment1_harness.pdf",
+          "title": "HW1 · 20 位模拟用户如何评分（第 22–23 页）"
+        },
+        {
+          "url": "https://github.com/cs329z/assignment1-harness",
+          "type": "code",
+          "local": "materials/assignment1-harness.zip",
+          "title": "HW1 · 模拟用户与运行说明（95f4cb7）"
         }
       ],
       "notePrompt": "若把“工具返回”也标为要生成的内容，会给助手什么额外的学习任务？换一套工具还能用这份轨迹吗？",
@@ -4455,6 +4504,53 @@
             "写下你选择的模型和理由，然后让同伴只改一条约束，例如从“固定 100 题，预算充足”改成“最多 500 美元”。如果选择随之改变，你已经能说清楚一张排行榜无法独自回答的那个问题。"
           ],
           "source": "Lecture 13 · p.71（Summary）"
+        },
+        {
+          "title": "同样是五次里失败四次，哪道题更可信",
+          "body": [
+            "两道题都只成功了一次。第一题要求从相互矛盾的通知里选出最新地点。四次失败都选了旧通知。第二题也要找新地点，评分程序却额外要求房间名用大写，题面从未提过。两道题同为 1 / 5，你会把哪道题交给下一组测试？",
+            "在 HW2 里，先让参考解法和候选智能体通过同一个验证器。参考解法要得满分，完全不行动应为零分。再做一次有用的反向检查，换一种同样符合题意的正确做法，看验证器会不会把它拒掉。第二道题需要先修正评分条件，再重新运行。",
+            "定稿后，用指定配置一并运行五次独立尝试。把五次产物和参考解法的记录都保留下来，在一页报告里选出最能说明问题的一次，指明哪一步暴露了什么能力。助教评分时另跑五次。即使你手里的失败率很高，也要找得到失败的证据。"
+          ],
+          "table": {
+            "columns": [
+              "任务设计部分",
+              "分值",
+              "自查时要拿出来的证据"
+            ],
+            "rows": [
+              [
+                "可复现性",
+                "10",
+                "干净环境、参考解法和五次记录"
+              ],
+              [
+                "能力与验证器",
+                "15 + 15",
+                "任务需要的能力、题面要求和对应检查"
+              ],
+              [
+                "难度",
+                "5 + 15",
+                "五次中至多两次成功，另需解释失败为何源自能力局限"
+              ],
+              [
+                "报告",
+                "10",
+                "完整结果和一次有证据的分析"
+              ]
+            ]
+          },
+          "bullets": [
+            "任务设计部分共 70 分。互评时，手册第 15 页和课表都列三份同伴任务。每份至少引用一个具体文件、一次验证器检查或一条轨迹事件。",
+            "官方任务库需在读学生使用 Ed 公布的密码。自学时可用本节的两则会场题练习互评，试着指出一项没有写进题面的检查，并说明它如何改变得分。"
+          ],
+          "source": "CS329Z HW2 · p.12–15，§4–5。两则会场题为站内例。",
+          "sourceRef": {
+            "ref": "materials/cs329z_assignment2_evaluation.pdf",
+            "label": "读任务验收与互评要求",
+            "page": 12
+          }
         }
       ],
       "quiz": [
@@ -4518,6 +4614,25 @@
           "title": "Polo et al. \"tinyBenchmarks: Evaluating LLMs with Fewer Examples.\" ICML (2024).",
           "url": "https://arxiv.org/abs/2402.14992",
           "type": "reading"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cs329z/assignment2-evals/main/cs329z_assignment2_evaluation.pdf#page=12",
+          "type": "pdf",
+          "local": "materials/cs329z_assignment2_evaluation.pdf",
+          "title": "HW2 · 从任务设计到互评（第 12–15 页）"
+        },
+        {
+          "url": "https://github.com/cs329z/assignment2-evals",
+          "type": "code",
+          "local": "materials/assignment2-evals.zip",
+          "title": "HW2 · Harbor 样例、报告模板和检查工具（3a649d8）"
+        },
+        {
+          "title": "HW2 · 互评任务库（仅限本班学生）",
+          "url": "https://cs329z.stanford.edu/hw2-submissions/",
+          "type": "assignment",
+          "status": "restricted",
+          "note": "按官方页面提示，需使用 Ed 公布的课程密码。本站不提供学生提交物。"
         }
       ],
       "notePrompt": "如果两个模型要在同一批任务上复试，你会保存哪些逐题记录，以便估计它们的差值和成本？",
@@ -5401,6 +5516,141 @@
             "传给他人前核对权限与对象，提供撤销和更正入口。"
           ],
           "source": "Lecture 19 · p.52–58（隐私、缓解措施与开放问题），第 17 讲。"
+        },
+        {
+          "title": "下周的老用户和今天的新用户，哪一种更难预测",
+          "body": [
+            "你能猜到同学下周一会点开哪份资料，换一位新同学呢？第 19 讲指定的 LongNAP 论文做了两种切分。两次实验都用过去 16 个事件预测接下来 8 个事件，由语言模型给预测和真实动作打 0 到 1 的相似度分。",
+            "第一轮给每人各训一个模型，前两周训练，第 3 周验证，第 4 周测试。第二轮用 10 人训练同一个模型，另取 5 人验证，最后测试剩余 5 人。现在去看表里两列的差值。",
+            "按表中四舍五入的均值，与 Gemini 检索示例基线相比，LongNAP 在老用户未来记录上高出约 0.11，在新用户上高出约 0.03。两次训练方式和测试人群都变了，只靠这两行无法断定差距缩小的原因。也不能把 0.38 读成 38% 的提醒有用，论文测量的是动作序列有多相似。"
+          ],
+          "table": {
+            "columns": [
+              "测试对象",
+              "Gemini 少样本检索",
+              "LongNAP"
+            ],
+            "rows": [
+              [
+                "同一人的第 4 周，20 人均值",
+                "0.27",
+                "0.38"
+              ],
+              [
+                "训练时未见的 5 人均值",
+                "0.23",
+                "0.26"
+              ]
+            ]
+          },
+          "source": "Shaikh et al. (2026) · Learning Next Action Predictors from Human-Computer Interaction，§5.1、表 3 和表 5（PDF 第 10、12、13 页）。",
+          "sourceRef": {
+            "ref": "https://arxiv.org/abs/2603.05923",
+            "label": "核对 LongNAP 原论文"
+          }
+        },
+        {
+          "title": "演示那一次赢了，重放八次呢",
+          "body": [
+            "回到第一讲的会场助手。每次场地有变，A 只在距开场不超过 15 分钟时提醒，B 每次都提醒。两者都只给已授权的本人发消息。演示用的是第一条记录。切换到完整回放，再找出各自误判的那几次。",
+            "把每次行动和当事人事后给的“需不需要提醒”逐条对照。原来的 15 分钟规则漏掉了一次远距离改址，还打扰了一位已到的人。B 没漏掉必要提醒，但它发出的八次提醒中有五次是多余的。把两类错误分开，才能判断哪种代价更难接受。",
+            "你还可以试着只改 A 的时间窗。若看过这八条记录后才选定参数，就要另留一批没调过的记录做最终评测。小样本适合找失败原因，正式报告还要说明样本从哪里来、对照方案是什么、结果能支持多大的结论。"
+          ],
+          "interactiveTable": "agent-replay",
+          "table": {
+            "columns": [
+              "距开场（分）",
+              "当时的情况",
+              "需要提醒吗"
+            ],
+            "rows": [
+              [
+                "45",
+                "改到另一个校区，尚未出发",
+                "需要"
+              ],
+              [
+                "10",
+                "正走向旧会场",
+                "需要"
+              ],
+              [
+                "6",
+                "同楼换厅，仍在旧厅等候",
+                "需要"
+              ],
+              [
+                "8",
+                "已经在新会场落座",
+                "不用"
+              ],
+              [
+                "30",
+                "刚读完改址通知",
+                "不用"
+              ],
+              [
+                "50",
+                "已改为线上参会",
+                "不用"
+              ],
+              [
+                "20",
+                "同伴刚刚确认过地点",
+                "不用"
+              ],
+              [
+                "60",
+                "已取消参加",
+                "不用"
+              ]
+            ]
+          },
+          "source": "CS329Z Project · Course Project、Results。下表和回放是站内构造的教学样本，未采集真实日程，也不代表原课项目结果。",
+          "sourceRef": {
+            "ref": "https://cs329z.stanford.edu/project.html",
+            "label": "核对官方项目评测要求"
+          }
+        },
+        {
+          "title": "同学拿到你的仓库，能把那次误判跑出来吗",
+          "body": [
+            "请同伴从一份干净的项目副本开始，只读 README，看看能不能重现“已到会场却又被打扰”。写清依赖、配置、一个最小示例、预期输出和完整评测的运行方式。官方复现检查只抽跑简单实例，报告里的结论仍需要一组有代表性的任务支撑。",
+            "按项目页的原始评分，期末提交共 25 分，报告占 20 分，复现另占 5 分。报告里结果分析占 10 分，方法占 5 分，其余 5 分分给引言、相关工作、环境与数据、讨论与结论。给演示多加一段动效，补不回缺失的对照和错误分析。",
+            "复盘时也要说明收集了哪些信息、允许助手做什么、每位作者负责什么。项目页要求安全与伦理、作者贡献、参考文献和 AI 使用披露。独立完成也需说明作者贡献，未使用 AI 也需如实披露。课程政策允许构思和写作反馈，报告正文由学生自己撰写。"
+          ],
+          "table": {
+            "columns": [
+              "原课节点",
+              "主要交付物"
+            ],
+            "rows": [
+              [
+                "10 月 9 日",
+                "1–2 页提案，说明问题和比较对象"
+              ],
+              [
+                "11 月 6 日",
+                "可运行原型的演示录像、仓库和 3–4 页中期报告"
+              ],
+              [
+                "12 月 9 日",
+                "现场系统演示"
+              ],
+              [
+                "12 月 11 日",
+                "8 页期末报告和带复现说明的最终仓库"
+              ]
+            ]
+          },
+          "bullets": [
+            "原课的提案、中期报告和期末报告均采用 ICLR 格式，参考文献不计入页数。每个阶段都要披露 AI 使用情况。以上是当季课程记录，站内自学不设交期。"
+          ],
+          "source": "CS329Z Project · Milestones、Code Submission、Reproducibility。时间取自 2026 秋季官网 Deadlines（太平洋时间）。写作边界见 Logistics 的 Honor Code & AI Tools。",
+          "sourceRef": {
+            "ref": "https://cs329z.stanford.edu/project.html",
+            "label": "查完整项目交付列表"
+          }
         }
       ],
       "quiz": [
@@ -5464,6 +5714,21 @@
           "title": "Steinberger. \"OpenClaw: Open-source proactive AI agent.\" (2025).",
           "url": "https://github.com/openclaw/openclaw",
           "type": "reading"
+        },
+        {
+          "title": "期末项目 · 评测、演示和可复现性要求",
+          "url": "https://cs329z.stanford.edu/project.html",
+          "type": "assignment"
+        },
+        {
+          "title": "2026 秋季课程 · 项目与作业截止时间",
+          "url": "https://cs329z.stanford.edu/#deadlines",
+          "type": "website"
+        },
+        {
+          "title": "课程政策 · 项目报告中的 AI 使用边界",
+          "url": "https://cs329z.stanford.edu/logistics.html#logistics",
+          "type": "website"
         }
       ],
       "notePrompt": "哪项代价改变了提醒阈值？哪些信息即使有助于预测，也不该被收集或分享？",
@@ -5478,12 +5743,12 @@
     {
       "title": "HW1 · 构建智能体运行支架",
       "url": "https://github.com/cs329z/assignment1-harness",
-      "description": "官方起始仓库。先阅读作业讲义，再实现模型管线、检索、工具调用与智能体行为；先运行确定性测试，再自行配置模型API进行实测。"
+      "description": "从邮件检索和多步问答开始，做出能向人追问的助手。第 11 讲对照两组各三人的模拟用户。先跑确定性测试，若接入在线模型，请先核对调用预算。"
     },
     {
       "title": "HW2 · 构建评测任务",
       "url": "https://github.com/cs329z/assignment2-evals",
-      "description": "官方起始仓库（旧assignment2-harness地址会重定向）。围绕可复现环境、任务定义与评分器构建评测；按仓库说明准备uv和Docker。"
+      "description": "围绕一个真实可用的能力设计 Harbor 任务。第 13 讲对照五次运行记录，区分能力不足和题面遗漏。官方仓库现名为 assignment2-evals。"
     },
     {
       "title": "论文讲解视频",
@@ -5493,7 +5758,7 @@
     {
       "title": "学期项目 · 从需求到系统演示",
       "url": "https://cs329z.stanford.edu/project.html",
-      "description": "官方项目说明，覆盖提案、中期演示与报告、最终系统展示与报告。自学者可按相同阶段交付，并在每阶段记录数据、实验与LLM使用情况。"
+      "description": "2026 秋季项目以评测为主线。第 19 讲可重放八次提醒，比较固定规则和每次都提醒的结果，再按项目页检查报告与复现说明。"
     }
   ],
   "resources": [
@@ -5504,37 +5769,41 @@
     },
     {
       "title": "课程安排与修读说明",
-      "url": "https://cs329z.stanford.edu/logistics",
+      "url": "https://cs329z.stanford.edu/logistics.html",
       "type": "website"
     },
     {
-      "title": "学期项目说明",
+      "title": "学期项目 · 报告要求、评分与复现检查",
       "url": "https://cs329z.stanford.edu/project.html",
       "type": "assignment"
     },
     {
-      "title": "HW1 官方作业讲义",
+      "title": "HW1 · Building an Agent Harness（26.1.0，修订排版）",
       "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/main/cs329z_assignment1_harness.pdf",
       "type": "pdf",
-      "local": "materials/cs329z_assignment1_harness.pdf"
+      "local": "materials/cs329z_assignment1_harness.pdf",
+      "note": "2026 年 11 月 10 日的仓库修订恢复了命令里的双连字符和直引号。许可见 HW1 代码包中的 LICENSE。"
     },
     {
-      "title": "HW1 起始代码",
+      "title": "HW1 · 智能体起始代码与模拟用户",
       "url": "https://github.com/cs329z/assignment1-harness",
       "type": "code",
-      "local": "materials/assignment1-harness.zip"
+      "local": "materials/assignment1-harness.zip",
+      "note": "官方快照 95f4cb7，含新版作业手册与 20 个公开模拟用户。"
     },
     {
-      "title": "HW2 官方作业讲义",
+      "title": "HW2 · Building an Evaluation Task（任务与互评说明）",
       "url": "https://raw.githubusercontent.com/cs329z/assignment2-evals/main/cs329z_assignment2_evaluation.pdf",
       "type": "pdf",
-      "local": "materials/cs329z_assignment2_evaluation.pdf"
+      "local": "materials/cs329z_assignment2_evaluation.pdf",
+      "note": "第 12–15 页列出任务要求、五次试验和同伴复查方式。许可见 HW2 代码包中的 LICENSE。"
     },
     {
-      "title": "HW2 起始代码",
+      "title": "HW2 · 评测起始代码与任务样例",
       "url": "https://github.com/cs329z/assignment2-evals",
       "type": "code",
-      "local": "materials/assignment2-evals.zip"
+      "local": "materials/assignment2-evals.zip",
+      "note": "官方快照 3a649d8。本次更新了 README 配图，手册和评测程序未变。"
     },
     {
       "title": "论文视频作业说明",
@@ -5567,7 +5836,7 @@
       "local": "materials/lecture5-frameworks.zip"
     }
   ],
-  "notice": "Keep Learning Lab 中文导学。2026 年 12 月 12 日核对 Stanford CS329Z 秋季课表，19 讲均附官方录像入口，17 讲配有公开讲义与页码。第 14 讲是对谈观察练习，第 16 讲依据指定论文研读。互动中的站内例为教学模拟。原始讲义、论文、代码与录像版权归各自作者。",
+  "notice": "Keep Learning Lab 中文导学。2026 年 12 月 12 日核对 Stanford 秋季课表，19 讲均列录像入口，17 讲有公开讲义。第 14 讲是对谈观察练习，第 16 讲依据指定论文研读。第 19 讲末尾另附学期项目复盘。站内互动使用教学示例，原始资料版权归各自作者。",
   "lectureAligned": true,
   "experimentsMode": "lesson",
   "experimentScripts": [
