@@ -66,30 +66,30 @@ function pipeline(m,p=4){
  return {stages:p,micro:m,totalSlots:total,busySlotsPerDevice:2*m,idleSlotsPerDevice:2*(p-1),bubbleRatio:(p-1)/m,utilization:m/(m+p-1),cells};
 }
 V['cs336-08']={title:'流水线气泡：微批次越多，空等占比越小',param:'微批次数 n_micro',min:1,max:32,step:1,value:4,
- steps:['层间并行：每台设备放 1/4 的层，依次前向、反向','切成微批次：前向和反向沿设备斜着排开','气泡比 = (n_stages − 1) / n_micro'],
+ steps:['只跟踪第 0 号微批次，从 GPU 0 到 3 再返回','切成微批次：前向和反向沿设备斜着排开','气泡比 = (n_stages − 1) / n_micro'],
  render(step,m){
   const r=pipeline(m),slotW=640/r.totalSlots,x0=96,y0=70,rowH=46;
   let svg=title('Lecture 8 p.33–34 · pipeline parallelism（4 个 stage）');
   for(let d=0;d<4;d++){
    svg+=text(x0-10,y0+d*rowH+26,`GPU ${d}`,'v-end v-small')+box(x0,y0+d*rowH,640,rowH-8,'#172337');
   }
-  const shown=step===0?pipeline(1):r;
-  const sw=step===0?640/shown.totalSlots:slotW;
-  for(const c of shown.cells){
+  const sw=slotW;
+  for(const c of r.cells){
    const x=x0+c.slot*sw,y=y0+c.d*rowH;
-   svg+=`<rect x="${x+.5}" y="${y}" width="${Math.max(0,sw-1)}" height="${rowH-8}" rx="2" fill="${c.kind==='F'?'#7aa2f7':'#50dfc2'}"/>`;
-   if(sw>=18)svg+=text(x+sw/2,y+24,`${c.kind}${shown.micro>1?c.micro:''}`,'v-center v-small');
+   const active=step>0||c.micro===0;
+   svg+=`<rect opacity="${active?1:.25}" x="${x+.5}" y="${y}" width="${Math.max(0,sw-1)}" height="${rowH-8}" rx="2" fill="${c.kind==='F'?'#7aa2f7':'#50dfc2'}"/>`;
+   if(active&&sw>=18)svg+=text(x+sw/2,y+24,`${c.kind}${r.micro>1?c.micro:''}`,'v-center v-small');
   }
-  svg+=line(x0,y0+4*rowH,x0+640,y0+4*rowH,'v-axis')+text(x0+320,y0+4*rowH+18,`时间（共 ${shown.totalSlots} 个时隙，F 与 B 按讲义画成等宽）`,'v-center v-small');
+  svg+=line(x0,y0+4*rowH,x0+640,y0+4*rowH,'v-axis')+text(x0+320,y0+4*rowH+18,`时间（共 ${r.totalSlots} 个时隙，F 与 B 按讲义画成等宽）`,'v-center v-small');
   if(step>=2)svg+=text(736,58,`气泡比 ${fmt(r.bubbleRatio,4)} · 利用率 ${fmt(r.utilization,4)}`,'v-end v-small');
   const bodies=[
-   '讲义 p.33：把模型的层切成 4 段放到 4 张卡上（层间并行）。一个批次必须先依次经过 GPU 0→3 的前向，再依次经过 GPU 3→0 的反向，所以任一时刻只有一张卡在工作，每张卡只有 1/4 的时间在算。',
-   `p.34 的做法是把批次切成 n_micro = ${m} 个微批次：GPU 0 做完第 1 个微批次的前向就交给 GPU 1，自己马上开始第 2 个。前向和反向因此沿对角线排开，共 ${r.totalSlots} 个时隙；每张卡忙 ${r.busySlotsPerDevice} 个，开头和结尾各空等 ${r.stages-1} 个——这就是气泡（bubble）。`,
-   `讲义给出的开销：气泡时间 / 有用计算时间 = (n_stages − 1)/n_micro = 3/${m} = ${fmt(r.bubbleRatio,4)}。补充：换成利用率是 n_micro/(n_micro + n_stages − 1) = ${fmt(r.utilization,4)}。微批次越多气泡占比越小，所以流水线并行需要足够大的批次（讲义：“so we need a big batch size”）。`];
+   `先找最左上角的蓝格。第 0 号微批次从 GPU 0 传到 GPU 3，走完前向，再按相反方向传回梯度。${m===1?'全程只有这一份工作，任一时刻都只有一张卡在忙。':'浅色格是其他微批次。第 0 号最先出发，为什么最后才轮到它传回梯度？'}`,
+   `反向按微批次的逆序进行。${m===1?'把滑块调到 4，观察第二条斜线从哪一格开始。':'GPU 0 把第一份交给 GPU 1 后，马上能算第二份。'}每张卡忙 ${r.busySlotsPerDevice} 格，空等 ${r.idleSlotsPerDevice} 格。GPU 0 在中间等梯度，GPU 3 在开头和结尾各等 ${r.stages-1} 格。`,
+   `把同一行的格子分成两堆。用空闲格除以忙碌格，气泡比为 ${r.idleSlotsPerDevice}/${r.busySlotsPerDevice} = ${fmt(r.bubbleRatio,4)}。用忙碌格除以全部格子，利用率为 ${r.busySlotsPerDevice}/${r.totalSlots} = ${fmt(r.utilization,4)}。增加微批次数，两堆中只有忙碌格增加。`];
   return {svg,metrics:{stages:r.stages,micro:r.micro,totalSlots:r.totalSlots,busySlotsPerDevice:r.busySlotsPerDevice,idleSlotsPerDevice:r.idleSlotsPerDevice,bubbleRatio:r.bubbleRatio,utilization:r.utilization},
-   formula:'气泡开销 = (n_stages − 1) / n_micro；补充：利用率 = n_micro / (n_micro + n_stages − 1)',body:bodies[step],
+   formula:'气泡比 = (n_stages − 1) / n_micro，利用率 = n_micro / (n_micro + n_stages − 1)',body:bodies[step],
    result:`n_micro = ${m} · 气泡比 ${fmt(r.bubbleRatio,4)} · 利用率 ${fmt(r.utilization,4)} · 共 ${r.totalSlots} 个时隙`,
-   note:'图按讲义 GPipe 示意画：先做完全部前向再做反向，前向和反向画成等宽。实际反向约是前向的 2 倍时间；1F1B、交错（interleaved）和 zero-bubble 等调度（p.35–37）会进一步减小气泡或显存。'};
+   note:'图取讲义 p.33–34 的 GPipe 排程，前向和反向画成等宽。想比较反向耗时加倍的情况，可以回到本讲动画。'};
  }};
 
 // Lecture 9 (2026) p.52: Chinchilla-curve fit L(N, D) = 482/N^0.35 + 2085/D^0.37 + 1.82, with C = 6ND.

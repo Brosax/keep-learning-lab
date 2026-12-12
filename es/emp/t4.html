@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T4 Sockets · EMP</title>
+<title>T4 · Sockets y límites de los mensajes · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -20,6 +21,7 @@
 .msg .crlf { color: var(--red); font-weight: 700; }
 .msg .bd { color: var(--green); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -35,83 +37,35 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="Volver al portal de Keep Learning Lab">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>Apuntes interactivos</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="Volver al portal de Keep Learning Lab">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">Apuntes interactivos</span></a></span>
 <nav aria-label="Navegación del Tema 4" class="chain" data-chain="T4"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 4 · Comunicaciones en red · Sockets</div>
-<h1>Comunicaciones: sockets</h1>
-<p class="zh">Sockets: comunicación entre aplicaciones locales y la red</p>
+<div class="eyebrow">Registrador de temperatura · T4 · Recepción</div>
+<h1>Sockets y límites de los mensajes</h1>
+<p class="zh">Recuperar dos medidas a partir de bytes</p>
 <div class="meta">
 <span><b>10</b> Objetivos clave</span>
 <span>Lectura aprox. 25 min</span>
 </div>
-<p class="lede">Una vez que una Raspberry Pi con Linux se conecta mediante cable de red o Wi-Fi, ¿cómo intercambian datos las aplicaciones con la red? Casi todos los sistemas operativos modernos ofrecen la misma respuesta: <b class="t">socket (conector de red)</b>. Funciona como un descriptor de fichero ordinario: admite <code>read</code>, <code>write</code> y <code>close</code>; pero entre bastidores, el kernel gestiona el empaquetado, direccionamiento, retransmisión y ordenación de los datos. Este tema examina primero el empaquetado progresivo en capas, desglosa paso a paso las llamadas al sistema en servidores y clientes TCP y UDP, y analiza la estructura de los mensajes HTTP.</p>
+<p class="lede">El registrador envía <code>21↵</code> y luego <code>22↵</code>. La primera lectura devuelve <code>21↵2</code>. ¿A qué medida pertenece el último 2? Reduce el búfer en el simulador local, cambia de TCP a UDP y observa qué ocurre con el salto de línea.</p>
+<nav class="em-jump" aria-label="Accesos del tema">
+<a href="#lab">Experimentar</a><a href="#sc-flujo">Seguir el flujo TCP</a><a href="#objetivos">Repaso</a><a href="#quiz">Preguntas</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>Objetivos clave <span class="tag">Objetivos del tema</span></h2>
-<p>A continuación se detallan los conceptos esenciales de este tema. Tras estudiar cada sección, comprueba tu comprensión y pulsa el botón lateral para registrar tu avance.</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T4.1</span>
-<div class="txt"><span>Identificar el modelo de capas TCP/IP y la ubicación de la interfaz de sockets; describir el encapsulado progresivo con cabeceras al emitir datos</span><span class="es">Modelo de capas, nivel de transporte y encapsulado.</span><a href="#s1">→ §1 Capas y direcciones</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.1" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.2</span>
-<div class="txt"><span>Enumerar los cinco parámetros de una comunicación (protocolo + IP y puertos de ambos extremos); distinguir puertos fijos de efímeros y los roles cliente/servidor</span><span class="es">Direccionamiento, puertos, cliente-servidor.</span><a href="#s1">→ §1 Capas y direcciones</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.2" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.3</span>
-<div class="txt"><span>Explicar los parámetros de <code>socket(domain, type, protocol)</code> y su valor devuelto; distinguir AF_INET, AF_INET6, AF_UNIX frente a SOCK_STREAM y SOCK_DGRAM</span><span class="es">socket(): dominio, tipo, protocolo; descriptor.</span><a href="#s2">→ §2 ¿Qué es un socket?</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.3" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.4</span>
-<div class="txt"><span>Rellenar correctamente <code>sockaddr_in</code>; convertir orden de bytes con htons/htonl/ntohs/ntohl y direcciones con inet_pton/inet_ntop</span><span class="es">sockaddr_in, formato red / formato máquina.</span><a href="#s3">→ §3 Direcciones y orden de bytes</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.4" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.5</span>
-<div class="txt"><span>Escribir en orden la secuencia de un servidor TCP: socket → bind → listen → accept → read/write → close, detallando cada función (backlog, INADDR_ANY)</span><span class="es">Servidor orientado a conexión.</span><a href="#s4">→ §4 Servidor TCP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.5" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.6</span>
-<div class="txt"><span>Identificar entre qué llamadas ocurre el enlace en tres vías (three-way handshake) y por qué accept devuelve un nuevo socket manteniendo el de escucha</span><span class="es">accept() crea un nuevo conector.</span><a href="#s4">→ §4 Servidor TCP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.6" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.7</span>
-<div class="txt"><span>Estructurar un cliente TCP (connect sin bind previo); interpretar los tres retornos de read/recv y programar lecturas/escrituras en bucle ante la ausencia de límites de mensaje</span><span class="es">Cliente TCP, read/recv, flujo de bytes.</span><a href="#s5">→ §5 Cliente TCP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.7" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.8</span>
-<div class="txt"><span>Transmitir datos UDP con sendto/recvfrom; describir la preservación de límites de datagrama, el descarte por truncamiento y la posible pérdida o desorden; contrastar TCP frente a UDP</span><span class="es">Orientado a datagrama; ¿TCP o UDP?</span><a href="#s6">→ §6 UDP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.8" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.9</span>
-<div class="txt"><span>Identificar llamadas bloqueantes; contrastar un hilo por cliente frente a select; gestionar SO_REUSEADDR, close/shutdown y señales SIGPIPE con MSG_NOSIGNAL</span><span class="es">Bloqueo, multitarea vs select, cierre del canal, SIGPIPE.</span><a href="#s7">→ §7 Bloqueo y multiplexación</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.9" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.10</span>
-<div class="txt"><span>Reconocer la estructura de mensajes HTTP (línea de petición/estado, cabeceras, línea vacía y cuerpo) y los mecanismos para delimitar el final del cuerpo</span><span class="es">Formato de mensajes HTTP.</span><a href="#s8">→ §8 Mensajes HTTP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.10" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T4"><span class="val">0 / 10 Dominados</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>Recibe los seis bytes</h2>
+<div data-emp-trace="bytes"><noscript>Los ejemplos se explican paso a paso más abajo. Activa JavaScript para modificar el modelo.</noscript></div>
+<details class="em-refs"><summary>Consultar la documentación</summary><p><a href="https://man7.org/linux/man-pages/man2/recv.2.html" target="_blank" rel="noopener noreferrer">recv(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/tcp.7.html" target="_blank" rel="noopener noreferrer">tcp(7) ↗</a> <a href="https://man7.org/linux/man-pages/man7/udp.7.html" target="_blank" rel="noopener noreferrer">udp(7) ↗</a> <a href="https://www.rfc-editor.org/rfc/rfc9112.html" target="_blank" rel="noopener noreferrer">RFC 9112 ↗</a> <a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">RFC 9114 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>Capas y direcciones <span class="tag">T4.1 · T4.2</span></h2>
 <p class="hook"><span class="zh">Un programa solo escribe cuatro bytes "hola", pero por el cable viaja un paquete de decenas de bytes. ¿Qué se ha añadido?</span><span class="es">Cada capa añade su propia cabecera.</span></p>
+<p>La medida <code>21↵</code> ocupa tres bytes. El siguiente ejemplo usa cuatro para <code>hola</code>. Lleva dos cuentas, una para los datos de aplicación y otra para los bytes que circulan por el enlace. ¿Qué aporta cada capa para identificar el destino o controlar el envío?</p>
 <p>El software de red se organiza en capas. El modelo de referencia OSI define 7 capas (Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación); en la práctica, TCP/IP define 4 capas, integrando las tres superiores de OSI en el "nivel de aplicación" y las dos inferiores en el "nivel de enlace". Cada nivel interactúa únicamente con sus niveles adyacentes y antepone a los datos su propia <b class="t">cabecera (header)</b>, en un proceso denominado <b class="t">encapsulado (encapsulation)</b>.</p>
 <figure class="stage" data-scene="" id="sc-capas">
 <div class="stage-title"><span>Escena 1 · encapsulado</span><b>5 pasos</b></div>
@@ -474,12 +428,13 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>Cliente TCP y flujo de bytes <span class="tag">T4.7</span></h2>
 <p class="hook"><span class="zh">El cliente ejecuta write dos veces. ¿El servidor realizará necesariamente dos lecturas?</span><span class="es">TCP es un flujo de bytes: no conserva los límites de los mensajes.</span></p>
+<p class="em-thread">Al recibir <code>21↵2</code>, entrega <code>21</code> y conserva el último <code>2</code>. Añade el siguiente <code>2↵</code> para recuperar <code>22↵</code>. Las lecturas TCP reales pueden ser más cortas. Si juntas los fragmentos antes de separar las líneas, obtendrás las dos medidas con cualquier reparto.</p>
 <p>Un cliente TCP requiere únicamente dos pasos: <code>socket</code> y a continuación <code>connect</code> hacia el servidor. La llamada <code>connect</code> suspende la ejecución hasta consolidar la sesión (devuelve 0) o fracasar (retorna -1, p. ej. sin proceso en escucha). No precisa <code>bind</code>: el kernel selecciona automáticamente un puerto dinámico al conectar y lo conserva durante toda la sesión.</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">int</span> fd = <span class="fn">socket</span>(AF_INET, SOCK_STREAM, <span class="nm">0</span>);</span><span class="ln-row"><span class="kw">struct</span> sockaddr_in srv;</span><span class="ln-row"><span class="fn">memset</span>(&amp;srv, <span class="nm">0</span>, <span class="kw">sizeof</span> srv);</span><span class="ln-row"><span class="rg">srv.sin_family</span> = AF_INET;</span><span class="ln-row"><span class="rg">srv.sin_port</span>   = <span class="fn">htons</span>(<span class="nm">5005</span>);</span><span class="ln-row"><span class="fn">inet_pton</span>(AF_INET, <span class="st">"192.168.1.20"</span>, &amp;<span class="rg">srv.sin_addr</span>);</span><span class="ln-row"><span class="kw">if</span> (<span class="fn">connect</span>(fd, (<span class="kw">struct</span> sockaddr *)&amp;srv, <span class="kw">sizeof</span> srv) &lt; <span class="nm">0</span>) {   <span class="cm">// Bloquea hasta completar handshake</span></span><span class="ln-row">    <span class="fn">perror</span>(<span class="st">"connect"</span>);                       <span class="cm">// P. ej. Connection refused</span></span><span class="ln-row">    <span class="kw">return</span> <span class="nm">1</span>;</span><span class="ln-row">}</span><span class="ln-row"><span class="fn">write_all</span>(fd, <span class="st">"hola\n"</span>, <span class="nm">5</span>);</span><span class="ln-row"><span class="kw">char</span> buf[<span class="nm">64</span>];</span><span class="ln-row">ssize_t n = <span class="fn">read</span>(fd, buf, <span class="kw">sizeof</span> buf);</span><span class="ln-row"><span class="fn">close</span>(fd);</span></code></pre>
 <h3>Los tres valores devueltos por read y recv</h3>
 <div class="grid3">
 <div class="cell g"><span class="k c-g">&gt; 0</span><h3>Lectura de n bytes</h3><p>n puede ser <b>menor</b> que el tamaño solicitado: proporciona exclusivamente los datos ya recibidos en el búfer.</p></div>
-<div class="cell o"><span class="k c-o">= 0</span><h3>Extremo remoto desconectado</h3><p>Fin de flujo (EOF). No llegarán más datos; procede invocar close en el extremo local.</p></div>
+<div class="cell o"><span class="k c-o">= 0</span><h3>Extremo remoto desconectado</h3><p>Con una longitud solicitada positiva, 0 indica que el otro extremo terminó de enviar y ya no hay datos pendientes. Si el protocolo pide una respuesta, aún se puede enviar antes de cerrar.</p></div>
 <div class="cell r"><span class="k c-r">= -1</span><h3>Condición de error</h3><p>Consultar <code>errno</code> y registrar el motivo con <code>perror()</code>.</p></div>
 </div>
 <p><code>recv(fd, buf, len, flags)</code> y <code>send(fd, buf, len, flags)</code> proporcionan opciones específicas para sockets; con flags en 0 equivalen a <code>read</code>/<code>write</code>. Flags destacados: <code>MSG_PEEK</code> (inspecciona datos manteniéndolos en cola), <code>MSG_OOB</code> (datos urgentes fuera de banda), <code>MSG_NOSIGNAL</code> (§7). Asimismo, <code>send</code>/<code>write</code> pueden aceptar un número de bytes menor al solicitado.</p>
@@ -537,8 +492,7 @@
 <li data-dur="3800">Inmediatamente escribe 4 bytes adicionales: <code>"DEFG"</code>. En el flujo viajan consecutivos a C: <span class="c-r">no existe marca que señale el fin del primer mensaje</span>.</li>
 <li data-dur="3800">El servidor ejecuta <code>read(fd, buf, 5)</code> solicitando hasta 5 bytes: obtiene "ABCDE", uniendo contenido de ambas operaciones de escritura.</li>
 <li data-dur="3600">La siguiente llamada devuelve los 2 bytes restantes "FG" (retorno 2). Con variaciones en el retardo de red o los búferes, estas dos escrituras podrían recibirse como "AB" + "CDEFG", o los 7 bytes en una única lectura.</li>
-<li data-dur="4600">Por consiguiente, los protocolos sobre TCP deben estructurar sus propios delimitadores: caracteres separadores (como <code>
-</code> en cabeceras HTTP) o prefijos de tamaño. El receptor debe **leer en bucle** hasta completar la estructura del mensaje.</li>
+<li data-dur="4600">La aplicación delimita los mensajes sobre TCP. Nuestras medidas terminan en <code>\n</code> y las líneas de cabecera de HTTP/1.1 en <code>\r\n</code>. Otros protocolos incluyen la longitud al principio. Hay que <b>leer en bucle</b> y conservar el comienzo del siguiente mensaje.</li>
 </ol>
 <p class="stage-note">La partición en lecturas depende del ritmo de llegada de los paquetes; lo mostrado es un escenario representativo.</p>
 </figure>
@@ -551,7 +505,8 @@
 <section class="sec" id="s6">
 <h2><span class="n">§6</span>UDP: un datagrama por operación <span class="tag">T4.8</span></h2>
 <p class="hook"><span class="zh">Sin conexión previa, ¿cómo sabe el receptor quién ha enviado el mensaje y cómo responderle?</span><span class="es">sendto() y recvfrom() llevan la dirección en cada llamada.</span></p>
-<p>UDP prescinde de listen, accept y connect: ambos extremos configuran <code>socket(AF_INET, SOCK_DGRAM, 0)</code>, vinculando con <code>bind</code> únicamente quien desea recibir en un puerto prefijado. Al carecer de conexión persistente, cada emisión requiere especificar la dirección de destino y cada recepción captura la dirección del remitente:</p>
+<p>UDP conserva los límites de los datagramas y prescinde de <code>listen</code> y <code>accept</code>. Ambos extremos usan <code>SOCK_DGRAM</code> y el receptor puede emplear <code>bind</code> con el puerto acordado. Sin conexión, <code>sendto</code> indica el destino y <code>recvfrom</code> permite conocer el origen. Una llamada opcional a <code>connect</code> fija el interlocutor sin negociar una conexión TCP.</p>
+<p class="em-thread">Ajusta el <a href="#lab">tamaño de recepción</a> a dos bytes. En UDP una recepción ordinaria copia <code>21</code> y descarta el salto de línea que sobraba. La siguiente llamada recibe datos del segundo datagrama. Cambia a TCP y localiza en qué lectura aparece el primer salto de línea.</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">ssize_t</span> <span class="fn">sendto</span>(<span class="kw">int</span> fd, <span class="kw">const void</span> *buf, size_t len, <span class="kw">int</span> flags,</span><span class="ln-row">               <span class="kw">const struct</span> sockaddr *to, socklen_t tolen);      <span class="cm">// Envío a destino 'to'</span></span><span class="ln-row"><span class="kw">ssize_t</span> <span class="fn">recvfrom</span>(<span class="kw">int</span> fd, <span class="kw">void</span> *buf, size_t len, <span class="kw">int</span> flags,</span><span class="ln-row">                 <span class="kw">struct</span> sockaddr *from, socklen_t *fromlen);      <span class="cm">// 'from' captura remitente</span></span></code></pre>
 <p><code>fromlen</code> actúa como parámetro de entrada/salida. El receptor puede remitir una respuesta reutilizando directamente <code>from</code> en <code>sendto</code>. Ambas funciones retornan la cantidad de bytes transferidos o -1 ante fallo; en UDP un retorno de 0 denota un datagrama vacío, no un fin de conexión.</p>
 <figure class="stage" data-scene="" id="sc-udp">
@@ -622,7 +577,7 @@
 </tbody>
 </table>
 </div>
-<p>TCP constituye la opción estándar general, pero resulta <b>inadecuado en tiempo real estricto</b>: la pérdida de un paquete detiene la llegada de los subsiguientes hasta culminar la retransmisión, introduciendo fluctuaciones inaceptables. UDP traslada el control a la aplicación, permitiendo decidir si un dato retrasado debe descartarse en favor de la muestra más reciente. En caso de requerir control sobre cabeceras IP se recurre a <b class="t">raw sockets</b>.</p>
+<p>Imagina que 21 y 22 proceden de las muestras 508 y 510. Enviar solo la temperatura oculta el salto. Al incluir un número de secuencia en cada datagrama, el receptor detecta que falta la 509. Puede haberse perdido o llegar tarde. ¿Esperarían lo mismo un archivo histórico y una pantalla en directo?</p>
 
 </section>
 
@@ -707,8 +662,8 @@
 
 <section class="sec" id="s8">
 <h2><span class="n">§8</span>Mensajes HTTP <span class="tag">T4.10</span></h2>
-<p class="hook"><span class="zh">Un navegador web es simplemente un cliente TCP. ¿Qué contenido envía exactamente por la conexión?</span><span class="es">HTTP: texto sobre TCP, líneas terminadas en CRLF.</span></p>
-<p><b class="t">HTTP</b> (HyperText Transfer Protocol) es un protocolo textual sobre TCP: el cliente se conecta al servidor (puerto 80 por omisión, o 7070 en <code>http://192.168.1.20:7070/</code>), transmite una <b>petición</b> y el servidor devuelve una <b>respuesta</b>. Ambos mensajes comparten formato:</p>
+<p class="hook"><span class="zh">Si lees de cuatro en cuatro bytes, ¿cómo sabrás que han terminado las cabeceras de HTTP/1.1?</span><span class="es">HTTP/1.1 · líneas de cabecera terminadas en CRLF.</span></p>
+<p>Vamos a descomponer una petición <b>HTTP/1.1</b> sin cifrar sobre TCP. A la línea de petición y las cabeceras les sigue una línea vacía. Esas líneas son texto y el cuerpo admite bytes arbitrarios. HTTP/3 emplea QUIC y otro formato, por lo que este método de lectura por líneas no se aplica a esa versión.</p>
 <ol>
 <li>Línea inicial: petición o estado;</li>
 <li>Cabeceras sucesivas en formato <code>Nombre: valor</code>;</li>
@@ -740,7 +695,7 @@
 </table>
 </div>
 <h3>¿Cómo determinar el final del cuerpo?</h3>
-<p>Las cabeceras terminan con una línea vacía, pero el cuerpo puede contener cualquier dato binario arbitrario. HTTP ofrece tres mecanismos:</p>
+<p>El cuerpo de un mensaje HTTP/1.1 puede contener bytes arbitrarios. Para respuestas ordinarias que admiten cuerpo, compara estos tres métodos de delimitación. Las respuestas a HEAD y aquellas con estado 204 o 304 carecen de cuerpo.</p>
 <ul>
 <li><b>Content-Length</b>: especifica el número exacto de bytes; el receptor suspende la lectura al alcanzarlos.</li>
 <li><b>Cierre de conexión</b>: el servidor cierra el socket tras el cuerpo; read devuelve 0 señalando el final (requiere <code>Connection: close</code>).</li>
@@ -761,6 +716,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>Repaso <span class="tag">T4.1 – T4.10</span></h2>
+<p>Dibuja dos datagramas y los mismos datos como flujo de bytes. Prueba con tamaños de recepción de 2 y 4 y distingue bytes entregados, pendientes y descartados. Los enlaces te llevan de vuelta a los ejemplos.</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T4.1</span>
+<div class="txt"><span>Identificar el modelo de capas TCP/IP y la ubicación de la interfaz de sockets; describir el encapsulado progresivo con cabeceras al emitir datos</span><span class="es">Modelo de capas, nivel de transporte y encapsulado.</span><a href="#s1">→ §1 Capas y direcciones</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.1" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.2</span>
+<div class="txt"><span>Enumerar los cinco parámetros de una comunicación (protocolo + IP y puertos de ambos extremos); distinguir puertos fijos de efímeros y los roles cliente/servidor</span><span class="es">Direccionamiento, puertos, cliente-servidor.</span><a href="#s1">→ §1 Capas y direcciones</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.2" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.3</span>
+<div class="txt"><span>Explicar los parámetros de <code>socket(domain, type, protocol)</code> y su valor devuelto; distinguir AF_INET, AF_INET6, AF_UNIX frente a SOCK_STREAM y SOCK_DGRAM</span><span class="es">socket(): dominio, tipo, protocolo; descriptor.</span><a href="#s2">→ §2 ¿Qué es un socket?</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.3" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.4</span>
+<div class="txt"><span>Rellenar correctamente <code>sockaddr_in</code>; convertir orden de bytes con htons/htonl/ntohs/ntohl y direcciones con inet_pton/inet_ntop</span><span class="es">sockaddr_in, formato red / formato máquina.</span><a href="#s3">→ §3 Direcciones y orden de bytes</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.4" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.5</span>
+<div class="txt"><span>Escribir en orden la secuencia de un servidor TCP: socket → bind → listen → accept → read/write → close, detallando cada función (backlog, INADDR_ANY)</span><span class="es">Servidor orientado a conexión.</span><a href="#s4">→ §4 Servidor TCP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.5" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.6</span>
+<div class="txt"><span>Identificar entre qué llamadas ocurre el enlace en tres vías (three-way handshake) y por qué accept devuelve un nuevo socket manteniendo el de escucha</span><span class="es">accept() crea un nuevo conector.</span><a href="#s4">→ §4 Servidor TCP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.6" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.7</span>
+<div class="txt"><span>Estructurar un cliente TCP (connect sin bind previo); interpretar los tres retornos de read/recv y programar lecturas/escrituras en bucle ante la ausencia de límites de mensaje</span><span class="es">Cliente TCP, read/recv, flujo de bytes.</span><a href="#s5">→ §5 Cliente TCP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.7" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.8</span>
+<div class="txt"><span>Transmitir datos UDP con sendto/recvfrom; describir la preservación de límites de datagrama, el descarte por truncamiento y la posible pérdida o desorden; contrastar TCP frente a UDP</span><span class="es">Orientado a datagrama; ¿TCP o UDP?</span><a href="#s6">→ §6 UDP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.8" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.9</span>
+<div class="txt"><span>Identificar llamadas bloqueantes; contrastar un hilo por cliente frente a select; gestionar SO_REUSEADDR, close/shutdown y señales SIGPIPE con MSG_NOSIGNAL</span><span class="es">Bloqueo, multitarea vs select, cierre del canal, SIGPIPE.</span><a href="#s7">→ §7 Bloqueo y multiplexación</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.9" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.10</span>
+<div class="txt"><span>Reconocer la estructura de mensajes HTTP (línea de petición/estado, cabeceras, línea vacía y cuerpo) y los mecanismos para delimitar el final del cuerpo</span><span class="es">Formato de mensajes HTTP.</span><a href="#s8">→ §8 Mensajes HTTP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.10" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T4"><span class="val">0 / 10 Dominados</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>Preguntas de repaso <span class="tag plain">12 preguntas</span></h2>
 <p class="aside">Cuestiones de repaso sobre los contenidos del tema. Seleccione una opción para visualizar la explicación razonada.</p>
@@ -918,7 +930,8 @@
 <p><a href="../../index.html">← Volver al portal de Keep Learning Lab</a> · <a href="../../index.html#sync">Sincronización con cuenta de Google</a> · Contenido compartido bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=42cb6245a81e"></script>
+<script src="../../zh/emp/assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M34 USCI en modo UART · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -62,7 +63,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -86,8 +88,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 3 · Temporizadores y comunicaciones serie · M34</div>
-<h1>USCI en modo UART</h1>
-<p class="zh">USCI 的 UART 模式与 driverlib</p>
+<h1>用整数时钟逼近 9600 波特</h1>
+<p class="subtitle" lang="es">USCI en modo UART</p>
 <div class="meta">
 
 
@@ -97,66 +99,15 @@ window.MathJax = {
 <span>PDF L34.2（driverlib）</span>
 
 </div>
-<p class="lede">M33 讲了 UART 帧在线上长什么样；这一章看芯片里是谁在收发它。MSP430F5529 用 <b class="t">USCI (ES/EN: Universal Serial Communication Interface)</b>——通用串行通信接口来做串口。我们会拆开它的发送、接收和<b class="t">generador de baudios (ES) / baud-rate generator (EN)</b>——波特率发生器，弄清楚 32768 Hz 怎么"数"出 9600 baud；然后按正确的顺序初始化、处理错误和中断，最后用 TI 的 <b class="t">driverlib</b>——外设驱动库把它写出来。</p>
+<p class="lede">每秒 32,768 个时钟，要发 9,600 位，平均每位只有 <b>3.4133</b> 拍。硬件数不出 0.4133 拍，却能让某些位比别的位多等一拍。沿着 USCI_A 的位时钟往回看，就能从一串长短不一的格子反推出寄存器设置。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m34-calc">比较调制前后的误差</a>
+<a href="#m34-frame">改一位帧格式</a>
+<a href="#m34-sc-block" data-at="3">找 TXBUF 再次变空的时刻</a>
+<a href="#m34-objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="m34-objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M34.1</span>
-<div class="txt"><span>说出 USCI_A 和 USCI_B 各支持哪些模式、F5529 各有几个，以及怎样选中 UART 模式</span><span class="es">Módulos USCI_A / USCI_B; UCSYNC = 0, UCMODEx = 00.</span><a href="#m34-s1">→ §1 两种 USCI</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.2</span>
-<div class="txt"><span>找到 USCI_A1 的 UCA1TXD（P4.4）和 UCA1RXD（P4.5），用 PxSEL 交给外设；说明 LaunchPad 的 backchannel UART</span><span class="es">Terminales UCAxTXD / UCAxRXD; jumpers TXD/RXD.</span><a href="#m34-s1">→ §1 两种 USCI</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.3</span>
-<div class="txt"><span>画出 UART 模式的方块图：缓冲区、移位寄存器，UCTXIFG / UCRXIFG 何时置位、何时自动清零</span><span class="es">Diagrama de bloques: transmisor, receptor, generador de baudios.</span><a href="#m34-s2">→ §2 方块图</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.4</span>
-<div class="txt"><span>用 UCSSELx 选择 BRCLK；解释 N 不是整数时为什么需要调制器</span><span class="es">BRCLK, BITCLK, N = BRCLK / tasa; papel del modulador.</span><a href="#m34-s3">→ §3 数出 9600 baud</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.5</span>
-<div class="txt"><span>UCOS16 = 0：按本章的步骤算出 UCBRx、UCBRSx、N*、实际波特率和误差；最大波特率 BRCLK/3</span><span class="es">Modo de baja frecuencia: UCAxBR0, UCAxBR1, UCBRSx.</span><a href="#m34-s3">→ §3 数出 9600 baud</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.6</span>
-<div class="txt"><span>UCOS16 = 1：说明 BITCLK16 和采样窗口，算出 UCBRx、UCBRFx；最大波特率 BRCLK/16；知道 TI 表格是逐位优化的</span><span class="es">Modo de sobremuestreo: UCBRFx; tablas del fabricante.</span><a href="#m34-s4">→ §4 过采样</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.7</span>
-<div class="txt"><span>按顺序写出 UCSWRST 初始化流程，并用 UCAxCTL0 的 UC7BIT、UCPEN、UCPAR、UCSPB、UCMSB 配出帧格式</span><span class="es">Inicialización y RESET; formato de carácter.</span><a href="#m34-s5">→ §5 初始化</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.8</span>
-<div class="txt"><span>区分 UCFE、UCPE、UCOE、UCBRK、UCRXERR；说出 UCRXEIE、UCBRKIE 的作用和错误位怎样清除</span><span class="es">Errores detectados de forma automática (UCAxSTAT).</span><a href="#m34-s6">→ §6 接收错误</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.9</span>
-<div class="txt"><span>说明收发共用一个向量；用 UCAxIV（0x00 / 0x02 / 0x04）在 ISR 里分辨来源</span><span class="es">Interrupciones de TX y RX; registro UCAxIV.</span><a href="#m34-s7">→ §7 中断</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M34.10</span>
-<div class="txt"><span>把 driverlib 2.91.13.01 加进 CCS 项目（include 路径、__MSP430F5529__、driverlib.h），并把寄存器写法对应到 USCI_A_UART_* 函数</span><span class="es">Programación con una biblioteca de periféricos.</span><a href="#m34-s8">→ §8 driverlib</a></div>
-<button aria-pressed="false" class="chk" data-obj="M34.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M34"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="m34-s0">
 <h2><span class="n">§0</span>一个字节的旅程</h2>
@@ -227,7 +178,7 @@ window.MathJax = {
 <li data-dur="4200">这一章就是拆开中间这一块：波特率从哪个时钟来、怎么初始化、出错怎么报告、怎样用中断——最后用 driverlib 写出来。</li>
 </ol>
 </figure>
-<p class="takeaway">UART 帧是 M33 的"线上格式"；USCI_A 是芯片里把字节变成帧、把帧变回字节的硬件。CPU 只和两个缓冲寄存器、两个 flag 打交道。</p>
+<p class="takeaway">上一章在 TX 线上看见了帧。现在沿着 RX 引脚进到芯片里，USCI_A 的移位寄存器先按时钟逐位收集，等字符准备好再交给接收缓冲区。CPU 可以在整字节到达后再处理。沿发送方向走一遍，找出硬件何时又能接收 CPU 写来的下一个字符。</p>
 
 </section>
 
@@ -360,6 +311,7 @@ window.MathJax = {
 </ol>
 
 </figure>
+<p class="aside">准备连续发两个字节时，第一个字节刚离开 TXBUF 就能写入第二个。若要在发送后关闭时钟，光看 UCTXIFG 会停得太早。还要查看 UCBUSY，注意它也反映正在进行的接收。可核对 <a href="https://www.ti.com/lit/ug/slau208q/slau208q.pdf">MSP430x5xx/6xx 用户手册</a> 的 USCI_A UART 状态寄存器。</p>
 <p>方块图里还有几块，动画没画：</p>
 <div class="tbl-wrap">
 <table class="regs">
@@ -607,9 +559,9 @@ window.MathJax = {
 <p class="stage-note">图里取 N = 8（偶数，R = 0；N 为奇数时后半位多 1 个 BRCLK）。虚线是位的起点和终点；黄色格子是 m = 1 时多数的那个 BRCLK。BITCLK 的上升沿就在位的中点。</p>
 
 </figure>
-<p>下面的计算器按同样的步骤计算，并把 8 个位时间画出来：黄色的格子多数一个周期。下面的柱子是每一位末尾相对理想时刻的累积偏移（单位：一个位时间的百分比）——红色只用整数部分，绿色加了调制。</p>
 <figure class="stage" id="m34-calc">
 <div class="stage-title"><span>Calculadora · generador de baudios</span><b>自己动手</b></div>
+<p class="lab-tip">选 32768 / 9600，数图里多出来的三拍。8 个位时间合用 27 拍，平均波特率是 32,768 × 8 ÷ 27 ≈ <b>9,709.04</b>。红柱只取整数，绿柱加入调制，两组都以一个理想位时间为单位累计偏移。再试开 UCOS16，为什么这个参考时钟供不起过采样？</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m34-calc-t" role="img" viewbox="0 0 800 300">
 <title id="m34-calc-t">按所选 BRCLK、波特率和 UCOS16，画出每个位时间的 BRCLK 周期数，以及 8 个位末尾的累积偏移</title>
@@ -847,9 +799,9 @@ window.MathJax = {
 </tbody>
 </table>
 </div>
-<p>改几个位，看帧怎么变（起始位总是 0，停止位总是 1）：</p>
 <figure class="stage" id="m34-frame">
 <div class="stage-title"><span>Simulador · formato de carácter</span><b>自己动手</b></div>
+<p class="lab-tip">从 8N1 开始，先只切换 UCPAR，再打开 UCPEN。波形什么时候才会多出一格？UCPAR 选奇偶，UCPEN 决定是否发送校验位。最后把 UCMSB 打开，和 <a href="m33.html#m33-builder">上一章先发低位的帧</a> 比较。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m34-frame-t" role="img" viewbox="0 0 800 150">
 <title id="m34-frame-t">按 UCAxCTL0 的设置画出一个字符的 UART 帧</title>
@@ -1183,6 +1135,64 @@ window.MathJax = {
 </div>
 </section>
 
+<section class="sec" id="m34-objetivos">
+<h2>用整数时钟逼近 9600 波特 <span class="tag">回顾</span></h2>
+<p>写一份能和 PC 的 8N1 终端互通的初始化清单，列清 BRCLK 的来源、分频和调制、复位释放时刻。另写下两个判断依据，分别回答何时能写下一个字符、何时最后一位才离开发送器。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M34.1</span>
+<div class="txt"><span>说出 USCI_A 和 USCI_B 各支持哪些模式、F5529 各有几个，以及怎样选中 UART 模式</span><span class="es">Módulos USCI_A / USCI_B; UCSYNC = 0, UCMODEx = 00.</span><a href="#m34-s1">→ §1 两种 USCI</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.2</span>
+<div class="txt"><span>找到 USCI_A1 的 UCA1TXD（P4.4）和 UCA1RXD（P4.5），用 PxSEL 交给外设；说明 LaunchPad 的 backchannel UART</span><span class="es">Terminales UCAxTXD / UCAxRXD; jumpers TXD/RXD.</span><a href="#m34-s1">→ §1 两种 USCI</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.3</span>
+<div class="txt"><span>画出 UART 模式的方块图：缓冲区、移位寄存器，UCTXIFG / UCRXIFG 何时置位、何时自动清零</span><span class="es">Diagrama de bloques: transmisor, receptor, generador de baudios.</span><a href="#m34-s2">→ §2 方块图</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.4</span>
+<div class="txt"><span>用 UCSSELx 选择 BRCLK；解释 N 不是整数时为什么需要调制器</span><span class="es">BRCLK, BITCLK, N = BRCLK / tasa; papel del modulador.</span><a href="#m34-s3">→ §3 数出 9600 baud</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.5</span>
+<div class="txt"><span>UCOS16 = 0：按本章的步骤算出 UCBRx、UCBRSx、N*、实际波特率和误差；最大波特率 BRCLK/3</span><span class="es">Modo de baja frecuencia: UCAxBR0, UCAxBR1, UCBRSx.</span><a href="#m34-s3">→ §3 数出 9600 baud</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.6</span>
+<div class="txt"><span>UCOS16 = 1：说明 BITCLK16 和采样窗口，算出 UCBRx、UCBRFx；最大波特率 BRCLK/16；知道 TI 表格是逐位优化的</span><span class="es">Modo de sobremuestreo: UCBRFx; tablas del fabricante.</span><a href="#m34-s4">→ §4 过采样</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.7</span>
+<div class="txt"><span>按顺序写出 UCSWRST 初始化流程，并用 UCAxCTL0 的 UC7BIT、UCPEN、UCPAR、UCSPB、UCMSB 配出帧格式</span><span class="es">Inicialización y RESET; formato de carácter.</span><a href="#m34-s5">→ §5 初始化</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.8</span>
+<div class="txt"><span>区分 UCFE、UCPE、UCOE、UCBRK、UCRXERR；说出 UCRXEIE、UCBRKIE 的作用和错误位怎样清除</span><span class="es">Errores detectados de forma automática (UCAxSTAT).</span><a href="#m34-s6">→ §6 接收错误</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.9</span>
+<div class="txt"><span>说明收发共用一个向量；用 UCAxIV（0x00 / 0x02 / 0x04）在 ISR 里分辨来源</span><span class="es">Interrupciones de TX y RX; registro UCAxIV.</span><a href="#m34-s7">→ §7 中断</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M34.10</span>
+<div class="txt"><span>把 driverlib 2.91.13.01 加进 CCS 项目（include 路径、__MSP430F5529__、driverlib.h），并把寄存器写法对应到 USCI_A_UART_* 函数</span><span class="es">Programación con una biblioteca de periféricos.</span><a href="#m34-s8">→ §8 driverlib</a></div>
+<button aria-pressed="false" class="chk" data-obj="M34.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M34"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="m34-quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -1342,7 +1352,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1632,10 +1642,13 @@ window.MathJax = {
         res.innerHTML = table(r);
         swOs.querySelector(".lab").textContent = "UCOS16 = " + os;
         patRows.forEach(function (tr) { tr.classList.toggle("on", !r.blocked && r.ok && !os && +tr.getAttribute("data-s") === r.s); });
+        var total = r.ok ? r.cycles.reduce(function (a, b) { return a + b; }, 0) : 0;
+        var budget = "8 个位时间合用 " + total + " 拍，平均每位 " + f4(total / 8) + " 拍。";
         out.innerHTML = r.blocked ? "这个组合不在本页的计算范围内。"
-          : !r.ok ? "N = " + f4(r.N) + "：超出 UCOS16 = " + os + " 的范围。"
+          : !r.ok ? "N = " + f4(r.N) + "，每位不足 " + (os ? 16 : 3) + " 拍。" +
+            (os && r.N >= 3 ? "关闭 UCOS16 可尝试低频模式。" : "提高 BRCLK 或降低目标波特率。")
           : "BRCLK = " + br + " Hz → " + bd + " baud，UCOS16 = " + os + "：<b>UCBRx = " + r.ubr + "</b>，" +
-            (os ? "<b>UCBRFx = " + r.f + "</b>" : "<b>UCBRSx = " + r.s + "</b>") + "，实际 " + f2(r.real) + " baud（" + sgn(r.err, 2) + " %）。";
+            (os ? "<b>UCBRFx = " + r.f + "</b>" : "<b>UCBRSx = " + r.s + "</b>") + "，平均 " + f2(r.real) + " baud（" + sgn(r.err, 2) + " %）。" + budget;
       } finally {
         busy = false;
       }
@@ -1715,5 +1728,6 @@ window.MathJax = {
   })();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

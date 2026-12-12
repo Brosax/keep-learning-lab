@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M32 PWM · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -44,7 +45,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -66,8 +68,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 3 · Temporizadores y comunicaciones serie · M32</div>
-<h1>PWM</h1>
-<p class="zh">用定时器生成 PWM</p>
+<h1>用脉冲宽度给 LED 调光</h1>
+<p class="subtitle" lang="es">PWM</p>
 <div class="meta">
 
 
@@ -76,65 +78,19 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">M31 里定时器只会"数到某个数就举手"（置 flag、请求中断）。这一章给每个比较通道接上一个<b class="t">unidad de salida (ES) / output unit (EN)</b>——输出单元：TAR 每碰到一次比较值，硬件就直接改写一个引脚，不需要 CPU 插手。改写的规则由 OUTMOD 选择；选得合适，引脚上就是一串 <b class="t">PWM (Modulación de Anchura de Pulso) / pulse-width modulation</b>——脉宽调制信号。</p>
+<p class="lede">一条波形每 10 拍重复一次。示波器上前 3 拍高、后 7 拍低。保持时钟、CCR0 和 CCR1 不动，只把 OUTMOD 从 7 换成 3，LED 为什么会更亮？把两次比较各自执行的动作写在波形旁边，答案就能直接数出来。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m32-ex">切换模式 7 和 3</a>
+<a href="#m32-sc-ud" data-at="2">找出第二次比较</a>
+<a href="#m32-sc-square" data-at="3">追踪翻转后的周期</a>
+<a href="#m32-obj">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="m32-obj">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M32.1</span>
-<div class="txt"><span>说出输出单元用到的 TAxR、TAxCCRn、EQU0、EQUn，以及 OUTn 怎样连到引脚 TAx.n；说明输出变化不需要 ISR</span><span class="es">Unidad de salida: aspectos básicos.</span><a href="#m32-s1">→ §1 输出单元</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.2</span>
-<div class="txt"><span>背出 OUTMOD 0–7 每种模式在 EQUn 和 EQU0 时做什么</span><span class="es">Modos de salida (OUTMOD en TAxCCTLn).</span><a href="#m32-s2">→ §2 八种输出模式</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.3</span>
-<div class="txt"><span>说明模式 0 用 OUT 位、其余模式在定时器时钟上升沿同步变化、模式 2/3/6/7 不能用于 OUT0</span><span class="es">Otras características: OUT, sincronismo, usabilidad.</span><a href="#m32-s2b">→ §2 三条规则</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.4</span>
-<div class="txt"><span>up 模式：周期 CCR0 + 1；四种 PWM 模式的占空比公式和最大占空比</span><span class="es">PWM en modo ascendente: período y ciclo de trabajo.</span><a href="#m32-s3">→ §3 up 模式的占空比</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.5</span>
-<div class="txt"><span>读懂 CCR0 = 9、CCR1 = 3 的时序图，数出高电平占几个时钟</span><span class="es">Ejemplo TACCR0 = 9; TACCR1 = 3.</span><a href="#m32-s3">→ §3 数格子</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.6</span>
-<div class="txt"><span>up/down 模式：周期 2·CCR0；四种公式和各自的限制（偶数个时钟、≥ 50 %、≤ 50 %）</span><span class="es">PWM en modo ascendente/descendente.</span><a href="#m32-s4">→ §4 up/down</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.7</span>
-<div class="txt"><span>解释 up/down 的两路输出怎样留出 dead time，为什么 H 桥需要它</span><span class="es">Puente en H con banda muerta (dead band).</span><a href="#m32-s4b">→ §4 死区</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.8</span>
-<div class="txt"><span>用 OUT0 的 Toggle 模式生成方波，并算出 f = f<sub>clk</sub> / (2·(CCR0 + 1))</span><span class="es">Generación de onda cuadrada.</span><a href="#m32-s5">→ §5 方波</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M32.9</span>
-<div class="txt"><span>按顺序写出 PWM 的配置：PxDIR/PxSEL、TAxCCR0、TAxCCTLn 的 OUTMOD、TAxCCRn、TAxCTL</span><span class="es">Configuración en CCS.</span><a href="#m32-s6">→ §6 在 CCS 里配置</a></div>
-<button aria-pressed="false" class="chk" data-obj="M32.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M32"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="m32-s0">
 <h2><span class="n">§0</span>只有 0 和 1，怎样"半亮"？</h2>
-<p class="hook"><span class="zh">数字引脚只能输出 0 V 或 V<sub>CC</sub>。怎样让一个 LED 只亮四分之一？</span><span class="es">Modulación de Anchura de Pulso: variar el ancho del pulso, no la amplitud.</span></p>
+<p class="hook"><span class="zh">在同一段时间里，把 LED 点亮四分之一的时间，平均电流又是多少？</span><span class="es">Modulación de Anchura de Pulso: variar el ancho del pulso, no la amplitud.</span></p>
 <figure class="stage" data-scene="" id="m32-sc-intro">
 <div class="stage-title"><span>Escena 0 · ciclo de trabajo</span><b>按 ▶ 播放</b></div>
 <div aria-label="动画：占空比与平均值，用左右方向键逐步查看" class="stage-canvas" tabindex="0">
@@ -179,7 +135,7 @@ window.MathJax = {
 </div>
 </div>
 
-<p class="takeaway">PWM 固定周期、改变脉宽：占空比 D = t<sub>on</sub> / T 决定负载感受到的平均值。MSP430 的定时器可以在硬件里生成它。</p>
+<p class="takeaway">占空比 D = t<sub>on</sub> / T。用一个理想的高电平点亮电路来估算。若导通时电流为 4 mA，每四拍有一拍导通，平均电流就是 1 mA。这是脉宽调制（PWM）的一种用法。定时器处理每个边沿，CPU 只需写好比较值。人眼对亮度的感受还受频率和视觉响应影响。</p>
 
 </section>
 
@@ -371,9 +327,9 @@ window.MathJax = {
 <div class="formula" data-tex="T_{PWM} = (\class{c-b}{\mathtt{CCR0}} + 1)\,T_{clk} \qquad D_{\text{Toggle/Reset}} = D_{\text{Set/Reset}} = \frac{\class{c-b}{\mathtt{CCR0}} - \class{c-y}{\mathtt{CCRn}} + 1}{\class{c-b}{\mathtt{CCR0}} + 1} \qquad D_{\text{Toggle/Set}} = D_{\text{Reset/Set}} = \frac{\class{c-y}{\mathtt{CCRn}}}{\class{c-b}{\mathtt{CCR0}} + 1}">周期 = (CCR0 + 1) 个时钟；Toggle/Reset、Set/Reset：D = (CCR0 − CCRn + 1)/(CCR0 + 1)；Toggle/Set、Reset/Set：D = CCRn/(CCR0 + 1)</div>
 <div class="formula" data-tex="D_{max} = \frac{\class{c-b}{\mathtt{CCR0}}}{\class{c-b}{\mathtt{CCR0}} + 1}">最大占空比 = CCR0 / (CCR0 + 1)</div>
 <p class="aside">记法：<b>…/Set</b> 结尾的模式在周期开头（EQU0）就是高，高电平从 0 数到 CCRn − 1，共 CCRn 格；<b>…/Reset</b> 结尾的模式在周期开头是低，高电平从 CCRn 数到 CCR0，共 CCR0 − CCRn + 1 格。CCR0 只管周期，CCRn 只管脉宽：改占空比不会改频率。</p>
-<p>现在自己动手。下面的探索器按同一个规则逐格模拟：选计数模式（up 或 up/down，<a href="m31.html">M31</a> 讲过）、OUTMOD、CCR0 和 CCRn，看 TAxR 和 OUTn 怎样变化，读出公式和实测值。</p>
 <figure class="stage" id="m32-ex">
 <div class="stage-title"><span>Explorador · OUTMOD × modo de cuenta</span><b>自己动手</b></div>
+<p class="lab-tip">保留 up、OUT1、CCR0 = 9、CCR1 = 3，先看第 2 个周期。模式 7 在比较 1 时清零，回零时置位，最后 10 格里有 3 格高。只切成模式 3，高低互换。试着改 OUT 初值，看看哪一段只影响刚启动的波形。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m32-ex-t" id="m32-ex-svg" role="img" viewbox="0 0 800 300">
 <title id="m32-ex-t">探索器：上面是 TAxR 的计数阶梯和比较值，竖线是 EQUn 与 EQU0 事件，下面是 OUTn 的波形</title>
@@ -424,11 +380,20 @@ window.MathJax = {
 <button aria-pressed="false" class="sw" id="m32-outbit" type="button"><span class="knob"></span><span class="lab">OUT 位 = 0</span></button>
 <button class="press" id="m32-sweep" type="button">逐格扫一遍</button>
 <p aria-live="polite" class="out" id="m32-ex-out">载入中……</p>
+<div class="pwm-load">
+<div id="m32-lamp" aria-hidden="true"></div>
+<div>
+<span>高电平点亮 · 导通 4 mA</span>
+<p id="m32-mean" role="status"></p>
+<div class="pwm-level" aria-hidden="true"><i id="m32-meter"></i></div>
+</div>
+</div>
+<p class="stage-note">灯图示意平均电流，不模拟闪烁或人眼亮度。周期输出按最后一个完整周期计算，恒定输出按最终电平计算。</p>
 </div>
 </figure>
 <div class="note">
 <span class="lbl">试试看</span>
-<p>① 默认就是 Escena 3 的例子：模式 7，CCR0 = 9、CCRn = 3 → 30 %。换成 3，变成 70 %。② 把 CCRn 拉到 CCR0：模式 7 达到最大 90 %。③ 留意第一个周期：OUT 位的初值和稳态不一致时，第一个周期是不规则的，要等第一次 EQU0 才对齐（默认的模式 7、OUT 位 = 0 就是这样）。选模式 2 再打开 OUT 位，看第一个周期变成全低。④ 换到 OUT0，选模式 3：探索器会告诉你为什么不行。</p>
+<p>① 先把 ACLK 换成 SMCLK。脉冲变快，平均电流却没变，原因在于高电平的比例没有变。② 把 CCRn 拉到 CCR0：模式 7 达到最大 90 %。③ 留意第一个周期：OUT 位的初值和稳态不一致时，第一个周期是不规则的，要等第一次 EQU0 才对齐（默认的模式 7、OUT 位 = 0 就是这样）。选模式 2 再打开 OUT 位，看第一个周期变成全低。④ 换到 OUT0，选模式 3：探索器会告诉你为什么不行。</p>
 </div>
 <div class="drill" data-drill="pwm"></div>
 <p class="takeaway">up 模式：周期 = CCR0 + 1 个时钟；…/Reset 模式 D = (CCR0 − CCRn + 1)/(CCR0 + 1)，…/Set 模式 D = CCRn/(CCR0 + 1)，最大 CCR0/(CCR0 + 1)。</p>
@@ -599,6 +564,59 @@ window.MathJax = {
 </div>
 </section>
 
+<section class="sec" id="m32-obj">
+<h2>用脉冲宽度给 LED 调光 <span class="tag">回顾</span></h2>
+<p>从一条没有标注的波形反推配置。先圈出重复周期，再数高电平，最后判断两个边沿分别是哪次比较造成的。对照 up 和 up/down 两种走法检查下列结论。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M32.1</span>
+<div class="txt"><span>说出输出单元用到的 TAxR、TAxCCRn、EQU0、EQUn，以及 OUTn 怎样连到引脚 TAx.n；说明输出变化不需要 ISR</span><span class="es">Unidad de salida: aspectos básicos.</span><a href="#m32-s1">→ §1 输出单元</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.2</span>
+<div class="txt"><span>背出 OUTMOD 0–7 每种模式在 EQUn 和 EQU0 时做什么</span><span class="es">Modos de salida (OUTMOD en TAxCCTLn).</span><a href="#m32-s2">→ §2 八种输出模式</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.3</span>
+<div class="txt"><span>说明模式 0 用 OUT 位、其余模式在定时器时钟上升沿同步变化、模式 2/3/6/7 不能用于 OUT0</span><span class="es">Otras características: OUT, sincronismo, usabilidad.</span><a href="#m32-s2b">→ §2 三条规则</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.4</span>
+<div class="txt"><span>up 模式：周期 CCR0 + 1；四种 PWM 模式的占空比公式和最大占空比</span><span class="es">PWM en modo ascendente: período y ciclo de trabajo.</span><a href="#m32-s3">→ §3 up 模式的占空比</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.5</span>
+<div class="txt"><span>读懂 CCR0 = 9、CCR1 = 3 的时序图，数出高电平占几个时钟</span><span class="es">Ejemplo TACCR0 = 9; TACCR1 = 3.</span><a href="#m32-s3">→ §3 数格子</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.6</span>
+<div class="txt"><span>up/down 模式：周期 2·CCR0；四种公式和各自的限制（偶数个时钟、≥ 50 %、≤ 50 %）</span><span class="es">PWM en modo ascendente/descendente.</span><a href="#m32-s4">→ §4 up/down</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.7</span>
+<div class="txt"><span>解释 up/down 的两路输出怎样留出 dead time，为什么 H 桥需要它</span><span class="es">Puente en H con banda muerta (dead band).</span><a href="#m32-s4b">→ §4 死区</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.8</span>
+<div class="txt"><span>用 OUT0 的 Toggle 模式生成方波，并算出 f = f<sub>clk</sub> / (2·(CCR0 + 1))</span><span class="es">Generación de onda cuadrada.</span><a href="#m32-s5">→ §5 方波</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M32.9</span>
+<div class="txt"><span>按顺序写出 PWM 的配置：PxDIR/PxSEL、TAxCCR0、TAxCCTLn 的 OUTMOD、TAxCCRn、TAxCTL</span><span class="es">Configuración en CCS.</span><a href="#m32-s6">→ §6 在 CCS 里配置</a></div>
+<button aria-pressed="false" class="chk" data-obj="M32.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M32"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="m32-quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -756,7 +774,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -903,6 +921,14 @@ window.MathJax = {
       if (r.trans) body += "<br>第一个周期和稳态不同：它受 OUT 初值影响，要等第一次 EQU0 才对齐。占空比按最后一个周期算。";
     }
     out.innerHTML = head + "<br>" + body;
+    var duty = r.Pout ? r.hi / r.Pout : r.out[r.S - 1];
+    var valid = !invalid();
+    $("m32-lamp").style.setProperty("--level", valid ? Math.sqrt(duty) : 0);
+    $("m32-meter").style.width = valid ? (100 * duty) + "%" : "0";
+    $("m32-mean").textContent = valid
+      ? (r.Pout ? "高电平 " + r.hi + " / " + r.Pout + " 拍" : "稳定后保持" + (duty ? "高" : "低") + "电平") +
+        " · 平均 " + num(4 * duty, 3) + " mA"
+      : "该通道和模式组合不适用，无法估算。";
   }
 
   function stopSweep() {
@@ -969,5 +995,6 @@ window.MathJax = {
   render();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

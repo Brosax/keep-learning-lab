@@ -1,0 +1,36 @@
+.bench { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: clamp(16px,3.8cqw,42px); background: var(--surface); padding: clamp(16px,2.4cqw,26px); border: 1px solid var(--line); }
+.bench figure { margin: 0; background: #e5eee6; color: #30524d; border: 1px solid #b1c8b7; }
+.bench svg { max-height: 390px; margin: auto; }
+.bench figcaption { font-size: 13px; font-family: var(--mono); text-align: center; border-top: 1px solid #b1c8b7; padding: 9px; }
+.bench .box-layers > g, .bench .bench-labels { transition: transform .48s cubic-bezier(.15,.83,.4,1), opacity .32s ease; }
+.bench .bench-labels { font: 600 18px var(--sans); }
+.bench .window-light, .bench .aperture { transition: fill .2s ease; }
+.bench:not([data-view="0"]) .box-layers > g:not(.box-guides) { opacity: .46; }
+.bench[data-view="1"] .box-layers > .part-1, .bench[data-view="2"] .box-layers > .part-2, .bench[data-view="3"] .box-layers > .part-3 { opacity: 1 !important; }
+.bench[data-view="0"] .bench-labels, .bench[data-view="0"] .box-guides { opacity: 0; }
+.bench[data-view="0"] .part-1 { transform: translateY(93px); }
+.bench[data-view="0"] .part-2 { transform: translateY(1px); }
+.bench[data-view="0"] .part-3 { transform: translateY(-99px); }
+.bench.covered .aperture { fill: #293736; }
+.bench.covered .window-light { fill: #ffe24f; filter: drop-shadow(0 0 7px #ffae00); }
+.bench-card h2 { margin: 0 0 16px; }
+.bench-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.bench-tabs button { font-size: 14px; padding: 7px 12px; color: var(--body); background: transparent; border: 1px solid var(--line); }
+.bench-tabs button:hover, .bench-cover:hover { border-color: var(--tone); }
+.bench-tabs [aria-pressed=true] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.bench-explain { border-top: 1px solid var(--line); margin-top: 18px; padding: 18px 0 7px; }
+.bench-explain h3 { margin: 0 0 8px; font-size: 18px; }
+.bench-explain p { font-size: 15px; line-height: 1.85; margin: 8px 0; color: var(--body); }
+.bench-explain .bench-state { color: var(--tone); font-weight: 650; }
+.bench-cover { padding: 8px 15px; font-size: 14px; color: var(--tone); background: var(--tint); border: 1px solid var(--line); margin-bottom: 6px; }
+@container opening (max-width: 685px) {
+  .bench { grid-template-columns: 1fr; gap: 16px; }
+  .bench svg { max-height: 300px; }
+  .bench figcaption { font-size: 12px; }
+  .bench-tabs button { font-size: 13px; padding: 7px 10px; }
+  .bench .bench-labels { font-size: 20px; }
+  .bench-card h2 { margin-bottom: 12px; }
+}
+@container opening (max-width: 320px) {
+  .bench-tabs button { padding: 8px 7px; }
+}

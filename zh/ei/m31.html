@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M31 Inteligencia · EI</title>
+<title>M31 从智能体到一张真值表 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .m31-num {
@@ -41,19 +42,20 @@ details.m31-orig > summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); 
 details.m31-orig > summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 details.m31-orig[open] > summary { margin-bottom: 8px; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 3 章节" class="chain" data-chain="M31"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 3 · Otros aspectos · M31</div>
-<h1>Inteligencia</h1>
-<p class="zh">智能</p>
+<h1>从智能体到一张真值表</h1>
+<p class="zh" lang="es">Inteligencia</p>
 <div class="meta">
 
 <span><b>8</b> 个学习目标</span>
@@ -61,72 +63,37 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
 
 
 </div>
-<p class="lede">在 M21 里，智能环境靠 Conocimiento 模块记忆、决策、学习。这份“智能”从哪里来？这一章是一份 <b class="t">Inteligencia Artificial, IA (ES) / Artificial Intelligence, AI (EN)</b>——人工智能的速览：先看 IA 的四种定义、强弱之分和 Turing 测试，再看几种主要技术；然后换到本课程最常用的视角，即 <b class="t">agente inteligente (ES) / intelligent agent (EN)</b>——智能体，和它所处的 ambiente（环境）；最后亲手算一个小神经网络。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">3.1.1</span>
-<div class="txt"><span>定义 IA：像人／理性地 × 思考／行动</span><span class="es">Definir el concepto de Inteligencia Artificial (IA) (pensar/actuar racionalmente/humanamente).</span><a href="#s1">→ §1 IA 的四种定义</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.2</span>
-<div class="txt"><span>区分 IA fuerte（强）与 IA débil（弱）</span><span class="es">Distinguir entre IA fuerte y débil.</span><a href="#s2">→ §2 IA fuerte 与 débil</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.3</span>
-<div class="txt"><span>解释 Turing 测试</span><span class="es">Explicar el test de Turing.</span><a href="#s3">→ §3 Test de Turing</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.4</span>
-<div class="txt"><span>区分各种 IA 技术：sistemas expertos、algoritmos genéticos、machine learning、RNA、deep learning</span><span class="es">Distinguir entre las diferentes técnicas de IA (sistemas expertos, algoritmos genéticos, machine, learning, Red Neuronal Artificial (RNA), deep learning).</span><a href="#s4">→ §4 IA 的主要技术</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.5</span>
-<div class="txt"><span>定义 agente inteligente（智能体）</span><span class="es">Definir el concepto de agente inteligente.</span><a href="#s5">→ §5 Agente inteligente</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.6</span>
-<div class="txt"><span>区分 agente inteligente 的各种 ambientes（环境）</span><span class="es">Distinguir entre los diferentes ambientes de un agente inteligente.</span><a href="#s6">→ §6 Ambientes</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.7</span>
-<div class="txt"><span>区分 agente 的类型：reactivo simple、basado en objetivos、basado en utilidad</span><span class="es">Distinguir entre diferentes tipos de agentes inteligentes(reactivo simple, basado en objetivos o en utilidad).</span><a href="#s7">→ §7 Agente 的类型</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.1.8</span>
-<div class="txt"><span>分析一个基本的 RNA（人工神经网络）</span><span class="es">Analizar una RNA básica.</span><a href="#s8">→ §8 动手算一个 RNA</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.1.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M31"><span class="val">0 / 8 已掌握</span><span class="bar"><i></i></span></div>
-
-
+<p class="lede">两个输入中恰有一个为 1，输出才亮。这条规则小到可以写满一张四行表。把它交给有三个隐藏单元的网络，找出哪一个单元负责处理“两路同时为 1”。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">拆开异或网络的负权重 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 10 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>什么是 IA：四种定义</a>
+<a href="#s2"><span>&#167;2</span>IA fuerte 与 IA débil</a>
+<a href="#s3"><span>&#167;3</span>Test de Turing</a>
+<a href="#s4"><span>&#167;4</span>IA 的主要技术</a>
+<a href="#s5"><span>&#167;5</span>Agente inteligente</a>
+<a href="#s6"><span>&#167;6</span>Agente 的 ambientes</a>
+<a href="#s7"><span>&#167;7</span>Agente 的类型</a>
+<a href="#s8"><span>&#167;8</span>分析一个基本的 RNA</a>
+<a href="#s9"><span>&#167;9</span>RNA 怎么学</a>
+<a href="#s10"><span>&#167;10</span>IA generativa</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>什么是 IA：四种定义 <span class="tag">3.1.1</span></h2>
+<p class="ei-entry">先决定你准备用什么证据判断一个系统“聪明”。答对四种输入足以验证某个逻辑功能，却不足以说明它像人一样思考。下面的两条坐标轴，分别追问你关心的是行为还是过程，以及参照的是人还是理性。</p>
 <p>先说 <b class="t">inteligencia (ES) / intelligence (EN)</b>——智能。这个词来自拉丁语 <i>intellegere</i>：inter（之间）+ legere（读、挑选），意思是理解、感知。它指理解、吸收、加工信息并用来解决问题的能力。智能不止一种，这是 Howard Gardner 的多元智能观点：一个人可以是国际象棋冠军，却在别的事上很笨拙。</p>
 <div class="note">
 <span class="lbl">定义 · 3.1.1</span>
-<p><b>IA</b> 是机器的智能，也是计算机科学中研究如何让信息系统拥有这种智能的分支。它的目标很宏大：造出一台<b>会思考的机器</b>，它有智能、有意识、能学习、有自由意志，还合乎伦理。这个名字由 John McCarthy 在 1956 年提出。</p>
+<p><b class="t">Inteligencia artificial（IA）</b> 研究怎样让人工系统表现出推理、学习和行动能力。John McCarthy 等人在 1955 年的达特茅斯暑期研究计划书中使用了这个名称，研讨会在 1956 年举行。至于意识和自由意志，把它们留到下一节讨论强人工智能时再问。</p>
 <p>IA 的定义很多。八条经典定义可以排进一张<b>二维表</b>：</p>
 <ul>
 <li><b>上下：pensar vs actuar</b>。上面两格关注思维过程和推理，下面两格关注行为。</li>
 <li><b>左右：humanamente vs racionalmente</b>。左边以“像不像人”衡量成功；右边和一个理想的标准比较，即 <b class="t">racionalidad</b>——理性：一个系统如果在已有知识下“hace lo correcto”（做正确的事），它就是理性的。</li>
 </ul>
 </div>
-<p><b>点一点：</b>四个格子各对应一种研究路线。点开每一格，看代表定义（中文意译）和这条路线的做法。</p>
+<p>试着替异或电路选一个格子。它若只凭输入输出通过了四个样例，你已经有了关于行为的证据。点开另一行，看看若要证明它像人一样推理，还缺哪些观察。</p>
 <div class="stack" data-explain="ah">
 <figure>
 <div class="fig">
@@ -761,7 +728,11 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
 <li>对所有输入组合都算一遍，列成真值表，看网络实现了什么函数。</li>
 </ol>
 </div>
-<p><b>计算器：</b>默认是两个预设网络中的 Red a，输入 [1, 1]。先用 [1, 1] 分别测试 Red a 和 Red b。每个权重和阈值都可以改，结果实时更新。</p>
+
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>拆开异或网络的负权重</h3>
+<p>选 Red a，把两个输入都调成 1。观察三个隐藏单元，再把 H2 通往输出的权重从 −2 改成 0。先猜四行真值表中有哪一行会翻转，再检查答案。</p>
+</div>
 <div class="stack" data-seg="">
 <div aria-label="切换计算器" class="seg" role="group">
 <button aria-pressed="true" data-view="red" type="button">网络 · Red a / Red b</button>
@@ -773,10 +744,15 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
 <div aria-label="预设网络" class="chips" role="group">
 <button aria-pressed="true" class="chip" data-preset="a" type="button">Red a</button>
 <button aria-pressed="false" class="chip" data-preset="b" type="button">Red b</button>
+<button class="ei-run" data-zero="o1" type="button">把 H2 的输出权重设为 0</button>
 </div>
 <span class="hint nn-custom" hidden="">已修改 · 自定义网络</span>
 </div>
-<div class="m31-io">
+<div class="ei-truth" aria-label="四种输入和当前输出">
+<div>00 <b></b></div><div>01 <b></b></div><div>10 <b></b></div><div>11 <b></b></div>
+</div>
+<p class="ei-feedback" role="status" id="truth-note"></p>
+<div class="m31-io ei-pair-inputs">
 <span class="lbl2">输入</span>
 <span class="lbl2">x₁</span>
 <div aria-label="输入 x1" class="seg" role="group"><button aria-pressed="false" data-v="0" data-x="0" type="button">0</button><button aria-pressed="true" data-v="1" data-x="0" type="button">1</button></div>
@@ -895,6 +871,7 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
 </div>
 </div>
 </div>
+<details class="ei-debrief"><summary>是哪一个隐藏单元改变了逻辑？</summary><p>Red a 中，H2 只在两个输入同时为 1 时点亮。原来的输出和为 1 − 2 + 1 = 0。把负权重去掉，这一行的和变成 2，其余三行不变。网络从异或变成或。换回 Red a 可以恢复原值。若拿这一类只看当前输入的网络控制<a href="m13.html#ei-lab">静止八秒的房间</a>，它还缺什么输入？</p></details>
 
 </section>
 
@@ -1169,6 +1146,56 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>用反例给智能下定义 <span class="tag plain">学习目标</span></h2>
+<p>挑一个反射型智能体，列出它看见的输入与采取的动作。再写一条需要记忆过去才能做好的任务，说明为什么同一套规则不够。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">3.1.1</span>
+<div class="txt"><span>定义 IA：像人／理性地 × 思考／行动</span><span class="es">Definir el concepto de Inteligencia Artificial (IA) (pensar/actuar racionalmente/humanamente).</span><a href="#s1">→ §1 IA 的四种定义</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.2</span>
+<div class="txt"><span>区分 IA fuerte（强）与 IA débil（弱）</span><span class="es">Distinguir entre IA fuerte y débil.</span><a href="#s2">→ §2 IA fuerte 与 débil</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.3</span>
+<div class="txt"><span>解释 Turing 测试</span><span class="es">Explicar el test de Turing.</span><a href="#s3">→ §3 Test de Turing</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.4</span>
+<div class="txt"><span>区分各种 IA 技术：sistemas expertos、algoritmos genéticos、machine learning、RNA、deep learning</span><span class="es">Distinguir entre las diferentes técnicas de IA (sistemas expertos, algoritmos genéticos, machine, learning, Red Neuronal Artificial (RNA), deep learning).</span><a href="#s4">→ §4 IA 的主要技术</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.5</span>
+<div class="txt"><span>定义 agente inteligente（智能体）</span><span class="es">Definir el concepto de agente inteligente.</span><a href="#s5">→ §5 Agente inteligente</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.6</span>
+<div class="txt"><span>区分 agente inteligente 的各种 ambientes（环境）</span><span class="es">Distinguir entre los diferentes ambientes de un agente inteligente.</span><a href="#s6">→ §6 Ambientes</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.7</span>
+<div class="txt"><span>区分 agente 的类型：reactivo simple、basado en objetivos、basado en utilidad</span><span class="es">Distinguir entre diferentes tipos de agentes inteligentes(reactivo simple, basado en objetivos o en utilidad).</span><a href="#s7">→ §7 Agente 的类型</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.1.8</span>
+<div class="txt"><span>分析一个基本的 RNA（人工神经网络）</span><span class="es">Analizar una RNA básica.</span><a href="#s8">→ §8 动手算一个 RNA</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.1.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M31"><span class="val">0 / 8 已掌握</span><span class="bar"><i></i></span></div>
+
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">20 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1202,7 +1229,7 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1438,6 +1465,19 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
         '</td><td class="c mono"><b>' + q.y + "</b></td></tr>";
     });
     tt.innerHTML = rows;
+    root.querySelectorAll(".ei-truth div").forEach(function (node, i) {
+      node.classList.toggle("is-lit", key[i] === "1");
+      node.classList.toggle("is-pair", 2 * x[0] + x[1] === i);
+      node.querySelector("b").textContent = key[i];
+    });
+    var reference = "0110";
+    var changed = ["00", "01", "10", "11"].filter(function (_, j) { return key[j] !== reference[j]; });
+    document.getElementById("truth-note").textContent =
+      "四行输出依次为 " + key + "。" + (key === "0110" ? "恰好一个输入为 1 时亮起，这是异或。" :
+      key === "0111" ? "与 Red a 相比，只有 11 这一行翻转，逻辑成了或。" :
+      key === "0001" ? "只有两路同时为 1 才亮起，这是与。" :
+        "与 Red a 相比，输入 " + changed.join("、") + " 时的输出变了。") +
+      " 描边标出当前输入，下面的图显示它的计算过程。";
     fnp.innerHTML = "这张真值表对应的函数：<b>" + (FN[key] || "其他函数（输出序列 " + key + "）") + "</b>。";
   }
   function setPreset(k) {
@@ -1463,6 +1503,10 @@ details.m31-orig[open] > summary { margin-bottom: 8px; }
       });
       render();
     });
+  });
+  root.querySelector("[data-zero]").addEventListener("click", function () {
+    inputs.o1.value = "0";
+    inputs.o1.dispatchEvent(new Event("input", { bubbles: true }));
   });
   setPreset("a");
 })();

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M25 Nodos · EI</title>
+<title>M25 一块节点能装下多少读数 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .drill-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font: 600 12px/1.4 var(--f-mono); color: var(--muted); }
@@ -36,19 +37,20 @@
 .m25-orig > summary { cursor: pointer; font: 600 12.5px/1.6 var(--f-mono); color: var(--accent); padding: 4px 0; }
 .m25-orig > figure { margin-top: .6rem; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 2 章节" class="chain" data-chain="M25"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · M25</div>
-<h1>Nodos</h1>
-<p class="zh">节点</p>
+<h1>一块节点能装下多少读数</h1>
+<p class="zh" lang="es">Nodos</p>
 <div class="meta">
 
 <span><b>5</b> 个学习目标</span>
@@ -56,44 +58,22 @@
 
 
 </div>
-<p class="lede">智能环境里的“节点”，小到一颗靠太阳能供电的温湿度传感器，大到插着市电的服务器，速度和功耗能差好几个数量级。这一章先按性能和功耗把节点分成三类，再看实现它们的电子方案：ARM 处理器、8 位和 32 位 <b class="t">microcontrolador (ES) / microcontroller, MCU (EN)</b>——微控制器，以及 FPGA、SOC、DSP、ASIP。最后像工程师一样读一份 WSN <b class="t">mota (ES) / mote (EN)</b>——传感器节点的 datasheet（规格书）。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">2.5.1</span>
-<div class="txt"><span>区分智能环境中的几类节点：autónomos、móviles、estáticos</span><span class="es">Distinguir entre diferentes tipos de nodos en un entorno inteligente (autónomos, móviles y estáticos).</span><a href="#s1">→ §1 三种节点</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.5.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.5.2</span>
-<div class="txt"><span>区分 ARM 处理器的不同家族</span><span class="es">Distinguir entre diferentes familias de procesadores ARM.</span><a href="#s2">→ §2 ARM 处理器家族</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.5.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.5.3</span>
-<div class="txt"><span>识别 8 位和 32 位微控制器的典型特征</span><span class="es">Identificar características típicas de microcontroladores de 8 y 32 bits.</span><a href="#s5">→ §5 8 位与 32 位 MCU</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.5.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.5.4</span>
-<div class="txt"><span>区分不同的设计方案：MCU、FPGA、SOC、DSP、ASIP</span><span class="es">Distinguir entre diferentes soluciones de diseño (Microcontroladores, FPGA, SOC, DSP, ASIP).</span><a href="#s4">→ §4 设计方案</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.5.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.5.5</span>
-<div class="txt"><span>分析一个 WSN mota 的规格</span><span class="es">Analizar las especificaciones de una mota WSN.</span><a href="#s6">→ §6 读 mota 的规格</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.5.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M25"><span class="val">0 / 5 已掌握</span><span class="bar"><i></i></span></div>
+<p class="lede">葡萄园的网关会离线两小时。节点还能测，但发不出去。规格表上同时写着 8 KB、128 KB 和 2 GB，你会把哪一个数字拿来估算能暂存几条记录？</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">给离线读数分配缓存 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 6 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>三种节点：autónomo、móvil、estático</a>
+<a href="#s2"><span>&#167;2</span>ARM 处理器家族</a>
+<a href="#s3"><span>&#167;3</span>Microsistemas：通用与专用</a>
+<a href="#s4"><span>&#167;4</span>Partición HW/SW 与设计方案</a>
+<a href="#s5"><span>&#167;5</span>8 位与 32 位微控制器</a>
+<a href="#s6"><span>&#167;6</span>读一份 WSN mota 的规格</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>三种节点：autónomo、móvil、estático <span class="tag">2.5.1</span></h2>
+<p class="ei-entry">同一份土壤读数，先在电池节点生成，可能经过巡检员的手机，最后写入机房服务器。沿着这条路线，每台设备能用的能量、存储和算力都变了。先按约束分类，再选芯片。</p>
 <p>节点在 prestaciones（性能）、conectividad（连接）、movilidad（移动性）、consumo（功耗）和 coste（成本）上差别很大。按这些差别，节点分成三类：</p>
 <div class="grid3">
 <div class="cell">
@@ -413,8 +393,8 @@
 
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>ARM 处理器家族 <span class="tag">2.5.2</span></h2>
-<p><b>ARM</b> 是设计 procesadores de aplicaciones（应用处理器）和微控制器的世界领导者，产品针对功耗和成本优化，覆盖几乎所有市场：IoT、嵌入式、手机、wearables（可穿戴设备）、domótica e inmótica（住宅和楼宇自动化）。本节末尾有一个小任务。</p>
-<p>先弄清一点：ARM 本身不生产芯片。它设计处理器架构和处理器核，把这些 IP 授权给芯片厂商（ST、NXP、TI、Microchip、高通……），由它们做成具体的芯片。所以同一个 Cortex 核会出现在许多厂商的产品里。</p>
+<p>点开下面的 Arm 家族图。把巡检手机、要长时间休眠的土壤节点和有严格响应期限的实时控制器各放入一格。先看处理需求，再找对应的核。</p>
+<p>这里区分架构、处理器核和具体芯片。许多厂商获得 Arm 的处理器 IP 授权，在同一种 Cortex 核周围配上各自的存储、无线接口和外设。选到核以后，仍要翻器件规格书核对可用资源。</p>
 <div class="stack" data-explain="m">
 <figure>
 <div class="fig">
@@ -1093,8 +1073,8 @@
 <h2><span class="n">§6</span>读一份 WSN mota 的规格 <span class="tag">2.5.5</span></h2>
 <p>WSN 的 mota 就是 §1 说的 nodo autónomo。这一节拿 Libelium Waspmote V1.2 的规格书做例子（§3 的 小任务）。分析时可以用一个框架：一个 IoT 设备可以用四种能力来描述。</p>
 <div class="grid3">
-<div class="cell"><span class="eyebrow">1</span><h3>Data acquisition and control</h3><p>采集与控制：传感器、ADC 分辨率（10 位 = 1024 个值）、GPIO 和总线（I2C、SPI、UART）。</p></div>
-<div class="cell"><span class="eyebrow">2</span><h3>Data processing and storage</h3><p>处理与存储：处理器的时钟和核数决定处理速度，非易失 flash 的容量决定离线时能存多少数据。</p></div>
+<div class="cell"><span class="eyebrow">1</span><h3>Data acquisition and control</h3><p>采集与控制包括传感器、ADC 分辨率（10 位对应 1024 个码值）、GPIO 和总线（I2C、SPI、UART）。</p></div>
+<div class="cell"><span class="eyebrow">2</span><h3>Data processing and storage</h3><p>处理速度与架构、时钟、核数和工作负载有关。离线缓存要看可用存储空间、写入方式和断电保存需求。</p></div>
 <div class="cell"><span class="eyebrow">3</span><h3>Connectivity</h3><p>连接：WiFi、Bluetooth、RFID、蜂窝、LPWAN（LoRa、SigFox、NB-IoT），或有线的 Ethernet、UART、CAN。</p></div>
 <div class="cell"><span class="eyebrow">4</span><h3>Power management</h3><p>电源管理：靠电池或太阳能的设备，要周期性进入 sleep 或低功耗模式。</p></div>
 </div>
@@ -1248,6 +1228,14 @@
 </div>
 </div>
 
+
+<div id="ei-lab" class="ei-experiment" data-ei-case="25" tabindex="-1">
+<h3>给离线读数分配缓存</h3>
+<p>按 Waspmote V1.2 的 SRAM 容量做一次预算。先留出程序运行和栈所需的空间，再把余下部分给采样缓冲区。改变记录长度和采样周期，找出两小时内不用覆盖旧记录的组合。</p>
+<div data-workbench=""></div>
+<noscript>启用 JavaScript 即可操作这个案例。也可以直接展开下面的讨论。</noscript>
+</div>
+<details class="ei-debrief"><summary>有足够的空位就能保住所有记录吗？</summary><p>这里每条记录按定长存放，容量只能向下取整。SRAM 掉电会丢，Flash 还要存固件。离线时间很长或现场可能断电时，应再评估非易失存储的写入能耗、耐久性和文件开销。</p></details>
 <div class="note">
 <span class="lbl">整板数据</span>
 <p>重量 20 g，尺寸 73.5 × 51 × 13 mm，工作温度 [−10 ºC, +65 ºC]。对比一下：单板机 Raspberry Pi 3 典型工作电流约 700–1000 mA，是 Waspmote ON 状态 15 mA 的 47–67 倍。</p>
@@ -1440,6 +1428,39 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>复核一次器件选型 <span class="tag plain">学习目标</span></h2>
+<p>分别写出程序放哪里、采样先放哪里、断电还需保留什么。能用其中一项约束淘汰一个不合适的器件，再沿下面的目标逐项核对。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">2.5.1</span>
+<div class="txt"><span>区分智能环境中的几类节点：autónomos、móviles、estáticos</span><span class="es">Distinguir entre diferentes tipos de nodos en un entorno inteligente (autónomos, móviles y estáticos).</span><a href="#s1">→ §1 三种节点</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.5.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.5.2</span>
+<div class="txt"><span>区分 ARM 处理器的不同家族</span><span class="es">Distinguir entre diferentes familias de procesadores ARM.</span><a href="#s2">→ §2 ARM 处理器家族</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.5.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.5.3</span>
+<div class="txt"><span>识别 8 位和 32 位微控制器的典型特征</span><span class="es">Identificar características típicas de microcontroladores de 8 y 32 bits.</span><a href="#s5">→ §5 8 位与 32 位 MCU</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.5.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.5.4</span>
+<div class="txt"><span>区分不同的设计方案：MCU、FPGA、SOC、DSP、ASIP</span><span class="es">Distinguir entre diferentes soluciones de diseño (Microcontroladores, FPGA, SOC, DSP, ASIP).</span><a href="#s4">→ §4 设计方案</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.5.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.5.5</span>
+<div class="txt"><span>分析一个 WSN mota 的规格</span><span class="es">Analizar las especificaciones de una mota WSN.</span><a href="#s6">→ §6 读 mota 的规格</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.5.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M25"><span class="val">0 / 5 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1472,7 +1493,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/field.js?v=ef996be17908"></script>
 <script>
 
 (function () {

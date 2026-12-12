@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M31 Temporizadores · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -54,7 +55,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -77,8 +79,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 3 · Temporizadores y comunicaciones serie · M31</div>
-<h1>Temporizadores</h1>
-<p class="zh">定时器 Timer_A：让硬件替 CPU 数时间</p>
+<h1>定时器数到哪一拍算一秒</h1>
+<p class="subtitle" lang="es">Temporizadores</p>
 <div class="meta">
 
 
@@ -87,65 +89,19 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">"每 0.5 秒闪一次灯"——用 <code>__delay_cycles</code> 也能做，但 CPU 在这段时间里什么也干不了。<b class="t">temporizador (ES) / timer (EN)</b>——定时器是一个自己会数数的外设：给它一个时钟，它就在后台一拍一拍地加；数到你设的值，就举起一个 flag，必要时用中断叫醒 CPU。这一章把 MSP430F5529 的 <b>Timer_A</b> 拆开：时钟怎么来，三种计数模式怎么走，flag 在哪一拍置位，两个中断向量怎么分工。</p>
+<p class="lede">用 32,768 Hz 的时钟做一秒节拍，同伴往 CCR0 写了 32,768。按 up 模式逐格读数，会发现第一格是 <b>0</b>。每秒只差一拍，走一整天，累计偏差却能超过两秒。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m31-sim">校准一秒周期</a>
+<a href="#m31-sc-flags" data-at="2">对照顶部和回零</a>
+<a href="#m31-ivsim">连续读三次 TA0IV</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M31.1</span>
-<div class="txt"><span>说出定时器的三种用途；区分 Timer_A、Timer_B 和 Watchdog（本模块只学 Timer_A）</span><span class="es">Generar eventos, generar señales (PWM), medir intervalos.</span><a href="#s0">→ §0 让硬件去数</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.2</span>
-<div class="txt"><span>画出 Timer_A 的结构：TAxR 计数器 + CCRn 捕获/比较块 + 输出单元；TA0 有 5 个 CCR，TA1、TA2 各 3 个</span><span class="es">Contador, bloques de captura/comparación, unidad de salida.</span><a href="#s1">→ §1 结构</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.3</span>
-<div class="txt"><span>用 TASSEL、ID、TAIDEX 配出计数时钟，算 f<sub>timer</sub> = f<sub>源</sub> / (ID · IDEX)</span><span class="es">Señal de reloj, divisor y divisor extendido (TAxEX0).</span><a href="#s2">→ §2 时钟</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.4</span>
-<div class="txt"><span>说出 MC 的四个取值；up、continuous、up/down 的计数范围和周期（CCR0+1、65536、2·CCR0）</span><span class="es">Modos de operación: ascendente, continuo, ascendente/descendente.</span><a href="#s3">→ §3 四种模式</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.5</span>
-<div class="txt"><span>说明 TACLR 清掉什么；计数器启动和停止的条件；运行中改 MC 或 CCR0 的后果</span><span class="es">Inicialización, activación/desactivación, cambio de configuración.</span><a href="#s4">→ §4 清零与启停</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.6</span>
-<div class="txt"><span>比较模式（CAP = 0）：TAxR 数到 TAxCCRn 时 EQUn、CCIFG 置位；三种模式下 CCIFG0、TAIFG 在哪一拍置位</span><span class="es">Modo comparación; flags CCIFG y TAIFG.</span><a href="#s5">→ §5 flag 在哪一拍</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.7</span>
-<div class="txt"><span>区分两个中断：TAxCCR0（单源，自动清 flag）和 TAxIV（多源）；用 CCIE、TAIE 使能</span><span class="es">Interrupciones TAxCCR0 y TAxIV; habilitación.</span><a href="#s6">→ §6 两个向量</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.8</span>
-<div class="txt"><span>读懂 TAxIV 的取值和优先级（02 … 0E），用 switch + __even_in_range 识别中断源</span><span class="es">Registro TAxIV.</span><a href="#s6b">→ §6 TAxIV</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M31.9</span>
-<div class="txt"><span>用 up 模式产生一个周期事件；用 continuous 模式和 CCRn += N 产生多个独立间隔（按 65536 取模）</span><span class="es">Generación de eventos temporizados.</span><a href="#s7">→ §7 一个计数器，多个节拍</a></div>
-<button aria-pressed="false" class="chk" data-obj="M31.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M31"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>让硬件去数 <span class="tag">M31.1</span></h2>
-<p class="hook"><span class="zh">"等 0.5 秒"这件事，一定要 CPU 亲自去等吗？</span><span class="es">¿Quién cuenta el tiempo: la CPU o un periférico?</span></p>
+<p class="hook"><span class="zh">如果把等待交给外设，CPU 可以睡到定时器数完吗？</span><span class="es">¿Quién cuenta el tiempo: la CPU o un periférico?</span></p>
 <figure class="stage" data-scene="" id="m31-sc-intro">
 <div class="stage-title"><span>Escena 0 · retardo software vs Timer_A</span><b>按 ▶ 播放</b></div>
 <div aria-label="动画：软件延时与硬件定时器，用左右方向键逐步查看" class="stage-canvas" tabindex="0">
@@ -196,7 +152,7 @@ window.MathJax = {
 <li data-dur="4200">计数到设定值时，硬件置位一个 <span class="c-r">flag（CCIFG）</span>；如果使能了中断，CPU 被叫醒，执行一小段 ISR 又回去睡。时间精度由硬件时钟决定，与 CPU 在做什么无关。</li>
 </ol>
 </figure>
-<p>定时器有三种用途：</p>
+<p>用一个固定时钟驱动计数器，每来一拍就更新一次数值。程序能让计数器在到达目标值时发中断，也能把计数值当成外部事件的时间戳。把这些用法放在一次测量里看。</p>
 <div class="grid3">
 <div class="cell r">
 <span class="k c-r">本章</span>
@@ -521,9 +477,9 @@ window.MathJax = {
 </table>
 </div>
 
-<p>下面的模拟器按这些规则画出 TAxR 随时间的曲线和三个 flag 的置位时刻。改模式、时钟和寄存器，看周期和 flag 怎么变；按"下一个事件"逐个查看，或按"运行"让游标扫过去。</p>
 <figure class="stage" id="m31-sim">
 <div class="stage-title"><span>Simulador · Timer_A</span><b>自己动手</b></div>
+<p class="lab-tip">让计数器按 up 模式走，时钟选 32,768 Hz，两级分频均为 1。把 CCR0 从 32,767 加到 32,768，看看周期多了多少。接着用“下一个事件”追踪 CCIFG0 和 TAIFG。前一个标记到达顶部，后一个标记回到 0。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m31-sim-t" role="img" viewbox="0 0 800 322">
 <title id="m31-sim-t">TAxR 随时间变化的曲线；下面三行是 CCIFG0、CCIFG1、TAIFG 的置位时刻</title>
@@ -822,9 +778,9 @@ window.MathJax = {
 </div>
 
 <p class="aside">TAIV 寄存器的定义一直列到 CCR6，所以还有 0x0A、0x0C（CCR5、CCR6）；F5529 的 Timer_A 没有这两个块。TAxIV 只有 bit 3–1 可能为 1，所以读出来总是 0–14 之间的偶数，这就是下面 <code>__even_in_range(…, 14)</code> 的依据。被禁止的中断不影响 TAxIV 的值。</p>
-<p>动手看 TAxIV 怎么"报数"。下面是 TA0（CCR1–CCR4 + TAIFG）：点按钮置位 flag、开关使能，然后读 TA0IV。</p>
 <figure class="stage" id="m31-ivsim">
 <div class="stage-title"><span>Simulador · TA0IV</span><b>自己动手</b></div>
+<p class="lab-tip">TA0 已经挂起 CCIFG3 和 TAIFG。把自己当成中断服务程序，每次只读一次 <code>TA0IV</code>，连续记下三个返回值。复位后再做一遍，这次先关掉 CCIE3。观察第一个读数和没清掉的旗标，判断使能位参与了哪一步。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m31-ivsim-t" role="img" viewbox="0 0 800 210">
 <title id="m31-ivsim-t">TA0 的五个多源 flag 和它们的使能位；下面是读 TA0IV 得到的值</title>
@@ -873,8 +829,10 @@ window.MathJax = {
 <button class="mini" id="m31-ivreset" type="button">重置</button>
 </div>
 <p aria-live="polite" class="out" id="m31-ivout">CCIFG3 和 TAIFG 已经挂起。读一次 TA0IV 看看。</p>
+<p class="iv-log">最近六次读数 <span id="m31-log" role="status">尚未读取</span></p>
 </div>
 </figure>
+<p>默认顺序是 <code>0x06 → 0x0E → 0x00</code>。读一次只清当前优先级最高且已使能的标志。要在代码里分支，先把读数存到局部变量，别在多个条件里反复读取 TA0IV。CCR0 使用独立向量，不在这条序列里。</p>
 <p>ISR 里识别中断源有两种写法，和 <a href="m21.html#s7">M21 §7</a> 的 P1IFG / P1IV 完全对应：</p>
 <div class="stack" data-seg="">
 <div class="seg">
@@ -989,6 +947,59 @@ window.MathJax = {
 <div class="drill" data-drill="timer"></div>
 <div class="drill" data-drill="vec"></div>
 </div>
+</section>
+
+<section class="sec" id="objetivos">
+<h2>定时器数到哪一拍算一秒 <span class="tag">回顾</span></h2>
+<p>从一个周期的起点画到下一个起点，标出每个 flag 的置位时刻。再假设比较 3 与溢出同时挂起，写出每次读 TA0IV 的返回值和读完后的标志。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M31.1</span>
+<div class="txt"><span>说出定时器的三种用途；区分 Timer_A、Timer_B 和 Watchdog（本模块只学 Timer_A）</span><span class="es">Generar eventos, generar señales (PWM), medir intervalos.</span><a href="#s0">→ §0 让硬件去数</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.2</span>
+<div class="txt"><span>画出 Timer_A 的结构：TAxR 计数器 + CCRn 捕获/比较块 + 输出单元；TA0 有 5 个 CCR，TA1、TA2 各 3 个</span><span class="es">Contador, bloques de captura/comparación, unidad de salida.</span><a href="#s1">→ §1 结构</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.3</span>
+<div class="txt"><span>用 TASSEL、ID、TAIDEX 配出计数时钟，算 f<sub>timer</sub> = f<sub>源</sub> / (ID · IDEX)</span><span class="es">Señal de reloj, divisor y divisor extendido (TAxEX0).</span><a href="#s2">→ §2 时钟</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.4</span>
+<div class="txt"><span>说出 MC 的四个取值；up、continuous、up/down 的计数范围和周期（CCR0+1、65536、2·CCR0）</span><span class="es">Modos de operación: ascendente, continuo, ascendente/descendente.</span><a href="#s3">→ §3 四种模式</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.5</span>
+<div class="txt"><span>说明 TACLR 清掉什么；计数器启动和停止的条件；运行中改 MC 或 CCR0 的后果</span><span class="es">Inicialización, activación/desactivación, cambio de configuración.</span><a href="#s4">→ §4 清零与启停</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.6</span>
+<div class="txt"><span>比较模式（CAP = 0）：TAxR 数到 TAxCCRn 时 EQUn、CCIFG 置位；三种模式下 CCIFG0、TAIFG 在哪一拍置位</span><span class="es">Modo comparación; flags CCIFG y TAIFG.</span><a href="#s5">→ §5 flag 在哪一拍</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.7</span>
+<div class="txt"><span>区分两个中断：TAxCCR0（单源，自动清 flag）和 TAxIV（多源）；用 CCIE、TAIE 使能</span><span class="es">Interrupciones TAxCCR0 y TAxIV; habilitación.</span><a href="#s6">→ §6 两个向量</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.8</span>
+<div class="txt"><span>读懂 TAxIV 的取值和优先级（02 … 0E），用 switch + __even_in_range 识别中断源</span><span class="es">Registro TAxIV.</span><a href="#s6b">→ §6 TAxIV</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M31.9</span>
+<div class="txt"><span>用 up 模式产生一个周期事件；用 continuous 模式和 CCRn += N 产生多个独立间隔（按 65536 取模）</span><span class="es">Generación de eventos temporizados.</span><a href="#s7">→ §7 一个计数器，多个节拍</a></div>
+<button aria-pressed="false" class="chk" data-obj="M31.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M31"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
 </section>
 
 <section class="sec" id="quiz">
@@ -1148,7 +1159,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1289,7 +1300,7 @@ window.MathJax = {
       if (st.mc === 3) { var m = t % M.P; return m <= st.c0 ? m : M.P - m; }
       return t % 65536;
     }
-    function ms(t) { var v = t / M.f * 1000; return fmt(v, v < 1 ? 4 : v < 100 ? 3 : 1) + " ms"; }
+    function ms(t) { var v = t / M.f * 1000; return fmt(v, 5) + " ms"; }
 
     function draw() {
       M = model();
@@ -1359,6 +1370,13 @@ window.MathJax = {
       } else if (st.mc === 1) {
         s += "<b>up</b>：周期 = CCR0 + 1 = " + M.P + " 拍 = " + ms(M.P) + "。CCIFG0 在 TAxR 到达 CCR0 时置位，TAIFG 在下一拍 CCR0 → 0 时置位。";
         s += st.c1 > st.c0 ? " <b>CCR1 &gt; CCR0：TAxR 到不了，CCIFG1 永远不置位。</b>" : " CCR1 每周期匹配一次。";
+        if (st.mc === 1 && Math.abs(M.P / f - 1) < 0.01) {
+          var diff = M.P / f - 1;
+          s += diff === 0 ? "<br>这一路时钟按标称频率运行时，恰好每秒一周期。" :
+            "<br>每周期" + (diff > 0 ? "多" : "少") + " " + fmt(Math.abs(diff) * 1e6, 3) +
+            " µs。累计 86,400 个周期后，比理想的一天" + (diff > 0 ? "长" : "短") +
+            " " + fmt(Math.abs(diff) * 86400, 4) + " 秒。";
+        }
       } else if (st.mc === 3) {
         s += "<b>up/down</b>：周期 = 2 · CCR0 = " + M.P + " 拍 = " + ms(M.P) + "。CCIFG0 在顶点，TAIFG 在 1 → 0，相隔半个周期。";
         s += st.c1 > st.c0 ? " <b>CCR1 &gt; CCR0：CCIFG1 永远不置位。</b>" : (st.c1 > 0 && st.c1 < st.c0 ? " CCR1 上坡、下坡各匹配一次。" : " CCR1 每周期匹配一次。");
@@ -1507,8 +1525,12 @@ window.MathJax = {
         say(EN[i] + " = " + iv.e[i] + "。被禁止的中断不参与 TA0IV 的优先级判断。");
       });
     });
+    var log = [];
     $("m31-ivread").addEventListener("click", function () {
       var cur = value();
+      log.push(hex(cur.v, 2));
+      if (log.length > 6) log.shift();
+      $("m31-log").textContent = log.join(" → ");
       if (cur.i < 0) {
         var any = iv.f.some(function (x) { return x; });
         say("读到 <b>0x00</b>：没有已使能的挂起中断。" + (any ? " 还有 flag 是 1，但它们的使能位是 0。" : ""));
@@ -1521,6 +1543,8 @@ window.MathJax = {
         (nxt.i >= 0 ? " 还有 " + FLAG[nxt.i] + " 挂着 → RETI 之后立刻再次进入 TIMER0_A1 的 ISR，下次读到 " + hex(nxt.v, 2) + "。" : " 没有别的挂起中断了，RETI 后回到主程序。"));
     });
     $("m31-ivreset").addEventListener("click", function () {
+      log = [];
+      $("m31-log").textContent = "尚未读取";
       iv.f = [0, 0, 1, 0, 1]; iv.e = [1, 1, 1, 1, 1]; render();
       say("CCIFG3 和 TAIFG 已经挂起。读一次 TA0IV 看看。");
     });
@@ -1528,5 +1552,6 @@ window.MathJax = {
   })();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

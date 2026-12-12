@@ -2,19 +2,21 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T2 Multitarea · EMP</title>
+<title>T2 · 进程、线程与同步 · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
 .cmp td:first-child { font: 600 13px/1.5 var(--f-mono); white-space: nowrap; }
 .cmp td code { white-space: nowrap; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -30,15 +32,15 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>互动笔记</a></span>
-<nav aria-label="Temas" class="chain" data-chain="T2"></nav>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">互动笔记</span></a></span>
+<nav aria-label="本课章节" class="chain" data-chain="T2"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 2 · Multitarea: procesos y threads</div>
-<h1>Procesos y threads</h1>
-<p class="zh">多任务：进程、线程，以及让它们不打架</p>
+<div class="eyebrow">测温记录器 · T2 · 记录</div>
+<h1>进程、线程与同步</h1>
+<p class="zh">找出少算的那条读数</p>
 <div class="meta">
 
 
@@ -48,70 +50,22 @@
 
 
 </div>
-<p class="lede">物理世界里的事情是同时发生的：数据在网口上到达，用户在按键，时间在流逝。一个只有一条执行线的程序，很难同时照顾好它们。Linux 给了两种办法：开几个独立的 <b class="t">proceso (ES) / process (EN)</b>——进程，或者在一个进程里开几条 <b class="t">hilo (ES) / thread (EN)</b>——线程。这一章先看怎样创建、等待、结束它们，再看调度器怎样分配 CPU，最后处理多个线程共用数据时出现的三个问题：竞争条件、同步和死锁。</p>
+<p class="lede">记录器已经存了 5 条读数。A 和 B 各写入一条，都执行了一次加一，屏幕却显示 6。你来决定两边的执行顺序。先让两边各读一次，再分别写回。接着换成两个进程，看看“各自拿到 6”又是什么意思。</p>
+<nav class="em-jump" aria-label="跳到本章内容">
+<a href="#lab">动手试</a><a href="#sc-fork">跟踪 fork</a><a href="#objetivos">回看要点</a><a href="#quiz">自测</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T2.1</span>
-<div class="txt"><span>说明为什么控制程序需要多任务；区分并发与并行、粗粒度与细粒度多任务</span><span class="es">Multitarea de grano grueso y de grano fino; concurrencia frente a paralelismo.</span><a href="#s1">→ §1 为什么需要多任务</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.2</span>
-<div class="txt"><span>在命令行里后台运行、脱离终端运行、查看、改优先级、结束进程（&amp;、nohup、ps、renice、kill）</span><span class="es">Ejecución desde la línea de comandos.</span><a href="#s2">→ §2 进程</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.3</span>
-<div class="txt"><span>说明 exec 族为什么"不返回"，以及 posix_spawn 和它的区别</span><span class="es">Ejecución destructiva (exec) y no destructiva (posix_spawn).</span><a href="#s2b">→ §2 从程序里启动程序</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.4</span>
-<div class="txt"><span>根据 fork 的返回值区分父子进程；用 exit、wait/waitpid 收尾，说明僵尸进程</span><span class="es">Bifurcación: fork, exit, wait, waitpid.</span><a href="#s2c">→ §2 fork</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.5</span>
-<div class="txt"><span>说出同一进程的线程共享什么、各自私有什么，以及线程相对进程的优点</span><span class="es">¿Qué es un thread? Recursos compartidos y datos particulares.</span><a href="#s3">→ §3 线程</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.6</span>
-<div class="txt"><span>用 pthread_create、pthread_exit、pthread_join 创建和回收线程，正确传参、取返回值，并用 -lpthread 编译</span><span class="es">Creación, finalización y espera de threads.</span><a href="#s3b">→ §3 创建与回收</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.7</span>
-<div class="txt"><span>说明线程状态和时间片；区分 SCHED_FIFO、SCHED_RR、SCHED_OTHER，并用属性设置策略和优先级</span><span class="es">Scheduling: políticas, prioridad, atributos, sched_yield.</span><a href="#s4">→ §4 调度</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.8</span>
-<div class="txt"><span>解释竞争条件和临界区；用 pthread_mutex 保护共享数据，分清 lock 与 trylock、四种互斥量类型</span><span class="es">Sincronización: mutex.</span><a href="#s5">→ §5 竞争条件与互斥量</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.9</span>
-<div class="txt"><span>用条件变量和信号量让线程等待条件，写出生产者–消费者的结构</span><span class="es">Variables condicionales y semáforos.</span><a href="#s6">→ §6 同步</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.10</span>
-<div class="txt"><span>识别死锁的成因和避免办法，以及多线程程序的常见错误</span><span class="es">Bloqueo mutuo (deadlock) y errores habituales.</span><a href="#s7">→ §7 死锁与常见错误</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T2"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>A 和 B 的四次读写</h2>
+<div data-emp-trace="count"><noscript>下方正文含逐步讲解。开启 JavaScript 可以操作这组数据。</noscript></div>
+<details class="em-refs"><summary>核对原始文档</summary><p><a href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener noreferrer">fork(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener noreferrer">pthreads(7) ↗</a> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html" target="_blank" rel="noopener noreferrer">pthread_mutex_lock ↗</a> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html" target="_blank" rel="noopener noreferrer">POSIX §4.15 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>为什么需要多任务 <span class="tag">T2.1</span></h2>
 <p class="hook"><span class="zh">一个 while(1) 循环，能同时等网络、等按键、还准时做计算吗？</span><span class="es">El mundo físico es concurrente.</span></p>
+<p>假设采样和写文件在同一条执行线上。一次磁盘写入等了 80 ms，下一次采样却要在 50 ms 时开始。仅靠换一颗多核 CPU，程序能在等待中自己跳到下一行吗？把写入交给另一个工作线程，单核机器也可以在它阻塞时继续采样。</p>
 <p>单片机上常见的写法是一个大循环：轮流检查每件事，有事就处理。它的极限很明显：只要其中一件事处理得久一点（等一个网络包、写一个文件），其他事就全都被耽误；而且每件事的"等待"都得改写成"查一下就走"，程序会越来越难读。</p>
 <p>运行 Linux 的板子是一台通用计算机，操作系统提供了 <b class="t">multitarea (ES) / multitasking (EN)</b>——多任务：每件事写成一段自己的、按顺序执行的代码，需要等就直接等（阻塞），由操作系统决定此刻让谁用 CPU。有两种粒度：</p>
 <div class="grid2">
@@ -179,6 +133,7 @@
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>进程：启动、复制、等待 <span class="tag">T2.2 · T2.3 · T2.4</span></h2>
 <p class="hook"><span class="zh">每运行一次程序，就多了一个进程。在程序里，怎样再造一个？</span><span class="es">Multitarea de grano grueso.</span></p>
+<p>把 <code>count = 5</code> 写在 <code>fork()</code> 前。父子进程各自在私有内存里加一，两边都读到 6。换成已打开文件的偏移量，结论会变。两个继承自同一次打开的描述符指向同一个打开文件描述，通常共享偏移量。</p>
 <p>一个 <b>proceso</b> 就是一个正在运行的程序：它有自己的地址空间（代码、全局变量、堆、栈）、打开的文件、一个编号 <b class="t">PID (process identifier)</b>——进程号，以及至少一个线程。</p>
 <h3 id="s2a">在命令行里 <span class="tag">T2.2</span></h3>
 <div class="tbl-wrap">
@@ -302,6 +257,7 @@
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>线程：一个进程里的几条执行线 <span class="tag">T2.5 · T2.6</span></h2>
 <p class="hook"><span class="zh">不想把整个进程复制一遍，只想多一条执行线，怎么办？</span><span class="es">Threads: líneas de ejecución concurrente dentro de un proceso.</span></p>
+<p>在纸上画一块共享区，再画两个栈。把计数器放在共享区，把 A 和 B 各自刚读到的值写在两边。即使共享区变成了 6，先前读到 5 的那个线程仍然可以拿着这份旧值继续计算。</p>
 <p><b>thread</b>（hilo，线程）是操作系统能调度的最小执行单位：一条在进程内部并发执行的指令流。每个进程至少有一个线程，即 <b class="t">hilo principal (ES) / main thread (EN)</b>——主线程，也就是执行 <code>main</code> 的那条。</p>
 
 <div class="tbl-wrap">
@@ -457,7 +413,8 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>竞争条件与互斥量 <span class="tag">T2.8</span></h2>
 <p class="hook"><span class="zh">两个线程各执行一次 count = count + 1，count 一定多 2 吗？</span><span class="es">Condición de carrera y sección crítica.</span></p>
-<p>C 里的一行 <code>count = count + 1;</code>，到了 CPU 上是三条指令：从内存读进寄存器、寄存器加 1、写回内存。调度器可能在任意两条指令之间切换线程（多核上两个线程甚至真的同时在执行）。看两个线程撞在一起会发生什么：</p>
+<p>照着章首模型，先读 <code>5</code>，在本地加一，再写回 <code>6</code>。这里给每一次读和写单独的顺序一致原子语义。两次访问之间仍可插入别人的读写。两个线程都先读 5，就会写回两个 6。把整个更新交给 <code>atomic_fetch_add</code>，或者用同一把互斥量包住读和写，就能让两次加一都生效。</p>
+<p class="em-thread">用 C 写真实程序时要区分这个模型与普通变量。两个线程并发读写一个非原子计数器，缺少必要的同步就会构成数据竞争，行为未定义。不能用示意图推断这种程序的结果范围。下方的读、加、写描述逻辑步骤，实际指令由编译器决定。</p>
 <figure class="stage" data-scene="" id="sc-race">
 <div class="stage-title"><span>Escena 5 · actualización perdida</span><b>6 步</b></div>
 <div aria-label="动画：两个线程交错执行读-改-写，丢失一次更新，用左右方向键逐步查看" class="stage-canvas" tabindex="0">
@@ -613,6 +570,7 @@
 <section class="sec" id="s6">
 <h2><span class="n">§6</span>同步：等到条件成立 <span class="tag">T2.9</span></h2>
 <p class="hook"><span class="zh">缓冲区空了，消费者该怎么等？一直 lock、检查、unlock 地转圈吗？</span><span class="es">Variables condicionales, semáforos y productor–consumidor.</span></p>
+<p>假设队列刚加入一条读数，两个消费者都被唤醒。第一个取走读数，第二个拿到锁时队列又空了。此时再看 <code>while (empty)</code>，它决定第二个消费者是否真的可以取数据。收到唤醒通知只意味着该重新检查一次。</p>
 <p>互斥量解决的是"别同时进来"。还有另一类问题："等某件事发生再继续"，比如消费者要等缓冲区里有数据。用互斥量反复检查（忙等）会白白烧 CPU。<b class="t">variable condicional (ES) / condition variable (EN)</b>——条件变量让线程<b>睡着等</b>，直到别的线程告诉它"条件可能成立了"。</p>
 <div class="tbl-wrap">
 <table class="cmp">
@@ -721,6 +679,7 @@
 <section class="sec" id="s7">
 <h2><span class="n">§7</span>死锁与常见错误 <span class="tag">T2.10</span></h2>
 <p class="hook"><span class="zh">两个线程都在等对方先放手。谁会先放？</span><span class="es">Bloqueo mutuo (deadlock).</span></p>
+<p class="em-thread">让 A 先锁队列、再锁日志，B 先锁日志、再锁队列。沿着“正在等谁”画两根箭头，看看能不能走回起点。规定两边都先锁队列，就能消除这个特定的循环等待。</p>
 <p>一个线程需要同时拿两把锁时，问题就来了。线程 1 先锁 A 再锁 B，线程 2 先锁 B 再锁 A：</p>
 <figure class="stage" data-scene="" id="sc-deadlock">
 <div class="stage-title"><span>Escena 7 · deadlock</span><b>5 步</b></div>
@@ -801,6 +760,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>回看要点 <span class="tag">T2.1 – T2.10</span></h2>
+<p>先画出一条得到 6 的执行顺序，再画一条得到 7 的。为每个变量标出谁能读、谁能改、谁需要等待。用这两张图核对下面的要点。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T2.1</span>
+<div class="txt"><span>说明为什么控制程序需要多任务；区分并发与并行、粗粒度与细粒度多任务</span><span class="es">Multitarea de grano grueso y de grano fino; concurrencia frente a paralelismo.</span><a href="#s1">→ §1 为什么需要多任务</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.2</span>
+<div class="txt"><span>在命令行里后台运行、脱离终端运行、查看、改优先级、结束进程（&amp;、nohup、ps、renice、kill）</span><span class="es">Ejecución desde la línea de comandos.</span><a href="#s2">→ §2 进程</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.3</span>
+<div class="txt"><span>说明 exec 族为什么"不返回"，以及 posix_spawn 和它的区别</span><span class="es">Ejecución destructiva (exec) y no destructiva (posix_spawn).</span><a href="#s2b">→ §2 从程序里启动程序</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.4</span>
+<div class="txt"><span>根据 fork 的返回值区分父子进程；用 exit、wait/waitpid 收尾，说明僵尸进程</span><span class="es">Bifurcación: fork, exit, wait, waitpid.</span><a href="#s2c">→ §2 fork</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.5</span>
+<div class="txt"><span>说出同一进程的线程共享什么、各自私有什么，以及线程相对进程的优点</span><span class="es">¿Qué es un thread? Recursos compartidos y datos particulares.</span><a href="#s3">→ §3 线程</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.6</span>
+<div class="txt"><span>用 pthread_create、pthread_exit、pthread_join 创建和回收线程，正确传参、取返回值，并用 -lpthread 编译</span><span class="es">Creación, finalización y espera de threads.</span><a href="#s3b">→ §3 创建与回收</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.7</span>
+<div class="txt"><span>说明线程状态和时间片；区分 SCHED_FIFO、SCHED_RR、SCHED_OTHER，并用属性设置策略和优先级</span><span class="es">Scheduling: políticas, prioridad, atributos, sched_yield.</span><a href="#s4">→ §4 调度</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.8</span>
+<div class="txt"><span>解释竞争条件和临界区；用 pthread_mutex 保护共享数据，分清 lock 与 trylock、四种互斥量类型</span><span class="es">Sincronización: mutex.</span><a href="#s5">→ §5 竞争条件与互斥量</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.9</span>
+<div class="txt"><span>用条件变量和信号量让线程等待条件，写出生产者–消费者的结构</span><span class="es">Variables condicionales y semáforos.</span><a href="#s6">→ §6 同步</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.10</span>
+<div class="txt"><span>识别死锁的成因和避免办法，以及多线程程序的常见错误</span><span class="es">Bloqueo mutuo (deadlock) y errores habituales.</span><a href="#s7">→ §7 死锁与常见错误</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T2"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -876,14 +892,14 @@
 <p class="why"><b>D。</b>两者都按固定优先级选线程；RR 只多了一个时间限制。默认策略是 SCHED_OTHER（§4）。</p>
 </div>
 <div class="q" data-a="a">
-<p class="qt"><span class="qn">08</span>两个线程各对全局变量 <code>c</code>（初值 0）执行 1000 次 <code>c++</code>，没有加锁。join 之后 c 的值是？</p>
+<p class="qt"><span class="qn">08</span>复用章首模型，令 <code>c</code> 初值为 0。两个线程各做 1000 次加一，每次由独立的原子读、局部加一、原子写组成。读写满足顺序一致性。两个线程都结束后，c 的值可能怎样？</p>
 <div class="opts">
-<button data-o="a" type="button"><span class="k">A</span>不超过 2000，可能小于 2000，每次运行可能不同</button>
+<button data-o="a" type="button"><span class="k">A</span>不超过 2000，可能因交错顺序不同而更小</button>
 <button data-o="b" type="button"><span class="k">B</span>一定是 2000</button>
 <button data-o="c" type="button"><span class="k">C</span>一定是 1000</button>
 <button data-o="d" type="button"><span class="k">D</span>可能大于 2000</button>
 </div>
-<p class="why"><b>A。</b>c++ 是读-改-写三步，交错时一次加法会被另一次覆盖（丢失更新），不会凭空多加（§5）。</p>
+<p class="why"><b>A。</b>两次读可能拿到同一个旧值，后一次写会覆盖前一次。每次写至多把历史最大值提高 1，2000 次写最多得到 2000。这里没有把读写合成单次原子加法（§5）。</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">09</span>互斥量已经被另一个线程锁住，此时调用 <code>pthread_mutex_trylock(&amp;m)</code>，会怎样？</p>
@@ -958,7 +974,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=8abf1927ec6e"></script>
+<script src="assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

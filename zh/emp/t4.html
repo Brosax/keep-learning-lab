@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T4 Sockets · EMP</title>
+<title>T4 · 套接字与消息边界 · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -20,6 +21,7 @@
 .msg .crlf { color: var(--red); font-weight: 700; }
 .msg .bd { color: var(--green); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -35,15 +37,15 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">互动笔记</span></a></span>
 <nav aria-label="Tema 4 章节" class="chain" data-chain="T4"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 4 · Comunicaciones en red · Sockets</div>
-<h1>Comunicaciones: sockets</h1>
-<p class="zh">套接字：让板子上的程序和网络另一端的程序说话</p>
+<div class="eyebrow">测温记录器 · T4 · 接收</div>
+<h1>套接字与消息边界</h1>
+<p class="zh">从字节里找回两条记录</p>
 <div class="meta">
 
 
@@ -52,70 +54,22 @@
 
 
 </div>
-<p class="lede">一块跑 Linux 的 Raspberry Pi 接上网线或 Wi-Fi 之后，程序要怎样把数据交给网络、又怎样从网络上收数据？几乎所有现代操作系统给出的答案都一样：<b class="t">socket (EN) / conector (ES)</b>——套接字。它像一个文件描述符：可以 <code>read</code>、<code>write</code>、<code>close</code>；但在它背后，内核替你完成了分包、编址、重传和排序。这一章先看数据在网络里怎样一层层包装，再把 TCP 服务器、TCP 客户端和 UDP 的系统调用一个一个拆开，最后看一条 HTTP 报文长什么样。</p>
+<p class="lede">记录器先发出 <code>21↵</code>，再发出 <code>22↵</code>。接收方第一次却读到 <code>21↵2</code>。最后这个 2 属于哪一行？先在离线模型里让接收缓冲区变窄，再把 TCP 换成 UDP，观察换行符还能不能等到下一次。</p>
+<nav class="em-jump" aria-label="跳到本章内容">
+<a href="#lab">动手试</a><a href="#sc-flujo">回放 TCP 接收</a><a href="#objetivos">回看要点</a><a href="#quiz">自测</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T4.1</span>
-<div class="txt"><span>说出 TCP/IP 的分层，套接字接口位于哪一层；描述发送时数据怎样一层层加上首部（封装）</span><span class="es">Modelo de capas, nivel de transporte y encapsulado.</span><a href="#s1">→ §1 分层与地址</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.2</span>
-<div class="txt"><span>说出一次通信需要的五项信息（协议 + 两端的 IP 和端口），区分固定端口和系统分配的端口，以及客户端/服务器的角色</span><span class="es">Direccionamiento, puertos, cliente-servidor.</span><a href="#s1">→ §1 分层与地址</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.3</span>
-<div class="txt"><span>解释 <code>socket(domain, type, protocol)</code> 三个参数的含义和返回值；区分 AF_INET、AF_INET6、AF_UNIX 与 SOCK_STREAM、SOCK_DGRAM</span><span class="es">socket(): dominio, tipo, protocolo; descriptor.</span><a href="#s2">→ §2 套接字是什么</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.4</span>
-<div class="txt"><span>正确填写 <code>sockaddr_in</code>；用 htons/htonl/ntohs/ntohl 处理字节序，用 inet_pton/inet_ntop 转换地址</span><span class="es">sockaddr_in, formato red / formato máquina.</span><a href="#s3">→ §3 地址与字节序</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.5</span>
-<div class="txt"><span>按顺序写出 TCP 服务器的调用：socket → bind → listen → accept → read/write → close，说出每一步做了什么（含 backlog、INADDR_ANY）</span><span class="es">Servidor orientado a conexión.</span><a href="#s4">→ §4 TCP 服务器</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.6</span>
-<div class="txt"><span>说明三次握手发生在哪两个调用之间，以及 accept 为什么返回一个新的套接字、原来的监听套接字还在做什么</span><span class="es">accept() crea un nuevo conector.</span><a href="#s4">→ §4 TCP 服务器</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.7</span>
-<div class="txt"><span>写出 TCP 客户端（connect 不需要 bind）；解释 read/recv 的三种返回值，以及为什么字节流没有消息边界、读写要循环</span><span class="es">Cliente TCP, read/recv, flujo de bytes.</span><a href="#s5">→ §5 TCP 客户端</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.8</span>
-<div class="txt"><span>用 sendto/recvfrom 收发 UDP；说明报文有边界、读不完的部分会丢、报文可能丢失或乱序；比较 TCP 与 UDP 的适用场合</span><span class="es">Orientado a datagrama; ¿TCP o UDP?</span><a href="#s6">→ §6 UDP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.9</span>
-<div class="txt"><span>指出哪些调用会阻塞；比较"每个客户一个线程"和 select；用 SO_REUSEADDR、close/shutdown、MSG_NOSIGNAL 处理常见问题</span><span class="es">Bloqueo, multitarea vs select, cierre del canal, SIGPIPE.</span><a href="#s7">→ §7 阻塞与多路复用</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.10</span>
-<div class="txt"><span>认出 HTTP 请求和响应的结构：请求行/状态行、头部、空行、正文，以及浏览器怎样知道正文结束</span><span class="es">Formato de mensajes HTTP.</span><a href="#s8">→ §8 HTTP 报文</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T4"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>接收这六个字节</h2>
+<div data-emp-trace="bytes"><noscript>下方正文含逐步讲解。开启 JavaScript 可以操作这组数据。</noscript></div>
+<details class="em-refs"><summary>核对原始文档</summary><p><a href="https://man7.org/linux/man-pages/man2/recv.2.html" target="_blank" rel="noopener noreferrer">recv(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/tcp.7.html" target="_blank" rel="noopener noreferrer">tcp(7) ↗</a> <a href="https://man7.org/linux/man-pages/man7/udp.7.html" target="_blank" rel="noopener noreferrer">udp(7) ↗</a> <a href="https://www.rfc-editor.org/rfc/rfc9112.html" target="_blank" rel="noopener noreferrer">RFC 9112 ↗</a> <a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">RFC 9114 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>分层与地址 <span class="tag">T4.1 · T4.2</span></h2>
 <p class="hook"><span class="zh">程序只写了四个字节 "hola"，网线上跑的却是一个几十字节的包。多出来的是什么？</span><span class="es">Cada capa añade su propia cabecera.</span></p>
+<p>记录器发送的 <code>21↵</code> 有三个字节，后面例子里的 <code>hola</code> 有四个字节。先分开两笔账。应用只数自己写入的内容，链路上还要传递地址和控制信息。再看下面的分层图，每一层多带了什么？</p>
 <p>网络软件按层组织。OSI 参考模型分 7 层（Físico、Enlace、Red、Transporte、Sesión、Presentación、Aplicación）；实际在用的 TCP/IP 只分 4 层，把 OSI 的上三层合成"应用层"，把下两层合成"链路层"。每层只和相邻的层打交道，并在数据前面加上自己的 <b class="t">cabecera (ES) / header (EN)</b>——首部，这个过程叫 <b class="t">encapsulado (ES) / encapsulation (EN)</b>——封装。</p>
 <figure class="stage" data-scene="" id="sc-capas">
 <div class="stage-title"><span>Escena 1 · encapsulado</span><b>5 步</b></div>
@@ -479,12 +433,13 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>TCP 客户端与字节流 <span class="tag">T4.7</span></h2>
 <p class="hook"><span class="zh">客户端写了两次，服务器一定读两次吗？</span><span class="es">TCP es un flujo de bytes: no conserva los límites de los mensajes.</span></p>
+<p class="em-thread">第一次拿到 <code>21↵2</code>，把换行之前的 <code>21</code> 交给应用，留下末尾的 <code>2</code>。下一次拿到 <code>2↵</code>，接在后面才得到 <code>22↵</code>。真实的 TCP 读取可以更短。只要先拼接再按分隔符切行，这两条读数就不依赖每次读了多少字节。</p>
 <p>客户端只需要两步：<code>socket</code>，然后 <code>connect</code> 到服务器的地址。<code>connect</code> 会阻塞到连接建立成功（返回 0）或者失败（返回 -1，例如对方端口上没有程序在监听）。不需要 <code>bind</code>：内核在 connect 时自动分配临时端口，并在整个连接期间保留它。</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">int</span> fd = <span class="fn">socket</span>(AF_INET, SOCK_STREAM, <span class="nm">0</span>);</span><span class="ln-row"><span class="kw">struct</span> sockaddr_in srv;</span><span class="ln-row"><span class="fn">memset</span>(&amp;srv, <span class="nm">0</span>, <span class="kw">sizeof</span> srv);</span><span class="ln-row"><span class="rg">srv.sin_family</span> = AF_INET;</span><span class="ln-row"><span class="rg">srv.sin_port</span>   = <span class="fn">htons</span>(<span class="nm">5005</span>);</span><span class="ln-row"><span class="fn">inet_pton</span>(AF_INET, <span class="st">"192.168.1.20"</span>, &amp;<span class="rg">srv.sin_addr</span>);</span><span class="ln-row"><span class="kw">if</span> (<span class="fn">connect</span>(fd, (<span class="kw">struct</span> sockaddr *)&amp;srv, <span class="kw">sizeof</span> srv) &lt; <span class="nm">0</span>) {   <span class="cm">// 阻塞到握手完成</span></span><span class="ln-row">    <span class="fn">perror</span>(<span class="st">"connect"</span>);                       <span class="cm">// 例如 Connection refused</span></span><span class="ln-row">    <span class="kw">return</span> <span class="nm">1</span>;</span><span class="ln-row">}</span><span class="ln-row"><span class="fn">write_all</span>(fd, <span class="st">"hola\n"</span>, <span class="nm">5</span>);</span><span class="ln-row"><span class="kw">char</span> buf[<span class="nm">64</span>];</span><span class="ln-row">ssize_t n = <span class="fn">read</span>(fd, buf, <span class="kw">sizeof</span> buf);</span><span class="ln-row"><span class="fn">close</span>(fd);</span></code></pre>
 <h3>read 和 recv 的三种返回值</h3>
 <div class="grid3">
 <div class="cell g"><span class="k c-g">&gt; 0</span><h3>读到 n 个字节</h3><p>n 可能<b>小于</b>你要的长度：只是"目前已经到达的那些"。</p></div>
-<div class="cell o"><span class="k c-o">= 0</span><h3>对方关闭了连接</h3><p>流结束（EOF）。之后不会再有数据，应该 close 自己这一端。</p></div>
+<div class="cell o"><span class="k c-o">= 0</span><h3>对方关闭了连接</h3><p>请求正长度时返回 0，表示对端已结束发送且输入已读尽。若协议还要求本端回复，仍可完成发送，再关闭描述符。</p></div>
 <div class="cell r"><span class="k c-r">= -1</span><h3>出错</h3><p>看 <code>errno</code>，用 <code>perror()</code> 打印原因。</p></div>
 </div>
 <p><code>recv(fd, buf, len, flags)</code> 和 <code>send(fd, buf, len, flags)</code> 是只能用在套接字上的版本，flags 通常写 0，此时和 <code>read</code>/<code>write</code> 一样。有用的 flags：<code>MSG_PEEK</code>（看一眼数据但不从队列里取走，下次还能读到）、<code>MSG_OOB</code>（带外的"紧急"数据）、<code>MSG_NOSIGNAL</code>（见 §7）。<code>send</code>/<code>write</code> 返回实际交给内核的字节数，也可能少于要求的长度。</p>
@@ -540,7 +495,7 @@
 <li data-dur="3800">紧接着又 <code>write</code> 4 个字节 "DEFG"。在流里它们直接接在 C 后面——<span class="c-r">没有"第一条消息结束"的标记</span>。</li>
 <li data-dur="3800">服务器 <code>read(fd, buf, 5)</code>：它要的是"最多 5 个字节"，得到 "ABCDE"——跨过了客户端两次 write 的边界。</li>
 <li data-dur="3600">再读一次，得到剩下的 "FG"，返回 2。换一种时机（网络慢一点、缓冲区小一点），同样的两次 write 也可能被读成 "AB" + "CDEFG"，或者一次读完 "ABCDEFG"。</li>
-<li data-dur="4600">所以 TCP 上的协议必须自己定义消息边界：用分隔符（例如每条消息以 <code>\n</code> 结尾，HTTP 头部就是这样），或者在每条消息前先发它的长度。读的一方要<b>循环读</b>，直到凑齐一条完整的消息。</li>
+<li data-dur="4600">TCP 上的应用要定义消息边界。温度记录用一个 <code>\n</code> 分隔，HTTP/1.1 头字段行用 <code>\r\n</code> 结束，也有协议在消息前写长度。接收方要循环读取，保留下一条消息的开头。</li>
 </ol>
 <p class="stage-note">read 的分段方式取决于数据到达的时机，这里只是其中一种可能。</p>
 </figure>
@@ -553,7 +508,8 @@
 <section class="sec" id="s6">
 <h2><span class="n">§6</span>UDP：一次一个数据报 <span class="tag">T4.8</span></h2>
 <p class="hook"><span class="zh">没有连接，接收方怎么知道是谁发来的、又该回给谁？</span><span class="es">sendto() y recvfrom() llevan la dirección en cada llamada.</span></p>
-<p>UDP 没有 listen、accept、connect 这一套：两边都是 <code>socket(AF_INET, SOCK_DGRAM, 0)</code>，要<b>接收</b>的一方用 <code>bind</code> 绑定一个已知端口，然后直接收发。因为没有连接把双方"绑"在一起，每次发送都要写明目的地址，每次接收都会带回发送者的地址：</p>
+<p>UDP 保留数据报边界，无须 <code>listen</code> 或 <code>accept</code>。两端都用 <code>SOCK_DGRAM</code>，接收方可以 <code>bind</code> 到约定的端口。未连接的套接字用 <code>sendto</code> 指定目的地、用 <code>recvfrom</code> 取回来源。也可调用 <code>connect</code> 选定默认对端，这一步没有 TCP 握手。</p>
+<p class="em-thread">把<a href="#lab">接收长度</a>改成 2 字节。普通 UDP 接收只复制第一个数据报的 <code>21</code>，多出的换行符会丢弃。下一次取到的是第二个数据报里的字节。现在改用 TCP，找出第一个换行符落到了第几次读取中。</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">ssize_t</span> <span class="fn">sendto</span>(<span class="kw">int</span> fd, <span class="kw">const void</span> *buf, size_t len, <span class="kw">int</span> flags,</span><span class="ln-row">               <span class="kw">const struct</span> sockaddr *to, socklen_t tolen);      <span class="cm">// 发给 to</span></span><span class="ln-row"><span class="kw">ssize_t</span> <span class="fn">recvfrom</span>(<span class="kw">int</span> fd, <span class="kw">void</span> *buf, size_t len, <span class="kw">int</span> flags,</span><span class="ln-row">                 <span class="kw">struct</span> sockaddr *from, socklen_t *fromlen);      <span class="cm">// from 带回发送者</span></span></code></pre>
 <p><code>fromlen</code> 和 accept 的长度参数一样是输入输出参数。接收方把 <code>from</code> 原样交给 <code>sendto</code>，就能回复对方。两个调用都返回字节数，出错返回 -1；UDP 没有连接，所以返回 0 不代表"关闭"，只是一个空数据报。</p>
 <figure class="stage" data-scene="" id="sc-udp">
@@ -625,7 +581,7 @@
 </tbody>
 </table>
 </div>
-<p>开发应用时 TCP 通常是首选，但它<b>不适合实时</b>：一个包丢了，后面的数据都要等它重传完才能交给程序，延迟不可预测，而程序对此几乎无从控制。UDP 把控制权交还给应用：程序知道每个包何时到达、哪些丢了，可以自己决定是等待、重发还是直接丢弃旧数据。它对更低层的控制仍然有限；需要的话还可以用 <b class="t">raw socket</b>——原始套接字，直接收发 IP 层的包。</p>
+<p>假设数值 21 和 22 分别来自第 508 和 510 次采样。若只传数值，接收端看不出中间缺了一条。给数据报加上序号，才能发现序号跳过了 509。它可能丢失，也可能迟到。日志归档和实时看板会选择同一种等待策略吗？</p>
 
 </section>
 
@@ -710,8 +666,8 @@
 
 <section class="sec" id="s8">
 <h2><span class="n">§8</span>HTTP 报文 <span class="tag">T4.10</span></h2>
-<p class="hook"><span class="zh">浏览器也只是一个 TCP 客户端。它在连接上写了什么？</span><span class="es">HTTP: texto sobre TCP, líneas terminadas en CRLF.</span></p>
-<p><b class="t">HTTP</b>（HyperText Transfer Protocol）是跑在 TCP 之上的文本协议：浏览器 connect 到服务器（默认 80 端口；地址栏写 <code>http://192.168.1.20:7070/</code> 时用 7070），写一条<b>请求</b>，服务器读完后写回一条<b>响应</b>。两种报文的结构相同：</p>
+<p class="hook"><span class="zh">如果一次只读 4 字节，怎样判断 HTTP/1.1 的请求头已经读完？</span><span class="es">HTTP/1.1 · líneas de cabecera terminadas en CRLF.</span></p>
+<p>下面只拆开一个明文 <b>HTTP/1.1</b> 请求。浏览器把请求行、各字段和一个空行写入 TCP 字节流。请求头是文本，正文则可以是任意字节。协议版本很重要，HTTP/3 使用 QUIC，不能沿用下面的逐行读法。</p>
 <ol>
 <li>第一行：请求行，或状态行；</li>
 <li>若干行头部，每行 <code>Nombre: valor</code>；</li>
@@ -743,7 +699,7 @@
 </table>
 </div>
 <h3>接收方怎么知道正文结束了？</h3>
-<p>头部靠空行结束，正文却可以是任何字节，不能靠分隔符。HTTP 有三种办法：</p>
+<p>HTTP/1.1 正文可以包含任意字节。对于允许携带正文的普通响应，下面比较三种确定正文长度的办法。对 HEAD 的响应以及 204、304 等响应没有正文。</p>
 <ul>
 <li><b>Content-Length</b>：头部先说正文有几个字节，接收方读够就停。</li>
 <li><b>关闭连接</b>：服务器写完正文就关闭，接收方 read 返回 0 时就知道结束了（<code>Connection: close</code> 明确告诉对方会这样做）。</li>
@@ -764,6 +720,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>回看要点 <span class="tag">T4.1 – T4.10</span></h2>
+<p>在纸上画两个数据报和同样内容的一段字节流。把接收长度依次设成 2 字节和 4 字节，标出哪些字节交给应用、哪些要等待、哪些已丢弃。下面的要点可带你回到相应示例。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T4.1</span>
+<div class="txt"><span>说出 TCP/IP 的分层，套接字接口位于哪一层；描述发送时数据怎样一层层加上首部（封装）</span><span class="es">Modelo de capas, nivel de transporte y encapsulado.</span><a href="#s1">→ §1 分层与地址</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.2</span>
+<div class="txt"><span>说出一次通信需要的五项信息（协议 + 两端的 IP 和端口），区分固定端口和系统分配的端口，以及客户端/服务器的角色</span><span class="es">Direccionamiento, puertos, cliente-servidor.</span><a href="#s1">→ §1 分层与地址</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.3</span>
+<div class="txt"><span>解释 <code>socket(domain, type, protocol)</code> 三个参数的含义和返回值；区分 AF_INET、AF_INET6、AF_UNIX 与 SOCK_STREAM、SOCK_DGRAM</span><span class="es">socket(): dominio, tipo, protocolo; descriptor.</span><a href="#s2">→ §2 套接字是什么</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.4</span>
+<div class="txt"><span>正确填写 <code>sockaddr_in</code>；用 htons/htonl/ntohs/ntohl 处理字节序，用 inet_pton/inet_ntop 转换地址</span><span class="es">sockaddr_in, formato red / formato máquina.</span><a href="#s3">→ §3 地址与字节序</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.5</span>
+<div class="txt"><span>按顺序写出 TCP 服务器的调用：socket → bind → listen → accept → read/write → close，说出每一步做了什么（含 backlog、INADDR_ANY）</span><span class="es">Servidor orientado a conexión.</span><a href="#s4">→ §4 TCP 服务器</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.6</span>
+<div class="txt"><span>说明三次握手发生在哪两个调用之间，以及 accept 为什么返回一个新的套接字、原来的监听套接字还在做什么</span><span class="es">accept() crea un nuevo conector.</span><a href="#s4">→ §4 TCP 服务器</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.7</span>
+<div class="txt"><span>写出 TCP 客户端（connect 不需要 bind）；解释 read/recv 的三种返回值，以及为什么字节流没有消息边界、读写要循环</span><span class="es">Cliente TCP, read/recv, flujo de bytes.</span><a href="#s5">→ §5 TCP 客户端</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.8</span>
+<div class="txt"><span>用 sendto/recvfrom 收发 UDP；说明报文有边界、读不完的部分会丢、报文可能丢失或乱序；比较 TCP 与 UDP 的适用场合</span><span class="es">Orientado a datagrama; ¿TCP o UDP?</span><a href="#s6">→ §6 UDP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.9</span>
+<div class="txt"><span>指出哪些调用会阻塞；比较"每个客户一个线程"和 select；用 SO_REUSEADDR、close/shutdown、MSG_NOSIGNAL 处理常见问题</span><span class="es">Bloqueo, multitarea vs select, cierre del canal, SIGPIPE.</span><a href="#s7">→ §7 阻塞与多路复用</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.10</span>
+<div class="txt"><span>认出 HTTP 请求和响应的结构：请求行/状态行、头部、空行、正文，以及浏览器怎样知道正文结束</span><span class="es">Formato de mensajes HTTP.</span><a href="#s8">→ §8 HTTP 报文</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T4"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -921,7 +934,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=8abf1927ec6e"></script>
+<script src="assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

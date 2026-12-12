@@ -1,0 +1,132 @@
+/* CS230 · moving the stride window */
+.csstride {
+  --csstride-blue: #086476;
+  --csstride-ember: #a63c16;
+  --csstride-tint: color-mix(in srgb, var(--csstride-blue) 11%, var(--surface));
+  --csstride-warm: color-mix(in srgb, var(--csstride-ember) 14%, var(--surface));
+  --csstride-grid: color-mix(in srgb, var(--ink) 18%, var(--surface));
+  container: csstride / inline-size;
+  background: var(--surface);
+  color: var(--ink);
+  padding: clamp(8px, 1.3vw, 18px);
+  border-block: 1px solid var(--line);
+  font: 500 15px/1.65 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .csstride {
+  --csstride-blue: #80dbe5;
+  --csstride-ember: #ffa881;
+}
+.csstride-toolbar,
+.csstride-steps,
+.csstride-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.csstride-toolbar { justify-content: space-between; gap: 10px 6px; flex-wrap: wrap; }
+.csstride button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; min-width: 40px;
+  padding: 5px 10px; background: var(--surface); color: var(--body);
+  font: 600 14px/1.5 var(--sans); white-space: nowrap;
+  border: 1px solid var(--csstride-grid); border-radius: 6px;
+}
+.csstride button:not(:disabled):hover { border-color: var(--csstride-blue); color: var(--csstride-blue); }
+.csstride :is(button,input):focus-visible {
+  outline: 3px solid var(--csstride-ember); outline-offset: 2px; position: relative; z-index: 1;
+}
+.csstride-steps button { font: 600 15px/1 var(--mono); }
+.csstride button[aria-pressed=true],
+.csstride button[data-stride-action=play],
+.csstride button[aria-pressed=true]:hover,
+.csstride button[data-stride-action=play]:hover {
+  background: var(--csstride-blue);
+  border-color: var(--csstride-blue);
+  color: var(--surface);
+}
+.csstride .csstride-jump {
+  color: var(--csstride-blue); border-color: transparent; background: var(--csstride-tint);
+}
+.csstride .csstride-controls { gap: 10px; }
+.csstride button:is([data-stride-action=prev], [data-stride-action=next]) {
+  font: 500 26px/1 var(--sans); padding-top: 2px;
+}
+.csstride .csstride-controls button { flex: 0 0 auto; }
+.csstride .csstride-controls input {
+  flex: 1 1 0; width: 0; min-width: 0; min-height: 40px; margin: 0;
+  accent-color: var(--csstride-blue);
+}
+.csstride-count { font: 600 14px/1.4 var(--mono); min-width: 6ch; text-align: center; white-space: nowrap; }
+.csstride-readout { margin-top: 11px; color: var(--body); line-height: 1.8; min-height: 3.6em; }
+.csstride-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.csstride-figure { margin: 22px 0 18px; }
+.csstride svg { display: block; width: 100%; max-width: 715px; height: auto; margin: auto; }
+.csstride .csstride-narrow { display: none; max-width: 365px; }
+.csstride text {
+  text-anchor: middle; dominant-baseline: central; fill: var(--ink);
+  font: 550 17px/1 var(--mono); font-variant-numeric: tabular-nums;
+}
+.csstride .csstride-label { font: 650 16px/1 var(--sans); fill: var(--body); }
+.csstride .csstride-base { fill: var(--soft); }
+.csstride .csstride-mark { fill: var(--csstride-blue); font-weight: 650; font-size: 15px; }
+.csstride .csstride-unused .csstride-base {
+  fill: var(--surface); stroke: var(--csstride-grid); stroke-dasharray: 4 3;
+}
+.csstride .csstride-unused text { fill: var(--muted); }
+.csstride .csstride-frame {
+  fill: var(--csstride-blue); fill-opacity: .13;
+  stroke: var(--csstride-blue); stroke-width: 2.5;
+}
+.csstride .csstride-active { font-weight: 800; text-decoration: underline; }
+.csstride .csstride-reject {
+  stroke: var(--csstride-ember); stroke-dasharray: 4 2; fill: var(--csstride-warm);
+}
+.csstride .csstride-cut { stroke: var(--csstride-ember); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.csstride .csstride-missing { font-size: 15px; text-decoration: line-through; fill: var(--csstride-ember); }
+.csstride .csstride-band { fill: var(--csstride-warm); stroke: var(--csstride-ember); stroke-width: 1.5; }
+.csstride .csstride-row { fill: var(--soft); }
+.csstride .csstride-times { font-size: 15px; fill: var(--muted); }
+.csstride .csstride-factor text, .csstride .csstride-sum, .csstride .csstride-amount text {
+  fill: var(--csstride-blue); font-weight: 700;
+}
+.csstride :is(.csstride-factor,.csstride-amount) circle { display: none; }
+.csstride .csstride-transit circle {
+  display: block; fill: var(--csstride-blue); stroke: var(--surface); stroke-width: 1;
+}
+.csstride .csstride-transit.csstride-hot circle { fill: var(--csstride-ember); }
+.csstride .csstride-negative { font-size: 15px; }
+.csstride .csstride-narrow .csstride-negative { font-size: 13px; }
+.csstride .csstride-follow .csstride-row { fill: var(--csstride-warm); }
+.csstride .csstride-hot, .csstride .csstride-hot text, .csstride .csstride-follow .csstride-sum { fill: var(--csstride-ember); font-weight: 750; }
+.csstride .csstride-transit text { fill: var(--surface); }
+.csstride .csstride-line { stroke: var(--csstride-grid); stroke-width: 1.5; }
+.csstride .csstride-answer, .csstride .csstride-drop { font-size: 20px; font-weight: 750; fill: var(--csstride-blue); }
+.csstride .csstride-drop { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.csstride .csstride-kept { fill: var(--csstride-ember); }
+.csstride .csstride-current .csstride-kept { fill: var(--surface); }
+.csstride .csstride-result { fill: var(--csstride-tint); }
+.csstride .csstride-pending .csstride-result { fill: var(--surface); stroke: var(--csstride-grid); }
+.csstride .csstride-current .csstride-result { fill: var(--csstride-blue); }
+.csstride .csstride-current .csstride-value { fill: var(--surface); font-weight: 700; }
+.csstride[data-stride-size="5"] .csstride-value { font-size: 16px; }
+.csstride .csstride-narrow .csstride-weight, .csstride .csstride-narrow .csstride-factor text,
+.csstride .csstride-narrow .csstride-sum, .csstride .csstride-narrow .csstride-amount text { font-size: 15px; }
+.csstride .csstride-narrow .csstride-times { font-size: 13px; }
+.csstride .csstride-narrow .csstride-answer { font-size: 17px; }
+.csstride[data-stride-size="5"] .csstride-narrow .csstride-value { font: 600 14px/1 var(--sans); letter-spacing: -.4px; }
+
+@container csstride (max-width: 570px) {
+  .csstride .csstride-wide { display: none; }
+  .csstride .csstride-narrow { display: block; }
+  .csstride .csstride-controls { gap: 6px; }
+  .csstride-readout { font-size: 14px; }
+}
+@container csstride (max-width: 350px) {
+  .csstride button { min-width: 34px; padding-inline: 7px; }
+  .csstride-steps { gap: 4px; font-size: 14px; }
+  .csstride .csstride-jump { font-size: 13px; }
+  .csstride .csstride-controls { gap: 4px; }
+  .csstride-count { font-size: 13px; min-width: auto; }
+  .csstride .csstride-figure { margin: 15px -5px; }
+}

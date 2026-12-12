@@ -41,7 +41,7 @@ V['cme295-04']={title:'基线 b：期望梯度不变，方差随 b 改变',param
    `两个回答各以 0.5 的概率被采到。补充计算：E[g] = ${fmt(m.mean,4)}，任何 b 都是 0.25；Var[g] = ${fmt(m.variance,4)}，b = 100.5 时为 0。基线不改变梯度的期望，只改变它的方差，这就是讲义说的 lower-variance gradients。`];
   return {svg,metrics:m,formula:'g = (R(y) − b) ∇_θ log π_θ(y)；E[g] = ½g_good + ½g_bad；Var[g] = ½(g_good − E[g])² + ½(g_bad − E[g])²',body:bodies[step],
    result:`g_good = ${fmt(m.gGood,3)} · g_bad = ${fmt(m.gBad,3)} · E[g] = ${fmt(m.mean,3)} · Var[g] = ${fmt(m.variance,4)}`,
-   note:'讲义只给了 b = 0 与 b = 100.5 两个点（p.36）；期望和方差是补充计算。方差在这个两样本例子里能降到 0，一般情况下基线只会让方差变小。'};
+   note:'讲义只给了 b = 0 与 b = 100.5 两个点（p.36）；期望和方差是补充计算。这里只在 b = 100.5 时方差为 0。基线若离合适的值太远，也可能让方差增大。'};
  }};
 
 C['cme295-05']={name:'在线 softmax：为什么要维护运行最大值',

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M26 Consumo energético · EI</title>
+<title>M26 为一次唤醒算清电量 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 
@@ -99,19 +100,20 @@ details.m26-orig > figure { margin-top: .6rem; }
 .okline.diff { color: var(--signal); }
 .calc-msg { font: 600 12px/1.4 var(--f-mono); color: var(--signal); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M26"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · M26</div>
-<h1>Consumo energético</h1>
-<p class="zh">能耗</p>
+<h1>为一次唤醒算清电量</h1>
+<p class="zh" lang="es">Consumo energético</p>
 <div class="meta">
 
 <span><b>6</b> 个学习目标</span>
@@ -119,50 +121,24 @@ details.m26-orig > figure { margin-top: .6rem; }
 
 
 </div>
-<p class="lede">WSN 的节点往往拉不到电源线，换电池又贵。这一章回答三个问题：能量从哪里来（电池、超级电容、燃料电池，或者从环境里收集），节点把能量花在哪里（射频收发最贵），一节电池到底能撑多久。最后有一个能自己改参数的续航计算器。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">2.6.1</span>
-<div class="txt"><span>按功率密度和能量密度给电化学能源分类：pilas de combustible、baterías、supercap</span><span class="es">Clasificar las fuentes de energía electroquímica (pilas de combustible, baterías y supercap) con respecto a su densidad de potencia y energía.</span><a href="#s2">→ §2 便携电源与 Ragone 图</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.6.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.6.2</span>
-<div class="txt"><span>比较 mota WSN 各部件的功耗</span><span class="es">Comparar el consumo de los diferentes elementos de una mota WSN.</span><a href="#s3">→ §3 mota 的电花在哪里</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.6.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.6.3</span>
-<div class="txt"><span>解释 mota 的 ciclo de trabajo（占空比）</span><span class="es">Explicar el concepto de ciclo de trabajo en las motas WSN.</span><a href="#s4">→ §4 占空比</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.6.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.6.4</span>
-<div class="txt"><span>解释能量收集器的优点和缺点</span><span class="es">Explicar ventajas e inconvenientes de los recolectores de energía.</span><a href="#s5">→ §5 能量收集</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.6.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.6.5</span>
-<div class="txt"><span>按典型功率密度给能量收集器排序</span><span class="es">Ordenar los recolectores energéticos por su densidad de potencia típica.</span><a href="#s6">→ §6 收集器排排队</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.6.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.6.6</span>
-<div class="txt"><span>计算 mota 的平均电流和电池续航</span><span class="es">Calcular el consumo de una mota y la autonomía de su batería.</span><a href="#s7">→ §7 续航计算器</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.6.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M26"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
+<p class="lede">节点每一百秒只醒一秒，250 mAh 的电池仍然撑不到两个月。是某次发射太费电，还是许多看不见的休眠电流加起来太大？沿一天的时间线算一遍。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">把 1% 占空比减半 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 7 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>节点的电从哪里来</a>
+<a href="#s2"><span>&#167;2</span>便携电源与 Ragone 图</a>
+<a href="#s3"><span>&#167;3</span>mota 的电花在哪里</a>
+<a href="#s4"><span>&#167;4</span>占空比：大部分时间在睡觉</a>
+<a href="#s5"><span>&#167;5</span>能量收集：免费但很少</a>
+<a href="#s6"><span>&#167;6</span>收集器排排队</a>
+<a href="#s7"><span>&#167;7</span>续航计算器</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>节点的电从哪里来</h2>
-<p>设计和部署 WSN 时，节点的 <b class="t">consumo energético (ES) / energy consumption (EN)</b>——能耗是关键因素。能源有三种，各有各的麻烦：</p>
+<p class="ei-entry">先别把额定容量当成天数。拿一只表，分别记录处理器、无线电、存储器和传感器的活动电流、休眠电流以及各自持续多久。电流再大，如果只出现一瞬，平均下来也可能很小。</p>
+<p>如果给每个传感器拉一根电源线，施工可能比节点本身还贵。改用电池，成本就转移到定期换电上。再试太阳能，连续阴天又成了限制。对照下面三种方式，在葡萄园里给各选一个合适的位置。</p>
 <div class="grid3">
 <div class="cell"><span class="eyebrow">Red eléctrica</span><h3>电网</h3><p>最省心，但很多部署地点根本拉不到电。</p></div>
 <div class="cell"><span class="eyebrow">Alimentación portátil</span><h3>便携电源</h3><p>pilas（一次电池）、baterías recargables（可充电电池）、pilas de combustible（燃料电池）、supercondensadores（超级电容）。问题是频繁更换或充电会让维护成本过高。→ §2</p></div>
@@ -749,7 +725,17 @@ details.m26-orig > figure { margin-top: .6rem; }
 <p><code>T(meses) = T(horas) / (24 × 30.4375)</code>，一年按 365.25 天、每月 30.4375 天（7）</p>
 <p class="aside">D：占空比（活动时间的百分比）；F：活动时间里 radio 处于<b>接收</b>的百分比（其余时间发射）；M：存储器活动的时间百分比。单位：电流统一换成 mA（µA ÷ 1000）。</p>
 </div>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>把 1% 占空比减半</h3>
+<p>先恢复默认算例，记下总电流与月份。保持电池为 250 mAh，只把占空比 D 从 1% 改到 0.5%。如果你预期续航恰好翻倍，试着在结果表里找出阻止它翻倍的项。</p>
+</div>
 <div class="calc" id="calc">
+<div class="ei-actions" role="group" aria-label="比较占空比">
+<button class="ei-run" type="button" data-duty="1">D = 1%</button>
+<button class="ei-run" type="button" data-duty="0.5">D = 0.5%</button>
+<button class="ei-run" type="button" data-duty="reset">恢复默认算例</button>
+</div>
+<p class="ei-feedback" role="status" id="battery-note"></p>
 <div aria-label="电池容量预设" class="stepper-ctl" role="group">
 <span class="aside">电池容量（§3 估算表里的三种）：</span>
 <button aria-pressed="true" class="chip" data-cap="250" type="button">250 mAh</button>
@@ -842,6 +828,7 @@ details.m26-orig > figure { margin-top: .6rem; }
 <span class="calc-msg calc-note"></span>
 </div>
 </div>
+<details class="ei-debrief"><summary>占空比减半，续航为什么跟不上？</summary><p>休眠电流依然在流，存储器的活动比例 M 也有自己的设置。继续降低 D，平均电流会逐渐接近一个底值。真实电池还会自放电，温度、转换损失和截止电压都会影响可用容量。</p></details>
 <div class="note warm">
 <span class="lbl">注意</span>
 <ul>
@@ -849,7 +836,7 @@ details.m26-orig > figure { margin-top: .6rem; }
 <li>§3 估算表印的 3000 mAh 续航是 17.35 meses，按式 (7) 算出的是 17.335 meses；以式 (7) 的算法为准。</li>
 </ul>
 </div>
-<p>算出来的结果其实不乐观：即使是 3000 mAh 的大电池，这个节点也最多撑约 1.5 年；250 mAh 的小电池只能撑约 2 个月，在实际部署中太短了。而且这是乐观估计，因为电压下降后，电池容量通常不能全部用完。</p>
+<p>默认参数下 250 mAh 的小电池大约能用 1.45 个月。换成 3000 mAh，估计接近 17.3 个月。若部署地点每年只能维护一次，怎样给自放电、低温和电压下降留出余量？</p>
 
 </section>
 
@@ -982,6 +969,44 @@ details.m26-orig > figure { margin-top: .6rem; }
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>给维护人员写换电计划 <span class="tag plain">学习目标</span></h2>
+<p>从表里选出平均贡献最大的一项，提出一次改动，报出原来的月份和新月份。最后写明哪个器件规格或现场条件最可能使估算过于乐观。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">2.6.1</span>
+<div class="txt"><span>按功率密度和能量密度给电化学能源分类：pilas de combustible、baterías、supercap</span><span class="es">Clasificar las fuentes de energía electroquímica (pilas de combustible, baterías y supercap) con respecto a su densidad de potencia y energía.</span><a href="#s2">→ §2 便携电源与 Ragone 图</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.6.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.6.2</span>
+<div class="txt"><span>比较 mota WSN 各部件的功耗</span><span class="es">Comparar el consumo de los diferentes elementos de una mota WSN.</span><a href="#s3">→ §3 mota 的电花在哪里</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.6.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.6.3</span>
+<div class="txt"><span>解释 mota 的 ciclo de trabajo（占空比）</span><span class="es">Explicar el concepto de ciclo de trabajo en las motas WSN.</span><a href="#s4">→ §4 占空比</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.6.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.6.4</span>
+<div class="txt"><span>解释能量收集器的优点和缺点</span><span class="es">Explicar ventajas e inconvenientes de los recolectores de energía.</span><a href="#s5">→ §5 能量收集</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.6.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.6.5</span>
+<div class="txt"><span>按典型功率密度给能量收集器排序</span><span class="es">Ordenar los recolectores energéticos por su densidad de potencia típica.</span><a href="#s6">→ §6 收集器排排队</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.6.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.6.6</span>
+<div class="txt"><span>计算 mota 的平均电流和电池续航</span><span class="es">Calcular el consumo de una mota y la autonomía de su batería.</span><a href="#s7">→ §7 续航计算器</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.6.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M26"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1014,7 +1039,7 @@ details.m26-orig > figure { margin-top: .6rem; }
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1062,7 +1087,9 @@ details.m26-orig > figure { margin-top: .6rem; }
 
     function v(k) { return parseFloat(inp[k].value); }
     function months(h) { return h / (24 * 30.4375); }
+    var insight = document.getElementById("battery-note");
     function clearOut() {
+      insight.textContent = "参数有误。请按下方提示修正后再比较。";
       Object.keys(out).forEach(function (k) { out[k].textContent = "—"; });
       formula.innerHTML = ""; legend.innerHTML = ""; captab.innerHTML = ""; check.textContent = "";
       shareBars.forEach(function (b) { b.style.width = "0"; });
@@ -1109,6 +1136,15 @@ details.m26-orig > figure { margin-top: .6rem; }
       var Iu = rounded ? sig(I, 4) : I;
       var Th = I > 0 ? x.C / Iu : Infinity;
       var S = ips * dn + irs * dn + ims * mn + iss * dn;
+      var base = ips + irs + Im + iss;
+      var largest = Math.max(Ip, Ir, Im, Is);
+      var labels = ["处理器", "无线电", "存储器", "传感器"];
+      var maxPart = labels.filter(function (_, j) { return [Ip, Ir, Im, Is][j] === largest; }).join("、");
+      insight.textContent = I > 0 ?
+        "D = " + fs(D, 4) + "% 时，平均电流 " + fs(Iu, rounded ? 4 : 5) + " mA，预计可用 " +
+        fx(months(Th), 3) + " 个月。平均电流贡献最大的是" + maxPart +
+        "。固定存储活动比例 M，让 D 趋近 0，电流会趋近 " + fs(base, 6) + " mA。" :
+        "电流为 0。这个理想模型无法给出有限的换电日期。";
 
       var n = function (a) { return fs(a, 6); };
       var L = [];
@@ -1145,7 +1181,7 @@ details.m26-orig > figure { margin-top: .6rem; }
         return "<tr><td class=\"mono\">" + n(c) + "</td><td class=\"mono\">" + fx(th, 1) + "</td><td class=\"mono\">" + fx(months(th), 3) + "</td><td class=\"mono\">" + (LIBRO[c] || "—") + "</td><td class=\"mono\">" + (TABLA[c] || "—") + "</td></tr>";
       }).join("");
 
-      var same = ["ipa", "ips", "irx", "itx", "irs", "ima", "ims", "isa", "iss"].every(function (k) { return x[k] === DEF[k]; }) &&
+      var same = x.C === 250 && ["ipa", "ips", "irx", "itx", "irs", "ima", "ims", "isa", "iss"].every(function (k) { return x[k] === DEF[k]; }) &&
         Math.abs(D - 1) < 1e-9 && Math.abs(F - 75) < 1e-9 && Math.abs(M) < 1e-9;
       if (same) {
         check.classList.toggle("diff", !rounded);
@@ -1160,6 +1196,15 @@ details.m26-orig > figure { margin-top: .6rem; }
 
     root.addEventListener("input", function (e) { if (e.target.matches("input")) { note.textContent = ""; compute(); } });
     root.addEventListener("change", function (e) { if (e.target === roundBox) compute(); });
+    $$("[data-duty]", root).forEach(function (button) {
+      button.addEventListener("click", function () {
+        var setting = button.dataset.duty;
+        if (setting === "reset") { $('[data-act="reset"]', root).click(); return; }
+        inp.D.value = setting;
+        note.textContent = "";
+        if (mode !== "duty") segBtns[0].click(); else compute();
+      });
+    });
     capChips.forEach(function (c) {
       c.addEventListener("click", function () { inp.C.value = c.getAttribute("data-cap"); note.textContent = ""; compute(); });
     });

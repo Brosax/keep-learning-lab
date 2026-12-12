@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M12 Edificios inteligentes · EI</title>
+<title>M12 楼宇控制与改造预算 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .sorter { display: flex; flex-direction: column; gap: 8px; }
@@ -50,19 +51,20 @@
 .x10 .bundle .kind { font: 400 11.5px/1.3 var(--f-mono); color: var(--muted); }
 .x10 .dials { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; color: var(--muted); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M12"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 1 · Introducción · M12</div>
-<h1>Edificios inteligentes</h1>
-<p class="zh">智能建筑</p>
+<h1>楼宇控制与改造预算</h1>
+<p class="zh" lang="es">Edificios inteligentes</p>
 <div class="meta">
 
 <span><b>10</b> 个学习目标</span>
@@ -70,72 +72,28 @@
 
 
 </div>
-<p class="lede">先讲一个“El mago Manu”的故事：闹钟把人叫醒，一按遥控车门就开，大楼的门自己打开、灯自己亮。在古人眼里这全是魔法，正如 Arthur C. Clarke 说的：“Any sufficiently advanced technology is indistinguishable from magic.”这一章讲这些“魔法”怎样进入建筑：从 19 世纪末的恒温器，到 <b class="t">domótica</b> 和 <b class="t">inmótica</b>、hogar digital，再到让设备互相通话的协议（X10、KNX、BACnet、LonWorks……），以及把家连到外面的 pasarela residencial。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">1.2.1</span>
-<div class="txt"><span>了解建筑控制的历史演变</span><span class="es">Conocer la evolución histórica del control de edificios.</span><a href="#s1">→ §1 从恒温器到智能建筑</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.2</span>
-<div class="txt"><span>区分 inmótica 和 domótica</span><span class="es">Distinguir entre inmótica y domótica.</span><a href="#s2">→ §2 Domótica 与 inmótica</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.3</span>
-<div class="txt"><span>定义 hogar digital（数字家庭）</span><span class="es">Definir el concepto de hogar digital.</span><a href="#s3">→ §3 Hogar digital</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.4</span>
-<div class="txt"><span>定义 ICT，并说明它和 hogar digital 的关系</span><span class="es">Definir el concepto de ICT y su relación con el hogar digital.</span><a href="#s4">→ §4 ICT</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.5</span>
-<div class="txt"><span>列举楼宇自动化控制协议（X10、KNX、BACnet、LonWorks、Modbus……）</span><span class="es">Enumerar protocolos de control de automatización de edificios (X10, KNX, BACnet, LonWorks, modbus, ...).</span><a href="#s6">→ §6 控制协议一览</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.6</span>
-<div class="txt"><span>定义 KNX</span><span class="es">Definir KNX.</span><a href="#s7">→ §7 KNX</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.7</span>
-<div class="txt"><span>定义 pasarela residencial（家庭网关）</span><span class="es">Definir el concepto de pasarela residencial.</span><a href="#s8">→ §8 Pasarela residencial</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.8</span>
-<div class="txt"><span>指出能效在 domótica 中带来的好处</span><span class="es">Señalar ventajas de la eficiencia energética aplicada a la domótica.</span><a href="#s9">→ §9 能效的好处</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.9</span>
-<div class="txt"><span>识别 domótica 安装的认证规范</span><span class="es">Identificar la normativa de certificación de instalaciones domóticas.</span><a href="#s10">→ §10 认证规范</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.2.10</span>
-<div class="txt"><span>识别 X10 协议的特点</span><span class="es">Identificar características del protocolo X10.</span><a href="#s11">→ §11 X-10</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.2.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<p class="aside">1.2.8 和 1.2.9 在课程正文里没有展开，1.2.6 和 1.2.10 也只有一两句；本页这些部分用课程的补充材料补齐。但这些目标写在 学习目标 里，所以照样整理。</p>
-<div class="meter" data-meter="M12"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">物业想给一栋楼装自动照明。销售方估计两年回本，财务只肯相信电费单。沿着开关、控制器和网关走一遍，找出哪些设备能省钱，哪些数字还只是承诺。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">试算两年回本的门槛 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 11 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>从恒温器到智能建筑</a>
+<a href="#s2"><span>&#167;2</span>Domótica 与 inmótica</a>
+<a href="#s3"><span>&#167;3</span>Hogar digital</a>
+<a href="#s4"><span>&#167;4</span>ICT：把通信送进楼</a>
+<a href="#s5"><span>&#167;5</span>接线架构与传输介质</a>
+<a href="#s6"><span>&#167;6</span>控制协议一览</a>
+<a href="#s7"><span>&#167;7</span>KNX：欧洲的融合标准</a>
+<a href="#s8"><span>&#167;8</span>Pasarela residencial：家里的总闸门</a>
+<a href="#s9"><span>&#167;9</span>能效：domótica 最实在的好处</a>
+<a href="#s10"><span>&#167;10</span>domótica 安装的认证规范</a>
+<a href="#s11"><span>&#167;11</span>X-10：最老、最便宜的电力线协议</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>从恒温器到智能建筑 <span class="tag">1.2.1</span></h2>
-<p>建筑控制走过了一百多年：从一个恒温器，到会自己开门、开灯、省电的智能建筑。<b>点击时间线上的每个节点：</b></p>
+<p class="ei-entry">想象早上的 Manu 走进办公楼。门打开，灯亮起，暖气已经调好。把这条日常路线倒过来观察，哪几个动作只需要一个局部控制回路，哪些得让楼内的几套系统互相通信？</p>
+<p>Manu 不需要想起锅炉就能享受一间暖和的办公室。时间线上最早的恒温器已经做到了这点。往后依次点开电子控制和分布式控制，找出什么时候开始需要设备间的共同语言。</p>
 <div class="stack" data-explain="t1880">
 <figure>
 <div class="fig">
@@ -835,14 +793,17 @@
 <h2><span class="n">§9</span>能效：domótica 最实在的好处 <span class="tag">1.2.8</span></h2>
 <p><b class="t">eficiencia energética (ES) / energy efficiency (EN)</b>——能效，带来的好处可以归成六条：</p>
 <div class="grid3">
-<div class="cell"><span class="eyebrow">1 · 账单</span><h3>省钱，回本快</h3><p>高效用能最多能让一栋建筑每年的能源账单少 <b>25%</b>，投资 <b>1–2 年</b>收回。</p></div>
+<div class="cell"><span class="eyebrow">1 · 账单</span><h3>省钱，回本快</h3><p>教材给出一个乐观案例，能源账单最多减少 <b>25%</b>，预期 <b>1–2 年</b>回本。下面可以改变假设，检查条件。</p></div>
 <div class="cell"><span class="eyebrow">2 · 大头</span><h3>管住空调和照明</h3><p>climatización（尤其是它）和照明是最大的耗能和污染来源。分区、分房间的定时恒温器很重要：空调温度差 3 °C，能耗就多 <b>50%</b>。</p></div>
 <div class="cell"><span class="eyebrow">3 · 按需</span><h3>该开才开</h3><p>节能功能包括：按区域、时段、有没有人、自然光来控制空调和照明；控制遮阳和百叶；一键全关；管理待机；断开非优先回路；在电价低的时段开家电；监测能耗；控制灌溉；还可以按住宅的使用程度调节能耗。</p></div>
 <div class="cell"><span class="eyebrow">4 · 需求</span><h3>削峰</h3><p>gestión activa de la demanda（主动需求管理），发现用电高峰，推迟非关键负载，把可用功率在时间上分摊开。</p></div>
 <div class="cell"><span class="eyebrow">5 · 数据</span><h3>看得见才管得住</h3><p>对比和统计能揭示用能模式和异常，可以检验换设备、改照明、上可再生能源、加保温的效果；运行小时数和动作次数还方便维护。</p></div>
 <div class="cell"><span class="eyebrow">6 · 合规与环境</span><h3>达标、减排</h3><p>domótica 帮助满足 CTE（Código Técnico de la Edificación）的 DB HE 节能要求；欧盟指令 2010/31/UE 鼓励装主动控制系统。集成的楼宇自动化还能减少 CO₂。</p></div>
 </div>
-<p><b>算一算：</b>按上面的“最多 25%”，看看投资多久能收回。默认值只是示例，改成你自己的假设试试。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>试算两年回本的门槛</h3>
+<p>年账单 12,000 欧元，投资 4,000 欧元。保持这两个数，分别试 25% 和 10% 的节省率。然后把滑块逐格往回拨，找出刚好能在两年内回本的最小整数百分比。</p>
+</div>
 <div class="calc" id="calc-ahorro">
 <div class="calc-in">
 <label><span>Factura energética anual（€ / año）</span><input data-c="f" min="0" step="500" type="number" value="12000"/></label>
@@ -853,8 +814,15 @@
 <div class="row"><span class="k">Ahorro anual · 每年省下</span><b data-c="a">—</b><code data-c="fa"></code></div>
 <div class="row"><span class="k">Recuperación · 回收期</span><b data-c="r">—</b><code data-c="fr"></code></div>
 <p class="aside" data-c="v"></p>
+<div data-c="balance" class="ei-balance">
+<p class="aside">两年累计节省与初始投资对比</p>
+<div aria-hidden="true"><i></i><i></i><b></b></div>
+<p class="aside" data-c="compare"></p>
+</div>
+<p class="ei-feedback" role="status" data-c="target"></p>
 </div>
 </div>
+<details class="ei-debrief"><summary>节省率低于多少就会超过两年？</summary><p>一年至少要省 2,000 欧元。用它除以年账单，门槛是 16.67%，滑块要拨到 17%。这只是简单回收期，设备维护、融资成本和电价变化还没算进去。教材的 25% 是情境里的上限，不能作为某栋楼的实测效果。</p></details>
 <p>用户也越来越在意节能。2010 年用户需求的统计（按功能领域）：</p>
 <div class="tbl-wrap">
 <table>
@@ -1094,6 +1062,66 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>向物业解释你的方案 <span class="tag plain">学习目标</span></h2>
+<p>说清楼里谁发指令、指令通过什么媒介、由哪台控制器执行。再给出让方案回本的最低节省率。若卡在协议或预算，就沿目标旁的链接找回证据。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">1.2.1</span>
+<div class="txt"><span>了解建筑控制的历史演变</span><span class="es">Conocer la evolución histórica del control de edificios.</span><a href="#s1">→ §1 从恒温器到智能建筑</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.2</span>
+<div class="txt"><span>区分 inmótica 和 domótica</span><span class="es">Distinguir entre inmótica y domótica.</span><a href="#s2">→ §2 Domótica 与 inmótica</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.3</span>
+<div class="txt"><span>定义 hogar digital（数字家庭）</span><span class="es">Definir el concepto de hogar digital.</span><a href="#s3">→ §3 Hogar digital</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.4</span>
+<div class="txt"><span>定义 ICT，并说明它和 hogar digital 的关系</span><span class="es">Definir el concepto de ICT y su relación con el hogar digital.</span><a href="#s4">→ §4 ICT</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.5</span>
+<div class="txt"><span>列举楼宇自动化控制协议（X10、KNX、BACnet、LonWorks、Modbus……）</span><span class="es">Enumerar protocolos de control de automatización de edificios (X10, KNX, BACnet, LonWorks, modbus, ...).</span><a href="#s6">→ §6 控制协议一览</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.6</span>
+<div class="txt"><span>定义 KNX</span><span class="es">Definir KNX.</span><a href="#s7">→ §7 KNX</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.7</span>
+<div class="txt"><span>定义 pasarela residencial（家庭网关）</span><span class="es">Definir el concepto de pasarela residencial.</span><a href="#s8">→ §8 Pasarela residencial</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.8</span>
+<div class="txt"><span>指出能效在 domótica 中带来的好处</span><span class="es">Señalar ventajas de la eficiencia energética aplicada a la domótica.</span><a href="#s9">→ §9 能效的好处</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.9</span>
+<div class="txt"><span>识别 domótica 安装的认证规范</span><span class="es">Identificar la normativa de certificación de instalaciones domóticas.</span><a href="#s10">→ §10 认证规范</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.2.10</span>
+<div class="txt"><span>识别 X10 协议的特点</span><span class="es">Identificar características del protocolo X10.</span><a href="#s11">→ §11 X-10</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.2.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<p class="aside">1.2.8 和 1.2.9 在课程正文里没有展开，1.2.6 和 1.2.10 也只有一两句；本页这些部分用课程的补充材料补齐。但这些目标写在 学习目标 里，所以照样整理。</p>
+<div class="meter" data-meter="M12"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1125,14 +1153,11 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 function m12fmt(n, d) {
-  var s = (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toFixed(d || 0);
-  var p = s.split(".");
-  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return p.length > 1 ? p[0] + "," + p[1] : p[0];
+  return n.toLocaleString("zh-CN", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
 }
 
 
@@ -1192,10 +1217,34 @@ function m12fmt(n, d) {
   function upd() {
     var F = num(f), P = num(p), I = num(i);
     q("pv").textContent = P + " %";
-    var A = F * P / 100;
+    var A = F * (P / 100);
+    var threshold = 50 * I / F, target = q("target");
+    var invalid = f.value === "" || i.value === "" || Number(f.value) < 0 || Number(i.value) < 0;
+    q("balance").hidden = invalid;
+    if (invalid) {
+      ["a", "fa", "r", "fr", "v"].forEach(function (key) { q(key).textContent = ""; });
+      target.textContent = "请给年账单和投资额填入非负数。";
+      return;
+    }
+    var max = Math.max(2 * A, I, 1);
+    q("balance").querySelectorAll("i").forEach(function (bar) { bar.style.width = A / max * 100 + "%"; });
+    q("balance").querySelector("b").style.left = I / max * 100 + "%";
+    q("compare").textContent = "两段色条合计 " + m12fmt(2 * A, 0) + " €，竖线标出投资额 " + m12fmt(I, 0) + " €。";
+    target.textContent = !I ? "没有初始投资，无需等待回本。" :
+      !F ? "没有可抵扣的年账单，节能无法收回投资。" :
+      "两年回本至少要省下年账单的约 " + threshold.toFixed(2) + "%。" +
+        (threshold > 25 ? "在本例 25% 的上限下无法达到。" :
+          2 * A >= I ? "当前方案达标，两年后净节省 " + m12fmt(2 * A - I, 0) + " €。" :
+            "按目前节省率，两年后还差 " + m12fmt(I - 2 * A, 0) + " €。");
     q("a").textContent = m12fmt(A, 0) + " € / año";
     q("fa").textContent = "= " + m12fmt(F, 0) + " × " + P + " %";
     var v = q("v");
+    if (!I) {
+      q("r").textContent = "0 años";
+      q("fr").textContent = "";
+      v.textContent = "";
+      return;
+    }
     if (A <= 0) {
       q("r").textContent = "—";
       q("fr").textContent = "每年没有节省，就收不回投资";

@@ -1033,6 +1033,76 @@
       "sha256": "718191cd29c4588468396f9f001ac18d3312c48b4101d502bc2c58ece9b8d0c0",
       "note": "CS336 官方讲稿仓库配图，转为 webp。版权归原作者。",
       "lesson_references": []
+    },
+    {
+      "title": "美国版权局 · 不同类别作品的保护期限",
+      "url": "https://www.copyright.gov/help/faq/faq-duration.html",
+      "type": "website",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:06:13+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "美国版权局 · 不同类别作品的保护期限",
+          "url": "https://www.copyright.gov/help/faq/faq-duration.html"
+        }
+      ]
+    },
+    {
+      "title": "PG-19 数据说明 · 选取 1919 年以前出版的书籍",
+      "url": "https://github.com/google-deepmind/pg19",
+      "type": "website",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:06:13+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "PG-19 数据说明 · 选取 1919 年以前出版的书籍",
+          "url": "https://github.com/google-deepmind/pg19"
+        }
+      ]
+    },
+    {
+      "title": "Brown 等（2020）· GPT-3 数据比例与训练混合，第 8–9 页",
+      "url": "https://arxiv.org/pdf/2005.14165",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:06:13+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "Brown 等（2020）· GPT-3 数据比例与训练混合，第 8–9 页",
+          "url": "https://arxiv.org/pdf/2005.14165#page=8"
+        }
+      ]
+    },
+    {
+      "title": "Bai 等（2023）· Qwen-VL 视觉编码器，第 3 页",
+      "url": "https://arxiv.org/pdf/2308.12966",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:06:13+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "17",
+          "title": "Bai 等（2023）· Qwen-VL 视觉编码器，第 3 页",
+          "url": "https://arxiv.org/pdf/2308.12966#page=3"
+        }
+      ]
+    },
+    {
+      "title": "Wang 等（2024）· Qwen2-VL 图像合并与首尾标记，第 4 页",
+      "url": "https://arxiv.org/pdf/2409.12191",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:06:13+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "17",
+          "title": "Wang 等（2024）· Qwen2-VL 图像合并与首尾标记，第 4 页",
+          "url": "https://arxiv.org/pdf/2409.12191#page=4"
+        }
+      ]
     }
   ],
   "discovery": {
@@ -1401,7 +1471,7 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-11-06T21:08:02.432361+00:00",
+  "lesson_references_updated_at": "2026-12-12T05:06:13+00:00",
   "local_files_verification": {
     "verified_at": "2026-11-06T21:08:02.432361+00:00",
     "algorithm": "SHA-256",

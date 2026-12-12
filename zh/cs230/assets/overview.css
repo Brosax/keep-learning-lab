@@ -1,0 +1,31 @@
+.triage { border-block: 2px solid var(--ink); padding-block: 22px 15px; }
+.triage h2 { margin: 0 0 6px; }
+.triage-top p { color: var(--body); font-size: 15px; margin-bottom: 15px; }
+.triage-runs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.triage-runs button { display: grid; grid-template-columns: 1fr; gap: 6px; text-align: left; min-width: 0; border: 1px solid var(--line); padding: 14px 16px 18px; background: var(--surface); }
+.triage-runs button:hover { border-color: var(--tone); }
+.triage-runs span { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--body); }
+.triage-runs b { font: 600 16px/1.5 var(--mono); color: var(--ink); }
+.triage-runs .run-id { font-size: 14px; font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+.triage-runs button[aria-pressed=true] { border-color: var(--tone); background: var(--tint); box-shadow: inset 0 0 0 1px var(--tone); }
+.triage-runs button[aria-pressed=true] .run-id { color: var(--tone); }
+.triage-runs button[aria-pressed=true] .run-id::after { content: '✓'; }
+.triage-runs i { display: flex; background: color-mix(in srgb, var(--ink) 9%, transparent); height: 7px; }
+.triage-runs i::after { content: ''; width: var(--w); background: light-dark(#236075, #74cbdb); }
+.triage-runs i:last-child::after { background: light-dark(#c55535, #ffa189); }
+.triage-report { display: grid; align-items: start; grid-template-columns: 1fr 2fr; margin-top: 21px; gap: 20px; }
+.triage-controls { display: grid; gap: 4px; align-items: start; padding: 16px; background: var(--soft); border-left: 3px solid var(--tone); }
+.triage-controls label { display: flex; gap: 6px; align-items: center; cursor: pointer; font-weight: 650; }
+.triage-controls input { height: 17px; width: 17px; margin-left: 0; }
+.triage-controls span { font-size: 14px; }
+.triage-controls small { font-size: 12px; color: var(--muted); }
+.triage-readout h3 { font-size: 18px; margin: 0 0 5px; }
+.triage-readout div { font: 600 14px/1.6 var(--mono); color: var(--tone); }
+.triage-readout p { font-size: 14px; color: var(--body); margin: 6px 0 0; }
+@container opening (max-width: 650px) {
+  .triage-runs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .triage-runs button { gap: 3px; padding: 10px 12px 14px; }
+  .triage-runs .run-id { margin-bottom: 0; }
+  .triage-report { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+  .triage-controls { padding: 10px 14px; }
+}

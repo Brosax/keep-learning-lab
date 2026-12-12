@@ -1,22 +1,12 @@
 {
   "course": "htmaa",
   "source_url": "https://pub.cba.mit.edu/863.26/site/",
-  "verified_at": "2026-11-21",
+  "verified_at": "2026-12-12",
   "scope": "MIT 2026 公开课表的 15 个教学日及直接链接的辅导与资料。",
   "notes": {
     "license": "2026 MIT CBA 原站课表、通用讲义及选定辅导课件未见可核实的原件再分发条款，本站保留来源链接。Fab Academy 服务条款的默认 CC BY-SA 4.0 针对学员在指定 GitLab 上提交的课业。",
     "license_reference": "https://fabacademy.org/terms-of-service.html/",
     "schedule_without_resource": [
-      {
-        "lessonId": "10",
-        "date": "2026-11-12",
-        "title": "机器搭建辅导"
-      },
-      {
-        "lessonId": "12",
-        "date": "2026-11-30",
-        "title": "网状网络辅导"
-      },
       {
         "lessonId": "13",
         "date": "2026-12-03",
@@ -33,7 +23,7 @@
         "title": "实验室答疑"
       }
     ],
-    "source_status": "截至 2026 年 11 月 21 日，期末展示时间表还无法打开，可从正式课表查看安排。边缘 AI 辅导的代码库在匿名浏览时被拦截，保留可访问的官方幻灯片与微控制器 LiteRT 文档。",
+    "source_status": "2026 年 12 月 12 日核对原课课表及所列讲义。11 月 30 日网状网络辅导、12 月 2 日系统集成专题、12 月 9 日应用与影响及项目开发、12 月 15 日终期排程均可公开访问。Edge AI 辅导的代码库匿名访问返回 404，保留原站幻灯片和延伸阅读。",
     "course_dates": [
       {
         "lessonId": "01",
@@ -105,19 +95,19 @@
         "lessonId": "12",
         "date": "2026-11-25",
         "title": "Networking and Communications · Interface and Application Programming",
-        "status": "preview"
+        "status": "scheduled"
       },
       {
         "lessonId": "13",
         "date": "2026-12-02",
         "title": "System Integration",
-        "status": "preview"
+        "status": "scheduled"
       },
       {
         "lessonId": "14",
         "date": "2026-12-09",
-        "title": "Project Development",
-        "status": "preview"
+        "title": "Applications and Implications / Project Development",
+        "status": "scheduled"
       },
       {
         "lessonId": "15",
@@ -133,7 +123,34 @@
       "url": "https://pub.cba.mit.edu/863.26/site/",
       "type": "syllabus",
       "status": "link_only",
-      "date": null
+      "date": null,
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "MIT 2026 课表 · 11 月 18 日自选制造周",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "12",
+          "title": "MIT 2026 课表 · 11 月 25 日课程与 11 月 30 日辅导",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "13",
+          "title": "MIT 2026 课表 · 12 月 2 日课程安排",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "14",
+          "title": "MIT 2026 课表 · 12 月 9 日与 12 月 10 日安排",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "15",
+          "title": "MIT 2026 课表 · 12 月 15 日活动",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        }
+      ]
     },
     {
       "title": "课程申请",
@@ -150,7 +167,14 @@
       "status": "link_only",
       "date": "2026-09-09",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "01"
+      "lessonId": "01",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "数字制造导论与期末项目草图任务",
+          "url": "https://academy.cba.mit.edu/classes/principles_practices/index.html"
+        }
+      ]
     },
     {
       "title": "计算机辅助设计",
@@ -159,7 +183,14 @@
       "status": "link_only",
       "date": "2026-09-09",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "01"
+      "lessonId": "01",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "CAD 讲义与设计文件作业",
+          "url": "https://academy.cba.mit.edu/classes/computer_design/index.html"
+        }
+      ]
     },
     {
       "title": "版本控制与网页开发",
@@ -168,7 +199,14 @@
       "status": "link_only",
       "date": "2026-09-10",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "01"
+      "lessonId": "01",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "9 月 10 日版本控制与网页开发辅导",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/version/index.html"
+        }
+      ]
     },
     {
       "title": "项目管理",
@@ -177,7 +215,14 @@
       "status": "link_only",
       "date": "2026-09-16",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "02"
+      "lessonId": "02",
+      "lesson_references": [
+        {
+          "lesson_id": "02",
+          "title": "项目管理、Git 与个人课程网站作业",
+          "url": "https://academy.cba.mit.edu/classes/project_management/index.html"
+        }
+      ]
     },
     {
       "title": "计算机控制的切割",
@@ -186,7 +231,14 @@
       "status": "link_only",
       "date": "2026-09-16",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "02"
+      "lessonId": "02",
+      "lesson_references": [
+        {
+          "lesson_id": "02",
+          "title": "计算机控制切割与参数化套件任务",
+          "url": "https://academy.cba.mit.edu/classes/computer_cutting/index.html"
+        }
+      ]
     },
     {
       "title": "参数化设计",
@@ -196,7 +248,19 @@
       "date": "2026-09-17",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "02",
-      "note": "已在匿名 Chromium 中验证内容加载。"
+      "note": "已在匿名 Chromium 中验证内容加载。",
+      "lesson_references": [
+        {
+          "lesson_id": "01",
+          "title": "9 月 17 日参数化设计辅导",
+          "url": "https://pub.cba.mit.edu/alfonso.parra/HTMAA-CAD-Recitation/"
+        },
+        {
+          "lesson_id": "02",
+          "title": "当期参数化设计辅导",
+          "url": "https://pub.cba.mit.edu/alfonso.parra/HTMAA-CAD-Recitation/"
+        }
+      ]
     },
     {
       "title": "嵌入式编程",
@@ -205,7 +269,14 @@
       "status": "link_only",
       "date": "2026-09-23",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "03"
+      "lessonId": "03",
+      "lesson_references": [
+        {
+          "lesson_id": "03",
+          "title": "嵌入式编程讲义、开发板示例与作业",
+          "url": "https://academy.cba.mit.edu/classes/embedded_programming/index.html"
+        }
+      ]
     },
     {
       "title": "电子基础",
@@ -215,7 +286,14 @@
       "date": "2026-09-24",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "03",
-      "note": "匿名可访问。Google 页面脚本中的 SPDX 标识不属于这份幻灯片。"
+      "note": "匿名可访问。Google 页面脚本中的 SPDX 标识不属于这份幻灯片。",
+      "lesson_references": [
+        {
+          "lesson_id": "03",
+          "title": "9 月 24 日电子学辅导幻灯片",
+          "url": "https://docs.google.com/presentation/d/1yi74tyA7pndkprdBvipFG7vPN_mt5oaKWDUpzZvqBeQ/edit?usp=sharing"
+        }
+      ]
     },
     {
       "title": "3D 扫描与打印",
@@ -224,7 +302,14 @@
       "status": "link_only",
       "date": "2026-09-30",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "04"
+      "lessonId": "04",
+      "lesson_references": [
+        {
+          "lesson_id": "04",
+          "title": "3D 扫描、打印规则与小组／个人作业",
+          "url": "https://academy.cba.mit.edu/classes/scanning_printing/index.html"
+        }
+      ]
     },
     {
       "title": "电子设计",
@@ -233,7 +318,14 @@
       "status": "link_only",
       "date": "2026-10-07",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "05"
+      "lessonId": "05",
+      "lesson_references": [
+        {
+          "lesson_id": "05",
+          "title": "电子设计讲义、仪器观察与板设计作业",
+          "url": "https://academy.cba.mit.edu/classes/electronics_design/index.html"
+        }
+      ]
     },
     {
       "title": "第一次评审",
@@ -242,7 +334,14 @@
       "status": "link_only",
       "date": "2026-10-07",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "05"
+      "lessonId": "05",
+      "lesson_references": [
+        {
+          "lesson_id": "05",
+          "title": "第一次评审与课程网站检查项",
+          "url": "https://academy.cba.mit.edu/classes/reviews/first.html"
+        }
+      ]
     },
     {
       "title": "电子设计自动化（EDA）",
@@ -253,7 +352,14 @@
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "05",
       "sha256": "aa9e304d282f281ce67ff67fd42a0bfe46a0280d8865ddf19f88c2efccfce1f5",
-      "bytes": 3927999
+      "bytes": 3927999,
+      "lesson_references": [
+        {
+          "lesson_id": "05",
+          "title": "10 月 8 日 EDA 辅导 · 原理图、封装与 PCB 布局",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/EDA/EDA_recitation_10-08.pdf#page=14"
+        }
+      ]
     },
     {
       "title": "电子制作",
@@ -262,7 +368,14 @@
       "status": "link_only",
       "date": "2026-10-14",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "06"
+      "lessonId": "06",
+      "lesson_references": [
+        {
+          "lesson_id": "06",
+          "title": "MIT 讲义与周作业 · Electronics Production",
+          "url": "https://academy.cba.mit.edu/classes/electronics_production/index.html"
+        }
+      ]
     },
     {
       "title": "调试",
@@ -272,7 +385,14 @@
       "date": "2026-10-15",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "06",
-      "note": "匿名可访问。Google 页面脚本中的 SPDX 标识不属于这份幻灯片。"
+      "note": "匿名可访问。Google 页面脚本中的 SPDX 标识不属于这份幻灯片。",
+      "lesson_references": [
+        {
+          "lesson_id": "06",
+          "title": "10 月 15 日辅导课 · Debugging",
+          "url": "https://docs.google.com/presentation/d/1rCjAHXTtOT6wu7UAMmudnBsidMiCNB94gpR2nMy-xGw/edit?usp=sharing"
+        }
+      ]
     },
     {
       "title": "计算机控制的加工",
@@ -281,7 +401,14 @@
       "status": "link_only",
       "date": "2026-10-21",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "07"
+      "lessonId": "07",
+      "lesson_references": [
+        {
+          "lesson_id": "07",
+          "title": "MIT 讲义与周作业 · Computer-Controlled Machining",
+          "url": "https://academy.cba.mit.edu/classes/computer_machining/index.html"
+        }
+      ]
     },
     {
       "title": "计算机辅助制造（CAM）",
@@ -291,7 +418,14 @@
       "date": "2026-10-22",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "07",
-      "note": "匿名可访问。Google 页面脚本中的 SPDX 标识不属于这份幻灯片。"
+      "note": "匿名可访问。Google 页面脚本中的 SPDX 标识不属于这份幻灯片。",
+      "lesson_references": [
+        {
+          "lesson_id": "07",
+          "title": "10 月 22 日辅导课 · CAM",
+          "url": "https://docs.google.com/presentation/d/1pmB81ebrsAB84UiewVSpeEZ-BaWs2pfRtmKS7dmI_tc/edit?usp=sharing"
+        }
+      ]
     },
     {
       "title": "输入设备",
@@ -300,7 +434,14 @@
       "status": "link_only",
       "date": "2026-10-28",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "08"
+      "lessonId": "08",
+      "lesson_references": [
+        {
+          "lesson_id": "08",
+          "title": "MIT 讲义与周作业 · Input Devices",
+          "url": "https://academy.cba.mit.edu/classes/input_devices/index.html"
+        }
+      ]
     },
     {
       "title": "边缘 AI 幻灯片",
@@ -310,7 +451,14 @@
       "date": "2026-10-29",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "08",
-      "note": "已在匿名 Chromium 中验证内容加载。"
+      "note": "已在匿名 Chromium 中验证内容加载。",
+      "lesson_references": [
+        {
+          "lesson_id": "08",
+          "title": "10 月 29 日辅导课 · Embedded AI",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/edge_ai/"
+        }
+      ]
     },
     {
       "title": "输出设备",
@@ -319,7 +467,14 @@
       "status": "link_only",
       "date": "2026-11-04",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "09"
+      "lessonId": "09",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "MIT 讲义与周作业 · Output Devices",
+          "url": "https://academy.cba.mit.edu/classes/output_devices/index.html"
+        }
+      ]
     },
     {
       "title": "电机与运动控制",
@@ -329,7 +484,14 @@
       "date": "2026-11-05",
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "09",
-      "note": "已在匿名 Chromium 中验证内容加载。"
+      "note": "已在匿名 Chromium 中验证内容加载。",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "11 月 5 日辅导课 · Motor and Motion Control",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/motor_control/"
+        }
+      ]
     },
     {
       "title": "机械设计",
@@ -338,7 +500,14 @@
       "status": "link_only",
       "date": "2026-11-11",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "10"
+      "lessonId": "10",
+      "lesson_references": [
+        {
+          "lesson_id": "10",
+          "title": "MIT 讲义与周作业 · Mechanical Design",
+          "url": "https://academy.cba.mit.edu/classes/mechanical_design/index.html"
+        }
+      ]
     },
     {
       "title": "机器设计",
@@ -347,7 +516,30 @@
       "status": "link_only",
       "date": "2026-11-11",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "10"
+      "lessonId": "10",
+      "lesson_references": [
+        {
+          "lesson_id": "10",
+          "title": "MIT 讲义与周作业 · Machine Design",
+          "url": "https://academy.cba.mit.edu/classes/machine_design/index.html"
+        }
+      ]
+    },
+    {
+      "title": "自选周原作业 · 可选工艺和复现要求",
+      "url": "https://academy.cba.mit.edu/classes/wildcard/index.html",
+      "type": "assignment",
+      "status": "link_only",
+      "date": "2026-11-18",
+      "lessonId": "11",
+      "license": "未找到该原件明确的再分发授权",
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "自选周原作业 · 可选工艺和复现要求",
+          "url": "https://academy.cba.mit.edu/classes/wildcard/index.html"
+        }
+      ]
     },
     {
       "title": "第二次评审",
@@ -356,7 +548,14 @@
       "status": "link_only",
       "date": "2026-11-18",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "11"
+      "lessonId": "11",
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "第二次评审 · 系统图与计划",
+          "url": "https://academy.cba.mit.edu/classes/reviews/second.html"
+        }
+      ]
     },
     {
       "title": "制模与浇注",
@@ -365,7 +564,30 @@
       "status": "link_only",
       "date": "2026-11-19",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "11"
+      "lessonId": "11",
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "模塑与浇注 · 11 月 19 日辅导阅读",
+          "url": "https://academy.cba.mit.edu/classes/molding_casting/index.html"
+        }
+      ]
+    },
+    {
+      "title": "11 月 30 日网状网络辅导 · David Cranor",
+      "url": "https://pub.cba.mit.edu/863.26/site/recitations/mesh/index.html",
+      "type": "slides",
+      "status": "link_only",
+      "date": "2026-11-30",
+      "lessonId": "12",
+      "license": "未找到该原件明确的再分发授权",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "11 月 30 日网状网络辅导 · David Cranor",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/mesh/index.html"
+        }
+      ]
     },
     {
       "title": "联网与通信",
@@ -374,7 +596,14 @@
       "status": "link_only",
       "date": "2026-11-25",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "12"
+      "lessonId": "12",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "网络与通信 · 有线连接和协议",
+          "url": "https://academy.cba.mit.edu/classes/networking_communications/index.html"
+        }
+      ]
     },
     {
       "title": "交互界面与应用编程",
@@ -383,7 +612,30 @@
       "status": "link_only",
       "date": "2026-11-25",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "12"
+      "lessonId": "12",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "界面与应用编程 · 设备、数据与用户界面",
+          "url": "https://academy.cba.mit.edu/classes/interface_application_programming/index.html"
+        }
+      ]
+    },
+    {
+      "title": "MIT 链接的系统集成讲义 · 设计、拆装与失效",
+      "url": "https://academy.cba.mit.edu/classes/system_integration/index.html",
+      "type": "notes",
+      "status": "link_only",
+      "date": "2026-12-02",
+      "lessonId": "13",
+      "license": "未找到该原件明确的再分发授权",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "MIT 链接的系统集成讲义 · 设计、拆装与失效",
+          "url": "https://academy.cba.mit.edu/classes/system_integration/index.html"
+        }
+      ]
     },
     {
       "title": "系统集成",
@@ -392,7 +644,30 @@
       "status": "link_only",
       "date": "2026-12-02",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "13"
+      "lessonId": "13",
+      "lesson_references": [
+        {
+          "lesson_id": "13",
+          "title": "Fab Academy 2026 · 系统集成、失效与验收",
+          "url": "https://fabacademy.org/2026/classes/system_integration/index.html"
+        }
+      ]
+    },
+    {
+      "title": "应用与影响 · 期末项目要回答哪些问题",
+      "url": "https://academy.cba.mit.edu/classes/applications_implications/index.html",
+      "type": "assignment",
+      "status": "link_only",
+      "date": "2026-12-09",
+      "lessonId": "14",
+      "license": "未找到该原件明确的再分发授权",
+      "lesson_references": [
+        {
+          "lesson_id": "14",
+          "title": "应用与影响 · 期末项目要回答哪些问题",
+          "url": "https://academy.cba.mit.edu/classes/applications_implications/index.html"
+        }
+      ]
     },
     {
       "title": "期末项目开发",
@@ -401,7 +676,30 @@
       "status": "link_only",
       "date": "2026-12-09",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "14"
+      "lessonId": "14",
+      "lesson_references": [
+        {
+          "lesson_id": "14",
+          "title": "项目开发 · 摘要图与视频草稿要求",
+          "url": "https://academy.cba.mit.edu/classes/project_development/index.html"
+        }
+      ]
+    },
+    {
+      "title": "MIT 2026 终期排程 · 12 月 15 日",
+      "url": "https://pub.cba.mit.edu/863.26/site/timing.html",
+      "type": "syllabus",
+      "status": "link_only",
+      "date": "2026-12-15",
+      "lessonId": "15",
+      "license": "未找到该原件明确的再分发授权",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "MIT 2026 终期排程 · 12 月 15 日",
+          "url": "https://pub.cba.mit.edu/863.26/site/timing.html"
+        }
+      ]
     },
     {
       "title": "期末项目展示",
@@ -410,7 +708,14 @@
       "status": "link_only",
       "date": "2026-12-15",
       "license": "未找到该原件明确的再分发授权",
-      "lessonId": "15"
+      "lessonId": "15",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "项目展示 · 评估问题与实际展示",
+          "url": "https://academy.cba.mit.edu/classes/project_presentation/index.html"
+        }
+      ]
     },
     {
       "title": "课程人员",
@@ -489,7 +794,14 @@
       "license": "未找到该原件明确的再分发授权",
       "lessonId": "04",
       "sha256": "4815ddbd16f2269fe777351d57a50fcb3b1f5ef8334e04d3950d81b4a555b543",
-      "bytes": 2092012
+      "bytes": 2092012,
+      "lesson_references": [
+        {
+          "lesson_id": "04",
+          "title": "10 月 1 日辅导选读 · CAD 与工程仿真的自动验证",
+          "url": "https://pub.cba.mit.edu/863.26/site/recitations/AI/Ric.pdf#page=32"
+        }
+      ]
     },
     {
       "title": "微控制器上的 LiteRT 官方文档",
@@ -513,8 +825,16 @@
       "url": "https://forge.cba.mit.edu/quentin.bolsee/machineweek-2026",
       "type": "assignment",
       "status": "link_only",
-      "date": "2026-11-11",
-      "lessonId": "10"
+      "date": "2026-11-12",
+      "lessonId": "10",
+      "license": "公开项目页。站内保留原站链接。",
+      "lesson_references": [
+        {
+          "lesson_id": "10",
+          "title": "MIT 机器周小组项目资料 · Machine Week 2026",
+          "url": "https://forge.cba.mit.edu/quentin.bolsee/machineweek-2026"
+        }
+      ]
     },
     {
       "title": "MIT 2026 课表 · 11 月 18 日自选制造周",
@@ -522,7 +842,34 @@
       "type": "syllabus",
       "status": "link_only",
       "date": "2026-11-18",
-      "lessonId": "11"
+      "lessonId": "11",
+      "lesson_references": [
+        {
+          "lesson_id": "11",
+          "title": "MIT 2026 课表 · 11 月 18 日自选制造周",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "12",
+          "title": "MIT 2026 课表 · 11 月 25 日课程与 11 月 30 日辅导",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "13",
+          "title": "MIT 2026 课表 · 12 月 2 日课程安排",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "14",
+          "title": "MIT 2026 课表 · 12 月 9 日与 12 月 10 日安排",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        },
+        {
+          "lesson_id": "15",
+          "title": "MIT 2026 课表 · 12 月 15 日活动",
+          "url": "https://pub.cba.mit.edu/863.26/site/"
+        }
+      ]
     },
     {
       "title": "桌面环境提示器制作记录（Markdown 模板）",
@@ -531,8 +878,20 @@
       "note": "Keep Learning Lab 原创。记录试片量测、设计版本、系统测试和演示结果。",
       "status": "original",
       "license": "CC BY-NC-SA 4.0",
-      "bytes": 1407,
-      "sha256": "630c65556a7765f499b5032359da8158b32cfd2a722ee306c1bf2d964162174b"
+      "bytes": 2977,
+      "sha256": "ece6004727526eb49bd0aa645fd2c7d8bf861ec5d3f59d3206d5bd0c10b2caf4",
+      "lesson_references": [
+        {
+          "lesson_id": "02",
+          "title": "桌面环境提示器制作记录（Markdown 模板）",
+          "url": ""
+        },
+        {
+          "lesson_id": "14",
+          "title": "桌面环境提示器制作记录（Markdown 模板）",
+          "url": ""
+        }
+      ]
     }
   ],
   "title": "MIT MAS.863 / 4.140 / 6.9020 · How To Make (almost) Anything"

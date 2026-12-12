@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M24 Sistema de reloj (UCS) · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -51,7 +52,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -73,8 +75,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 2 · Interrupciones, reloj y bajo consumo · M24–M25</div>
-<h1>Sistema de reloj (UCS)</h1>
-<p class="zh">时钟系统：从振荡器到 ACLK / MCLK / SMCLK</p>
+<h1>追出 1,048,576 Hz 的来源</h1>
+<p class="subtitle" lang="es">Sistema de reloj (UCS)</p>
 <div class="meta">
 
 
@@ -83,71 +85,20 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">CPU 和每个外设都踩着时钟的节拍工作。节拍越快，算得越快，也越费电；时钟越稳，越贵。MSP430F5529 的 <b class="t">UCS (Unified Clock System)</b>——统一时钟系统，把这道选择题交给程序员：5 个振荡器产生 6 个 <b class="t">fuente de reloj (ES) / clock source (EN)</b>——时钟源，再经过选择器和分频器，变成几路 <b class="t">señal de reloj (ES) / clock signal (EN)</b>——时钟信号。这一章从"上电默认为什么是 1048576 Hz"讲起，一直讲到晶体坏了会发生什么，最后读一遍示例程序 UCS1_XT2.c。</p>
+<p class="lede">串口程序把 SMCLK 填成 1,000,000 Hz。按 F5529 的复位配置推算，锁定后的标称值却是 <b>1,048,576 Hz</b>。差了将近 5%，足以改变分频寄存器的选择。沿着 32,768 Hz 参考源往下走，看看多出来的 48,576 个周期从哪里来。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m24-fllcalc">把 FLLN 从 31 改到 63</a>
+<a href="#m24-sel">跟踪 MCLK 和 SMCLK</a>
+<a href="#m24-sc-fault" data-at="4">看晶振故障后的切换</a>
+<a href="#m24-objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="m24-objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M24.1</span>
-<div class="txt"><span>说明为什么需要多个时钟；分清 oscilador → fuente → señal 三层，列出 5 个振荡器、6 个时钟源和 ACLK、MCLK、SMCLK、MODCLK</span><span class="es">Osciladores, fuentes y señales de reloj del UCS.</span><a href="#m24-s0">→ §0 一棵时钟树</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.2</span>
-<div class="txt"><span>比较 VLO、REFO、XT1、XT2 的频率、精度和功耗，说出它们什么时候被打开</span><span class="es">Osciladores VLO, REFO, XT1 y XT2.</span><a href="#m24-s1">→ §1 四个振荡器</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.3</span>
-<div class="txt"><span>说出 XT1/XT2 的控制位（XTS、XT1BYPASS、XCAP、XT1DRIVE、XT1OFF、XT2OFF）和引脚：XT1 = P5.4/P5.5，XT2 = P5.2/P5.3，都要先设 P5SEL</span><span class="es">Programación de XT1 y XT2: UCSCTL6 y PxSEL.</span><a href="#m24-s1">→ §1 四个振荡器</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.4</span>
-<div class="txt"><span>用 DCORSEL、DCO、MOD 解释 DCO 的频率：8 个范围 × 32 个 tap，调制器在 32 个周期里混合 f<sub>DCO</sub> 和 f<sub>DCO+1</sub></span><span class="es">DCO: DCORSEL (UCSCTL1), DCO y MOD (UCSCTL0).</span><a href="#m24-s2">→ §2 DCO</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.5</span>
-<div class="txt"><span>画出 FLL 的反馈环，写出 f<sub>DCOCLK</sub> = D·(N+1)·f<sub>FLLREFCLK</sub>/n；说出 FLLD、FLLN、FLLREFDIV、SELREF 在哪个寄存器，以及 SCG0/SCG1 会关掉 FLL</span><span class="es">Frequency Locked Loop: UCSCTL2 y UCSCTL3.</span><a href="#m24-s3">→ §3 FLL</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.6</span>
-<div class="txt"><span>用 SELA/SELS/SELM（UCSCTL4）和 DIVA/DIVS/DIVM（UCSCTL5）配置三路时钟，并写出寄存器的值</span><span class="es">Señales de reloj ACLK, MCLK y SMCLK.</span><a href="#m24-s4">→ §4 选源与分频</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.7</span>
-<div class="txt"><span>复述 PUC 之后的默认配置，并算出 MCLK = SMCLK = 1048576 Hz</span><span class="es">Configuración de arranque del módulo UCS.</span><a href="#m24-s5">→ §5 上电默认</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.8</span>
-<div class="txt"><span>说明振荡器故障检测：UCSCTL7 的四个 flag → OFIFG → UNMI；flag 要软件清；fail-safe (EN)——故障安全切换：自动换源的规则</span><span class="es">Módulo de detección de fallo de oscilador.</span><a href="#m24-s6">→ §6 振荡器故障</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.9</span>
-<div class="txt"><span>读懂 UCS1_XT2.c：XT2 引脚、XT2OFF、故障循环、SELM/SELS；指出用 |= 改多位字段的陷阱</span><span class="es">Configuración de XT2 como fuente de MCLK.</span><a href="#m24-s7">→ §7 在 CCS 里</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M24.10</span>
-<div class="txt"><span>用 t = 周期数 / f<sub>MCLK</sub> 估算 __delay_cycles 的延时，并说明换时钟后它为什么会变</span><span class="es">Temporización por software y frecuencia de MCLK.</span><a href="#m24-s7b">→ §7 软件延时</a></div>
-<button aria-pressed="false" class="chk" data-obj="M24.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M24"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="m24-s0">
 <h2><span class="n">§0</span>一棵时钟树 <span class="tag">M24.1</span></h2>
 <p class="hook"><span class="zh">CPU 和每一个外设，需要以同一个频率工作吗？它们需要一直开着吗？</span><span class="es">¿Necesitan la CPU y los periféricos la misma frecuencia, y estar siempre activos?</span></p>
-<p>两个问题的答案都是"不需要"。频率越高，处理越快，耗电也越多；而且很多时候 CPU 和外设只是在等事件。所以 UCS 提供多个时钟源、多路时钟信号，每一路都可以单独选源、分频、关闭。整棵树分三层：</p>
+<p>想让 CPU 尽快处理完数据，又让定时器在休眠时每秒准时叫醒它，可以把两件事交给不同的时钟。统一时钟系统 UCS 先选振荡器，再经选择器和分频器，把信号送到各个使用者。沿着这三层找出 ACLK、MCLK 和 SMCLK。</p>
 <figure class="stage" data-scene="" id="m24-sc-tree">
 <div class="stage-title"><span>Escena 0 · osciladores → fuentes → señales</span><b>按 ▶ 播放</b></div>
 <div aria-label="动画：UCS 的三层结构，用左右方向键逐步查看" class="stage-canvas" tabindex="0">
@@ -592,9 +543,9 @@ window.MathJax = {
 <span class="lbl">注意 · 资料有误</span>
 <p>有些资料正文说 FLLN 在 UCSCTL3，但它自己的寄存器图和 TI 手册都把 FLLN 放在 UCSCTL2（和 FLLD 一起）。按寄存器图记。UCSCTL2 的复位值是 101Fh；UCSCTL3 里是 SELREF 和 FLLREFDIV。</p>
 </div>
-<p>下面的计算器把公式串起来：改参考、n、N、D，看 DCOCLK 落在哪个 DCORSEL 范围的建议区间里。</p>
 <figure class="stage" id="m24-fllcalc">
 <div class="stage-title"><span>Calculadora · FLL</span><b>自己动手</b></div>
+<p class="lab-tip">复位默认值里，FLLN 写 31 代表乘 32。改成 63 后，DCOCLKDIV 的目标变成 <b>2,097,152 Hz</b>。别急着把它交给 CPU，先看 DCOCLK 那一格。D = 2 时振荡器本身要跑到 4,194,304 Hz，已经超出 DCORSEL = 2 的建议区间。把 DCORSEL 改成 3 再看。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m24-fllcalc-t" role="img" viewbox="0 0 800 210">
 <title id="m24-fllcalc-t">FLL 计算链：FLLREFCLK 除以 n，乘以 N+1 得 DCOCLKDIV，再乘以 D 得 DCOCLK；下排 8 格标出 DCOCLK 落在哪些 DCORSEL 范围的建议区间内</title>
@@ -656,6 +607,7 @@ window.MathJax = {
 <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
 </select></label>
 <button class="mini" id="m24-fll-reset" type="button">复位默认</button>
+<button class="mini" id="m24-fll-double" type="button">试算 FLLN = 63</button>
 </div>
 <p aria-live="polite" class="out" id="m24-fll-out">UCSCTL1 = <span class="hx">0x0020</span> · UCSCTL2 = <span class="hx">0x101F</span> · UCSCTL3 = <span class="hx">0x0000</span> · 最坏稳定时间 n·32·32 / f<sub>FLLREF</sub> ≈ 31.25 ms</p>
 </div>
@@ -692,9 +644,9 @@ window.MathJax = {
 </table>
 </div>
 
-<p>复位值：UCSCTL4 = <span class="reg">0x0044</span>（SELA = 000、SELS = 100、SELM = 100），UCSCTL5 = <span class="reg">0x0000</span>（全部 ÷1）。下面的选择器把编码、频率和寄存器值放在一起：</p>
 <figure class="stage" id="m24-sel">
 <div class="stage-title"><span>Selector · ACLK / MCLK / SMCLK</span><b>自己动手</b></div>
+<p class="lab-tip">UCSCTL4 的复位值 <code>0x0044</code> 选 SELA = 000、SELS = 100、SELM = 100，UCSCTL5 的 <code>0x0000</code> 让三路都除以 1。沿黄线分别找 CPU 和串口的源头。只把 SMCLK 分频改成 ÷2，确认 MCLK 没动。若上面改过 FLL，这里显示的是新目标频率。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m24-sel-t" role="img" viewbox="0 0 800 340">
 <title id="m24-sel-t">左边 6 个时钟源，黄线表示每路信号当前选中的源，经过分频器后得到 ACLK、MCLK、SMCLK 的频率</title>
@@ -755,9 +707,10 @@ window.MathJax = {
 <button class="mini" data-preset="refo" type="button">ACLK = REFO</button>
 <button class="mini" data-preset="vlo" type="button">ACLK = VLO ÷ 2</button>
 </div>
-<p aria-live="polite" class="out" id="m24-sel-out">UCSCTL4 = <span class="hx">0x0044</span> · UCSCTL5 = <span class="hx">0x0000</span>。PUC 默认。SELA = 0（XT1CLK）：XT1 引脚还没配置时，ACLK 实际由 REFO 提供（§5），频率同样是 32768 Hz。</p>
+<p aria-live="polite" class="out" id="m24-sel-out">UCSCTL4 = <span class="hx">0x0044</span> · UCSCTL5 = <span class="hx">0x0000</span>。UCSCTL4、UCSCTL5 是复位值。SELA = 0（XT1CLK）：XT1 引脚还没配置时，ACLK 实际由 REFO 提供（§5），频率同样是 32768 Hz。</p>
 </div>
 </figure>
+<p class="aside">这里计算时钟选择器的目标值，前提是所选源已经稳定。回到默认的 1,048,576 Hz，每位有 109.2267 拍可用。若误填 1 MHz，每位按 104.1667 拍设计，实际的发送节奏就会偏快。<a href="m34.html#m34-calc">M34 里可以比较这两个参考频率</a>。</p>
 <div class="note alert">
 <span class="lbl">MCLK 的上限</span>
 <p>选择器在 MCLK &gt; 8 MHz 时会报警：按推荐工作条件，复位后的核心电压等级 PMMCOREV = 0 只允许 MCLK 到 8 MHz，更高要先提高核心电压（PMM 模块）。DCO 表上的 135 MHz 只是振荡器的范围，不是 CPU 能用的频率。</p>
@@ -1070,6 +1023,64 @@ window.MathJax = {
 </div>
 </section>
 
+<section class="sec" id="m24-objetivos">
+<h2>追出 1,048,576 Hz 的来源 <span class="tag">回顾</span></h2>
+<p>给 UART 写一张时钟配置单。从参考源写到 SMCLK，每一步标出倍率和单位，再说明 XT1 未起振时，实际供时路径可能发生什么变化。按这张单子检查各项。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M24.1</span>
+<div class="txt"><span>说明为什么需要多个时钟；分清 oscilador → fuente → señal 三层，列出 5 个振荡器、6 个时钟源和 ACLK、MCLK、SMCLK、MODCLK</span><span class="es">Osciladores, fuentes y señales de reloj del UCS.</span><a href="#m24-s0">→ §0 一棵时钟树</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.2</span>
+<div class="txt"><span>比较 VLO、REFO、XT1、XT2 的频率、精度和功耗，说出它们什么时候被打开</span><span class="es">Osciladores VLO, REFO, XT1 y XT2.</span><a href="#m24-s1">→ §1 四个振荡器</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.3</span>
+<div class="txt"><span>说出 XT1/XT2 的控制位（XTS、XT1BYPASS、XCAP、XT1DRIVE、XT1OFF、XT2OFF）和引脚：XT1 = P5.4/P5.5，XT2 = P5.2/P5.3，都要先设 P5SEL</span><span class="es">Programación de XT1 y XT2: UCSCTL6 y PxSEL.</span><a href="#m24-s1">→ §1 四个振荡器</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.4</span>
+<div class="txt"><span>用 DCORSEL、DCO、MOD 解释 DCO 的频率：8 个范围 × 32 个 tap，调制器在 32 个周期里混合 f<sub>DCO</sub> 和 f<sub>DCO+1</sub></span><span class="es">DCO: DCORSEL (UCSCTL1), DCO y MOD (UCSCTL0).</span><a href="#m24-s2">→ §2 DCO</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.5</span>
+<div class="txt"><span>画出 FLL 的反馈环，写出 f<sub>DCOCLK</sub> = D·(N+1)·f<sub>FLLREFCLK</sub>/n；说出 FLLD、FLLN、FLLREFDIV、SELREF 在哪个寄存器，以及 SCG0/SCG1 会关掉 FLL</span><span class="es">Frequency Locked Loop: UCSCTL2 y UCSCTL3.</span><a href="#m24-s3">→ §3 FLL</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.6</span>
+<div class="txt"><span>用 SELA/SELS/SELM（UCSCTL4）和 DIVA/DIVS/DIVM（UCSCTL5）配置三路时钟，并写出寄存器的值</span><span class="es">Señales de reloj ACLK, MCLK y SMCLK.</span><a href="#m24-s4">→ §4 选源与分频</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.7</span>
+<div class="txt"><span>复述 PUC 之后的默认配置，并算出 MCLK = SMCLK = 1048576 Hz</span><span class="es">Configuración de arranque del módulo UCS.</span><a href="#m24-s5">→ §5 上电默认</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.8</span>
+<div class="txt"><span>说明振荡器故障检测：UCSCTL7 的四个 flag → OFIFG → UNMI；flag 要软件清；fail-safe (EN)——故障安全切换：自动换源的规则</span><span class="es">Módulo de detección de fallo de oscilador.</span><a href="#m24-s6">→ §6 振荡器故障</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.9</span>
+<div class="txt"><span>读懂 UCS1_XT2.c：XT2 引脚、XT2OFF、故障循环、SELM/SELS；指出用 |= 改多位字段的陷阱</span><span class="es">Configuración de XT2 como fuente de MCLK.</span><a href="#m24-s7">→ §7 在 CCS 里</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M24.10</span>
+<div class="txt"><span>用 t = 周期数 / f<sub>MCLK</sub> 估算 __delay_cycles 的延时，并说明换时钟后它为什么会变</span><span class="es">Temporización por software y frecuencia de MCLK.</span><a href="#m24-s7b">→ §7 软件延时</a></div>
+<button aria-pressed="false" class="chk" data-obj="M24.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M24"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="m24-quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -1229,7 +1240,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1347,16 +1358,20 @@ window.MathJax = {
       var r4 = (v.a.sel << 8) | (v.s.sel << 4) | v.m.sel;
       var r5 = (v.a.div << 8) | (v.s.div << 4) | v.m.div;
       var isPuc = r4 === 0x0044 && r5 === 0;
-      if (isPuc) notes.push("PUC 默认。SELA = 0（XT1CLK）：XT1 引脚还没配置时，ACLK 实际由 REFO 提供（§5），频率同样是 32768 Hz");
+      if (isPuc) notes.push("UCSCTL4、UCSCTL5 是复位值。SELA = 0（XT1CLK）：XT1 引脚还没配置时，ACLK 实际由 REFO 提供（§5），频率同样是 32768 Hz");
       else {
         if (used[0]) notes.push("用到 XT1CLK：P5.4/P5.5 配置好、故障 flag 清掉之前，实际由 REFO 顶替（§5）");
         if (used[5]) notes.push("用到 XT2CLK：先设 P5SEL.2/.3，并等故障 flag 清得掉（§7）");
         if (used[1]) notes.push("VLO 只有 6–14 kHz 的精度");
       }
-      if (v.m.f > 8e6) warn.push("MCLK = " + fmtHz(v.m.f) + " &gt; 8 MHz：复位后 PMMCOREV = 0 不允许，要先提高核心电压");
+      if (v.m.f > 25e6) warn.push("MCLK 超过 F5529 的 25 MHz 上限。检查选源和分频");
+      else if (v.m.f > 8e6) warn.push("MCLK = " + fmtHz(v.m.f) + " &gt; 8 MHz：复位后 PMMCOREV = 0 不允许，要先提高核心电压");
       var html = "UCSCTL4 = <span class=\"hx\">" + hex4(r4) + "</span> · UCSCTL5 = <span class=\"hx\">" + hex4(r5) + "</span>。";
       if (warn.length) html += "<span class=\"warn\">" + warn.join("。") + "。</span>";
       html += notes.join("。") + (notes.length ? "。" : "");
+      var n = v.s.f / 9600;
+      html += "<br>若 UART 选用这路 SMCLK，每位可用 <b>" + trim(n, 4) + "</b> 个时钟（目标 9600 baud）。" +
+        (n < 3 ? "不足低频模式需要的 3 拍。" : n < 16 ? "不足 16 倍过采样需要的时钟数。" : "时钟数满足 16 倍过采样的基本条件。");
       $("m24-sel-out").innerHTML = html;
     }
     ["a", "m", "s"].forEach(function (k) {
@@ -1412,8 +1427,10 @@ window.MathJax = {
         "</span> · UCSCTL3 = <span class=\"hx\">" + hex4((sr << 4) | rd) + "</span> · 最坏稳定时间 n·32·32 / f<sub>FLLREF</sub> ≈ " +
         trim(n * 1024 / fref * 1000, 3) + " ms";
       if (N === 0) out += " · <span class=\"warn\">FLLN = 0 会被当成 1（N + 1 = 2）</span>";
-      if (div > 8e6) out += " · <span class=\"warn\">DCOCLKDIV &gt; 8 MHz：若 MCLK 用它，要先提高核心电压</span>";
-      $("m24-fll-out").innerHTML = out;
+      if (div > 25e6) out += " · 若直接用作 MCLK，将超过 F5529 的 25 MHz 上限。";
+      else if (div > 8e6) out += " · <span class=\"warn\">DCOCLKDIV &gt; 8 MHz：若 MCLK 用它，要先提高核心电压</span>";
+      $("m24-fll-out").innerHTML = "DCOCLKDIV = <b>" + intHz(div) +
+        "</b> · DCOCLK = <b>" + intHz(dco) + "</b>。<br>" + t + "<br>" + out;
       CLK[3] = dco; CLK[4] = div;
       $("m24-sf3").textContent = "011 · " + fmtHz(dco);
       $("m24-sf4").textContent = "100 · " + fmtHz(div);
@@ -1424,6 +1441,9 @@ window.MathJax = {
     eN.addEventListener("change", function () { calc(); var v = Math.round(+eN.value); if (!isFinite(v) || v < 0) eN.value = 0; else if (v > 1023) eN.value = 1023; });
     $("m24-fll-reset").addEventListener("click", function () {
       eSr.value = "0"; eRd.value = "0"; eN.value = 31; eD.value = "1"; eDs.value = "2"; calc();
+    });
+    $("m24-fll-double").addEventListener("click", function () {
+      eSr.value = "0"; eRd.value = "0"; eN.value = 63; eD.value = "1"; eDs.value = "2"; calc();
     });
     calc();
   })();
@@ -1516,5 +1536,6 @@ window.MathJax = {
   mount($("m24-dr-delay"), GENS.delay);
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

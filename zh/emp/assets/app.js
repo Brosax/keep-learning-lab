@@ -3,17 +3,17 @@
   "use strict";
 
   var TEMAS = [
-    { t: 1, es: "Sistemas empotrados, ARM y Linux embebido" },
-    { t: 2, es: "Multitarea: procesos y threads" },
-    { t: 3, es: "Señales y temporización POSIX" },
-    { t: 4, es: "Comunicaciones: sockets" }
+    { t: 1, es: "ARM 与嵌入式 Linux" },
+    { t: 2, es: "进程、线程与同步" },
+    { t: 3, es: "信号与 POSIX 定时" },
+    { t: 4, es: "套接字与消息边界" }
   ];
 
   var CHAPTERS = [
-    { t: 1, code: "T1", mods: "Tema 1", file: "t1.html", es: "Sistemas empotrados, ARM y Linux embebido", zh: "嵌入式系统与 MPU、ARM 架构与 Thumb、嵌入式 Linux、交叉编译工具链、Buildroot、Raspberry Pi", obj: "T1.", n: 10, auto: "", ready: true },
-    { t: 2, code: "T2", mods: "Tema 2", file: "t2.html", es: "Multitarea: procesos y threads", zh: "进程与线程、fork/exec/wait、pthread_create/join、竞争条件、互斥量、信号量、条件变量、调度", obj: "T2.", n: 10, auto: "", ready: true },
-    { t: 3, code: "T3", mods: "Tema 3", file: "t3.html", es: "Señales y temporización POSIX", zh: "信号与处理函数、sigaction、信号掩码、实时信号、POSIX 时钟、nanosleep、timer_create/timer_settime、漂移", obj: "T3.", n: 10, auto: "", ready: true },
-    { t: 4, code: "T4", mods: "Tema 4", file: "t4.html", es: "Comunicaciones: sockets", zh: "TCP/IP 分层、套接字、地址与字节序、TCP 服务器/客户端、UDP、阻塞与 select、HTTP 基础", obj: "T4.", n: 10, auto: "", ready: true }
+    { t: 1, code: "T1", mods: "第 1 章", file: "t1.html", es: "让第一条读数出现在板上", zh: "读 ARM 与 Thumb 代码，跟着 Linux 启动，再用 ELF、交叉编译和 Buildroot 排查加载失败。", obj: "T1.", n: 10, auto: "", ready: true },
+    { t: 2, code: "T2", mods: "第 2 章", file: "t2.html", es: "找出少算的那条读数", zh: "用 fork、线程和互斥量分别做两次加一。换个执行顺序，解释为什么有时只会多记一次。", obj: "T2.", n: 10, auto: "", ready: true },
+    { t: 3, code: "T3", mods: "第 3 章", file: "t3.html", es: "让下一次采样按时开始", zh: "分别追踪信号的产生与投递。把唤醒延迟画在同一时间轴上，找出累积漂移。", obj: "T3.", n: 10, auto: "", ready: true },
+    { t: 4, code: "T4", mods: "第 4 章", file: "t4.html", es: "从字节里找回两条记录", zh: "在 TCP 字节流和 UDP 数据报间切换。缩小缓冲区，看看哪一部分还能找回。", obj: "T4.", n: 10, auto: "", ready: true }
   ];
 
   
@@ -52,15 +52,15 @@
     if (i < 0) {
       TEMAS.forEach(function (tm) {
         var any = CHAPTERS.some(function (c) { return c.t === tm.t && c.ready; });
-        var n = el("a", { "class": "node" + (any ? " ready" : " soon"), href: "index.html#bloque" + tm.t, title: "Tema " + tm.t + " · " + tm.es });
+        var n = el("a", { "class": "node" + (any ? " ready" : " soon"), href: "index.html#bloque" + tm.t, title: "单元 " + tm.t + " · " + tm.es });
         n.innerHTML = '<span class="dot"></span>B' + tm.t;
         nav.appendChild(n);
       });
       return;
     }
     var t = CHAPTERS[i].t;
-    var lab = el("a", { "class": "node tema-lbl", href: "index.html#bloque" + t, title: "Tema " + t + " · " + TEMAS[t - 1].es });
-    lab.innerHTML = '<span class="tl">B' + t + "</span>Tema";
+    var lab = el("a", { "class": "node tema-lbl", href: "index.html#bloque" + t, title: "单元 " + t + " · " + TEMAS[t - 1].es });
+    lab.innerHTML = '<span class="tl">B' + t + "</span>单元";
     nav.appendChild(lab);
     CHAPTERS.forEach(function (ch) {
       if (ch.t !== t) return;
@@ -95,8 +95,7 @@
     if (!next) {
       nx = el("a", { href: "index.html", "class": "next" }, '<span class="dir">全部章节结束 · 返回主页 →</span><span class="ttl">EMP · 课程总览</span>');
     } else if (next.ready) {
-      var cross = next.t !== CHAPTERS[i].t ? "Tema " + next.t + " · " : "";
-      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">下一章 · ' + cross + next.mods + ' →</span><span class="ttl">' + next.es + "</span>");
+      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">下一章 · ' + next.mods + ' →</span><span class="ttl">' + next.es + "</span>");
     } else {
       nx = el("span", { "class": "next soon", "aria-disabled": "true" }, '<span class="dir">下一章 · ' + next.mods + ' · 即将生成</span><span class="ttl">' + next.es + "</span>");
     }
@@ -116,7 +115,7 @@
       var bar = $(".bar i", m);
       if (bar) bar.style.width = (n ? Math.round((k / n) * 100) : 0) + "%";
       var t = $(".val", m);
-      if (t) t.textContent = n ? k + " / " + n + " 已掌握" : "本 Tema 还没有生成章节";
+      if (t) t.textContent = n ? k + " / " + n + " 已掌握" : "本单元 还没有生成章节";
     });
   }
   $$(".chk[data-obj]").forEach(function (b) {

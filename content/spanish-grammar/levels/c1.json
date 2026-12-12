@@ -239,6 +239,32 @@
               "主句用了 habría + 分词（或 hubiera + 分词），过去分词形式正确，包括不规则分词。",
               "假设的内容确实与过去事实相反，并交代了实际发生的情况。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "把错过的末班车改写成另一种结局",
+            "lead": "昨晚你出门太迟，错过了末班车。保留真实记录作对照，先换一种虚拟式词形，再把结果放到前面。哪一部分的意义始终没变？",
+            "cases": [
+              {
+                "label": "先假设早点出门",
+                "es": "Si [hubiera salido] antes, no habría perdido el último autobús.",
+                "zh": "假如我早点出门，就不会错过末班车了。",
+                "note": "si 从句用虚拟式过去完成时，表示和事实相反的过去条件。结果用复合条件式 no habría perdido。"
+              },
+              {
+                "label": "换一种条件词形",
+                "es": "Si [hubiese salido] antes, no habría perdido el último autobús.",
+                "zh": "假如我早点出门，就不会错过末班车了。",
+                "note": "同一个条件可以说 hubiera salido，也可以说 hubiese salido。结果一侧完全不用改。"
+              },
+              {
+                "label": "把结果移到句首",
+                "es": "No [habría perdido] el último autobús si hubiera salido antes.",
+                "zh": "我本来不会错过末班车的，要是早点出门的话。",
+                "note": "结果先说，复合条件式仍然留在结果一侧。条件移到后面，这里也用不着逗号。"
+              }
+            ],
+            "original": "Salí tarde y perdí el último autobús."
           }
         },
         {
@@ -392,6 +418,31 @@
               "混合条件句中，条件和结果的时间判断正确，形式与时间对应。",
               "de + 复合不定式的形式正确（haber 用原形，代词连写在 haber 后）。",
               "表达遗憾时用了 ojalá / me habría gustado + 虚拟式过去完成时（或在同一主语时用不定式）。"
+            ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "没去成的交换，影响延续到什么时候？",
+            "lead": "几年前你放弃了去智利交换的机会。把假设的结果先放回当年，再拉到今天。哪一边的动词需要变化？",
+            "cases": [
+              {
+                "label": "当年",
+                "es": "Si hubiera ido a Chile, [habría conocido] a tu familia.",
+                "zh": "如果当年去了智利，我本来能见到你的家人。",
+                "note": "条件和结果都落在过去。没有成行，那次认识对方家人的机会也错过了。"
+              },
+              {
+                "label": "今天",
+                "es": "Si hubiera ido a Chile, ahora [hablaría] mejor español.",
+                "zh": "如果当年去了智利，现在我的西语会更好。",
+                "note": "条件仍在过去，假设的结果延伸到现在。简单条件式 hablaría 和 ahora 互相呼应。"
+              },
+              {
+                "label": "今天的遗憾",
+                "es": "[Ojalá hubiera ido] a Chile.",
+                "zh": "要是我当年去了智利就好了。",
+                "note": "不再另说结果。ojalá 后接虚拟式过去完成时，单独表达对没能成行的遗憾。"
+              }
             ]
           }
         }
@@ -628,6 +679,47 @@
               "cuyo 与被拥有的名词性数一致，lo cual 指代的是前面整件事。",
               "逗号的使用与“限定”还是“补充说明”的意思相符。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "给文学展的展签校对 cuyo",
+            "lead": "作者和展品可以分别替换。先把女作家换成男作家，再把一封信换成几本书。到底哪个名词决定关系词的性和数？",
+            "cases": [
+              {
+                "label": "女作家 · 一封信",
+                "es": "La autora [cuya carta] leí vive en Lima.",
+                "zh": "那位女作家住在利马，我读过她写的一封信。",
+                "note": "cuya 把信和写信的作家联系起来。决定阴性单数的是后面的 carta。"
+              },
+              {
+                "label": "女作家 · 几本书",
+                "es": "La autora [cuyos libros] leí vive en Lima.",
+                "zh": "那位女作家住在利马，我读过她写的几本书。",
+                "note": "作者依然是女性。后面修饰的名词换成阳性复数 libros，关系词也就换成 cuyos。"
+              },
+              {
+                "label": "男作家 · 一封信",
+                "es": "El autor [cuya carta] leí vive en Lima.",
+                "zh": "那位男作家住在利马，我读过他写的一封信。",
+                "note": "作者换成男性，carta 没有变化，仍用 cuya。试着只切换作者来验证。"
+              },
+              {
+                "label": "男作家 · 几本书",
+                "es": "El autor [cuyos libros] leí vive en Lima.",
+                "zh": "那位男作家住在利马，我读过他写的几本书。",
+                "note": "cuyos 兼有表示所属和限定名词的作用，后面直接接 libros，不能再加 los。"
+              }
+            ],
+            "axes": [
+              [
+                "女作家",
+                "男作家"
+              ],
+              [
+                "一封信",
+                "几本书"
+              ]
+            ]
           }
         },
         {
@@ -782,6 +874,35 @@
               "por más que / por mucho que 的语式与“事实”还是“假设”相符。",
               "比拟和反驳的内容确实与事实不符，语气自然。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "刚入职的同事就开始发号施令",
+            "lead": "朋友提起巴勃罗的做派。你可以描写他现在的样子，想象他仿佛有过的经历，或带点揶揄地反驳。哪一种不适合直接对他本人说？",
+            "cases": [
+              {
+                "label": "形容此刻的样子",
+                "es": "Habla [como si fuera] el jefe.",
+                "zh": "他说起话来俨然是老板。",
+                "note": "como si 引出非现实的比较。说的是他眼下表现出来的身份，过去虚拟式 fuera 在这里不指过去。",
+                "reply": "Y acaba de llegar a la empresa."
+              },
+              {
+                "label": "想象先前的经历",
+                "es": "Habla [como si hubiera dirigido] la empresa durante años.",
+                "zh": "他说起话来，仿佛已经管理这家公司很多年了。",
+                "note": "想象中的管理经历早于他说话的时刻，所以用虚拟式过去完成时 hubiera dirigido。",
+                "reply": "Pero es su primer día."
+              },
+              {
+                "label": "带点揶揄",
+                "es": "¡[Ni que fuera] el jefe!",
+                "zh": "他又不是老板！",
+                "note": "¡Ni que fuera el jefe! 带有“还真当自己是老板了”的揶揄意味。正式会议上直接这样说可能失礼。",
+                "reply": "Es verdad, acaba de llegar."
+              }
+            ],
+            "opening": "Pablo da órdenes a todo el mundo."
           }
         }
       ]
@@ -986,6 +1107,31 @@
               "例外、前提、防备三类连接词后都用了虚拟式。",
               "句首的 como + 虚拟式表达的是警告，而不是原因。",
               "各条规则的逻辑清楚：哪条是前提、哪条是例外一目了然。"
+            ]
+          },
+          "scene": {
+            "kind": "inspect",
+            "title": "读懂借住公寓的三条附加条件",
+            "lead": "朋友要借住你的公寓。交钥匙时，怎样说清入住的前提、使用阳台的例外，以及万一丢了钥匙该怎么办？",
+            "cases": [
+              {
+                "label": "前提",
+                "es": "Puedes quedarte [siempre que] [cuides] las plantas.",
+                "zh": "只要你照顾好花草，就可以住下来。",
+                "note": "许可依赖这个条件。siempre que 在这里相当于“只要”，后面用虚拟式 cuides。"
+              },
+              {
+                "label": "例外",
+                "es": "Puedes usar el balcón [a menos que] [llueva].",
+                "zh": "除非下雨，否则你可以用阳台。",
+                "note": "默认可以用阳台。a menos que 单独提出下雨这个例外，后面用虚拟式 llueva。"
+              },
+              {
+                "label": "万一丢了钥匙",
+                "es": "[En caso de que] [pierdas] la llave, llámame.",
+                "zh": "万一丢了钥匙，就给我打电话。",
+                "note": "先设想钥匙可能会丢，en caso de que 后用虚拟式 pierdas。命令式 llámame 交代届时的应对办法。"
+              }
             ]
           }
         },
@@ -1194,6 +1340,32 @@
               "aun cuando 的语式与“事实”或“假设”相符，aun 没有加重音符号。",
               "让步部分与主句的关系清楚，表达出“即使有困难也要做”的决心。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "学费高，报名的决心有多坚定？",
+            "lead": "同一件事可以承认费用确实高，也可以说多少钱都不改主意，还可以回应别人的劝阻。选一句最适合写进正式申请的表达。",
+            "cases": [
+              {
+                "label": "承认费用高",
+                "es": "[Si bien] el curso es caro, he decidido matricularme.",
+                "zh": "虽然课程很贵，我仍决定报名。",
+                "note": "si bien 承认费用高这一事实。这里接陈述式 es，语气克制，常见于书面表达。"
+              },
+              {
+                "label": "强调费用再高也行",
+                "es": "[Por caro que sea] el curso, voy a matricularme.",
+                "zh": "无论课程多贵，我都要报名。",
+                "note": "por 后先提出程度，que 后的虚拟式 sea 把不同程度都包进来。说话人把决心推到“再贵也要报”。"
+              },
+              {
+                "label": "回应他人劝阻",
+                "es": "[Digan lo que digan], voy a matricularme.",
+                "zh": "不管别人说什么，我都要报名。",
+                "note": "重复两次虚拟式 digan，强调无论别人说什么，自己的决定都不动摇。说给朋友听，会比申请书里的让步更有情绪。"
+              }
+            ],
+            "original": "El curso es caro. Voy a matricularme."
           }
         }
       ]
@@ -1399,6 +1571,28 @@
               "sentir、entender 的语式与“遗憾／体谅”或“察觉／明白”的意义相符。",
               "el hecho de que 和 ¿No crees que…? 的用法自然、语式恰当。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "听到 dice que，接下来要行动吗？",
+            "lead": "同事错过了例会，想知道主任怎么安排报告。只换一个元音，让他听出是等邮件，还是赶紧通知安娜。",
+            "cases": [
+              {
+                "label": "转达安排",
+                "es": "Dice que Ana [envía] el informe hoy.",
+                "zh": "她说安娜今天发报告。",
+                "note": "envía 是陈述式。你在转达主任告知的安排，同事可以等安娜发邮件。",
+                "reply": "Bien, esperaré el correo."
+              },
+              {
+                "label": "转达要求",
+                "es": "Dice que Ana [envíe] el informe hoy.",
+                "zh": "她让安娜今天发报告。",
+                "note": "envíe 是虚拟式。这里的 dice que 转达主任对安娜提出的要求，听者可能还需要去通知她。",
+                "reply": "Voy a avisar a Ana."
+              }
+            ],
+            "opening": "¿Qué dice la directora sobre el informe?"
           }
         },
         {
@@ -1546,6 +1740,31 @@
               "lo 始终保持不变，lo + 形容词中的形容词用阳性单数。",
               "lo … que 结构中，形容词与所描述的对象一致，副词保持不变。",
               "lo de 后接名词或不定式，lo que 后接从句，两者没有混用。"
+            ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "在新城市里，最难的是什么？",
+            "lead": "刚搬到一座新城市。先说最让你头疼的一件事，再让朋友感受它有多难。过几天，对方又会怎样问起这件事？",
+            "cases": [
+              {
+                "label": "说某个方面",
+                "es": "[Lo difícil] es encontrar piso.",
+                "zh": "难的是找房子。",
+                "note": "lo 加形容词把“难的方面”变成名词性的成分。"
+              },
+              {
+                "label": "感叹程度",
+                "es": "No sabes [lo difícil que] es encontrar piso.",
+                "zh": "你不知道找房子有多难。",
+                "note": "lo difícil que 强调程度。改说房子有多贵，lo 不变，形容词要与 casas 一致。例如 No sabes lo caras que son las casas."
+              },
+              {
+                "label": "提起已知的事",
+                "es": "¿Cómo va [lo del piso]?",
+                "zh": "找房子那件事怎么样了？",
+                "note": "lo de 唤起双方已经知道的话题，de 和 el 合成 del。朋友知道你正在找房，才会把 lo del piso 理解为这件事。"
+              }
             ]
           }
         }
@@ -1706,6 +1925,32 @@
               "de ahí que 后用了虚拟式，时态与前句一致。",
               "标记前后的标点（句号、分号、逗号）使用正确。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "给远程办公报告接上第二句话",
+            "lead": "第一句说远程办公省下了通勤时间。下一句要打破乐观预期、推导结果，还是补充另一个好处？选定之后把两句连起来读。",
+            "cases": [
+              {
+                "label": "转折",
+                "es": "[Sin embargo], puede dificultar la comunicación.",
+                "zh": "不过，它也可能让沟通变得更困难。",
+                "note": "读者刚听到一个好处，sin embargo 随即引出一个潜在问题。注意句首连接语后的逗号。"
+              },
+              {
+                "label": "结果",
+                "es": "[Por lo tanto], queda más tiempo para otras actividades.",
+                "zh": "因此，能留出更多时间做别的事。",
+                "note": "por lo tanto 引出一个结果。也可改为 De ahí que quede más tiempo para otras actividades，观察 queda 怎样变成虚拟式 quede。"
+              },
+              {
+                "label": "补充",
+                "es": "[Además], reduce algunos gastos.",
+                "zh": "此外，它还能减少一些开销。",
+                "note": "用 además 补充另一个好处。省钱不一定由省时引起，所以这里不必把两点写成因果关系。"
+              }
+            ],
+            "original": "El teletrabajo nos ahorra el tiempo de ir a la oficina."
           }
         },
         {
@@ -1885,6 +2130,32 @@
               "正式段的论证结构清晰，分项和总结标记配套使用。",
               "de ahí que 后用了虚拟式，时态与语境一致。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "把发给朋友的语音改成求职邮件",
+            "lead": "你想转行，也想继续学东西。先在谈话中把“换工作”说得更准确，再向朋友解释动机，最后把对现状的抱怨改成写给招聘方的职业目标。",
+            "cases": [
+              {
+                "label": "口头修正",
+                "es": "Quiero cambiar de trabajo, [mejor dicho], de sector.",
+                "zh": "我想换工作，更准确地说，是想换行业。",
+                "note": "mejor dicho 修正前面的说法。“转行”比“换工作”多了一个限制，说明你想去另一个行业。"
+              },
+              {
+                "label": "给朋友解释",
+                "es": "Busco nuevos retos, [o sea], quiero seguir aprendiendo.",
+                "zh": "我想找点新挑战，也就是说，我想继续学习。",
+                "note": "口语里的 o sea 让第二句解释前面的抽象说法。这里把“不再学到东西”换成了自己今后的目标。"
+              },
+              {
+                "label": "给招聘方",
+                "es": "[Me dirijo a ustedes] porque deseo cambiar de sector y seguir desarrollándome profesionalmente.",
+                "zh": "我写信给贵方，是希望转入新的行业，继续提升自己的专业能力。",
+                "note": "对招聘团队用 ustedes，直接交代转行和继续发展的目标。读一读删去 Bueno, pues 后的开头，体会语气上的变化。"
+              }
+            ],
+            "original": "Bueno, pues quiero cambiar de trabajo porque ya no aprendo nada."
           }
         }
       ]
@@ -2091,6 +2362,60 @@
               "同一个形容词与 ser、estar 分别搭配时，意思区分清楚。",
               "形容词与所描述的人或物性数一致，动词时态符合语境。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "安娜很聪明，还是已经准备好了？",
+            "lead": "每次选一个形容词，人物和形容词都保持不变，只替换 ser 和 estar。哪句话会让你接着问“那我们现在出发吗”？",
+            "cases": [
+              {
+                "label": "lista · ser",
+                "es": "Ana [es lista].",
+                "zh": "安娜很聪明。",
+                "note": "ser 加 lista 评价她的理解能力。你可以接着举一件她反应快的事。"
+              },
+              {
+                "label": "lista · estar",
+                "es": "Ana [está lista].",
+                "zh": "安娜准备好了。",
+                "note": "estar 加 lista 表示已经准备就绪。对方可以接一句 ¿Salimos ya?（现在出发吗？）"
+              },
+              {
+                "label": "aburrida · ser",
+                "es": "Ana [es aburrida].",
+                "zh": "安娜这个人很无趣。",
+                "note": "说话人在评价安娜给别人的感受。把无趣当成她的个人特点，听起来比较直接。"
+              },
+              {
+                "label": "aburrida · estar",
+                "es": "Ana [está aburrida].",
+                "zh": "安娜觉得无聊。",
+                "note": "这次觉得无聊的人是安娜本人，也许应该建议她换个活动。"
+              },
+              {
+                "label": "despierta · ser",
+                "es": "Ana [es despierta].",
+                "zh": "安娜很机灵。",
+                "note": "despierta 跟 ser 搭配时指头脑灵活、反应快，意思接近 lista。"
+              },
+              {
+                "label": "despierta · estar",
+                "es": "Ana [está despierta].",
+                "zh": "安娜醒着。",
+                "note": "朋友想打电话又怕吵醒她，你就可以用这句话告诉他安娜还醒着。"
+              }
+            ],
+            "axes": [
+              [
+                "lista",
+                "aburrida",
+                "despierta"
+              ],
+              [
+                "ser",
+                "estar"
+              ]
+            ]
           }
         },
         {
@@ -2292,6 +2617,37 @@
               "条件句、让步结构、de ahí que 等的语式和时态搭配正确。",
               "话语标记清楚地组织了引入、对比和结论，全文保持书面语域。",
               "变化动词和中性 lo 结构的选择与形式准确。"
+            ]
+          },
+          "scene": {
+            "kind": "inspect",
+            "title": "一篇人物小传，四种变化",
+            "lead": "从克拉拉第一天上班读到她多年后成为负责人。找出哪一次变化很突然，哪一次要经过很多年，再用自己的经历替换其中两个转折。",
+            "cases": [
+              {
+                "label": "一瞬间",
+                "es": "El primer día de trabajo, Clara [se puso] nerviosa al entrar en la oficina.",
+                "zh": "上班第一天，克拉拉一走进办公室就紧张起来。",
+                "note": "ponerse 突出了进入新情绪状态的那一刻。al entrar 精确指出了触发变化的动作。"
+              },
+              {
+                "label": "逐渐转向",
+                "es": "Con el tiempo [se hizo] más independiente.",
+                "zh": "慢慢地，她变得更独立。",
+                "note": "con el tiempo 让读者看到一个渐进的过程。hacerse 在这里描述她逐渐养成了更独立的性格。"
+              },
+              {
+                "label": "事后留下的状态",
+                "es": "Tras el cierre de la empresa [se quedó] sin trabajo.",
+                "zh": "公司关门后，她失业了。",
+                "note": "quedarse sin trabajo 强调公司关闭后留下的处境。把它和刚进门时一瞬间的情绪变化对照起来读。"
+              },
+              {
+                "label": "多年后的结果",
+                "es": "Años después [llegó a ser] directora de una cooperativa.",
+                "zh": "几年后，她最终成为一家合作社的负责人。",
+                "note": "llegar a ser 强调经历了一段过程才达到这个位置。若改成 se hizo directora，重点会落在身份的改变上。"
+              }
             ]
           }
         }

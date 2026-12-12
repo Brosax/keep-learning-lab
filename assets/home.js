@@ -9,9 +9,11 @@ const localSlugs=new Set(localCourses.map(course=>course.slug));
 const cards=[...document.querySelectorAll('.course-card')];
 const articles=[...document.querySelectorAll('.article-row')];
 const labs=[...document.querySelectorAll('.lab-card')];
+const stripSize=4, labPages=Math.ceil(labs.length/stripSize);
+let labPage=0;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(key,fallback={})=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v&&typeof v==='object'&&!Array.isArray(v)?v:fallback;}catch{return fallback;}};
-const strings={zh:{skip:'跳到内容',courses:'课程',articles:'文章',labs:'交互实验',myLearning:'学习记录',chapterMatches:'匹配的章节',search:'搜索课程、章节和文章',clear:'清空',hero:'理解原理，动手验证。',intro:'关于 AI、数字制造、嵌入式系统与语言学习的开放课程和笔记。',explore:'浏览课程',path:'AI 学习路径',resume:'继续学习',courseUnit:'门开放课程',lessons:'讲',all:'全部',ai:'人工智能',systems:'工程与计算机',language:'语言学习',localCourse:'仅本地保存',showAll:'查看全部 {count} 门课程 ↓',collapse:'收起课程 ↑',articleHint:'从课程中精选，适合单篇阅读。',labHint:'改一个参数，看看会发生什么。',noResults:'没有找到相关内容，试试其他关键词。',noCourses:'当前分类下没有匹配的课程。',footer:'开放学习，持续更新。社区笔记，非官方课程。',progressIntro:'进度保存在当前浏览器，可以导出备份。',export:'导出备份',import:'导入备份',cloud:'账号与云端同步',syncNow:'立即同步',logout:'退出登录',searchPlaceholder:'搜索课程、章节或关键词…',local:'当前为本地模式，登录后可合并已有学习进度。',noSync:'云端同步暂不可用，本地学习和备份仍可使用。',downloaded:'备份已导出。',imported:'备份已导入。',invalid:'无法导入，请选择有效的 Keep Learning Lab 备份文件。',unavailable:'浏览器未允许保存，请检查隐私或存储设置。',started:'学习中',done:'已掌握'},en:{skip:'Skip to content',courses:'Courses',articles:'Articles',labs:'Playground',myLearning:'My learning',chapterMatches:'Matching lessons',search:'Search courses, lessons and articles',clear:'Clear',hero:'Understand it. Build it.',intro:'Open courses and learning notes on AI, digital fabrication, embedded systems, and languages.',explore:'Explore courses',path:'AI learning path',resume:'Continue',courseUnit:'open courses',lessons:'lessons',all:'All',ai:'Artificial intelligence',systems:'Engineering & computing',language:'Languages',localCourse:'Local only',showAll:'View all {count} courses ↓',collapse:'Show fewer ↑',articleHint:'Selected course notes, one idea at a time.',labHint:'Change a parameter. See what happens.',noResults:'No results found. Try another keyword.',noCourses:'No matching courses in this category.',footer:'Open learning, always evolving. Community notes, not official courses.',progressIntro:'Your progress is saved in this browser. Export a backup to keep a copy.',export:'Export backup',import:'Import backup',cloud:'Account & cloud sync',syncNow:'Sync now',logout:'Sign out',searchPlaceholder:'Search courses, lessons, or keywords…',local:'Local mode. Sign in to merge existing learning progress.',noSync:'Cloud sync is unavailable. Local learning and backups still work.',downloaded:'Backup exported.',imported:'Backup imported.',invalid:'Unable to import. Choose a valid Keep Learning Lab backup file.',unavailable:'Browser storage is unavailable. Check your privacy or storage settings.',started:'In progress',done:'Completed'}};
+const strings={zh:{skip:'跳到内容',courses:'课程',articles:'文章',labs:'交互实验',myLearning:'学习记录',chapterMatches:'匹配的章节',search:'搜索课程、章节、实验和文章',clear:'清空',hero:'理解原理，动手验证。',intro:'关于 AI、数字制造、嵌入式系统与语言学习的开放课程和笔记。',explore:'浏览课程',path:'AI 学习路径',resume:'继续学习',courseUnit:'门开放课程',lessons:'讲',all:'全部',ai:'人工智能',systems:'工程与计算机',language:'语言学习',localCourse:'仅本地保存',showAll:'查看全部 {count} 门课程 ↓',collapse:'收起课程 ↑',articleHint:'从课程中精选，适合单篇阅读。',labHint:'选一个问题，直接动手。',noResults:'没有找到相关内容，试试其他关键词。',noCourses:'当前分类下没有匹配的课程。',footer:'开放学习，持续更新。社区笔记，非官方课程。',progressIntro:'进度保存在当前浏览器，可以导出备份。',export:'导出备份',import:'导入备份',cloud:'账号与云端同步',syncNow:'立即同步',logout:'退出登录',searchPlaceholder:'搜索课程、章节或关键词…',local:'当前为本地模式，登录后可合并已有学习进度。',noSync:'云端同步暂不可用，本地学习和备份仍可使用。',downloaded:'备份已导出。',imported:'备份已导入。',invalid:'无法导入，请选择有效的 Keep Learning Lab 备份文件。',unavailable:'浏览器未允许保存，请检查隐私或存储设置。',started:'学习中',done:'已掌握'},en:{skip:'Skip to content',courses:'Courses',articles:'Articles',labs:'Playground',myLearning:'My learning',chapterMatches:'Matching lessons',search:'Search courses, lessons, experiments and articles',clear:'Clear',hero:'Understand it. Build it.',intro:'Open courses and learning notes on AI, digital fabrication, embedded systems, and languages.',explore:'Explore courses',path:'AI learning path',resume:'Continue',courseUnit:'open courses',lessons:'lessons',all:'All',ai:'Artificial intelligence',systems:'Engineering & computing',language:'Languages',localCourse:'Local only',showAll:'View all {count} courses ↓',collapse:'Show fewer ↑',articleHint:'Selected course notes, one idea at a time.',labHint:'Pick a question and try it out.',noResults:'No results found. Try another keyword.',noCourses:'No matching courses in this category.',footer:'Open learning, always evolving. Community notes, not official courses.',progressIntro:'Your progress is saved in this browser. Export a backup to keep a copy.',export:'Export backup',import:'Import backup',cloud:'Account & cloud sync',syncNow:'Sync now',logout:'Sign out',searchPlaceholder:'Search courses, lessons, or keywords…',local:'Local mode. Sign in to merge existing learning progress.',noSync:'Cloud sync is unavailable. Local learning and backups still work.',downloaded:'Backup exported.',imported:'Backup imported.',invalid:'Unable to import. Choose a valid Keep Learning Lab backup file.',unavailable:'Browser storage is unavailable. Check your privacy or storage settings.',started:'In progress',done:'Completed'}};
 let lang='zh';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('open-seei-home-lang')||'zh';}catch{}lang=lang==='en'?'en':'zh';
 let filter='all',expanded=false,query='',chapterLimit=6;
 const text=key=>(strings[lang][key]||key).replace('{count}',String(cards.length));
@@ -26,18 +28,28 @@ function chapterTitle(course, chapter) {
 const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const chapterIndex = courses.flatMap(course => {
  const category = cards.find(card => card.dataset.course === course.slug)?.dataset.category;
- return (course.chapters || []).map(chapter => ({
-  course, chapter, category,
-  keywords: normalize([course.code, course.slug, course.institution, chapter.code, chapter.zh, chapter.es, chapter.en_desc, course.en_chapters?.[chapter.code]].join(' '))
- }));
+ return (course.chapters || []).map(chapter => {
+  const titleWords = normalize([course.code, course.slug, course.institution, chapter.code, chapter.zh, chapter.es, chapter.en_desc, course.en_chapters?.[chapter.code]].join(' '));
+  const practice = normalize([chapter.activity,chapter.activityEn].join(' '));
+  const motion = chapter.motion ? normalize('动画 animation ' + chapter.motion) : '';
+  return {course, chapter, category, titleWords, practice, motion, keywords: [titleWords,practice,motion].join(' ')};
+ });
 });
 function showChapterResults(matches) {
  const section = $('chapter-results');
  section.hidden = !matches.length;
  $('chapter-count').textContent = matches.length ? (lang === 'zh' ? matches.length + ' 节' : matches.length + (matches.length === 1 ? ' lesson' : ' lessons')) : '';
- $('chapter-links').innerHTML = matches.slice(0, chapterLimit).map(({course, chapter}) =>
-  `<a class="chapter-result" href="${esc(courseLink(course) + chapter.file)}"><small>${esc(course.code)} · ${esc(chapter.code)}</small><span>${esc(chapterTitle(course, chapter))}</span></a>`
- ).join('');
+ const words = normalize(query.trim()).split(/\s+/);
+ $('chapter-links').innerHTML = matches.slice(0, chapterLimit).map(({course, chapter, titleWords, practice, motion}) => {
+  // A match on the activity alone goes straight to the experiment. A
+  // course- or lesson-name match should still start with that lesson.
+  const animate = motion && words.some(word => !titleWords.includes(word) && !practice.includes(word) && motion.includes(word));
+  const activity = chapter.activity && words.some(word => !titleWords.includes(word));
+  const destination = animate ? chapter.motionFile : activity && chapter.activityFile || chapter.file;
+  const title = animate ? chapter.motion : activity ? (lang === 'en' && chapter.activityEn || chapter.activity) : chapterTitle(course,chapter);
+  const label = animate ? (lang === 'zh' ? ' · 动画' : ' · Animation') : activity ? (lang === 'zh' ? ' · 动手试' : ' · Try it') : '';
+  return `<a class="chapter-result" href="${esc(courseLink(course) + destination)}"><small>${esc(course.code)} · ${esc(chapter.code)}${label}</small><span>${esc(title)}</span></a>`;
+ }).join('');
  const more = $('more-chapters');
  more.hidden = matches.length <= chapterLimit;
  more.textContent = lang === 'zh' ? '显示更多章节' : 'Show more lessons';
@@ -52,13 +64,33 @@ function setLanguage(){
  document.title=lang==='zh'?'Keep Learning Lab · 开放课程与学习笔记':'Keep Learning Lab · Open courses & learning notes';
  document.querySelector('.brand-note').textContent=lang==='zh'?'学习笔记':'Learning notes';
  cards.forEach(el=>{const c=courses.find(c=>c.slug===el.dataset.course);if(c)el.href=courseLink(c);});
- articles.forEach(el=>{if(el.getAttribute('href').includes('/emp/'))el.href=`${lang==='en'?'en':'zh'}/emp/t2.html`;});
+ [...articles,...labs].forEach(el=>{
+  const href=el.getAttribute('href');
+  if (href.includes('/emp/')) el.href=href.replace(/^(zh|en)\//,lang==='en'?'en/':'zh/');
+ });
  renderResults();renderProgress();
+}
+// Allow short spoken questions such as “静坐时灯为什么灭了”. Require
+// the distinctive characters in order, and at least one adjacent pair.
+function matchesQuestion(title, query) {
+ const clean = text => String(text || '').replace(/为什么|怎样|怎么|如何|[的了呢啊吗会时，、？。！\s]/g, '');
+ const needle = clean(query);
+ if (!/^[\u3400-\u9fff]{4,}$/.test(needle)) return false;
+ const sentence = clean(title);
+ let index=0, previous=-2, pair=false;
+ for (const character of needle) {
+  const match=sentence.indexOf(character,index);
+  if (match < 0) return false;
+  pair ||= match === previous+1;
+  previous=match;
+  index=match+1;
+ }
+ return pair;
 }
 function renderResults(){
  const q = normalize(query.trim());
  const words = q ? q.split(/\s+/) : [];
- const matches = words.length ? chapterIndex.filter(item => (filter === 'all' || item.category === filter) && words.every(word => item.keywords.includes(word))) : [];
+ const matches = words.length ? chapterIndex.filter(item => (filter === 'all' || item.category === filter) && words.every(word => item.keywords.includes(word) || matchesQuestion(item.chapter.activity,word))) : [];
  showChapterResults(matches);
  const matchingCourses = new Set(matches.map(item => item.course.slug));
  let visible=0,courseMatches=0;
@@ -66,8 +98,16 @@ function renderResults(){
  $('course-count').textContent=courseMatches;$('course-empty').hidden=courseMatches>0;
  $('show-all-courses').hidden=!!q||filter!=='all'||courseMatches<=6;
  $('show-all-courses').textContent=text(expanded?'collapse':'showAll');$('show-all-courses').setAttribute('aria-expanded',String(expanded));
+ document.querySelector('.lab-pagination').hidden=!!q || labPages<2;
+ $('lab-page').textContent=(labPage+1)+' / '+labPages;
  for(const [items,section] of [[articles,'articles'],[labs,'labs']]){
-  let count=0;items.forEach(el=>{el.hidden=!!q&&!normalize(el.dataset.search).includes(q);if(!el.hidden){count++;visible++;}});$(section).hidden=!!q&&count===0;
+  let count=0;
+  items.forEach((el,index)=>{
+   el.hidden=q ? !words.every(word=>normalize(el.dataset.search).includes(word))
+     : items===labs && Math.floor(index/stripSize)!==labPage;
+   if(!el.hidden){count++;visible++;}
+  });
+  $(section).hidden=!!q&&count===0;
  }
  $('global-empty').hidden=!q||visible>0;
  document.querySelectorAll('[data-filter]').forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
@@ -180,6 +220,7 @@ $('more-chapters').addEventListener('click',()=>{
 function clearSearch(){query='';$('global-search').value='';renderResults();}
 $('search-clear').addEventListener('click',()=>{clearSearch();$('global-search').focus();});
 function openSearch(open){$('search-panel').hidden=!open;$('search-toggle').setAttribute('aria-expanded',String(open));if(open)$('global-search').focus();else{clearSearch();$('search-toggle').focus();}}
+$('next-labs').addEventListener('click',()=>{labPage=(labPage+1)%labPages;renderResults();});
 $('search-toggle').addEventListener('click',()=>openSearch($('search-panel').hidden));
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!dialog.open){event.preventDefault();openSearch(true);}if(event.key==='Escape'&&!dialog.open&&!$('search-panel').hidden)openSearch(false);});
 $('theme-toggle').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('open-seei-theme',next);}catch{}});

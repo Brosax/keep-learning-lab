@@ -1,6 +1,6 @@
 /** Independent numerical checks for CS230's lecture-aligned modules.
  * 03 code (C1M3 p.28 backprop + C2M1 p.38 gradient check), 04 visual + code (C2M2 p.19–25),
- * 05 visual (C2M1 p.31), 08 visual (C3M1 p.30), 10 code (C4M1 slide numbers), 12 code (C5M4 p.7).
+ * 05 visual (C2M1 p.31), 08 visual (C3M1 p.30), 10 code (C4M1 slide numbers), 12 visual (ACL 2002) + code (C5M4 p.7).
  * Expected values are slide numbers, closed forms, or were computed separately in Python — not by re-running the lab code. */
 export default function verify({metrics,logged,check,eq,close,deep,mark}){
  const near=(a,b,message,tolerance=1e-10)=>close(a,b,tolerance,message);
@@ -64,6 +64,17 @@ export default function verify({metrics,logged,check,eq,close,deep,mark}){
  deep(m.strided,[[91,100,88],[69,91,117],[44,72,74]],'10 p.17 stride-2 output');
  m=logged('10','maxPool');deep(m.maxPool,[[9,9,5],[9,9,5],[8,6,9]],'10 p.33 max pooling f=3 s=1');deep(m.avgPool,[[3.75,1.25],[4,2]],'10 p.34 average pooling');
  m=logged('10','flatten');eq(m.flatten,1960,'10 p.29 flatten 7×7×40');eq(m.tenFilters3x3x3,280,'10 p.26 parameters');eq(m.fullyConnected,14450688,'10 p.40 fully connected weights');eq(m.convSixFilters5x5x3,456,'10 p.40 conv parameters with 3 input channels');
+
+ // The original ACL paper defines BP from corpus lengths c and r.
+ // These values were calculated independently for a single reference of length 6.
+ const factors=[0.006737946999085467, 0.1353352832366127, 0.36787944117144233, 0.6065306597126334, 0.8187307530779818, 1, 1, 1, 1];
+ factors.forEach((value,i)=>{
+   const measure=metrics('12',2,i+1);
+   eq(measure.candidate,i+1,'12 candidate length');
+   near(measure.penalty,value,'12 BP for c='+(i+1),1e-12);
+   if(i<5)check(measure.reversed>1,'12 reversing the ratio rewards a short translation');
+   else eq(measure.reversed,1,'12 long translations have no length bonus');
+ });
 
  // 12. Query l'Afrique: raw scores [0,3,1,1,1]; scaled by √4 → softmax([0,1.5,.5,.5,.5]).
  mark('12');m=logged('12','weights');

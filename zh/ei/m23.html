@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M23 Redes · EI</title>
+<title>M23 从节点到云的网络路径 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 
@@ -73,19 +74,20 @@ details.m23-orig { border: 1px solid var(--line); border-radius: 8px; background
 details.m23-orig > summary { cursor: pointer; font: 600 13px/1.6 var(--f-mono); color: var(--accent); }
 details.m23-orig[open] > summary { margin-bottom: 8px; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M23"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · M23</div>
-<h1>Redes</h1>
-<p class="zh">网络</p>
+<h1>从节点到云的网络路径</h1>
+<p class="zh" lang="es">Redes</p>
 <div class="meta">
 
 <span><b>9</b> 个学习目标</span>
@@ -93,65 +95,27 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
 
 
 </div>
-<p class="lede">智能环境里的设备要互相连起来、接入 Internet、再连到云。这一章先回答“数据该在哪里处理”：fog 还是 cloud？再看 <b class="t">WSN (Wireless Sensor Network) / red de sensores inalámbrica (ES)</b>——无线传感器网络：它的三种类型、恶劣的无线环境、MAC 与路由、组成它的 mota，以及让它说 IP 的 IPSO 协议栈。最后看 5G 的三类使用场景，以及背后的 network slicing、SDN 和 NFV。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">2.3.1</span>
-<div class="txt"><span>区分 fog computing 和 cloud computing</span><span class="es">Distinguir entre fog computing y cloud computing.</span><a href="#s1">→ §1 Cloud 与 fog</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.2</span>
-<div class="txt"><span>区分固定、移动和个人 WSN</span><span class="es">Distinguir entre redes WSN fijas, móviles y personales.</span><a href="#s2">→ §2 三种 WSN</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.3</span>
-<div class="txt"><span>定义 white space（空白频谱）</span><span class="es">Definir el concepto de white space.</span><a href="#s3">→ §3 White space</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.4</span>
-<div class="txt"><span>定义 WSN 中的 MAC 层</span><span class="es">Definir el concepto de nivel MAC en WSN.</span><a href="#s4">→ §4 恶劣环境与 MAC</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.5</span>
-<div class="txt"><span>定义 WSN 中的路由（encaminamiento）</span><span class="es">Definir el concepto de encaminamiento en WSN.</span><a href="#s5">→ §5 路由与多跳</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.6</span>
-<div class="txt"><span>定义 WSN 中的 mota（传感节点）</span><span class="es">Definir el concepto de mota en el contexto de WSN.</span><a href="#s6">→ §6 Mota</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.7</span>
-<div class="txt"><span>比较 TCP/IP 和 IPSO 协议栈</span><span class="es">Comparar los protocolos TCP/IP e IPSO.</span><a href="#s7">→ §7 TCP/IP 与 IPSO</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.8</span>
-<div class="txt"><span>把应用对应到 IMT 2020 的使用场景（eMBB、uRLLC、mMTC）</span><span class="es">Asociar aplicaciones a los escenarios de uso de IMT 2020.</span><a href="#s8">→ §8 IMT-2020</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.3.9</span>
-<div class="txt"><span>区分 network slicing、SDN 和 NFV</span><span class="es">Distinguir entre network slicing, SDN (Software Defined Networking) y NFV (Network Function Virtualization).</span><a href="#s9">→ §9 Slicing、SDN、NFV</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.3.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M23"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
+<p class="lede">同一栋楼里，开灯需要立刻回应，上个月的能耗却可以慢慢汇总。让这两条消息沿网络走一遍，看看哪些计算应该留在房间，哪些值得送到云端。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">沿十个节点走到网关 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 10 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>Cloud 与 fog：数据在哪里处理</a>
+<a href="#s2"><span>&#167;2</span>三种 WSN：固定、移动、个人</a>
+<a href="#s3"><span>&#167;3</span>White space：当地没人用的广播频率</a>
+<a href="#s4"><span>&#167;4</span>恶劣的无线环境与 MAC 层</a>
+<a href="#s5"><span>&#167;5</span>路由与多跳</a>
+<a href="#s6"><span>&#167;6</span>Mota：像尘埃一样的传感节点</a>
+<a href="#s7"><span>&#167;7</span>TCP/IP 与 IPSO：让 WSN 说 IP</a>
+<a href="#s8"><span>&#167;8</span>IMT-2020：5G 的三类使用场景</a>
+<a href="#s9"><span>&#167;9</span>Network slicing、SDN 与 NFV</a>
+<a href="#s10"><span>&#167;10</span>6G：下一步</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>Cloud 与 fog：数据在哪里处理 <span class="tag">2.3.1</span></h2>
-<p>智能环境用到的网络五花八门，取决于速度、移动性、覆盖、频谱效率、是否需要牌照等（基本概念在 M11 第 8 节复习过）。今天的范式是一个基于 IP 的全球网络：一切都连起来（<b class="t">Internet of Everything (EN)</b>——万物互联），送进 <b class="t">cloud computing (EN)</b>——云计算 里，用 deep learning 对 big data 做智能处理。几乎所有拓扑都靠 <b class="t">pasarela (ES) / gateway (EN)</b>——网关 把设备接到云。网关分两种：</p>
+<p class="ei-entry">先给消息写一个最迟到达时刻。按下开关以后等一秒，已经能感觉到迟钝。每晚整理一次全楼能耗，晚一秒通常没有影响。只有知道要等多久、数据从哪里来，讨论计算位置才有意义。</p>
+<p>一条现场消息可以留在室内，也可以经由 <b class="t">pasarela / gateway</b>（网关）进入楼宇网络或云端。<a href="m11.html#s9">M11 的五类网络</a>提供不同的速率、覆盖范围与移动性。了解这些约束之后，我们再追问每条消息要在哪里处理。图上有两种网关。</p>
 <div class="grid3">
 <div class="cell"><span class="eyebrow">Pasarela sencilla</span><h3>只负责把数据送上云</h3><p>例：一个 Wi-Fi 接入点，只做 IP 路由，把 Ethernet / Wi-Fi 转成 ADSL 等固定线路。要求不高的 IoT 应用（简单、低带宽、能容忍延迟）也属于这一类：把很多设备的数据汇总送上云，在云里分析和决策。</p></div>
 <div class="cell"><span class="eyebrow">Pasarela + fog computing</span><h3>网关自己会处理、会决策</h3><p>例：自动驾驶汽车的应用，需要极低的延迟和非常可靠、安全的协议，等不起数据去云里绕一圈。</p></div>
@@ -444,8 +408,12 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
 <div class="cell"><span class="eyebrow">Diseño</span><h3>网络层要考虑</h3><p>能效、以数据为中心的通信、数据聚合等。</p></div>
 </div>
 <p>网状网络能用多跳扩大覆盖、保持低发射功率，并有多条路径提高可靠性；代价是设计更复杂、经过多跳的延迟更长。mota（§6）还会定期自动组织、查看可用的通信路径，所以可以把它们挪到别处去监测另一片区域。</p>
-<p><b>动手试试：</b>点一个 mota 当源节点，看它的数据怎样逐跳到达 pasarela；再让路上的节点故障，看网络怎么绕路。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>沿十个节点走到网关</h3>
+<p>从节点 1 出发，记下到 Pasarela 的跳数。让下一跳临时离线，再看绕行后的路径。换到直连网关的节点，比较这两次各需要几次发送、几次中继接收。</p>
+</div>
 <div class="stepper" id="mesh">
+<div class="ei-actions"><button type="button" class="ei-run" data-direct="1">从节点 1 出发</button><button type="button" class="ei-run" data-direct="8">从节点 8 出发</button></div>
 <div aria-label="点击模式" class="chips" role="group">
 <button aria-pressed="true" class="chip" data-mode="src" type="button">点节点 = 设为源节点</button>
 <button aria-pressed="false" class="chip" data-mode="kill" type="button">点节点 = 故障 / 修复</button>
@@ -462,6 +430,7 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
 <button class="btn" data-act="fix" type="button">全部修复</button>
 </div>
 </div>
+<details class="ei-debrief"><summary>同样的跳数意味着同样的耗电吗？</summary><p>一次端到端传递包含每一跳的发送和接收。换一条跳数相同的路线，也会把耗电压力转移到另一组节点。图里按跳数选路，实际系统还会考虑信号质量、拥塞和剩余电量。</p></details>
 <div class="panel">
 <h3>WSN 接入 IP 之后的路由：RPL</h3>
 <p>IETF 的 RoLL 工作组评估了 OSPF、IS-IS、AODV、OLSR 等已有路由协议，结论是：没有一个能在 <b class="t">LLN (Low-power and Lossy Network)</b>——低功耗有损网络 的特殊条件下表现令人满意。于是制定了 <b class="t">RPL (IPv6 Routing Protocol for LLNs)</b>。</p>
@@ -470,7 +439,7 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
 <li>每个节点有一个 <b>rank</b>，表示它在 DODAG 里的位置。除了 preferred parent，还保留几个备选父节点（spatial diversity），链路坏了可以马上切换。</li>
 <li>用 Trickle 算法传播路由状态：有变化时反应快，稳定后逐渐少发；用 ETX（估计传输次数）等动态链路指标。</li>
 </ul>
-<p class="aside">上面的模拟器相当于一个简化的 DODAG：所有路都指向 pasarela。</p>
+<p class="aside">图里的网状链路可以双向通行，程序用广度优先搜索高亮其中一条最少跳数的路径。RPL 还会维护面向网关的有向无环结构。</p>
 </div>
 
 </section>
@@ -1110,6 +1079,59 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>跟踪两条不同的消息 <span class="tag plain">学习目标</span></h2>
+<p>把开灯和月度汇总各画成一条路径，标出现场、雾节点和云。解释一次中继不可用怎样影响两件事，再对照分层、路由和无线接入的目标。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">2.3.1</span>
+<div class="txt"><span>区分 fog computing 和 cloud computing</span><span class="es">Distinguir entre fog computing y cloud computing.</span><a href="#s1">→ §1 Cloud 与 fog</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.2</span>
+<div class="txt"><span>区分固定、移动和个人 WSN</span><span class="es">Distinguir entre redes WSN fijas, móviles y personales.</span><a href="#s2">→ §2 三种 WSN</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.3</span>
+<div class="txt"><span>定义 white space（空白频谱）</span><span class="es">Definir el concepto de white space.</span><a href="#s3">→ §3 White space</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.4</span>
+<div class="txt"><span>定义 WSN 中的 MAC 层</span><span class="es">Definir el concepto de nivel MAC en WSN.</span><a href="#s4">→ §4 恶劣环境与 MAC</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.5</span>
+<div class="txt"><span>定义 WSN 中的路由（encaminamiento）</span><span class="es">Definir el concepto de encaminamiento en WSN.</span><a href="#s5">→ §5 路由与多跳</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.6</span>
+<div class="txt"><span>定义 WSN 中的 mota（传感节点）</span><span class="es">Definir el concepto de mota en el contexto de WSN.</span><a href="#s6">→ §6 Mota</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.7</span>
+<div class="txt"><span>比较 TCP/IP 和 IPSO 协议栈</span><span class="es">Comparar los protocolos TCP/IP e IPSO.</span><a href="#s7">→ §7 TCP/IP 与 IPSO</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.8</span>
+<div class="txt"><span>把应用对应到 IMT 2020 的使用场景（eMBB、uRLLC、mMTC）</span><span class="es">Asociar aplicaciones a los escenarios de uso de IMT 2020.</span><a href="#s8">→ §8 IMT-2020</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.3.9</span>
+<div class="txt"><span>区分 network slicing、SDN 和 NFV</span><span class="es">Distinguir entre network slicing, SDN (Software Defined Networking) y NFV (Network Function Virtualization).</span><a href="#s9">→ §9 Slicing、SDN、NFV</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.3.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M23"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">20 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1143,7 +1165,7 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1397,6 +1419,8 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
       var c = "nd" + (n === "G" ? " sink" : "") + (dead[n] ? " dead" : "") + (n === src ? " src" : "") +
         (p && n !== "G" && n !== src && p.indexOf(n) > 0 ? " path" : "");
       nodes[n].setAttribute("class", c);
+      if (n !== "G") nodes[n].setAttribute("aria-label", "Mota " + n +
+        (dead[n] ? "，故障" : n === src ? "，当前源节点" : c.indexOf("path") >= 0 ? "，中继节点" : "，可用"));
     });
     E.forEach(function (e) {
       edges[key(e[0], e[1])].setAttribute("class", "edge" + (dead[e[0]] || dead[e[1]] ? " off" : ""));
@@ -1404,9 +1428,12 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
     var line;
     if (p) {
       for (var i = 0; i < p.length - 1; i++) edges[key(p[i], p[i + 1])].setAttribute("class", "edge on");
-      line = "路径：" + p.map(nm).join(" → ") + "（" + (p.length - 1) + " 跳）。每一跳只到邻居，发射功率可以很低。";
+      var hops = p.length - 1;
+      line = p.map(nm).join(" → ") + "（" + hops + " 跳）。假设每跳一次成功，共发送 " +
+        hops + " 次，中继节点接收 " + (hops - 1) + " 次，网关另接收 1 次。" +
+        (hops === 1 ? "这个节点能直达网关。" : "再次发送前，中继节点得先唤醒并接收。");
     } else {
-      line = "Mota " + src + " 找不到通往 pasarela 的路：它的邻居都故障了，它被孤立了。";
+      line = "Mota " + src + " 暂时到不了网关。仍在线的节点之间已没有一条能连接两端的路径。恢复节点后再看传播路线。";
     }
     out.innerHTML = (msg ? msg + "<br>" : "") + line;
   }
@@ -1444,6 +1471,12 @@ details.m23-orig[open] > summary { margin-bottom: 8px; }
   root.querySelector('[data-act="fix"]').addEventListener("click", function () {
     dead = {};
     render("所有 mota 都修好了。");
+  });
+  root.querySelectorAll("[data-direct]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      modeBtns[0].click();
+      act(b.dataset.direct);
+    });
   });
   render("点任意一个 mota 把它设为源节点，或点「让下一跳故障」看网络怎么绕路。");
 })();

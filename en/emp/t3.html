@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T3 Signals and POSIX Timers · EMP</title>
+<title>T3 · Signals and POSIX timers · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -23,6 +24,7 @@
 .code .st { color: var(--st-teal); }
 .cell.m { border-top: 3px solid var(--muted); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -36,15 +38,15 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>Interactive Notes</a></span>
-<nav aria-label="Temas" class="chain" data-chain="T3"></nav>
+<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">Interactive Notes</span></a></span>
+<nav aria-label="Course chapters" class="chain" data-chain="T3"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 3 · Señales y temporización POSIX</div>
-<h1>Señales y temporización POSIX</h1>
-<p class="zh">Signals and timers: enabling processes to act at the right moment</p>
+<div class="eyebrow">Temperature logger · T3 · Timing</div>
+<h1>Signals and POSIX timers</h1>
+<p class="zh">Keep the sampling interval steady</p>
 <div class="meta">
 
 
@@ -54,71 +56,23 @@
 
 
 </div>
-<p class="lede">On microcontrollers, timer overflows directly interrupt the CPU. On boards running Linux, hardware interrupts are owned strictly by the kernel and inaccessible to user space. The kernel transforms events such as "time expired", "another process wants your attention", or "invalid memory access" into <b class="t">signals (EN) / señales (ES)</b> sent to processes. This chapter examines how signals are generated, delivered, handled, and masked; how POSIX reads system clocks, sleeps, and creates timers; and why periodic tasks suffer from drift and how absolute timing eliminates it.</p>
+<p class="lede">The log shows starts at 0, 64, 128 and 192 ms. The thread asks to sleep for 50 ms. Where do the extra 14 ms come from? Adjust the work and wake-up delays, then track the gap between a timer expiring and a thread actually running.</p>
+<nav class="em-jump" aria-label="Chapter shortcuts">
+<a href="#lab">Try it</a><a href="#sc-drift">Drift replay</a><a href="#objetivos">Review</a><a href="#quiz">Self-test</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>Key Takeaways <span class="tag">Chapter Objectives</span></h2>
-<p>Here are the core concepts to master in this chapter. After reading each section, self-assess your understanding and click the button on the right to track your progress.</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T3.1</span>
-<div class="txt"><span>State what a signal is and contrast it with hardware interrupts; list signal sources (kernel, other processes via kill, terminal, timers)</span><span class="es">Señal: evento software asíncrono; fuentes de señal.</span><a href="#s1">→ §1 What Signals Are</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.1" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.2</span>
-<div class="txt"><span>Identify the three dispositions upon receiving a signal and default actions of common signals; name the two signals that cannot be caught, blocked, or ignored</span><span class="es">Acción por defecto, ignorar, capturar; SIGKILL y SIGSTOP.</span><a href="#s1">→ §1 What Signals Are</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.2" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.3</span>
-<div class="txt"><span>Install handlers using signal(), restore defaults or ignore with SIG_DFL / SIG_IGN; send signals via kill and raise, and wait with pause</span><span class="es">signal, kill, raise, pause.</span><a href="#s2">→ §2 Catching Signals</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.3" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.4</span>
-<div class="txt"><span>Install handlers using sigaction: sa_handler vs. sa_sigaction, SA_SIGINFO, sa_mask, and key sa_flags; explain why handlers must only call async-signal-safe functions</span><span class="es">sigaction, siginfo_t, sa_flags; funciones async-signal-safe.</span><a href="#s2">→ §2 Catching Signals</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.4" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.5</span>
-<div class="txt"><span>Distinguish blocking from ignoring; protect critical sections using sigset_t functions and sigprocmask (SIG_BLOCK / SIG_UNBLOCK / SIG_SETMASK); explain sigpending and sigsuspend</span><span class="es">Máscara de señales: sigprocmask, señales pendientes.</span><a href="#s3">→ §3 Masking and Blocking</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.5" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.6</span>
-<div class="txt"><span>In multithreaded programs, block signals with pthread_sigmask and wait synchronously in a dedicated thread using sigwait / sigwaitinfo</span><span class="es">pthread_sigmask, sigwait, sigwaitinfo.</span><a href="#s3b">→ §3 Signals in Threads</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.6" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.7</span>
-<div class="txt"><span>State the three differences between real-time and standard signals (queuing, order preservation, payload data); format SIGRTMIN + n numbers; pass data using sigqueue and si_value</span><span class="es">Señales de tiempo real: SIGRTMIN…SIGRTMAX, sigqueue, si_value.</span><a href="#s4">→ §4 Real-Time Signals</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.7" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.8</span>
-<div class="txt"><span>Distinguish CLOCK_REALTIME vs. CLOCK_MONOTONIC; measure elapsed time with clock_gettime and perform timespec addition with carry; compare sleep, usleep, nanosleep, clock_nanosleep</span><span class="es">Relojes POSIX, struct timespec, retardos.</span><a href="#s5">→ §5 Clocks and Sleeping</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.8" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.9</span>
-<div class="txt"><span>Create single-shot and periodic timers using timer_create (struct sigevent: SIGEV_SIGNAL / SIGEV_THREAD / SIGEV_NONE) and timer_settime (struct itimerspec: it_value / it_interval); explain overrun and compare with alarm / setitimer</span><span class="es">Temporizadores POSIX: timer_create, timer_settime, timer_getoverrun.</span><a href="#s6">→ §6 POSIX Timers</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.9" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.10</span>
-<div class="txt"><span>Distinguish local drift vs. cumulative drift; explain why relative sleeping accumulates timing errors, and how absolute timing (TIMER_ABSTIME) eliminates cumulative drift</span><span class="es">Deriva local y deriva acumulativa; temporización absoluta.</span><a href="#s7">→ §7 Drift</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.10" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T3"><span class="val">0 / 10 Mastered</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>Five starts on one time scale</h2>
+<div data-emp-trace="clock"><noscript>The examples below also work as written notes. Enable JavaScript to change the model.</noscript></div>
+<details class="em-refs"><summary>Check the reference manuals</summary><p><a href="https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html" target="_blank" rel="noopener noreferrer">clock_nanosleep(2) ↗</a> <a href="https://man7.org/linux/man-pages/man2/timer_create.2.html" target="_blank" rel="noopener noreferrer">timer_create(2) ↗</a> <a href="https://man7.org/linux/man-pages/man2/getitimer.2.html" target="_blank" rel="noopener noreferrer">getitimer(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener noreferrer">signal(7) ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>What Signals Are <span class="tag">T3.1 · T3.2</span></h2>
 <p class="hook"><span class="zh">Hardware interrupts belong to the kernel. How does a user process know when "time is up"?</span><span class="es">Una señal es una interrupción software que el kernel envía a un proceso.</span></p>
-<p>A signal is an asynchronous software notification delivered to a process: while the process executes normal instructions, arrival of a signal causes control flow to jump to a predefined function, returning to the interrupted location upon completion. While conceptually similar to hardware interrupts, the fundamental distinction lies in <b>who generates the event and who receives it</b>:</p>
+<p>Place three marks on a timeline. A timer expires at 50 ms while its signal is blocked. The thread unblocks it at 53 ms and its handler starts at 54 ms. With only the handler timestamp, could you conclude the timer itself was 4 ms late?</p>
+<p>A signal can target a process or a particular thread. A sampling timer can generate one when it expires. If a handler is installed, an eligible thread runs the handler upon delivery. Other dispositions include the default action and, where permitted, ignoring the signal.</p>
 <div class="grid2">
 <div class="cell r">
 <span class="k c-r">hardware</span>
@@ -131,7 +85,7 @@
 <p>Generated by the <b>kernel or another process</b> and delivered to a specific <b>process</b>. When a hardware timer expires, the kernel handles the interrupt and generates a signal on behalf of the clock.</p>
 </div>
 </div>
-<p>Why this layer of indirection? The physical board has only a single hardware timer generating one type of interrupt. The kernel intercepts this interrupt and distributes appropriate signals to multiple processes as requested. If a user process directly seized control of the physical timer interrupt, no other process could utilize timing services.</p>
+<p>A board may have several hardware timers. The kernel manages those resources and schedules separate expirations for many applications. A program can specify a clock, a deadline and a notification mechanism.</p>
 <p>Signal origins and delivery lifecycle:</p>
 
 <p>Below we trace SIGUSR1 from initial generation through completion of its handler:</p>
@@ -336,6 +290,7 @@
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>Signal Mask and Blocking <span class="tag">T3.5 · T3.6</span></h2>
 <p class="hook"><span class="zh">A critical code block must never be interrupted. How do you make incoming signals wait?</span><span class="es">Enmascarado de señales: bloquear no es ignorar.</span></p>
+<p>In a single-threaded Linux process, block <code>SIGUSR1</code> and generate that same standard signal three times. Only one instance remains pending until you unblock it. Counting handler invocations cannot recover the three samples. Store the readings in a queue when each one matters.</p>
 <p>Each thread possesses a <b class="t">signal mask (EN) / máscara de señales (ES)</b>: a set of signals that are currently <b>blocked</b>. A blocked signal is still generated normally, but its delivery is deferred—it is held in the pending set until unblocked. This is fundamentally distinct from SIG_IGN:</p>
 <div class="grid2">
 <div class="cell b">
@@ -428,6 +383,7 @@
 <section class="sec" id="s4">
 <h2><span class="n">§4</span>Real-Time Signals <span class="tag">T3.7</span></h2>
 <p class="hook"><span class="zh">Standard signals have only one pending bit; three signals merge into one. What if every single notification is critical?</span><span class="es">Señales de tiempo real: SIGRTMIN…SIGRTMAX.</span></p>
+<p>Now queue the same blocked real-time signal three times with successful <code>sigqueue()</code> calls. The three instances can wait in order and each can carry its own sample number. A single periodic timer follows an extra pending-notification rule, which matters in §6.</p>
 <p>POSIX.1b introduced a range of signal numbers known as <b class="t">real-time signals (EN) / señales de tiempo real (ES)</b> (<code>SIGRTMIN … SIGRTMAX</code>). They carry no pre-allocated operating system semantics, leaving them entirely to application software. Their default action is process termination. Compared to standard signals, they introduce three critical enhancements:</p>
 <figure class="stage" data-scene="" id="sc-rt">
 <div class="stage-title"><span>Scene 4 · Standard vs. Real-Time Signals</span><b>5 steps</b></div>
@@ -589,7 +545,8 @@
 <li><code>setitimer(ITIMER_REAL, &amp;it, &amp;old)</code>: Uses <code>struct itimerval</code> (two timeval fields: it_value initial delay, it_interval periodic reload) for microsecond periodic timers, also delivering SIGALRM.</li>
 <li>Default action for SIGALRM is process termination: <b>always register the handler before arming the timer</b>, or the program will terminate on first expiration.</li>
 </ul>
-<p>Their drawbacks: strictly one timer per process; all tied to SIGALRM; relative durations only. POSIX timers resolve all three limitations:</p>
+<p>Linux provides one <code>setitimer</code> timer per process for each of three types. <code>ITIMER_REAL</code> shares its timer with <code>alarm</code> and sends SIGALRM. <code>ITIMER_VIRTUAL</code> counts user CPU time and sends SIGVTALRM. <code>ITIMER_PROF</code> counts user and system CPU time and sends SIGPROF. POSIX timers let us schedule several reminders on one clock.</p>
+<p class="em-thread">A POSIX timer expires at 50, 100 and 150 ms. Its first signal is still pending when the process collects it at 160 ms. Linux keeps at most one pending signal per such timer. The two additional expirations contribute to its overrun count.</p>
 <pre class="code"><code><span class="ln-row"><span class="pp">#include &lt;signal.h&gt;</span></span><span class="ln-row"><span class="pp">#include &lt;time.h&gt;</span></span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_create</span>(clockid_t clk, <span class="kw">struct</span> sigevent *evp, timer_t *timerid);</span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_settime</span>(timer_t timerid, <span class="kw">int</span> flags, <span class="kw">const struct</span> itimerspec *nuevo, <span class="kw">struct</span> itimerspec *viejo);</span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_gettime</span>(timer_t timerid, <span class="kw">struct</span> itimerspec *actual);   <span class="cm">// Query remaining duration</span></span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_getoverrun</span>(timer_t timerid);</span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_delete</span>(timer_t timerid);</span></code></pre>
 <p class="aside">Older glibc versions require linking with <code>-lrt</code>; modern Linux glibc includes these directly in libc.</p>
 <div class="grid2">
@@ -699,6 +656,7 @@
 <p>The most intuitive structure for a periodic task is "execute once, then sleep for one period":</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">for</span> (;;) {</span><span class="ln-row">    <span class="fn">tarea_periodica</span>();</span><span class="ln-row">    <span class="fn">nanosleep</span>(&amp;periodo, NULL);     <span class="cm">// Relative sleep: sleeps one period starting from "now"</span></span><span class="ln-row">}</span></code></pre>
 <p>This formulation suffers from two major flaws: it fails to deduct the execution time of the task itself, and wakeup is delayed by scheduling latency and timer granularity. The delay experienced in any individual cycle is <b class="t">local drift (EN) / deriva local (ES)</b>; because each subsequent cycle recalculates relative sleep from the delayed current moment, these errors compound into <b class="t">cumulative drift (EN) / deriva acumulativa (ES)</b>.</p>
+<p class="em-thread">Check the <a href="#lab">five starts above</a>. Four gaps lead to start 5. Relative sleep gives 4 × (10 + 50 + 4) = 256 ms. The absolute target is 4 × 50 = 200 ms. Add the final 4 ms wake-up delay to get 204 ms. Increase the work to 64 ms and see where this reasoning breaks down.</p>
 <figure class="stage" data-scene="" id="sc-drift">
 <div class="stage-title"><span>Scene 7 · Relative vs. Absolute Timing</span><b>5 steps</b></div>
 <div aria-label="Interactive animation: Relative sleep periodic task drifting increasingly late vs. absolute timing adhering strictly to scheduled points. Use left/right arrow keys to step through." class="stage-canvas" tabindex="0">
@@ -776,7 +734,7 @@
 <span class="lbl">Does it_interval Drift?</span>
 <p>For periodic timers (it_interval ≠ 0), the kernel schedules subsequent expirations by adding it_interval to the <b>previous scheduled expiration timestamp</b>, completely decoupled from when the user handler actually runs. Hence, POSIX periodic timers inherently avoid cumulative drift from task runtime. The genuine culprit behind cumulative drift is relative sleeping ("work then sleep").</p>
 </div>
-<p class="takeaway">Cumulative drift occurs when delays are computed relatively from "now". Defining future deadlines as "previous target + period" and waiting via absolute time (TIMER_ABSTIME) bounds timing errors to unavoidable local latency without compounding over time.</p>
+<p class="takeaway">Absolute deadlines keep their original positions. A late start does not move the next target. If every job takes longer than one period, waiting on a past deadline returns immediately and the task still falls further behind. Decide whether to catch up, skip outdated work or reduce the workload.</p>
 
 </section>
 
@@ -791,6 +749,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>Review <span class="tag">T3.1 – T3.10</span></h2>
+<p>For a 50 ms task, distinguish expiration, signal delivery and actual start. Explain how timer overruns differ from accumulated drift, then check your understanding.</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T3.1</span>
+<div class="txt"><span>State what a signal is and contrast it with hardware interrupts; list signal sources (kernel, other processes via kill, terminal, timers)</span><span class="es">Señal: evento software asíncrono; fuentes de señal.</span><a href="#s1">→ §1 What Signals Are</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.1" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.2</span>
+<div class="txt"><span>Identify the three dispositions upon receiving a signal and default actions of common signals; name the two signals that cannot be caught, blocked, or ignored</span><span class="es">Acción por defecto, ignorar, capturar; SIGKILL y SIGSTOP.</span><a href="#s1">→ §1 What Signals Are</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.2" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.3</span>
+<div class="txt"><span>Install handlers using signal(), restore defaults or ignore with SIG_DFL / SIG_IGN; send signals via kill and raise, and wait with pause</span><span class="es">signal, kill, raise, pause.</span><a href="#s2">→ §2 Catching Signals</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.3" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.4</span>
+<div class="txt"><span>Install handlers using sigaction: sa_handler vs. sa_sigaction, SA_SIGINFO, sa_mask, and key sa_flags; explain why handlers must only call async-signal-safe functions</span><span class="es">sigaction, siginfo_t, sa_flags; funciones async-signal-safe.</span><a href="#s2">→ §2 Catching Signals</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.4" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.5</span>
+<div class="txt"><span>Distinguish blocking from ignoring; protect critical sections using sigset_t functions and sigprocmask (SIG_BLOCK / SIG_UNBLOCK / SIG_SETMASK); explain sigpending and sigsuspend</span><span class="es">Máscara de señales: sigprocmask, señales pendientes.</span><a href="#s3">→ §3 Masking and Blocking</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.5" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.6</span>
+<div class="txt"><span>In multithreaded programs, block signals with pthread_sigmask and wait synchronously in a dedicated thread using sigwait / sigwaitinfo</span><span class="es">pthread_sigmask, sigwait, sigwaitinfo.</span><a href="#s3b">→ §3 Signals in Threads</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.6" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.7</span>
+<div class="txt"><span>State the three differences between real-time and standard signals (queuing, order preservation, payload data); format SIGRTMIN + n numbers; pass data using sigqueue and si_value</span><span class="es">Señales de tiempo real: SIGRTMIN…SIGRTMAX, sigqueue, si_value.</span><a href="#s4">→ §4 Real-Time Signals</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.7" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.8</span>
+<div class="txt"><span>Distinguish CLOCK_REALTIME vs. CLOCK_MONOTONIC; measure elapsed time with clock_gettime and perform timespec addition with carry; compare sleep, usleep, nanosleep, clock_nanosleep</span><span class="es">Relojes POSIX, struct timespec, retardos.</span><a href="#s5">→ §5 Clocks and Sleeping</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.8" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.9</span>
+<div class="txt"><span>Create single-shot and periodic timers using timer_create (struct sigevent: SIGEV_SIGNAL / SIGEV_THREAD / SIGEV_NONE) and timer_settime (struct itimerspec: it_value / it_interval); explain overrun and compare with alarm / setitimer</span><span class="es">Temporizadores POSIX: timer_create, timer_settime, timer_getoverrun.</span><a href="#s6">→ §6 POSIX Timers</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.9" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.10</span>
+<div class="txt"><span>Distinguish local drift vs. cumulative drift; explain why relative sleeping accumulates timing errors, and how absolute timing (TIMER_ABSTIME) eliminates cumulative drift</span><span class="es">Deriva local y deriva acumulativa; temporización absoluta.</span><a href="#s7">→ §7 Drift</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.10" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T3"><span class="val">0 / 10 Mastered</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>Self-Assessment <span class="tag plain">12 Questions</span></h2>
 <p class="aside">Review questions based on chapter concepts. Single attempt per question; explanations display immediately upon selection.</p>
@@ -948,7 +963,8 @@
 <p><a href="../../index.html">← Back to Keep Learning Lab Portal</a> · <a href="../../index.html#sync">Google Account Progress Sync</a> · Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=6f711b3941ec"></script>
+<script src="../../zh/emp/assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

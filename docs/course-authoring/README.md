@@ -39,7 +39,7 @@
 - **幻灯片（PDF）**：多数讲义开头都有 agenda 页，就以它作为这一讲的骨架。幻灯片以图为主，`pdftotext` 抽出的文字不完整，必须**直接看页面**。一门课常有上千页幻灯片，推荐分三步读：
   1. `pdftotext -f N -l N` 逐页抽文字，建立页码索引
   2. 用 `pdftoppm -r 50` 渲染缩略图，再用 `magick montage` 拼成联系表（一张图放 12–16 页），快速看清图表和流程
-  3. 要引用数字的页面，用 Claude 的 Read 工具整页阅读（`pages: "34-36"`，每次最多 20 页）
+  3. 要引用数字的页面，放大原图核对坐标轴、单位、条件和脚注
 - **讲义和课表措辞不一致时，以讲义为准**，在正文里说明两者的对应关系。
 - **讲稿代码（`.py`）**：例如 CS336 的 `lecture_XX.py` 本身就是讲稿，按函数顺序读。
 - **讲义笔记**：例如 CS229 的 notes，按小节标题读。
@@ -62,11 +62,17 @@
 
 ### 4. 决定模块
 
+先给自己一个可以检验的教学目标。读者调过一个参数后，哪一句话应该变得更好理解？下一讲换成了什么问题，需要换一种观察方法吗？例如，CS229 让人听两种信号如何分离，CS230 让人找出评测脚本偏爱的错误模型，MIT 制造课把同一个底座翻过来逐层检查。按原例决定先操作还是先解释，给读者留下一个值得写进笔记的判断。
+
+开场可用 `overview.js` 做一个能进入具体章节的代表性任务。学习目标放到自测附近回顾，原有 ID 和索引保持稳定。学习者可直接从目录或首页搜索进入一个实验。
+
 参照 [module-decision.md](module-decision.md)，逐讲决定是否需要以下模块：
 
 | 模块 | 字段 |
 |---|---|
-| 交互图示 | `visual` |
+| 本讲独有的问题和记录提示 | `activity`、`notePrompt` |
+| 小节中的动画 | `motion` |
+| 分步图示 | `visual` |
 | 代码演示 | `codeDemo` |
 | 静态流程图 | 段落里的 `flow` |
 | 对比表 | 段落里的 `table` |
@@ -89,7 +95,9 @@ python scripts/sync-lesson-references.py <课程>    # 按讲次 resources 同�
 python scripts/build-courses.py                    # 修改 content/*.json 后必须运行，会更新 data.js 和缓存哈希
 node scripts/test-reviewed-course.mjs <课程>        # 课程结构、模块、数值校验
 node scripts/test-courses.mjs                      # 所有课程的路由、进度、搜索
-python scripts/validate-courses.py                 # 资料链接与格式
+python scripts/validate-courses.py                 # 资料格式、文件大小与 SHA-256
+python scripts/test-teaching.py <课程>             # 各讲与代码沙箱，需 Playwright 和 Chromium
+python scripts/test-teaching.py portal             # 首页、学习路径和工程课入口
 ```
 
 测试依赖 linkedom，安装方法见根目录 README。图示和代码的数值正确性由 `scripts/oracles/<课程>.mjs` 独立验证：**有模块的讲次必须有 oracle，没有模块的讲次不能有**。
@@ -99,7 +107,7 @@ python scripts/validate-courses.py                 # 资料链接与格式
 本地起一个静态服务器（`python -m http.server`），至少检查以下几处：
 
 - 一讲有交互图示的课
-- 一讲没有任何模块的课
+- 一讲采用不同互动形式的课，确认两讲之间没有遗留的动画或声音
 - 手机宽度（375px）下的显示
 
 ## 稳定性约定（不要破坏学习者的数据）

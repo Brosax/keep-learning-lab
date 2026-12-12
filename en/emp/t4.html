@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T4 Sockets · EMP</title>
+<title>T4 · Sockets and message boundaries · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -20,6 +21,7 @@
 .msg .crlf { color: var(--red); font-weight: 700; }
 .msg .bd { color: var(--green); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -35,15 +37,15 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span aria-hidden="true" class="sep">/</span><a class="brand" href="index.html">EMP<span> · </span>Interactive Notes</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span aria-hidden="true" class="sep">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">Interactive Notes</span></a></span>
 <nav aria-label="Tema 4 Chapters" class="chain" data-chain="T4"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 4 · Comunicaciones en red · Sockets</div>
-<h1>Comunicaciones: sockets</h1>
-<p class="zh">Sockets: Enabling communication between embedded boards and remote network endpoints</p>
+<div class="eyebrow">Temperature logger · T4 · Receiving</div>
+<h1>Sockets and message boundaries</h1>
+<p class="zh">Recover two readings from bytes</p>
 <div class="meta">
 
 
@@ -52,70 +54,22 @@
 
 
 </div>
-<p class="lede">Once a Linux-powered Raspberry Pi connects to Ethernet or Wi-Fi, how do user-space programs exchange data over the network? Almost all modern operating systems provide the same answer: <b class="t">socket (EN) / conector (ES)</b>. A socket behaves like a file descriptor: you can <code>read</code>, <code>write</code>, and <code>close</code> it; behind the scenes, the kernel handles packetization, addressing, retransmission, and packet ordering. This chapter explores how data is encapsulated through network layers, dissects TCP server, TCP client, and UDP system calls step by step, and finishes with the structure of an HTTP message.</p>
+<p class="lede">The logger sends <code>21↵</code> followed by <code>22↵</code>. The first read returns <code>21↵2</code>. Which reading owns the last 2? Shrink the receive buffer in the offline model, switch from TCP to UDP and check what happens to the newline.</p>
+<nav class="em-jump" aria-label="Chapter shortcuts">
+<a href="#lab">Try it</a><a href="#sc-flujo">Trace a TCP stream</a><a href="#objetivos">Review</a><a href="#quiz">Self-test</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>Key Takeaways <span class="tag">Chapter Objectives</span></h2>
-<p>Here are the core concepts to master in this chapter. After reading each section, self-assess your understanding and click the button on the right to track your progress.</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T4.1</span>
-<div class="txt"><span>State the layers of the TCP/IP stack and where the socket API resides; describe how headers are added during transmission (encapsulation)</span><span class="es">Modelo de capas, nivel de transporte y encapsulado.</span><a href="#s1">→ §1 Layering &amp; Addressing</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.1" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.2</span>
-<div class="txt"><span>Name the 5-tuple required for communication (protocol + local/remote IP and ports); distinguish fixed ports from dynamically assigned ports and client vs. server roles</span><span class="es">Direccionamiento, puertos, cliente-servidor.</span><a href="#s1">→ §1 Layering &amp; Addressing</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.2" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.3</span>
-<div class="txt"><span>Explain the meaning and return value of <code>socket(domain, type, protocol)</code>; contrast AF_INET, AF_INET6, AF_UNIX with SOCK_STREAM, SOCK_DGRAM</span><span class="es">socket(): dominio, tipo, protocolo; descriptor.</span><a href="#s2">→ §2 What is a Socket</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.3" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.4</span>
-<div class="txt"><span>Correctly initialize <code>sockaddr_in</code>; use htons/htonl/ntohs/ntohl for byte order conversion and inet_pton/inet_ntop for address conversion</span><span class="es">sockaddr_in, formato red / formato máquina.</span><a href="#s3">→ §3 Addresses &amp; Byte Order</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.4" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.5</span>
-<div class="txt"><span>Write the TCP server call sequence in order: socket → bind → listen → accept → read/write → close; explain the purpose of each step (including backlog and INADDR_ANY)</span><span class="es">Servidor orientado a conexión.</span><a href="#s4">→ §4 TCP Server</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.5" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.6</span>
-<div class="txt"><span>Explain where the three-way handshake occurs relative to system calls, why accept returns a new socket descriptor, and what the original listening socket continues to do</span><span class="es">accept() crea un nuevo conector.</span><a href="#s4">→ §4 TCP Server</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.6" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.7</span>
-<div class="txt"><span>Implement a TCP client (connect does not require bind); explain the three return value categories of read/recv, why byte streams lack message boundaries, and why I/O must loop</span><span class="es">Cliente TCP, read/recv, flujo de bytes.</span><a href="#s5">→ §5 TCP Client</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.7" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.8</span>
-<div class="txt"><span>Send and receive UDP datagrams using sendto/recvfrom; explain message boundaries, buffer truncation on undersized reads, potential loss/reordering, and compare TCP vs. UDP use cases</span><span class="es">Orientado a datagrama; ¿TCP o UDP?</span><a href="#s6">→ §6 UDP</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.8" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.9</span>
-<div class="txt"><span>Identify blocking calls; compare "one thread per client" with select; resolve common networking pitfalls using SO_REUSEADDR, close/shutdown, and MSG_NOSIGNAL</span><span class="es">Bloqueo, multitarea vs select, cierre del canal, SIGPIPE.</span><a href="#s7">→ §7 Blocking &amp; Multiplexing</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.9" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T4.10</span>
-<div class="txt"><span>Identify HTTP request and response structures: request line / status line, headers, blank line, body, and how receivers detect message termination</span><span class="es">Formato de mensajes HTTP.</span><a href="#s8">→ §8 HTTP Messages</a></div>
-<button aria-pressed="false" class="chk" data-obj="T4.10" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T4"><span class="val">0 / 10 Mastered</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>Receive six bytes</h2>
+<div data-emp-trace="bytes"><noscript>The examples below also work as written notes. Enable JavaScript to change the model.</noscript></div>
+<details class="em-refs"><summary>Check the reference manuals</summary><p><a href="https://man7.org/linux/man-pages/man2/recv.2.html" target="_blank" rel="noopener noreferrer">recv(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/tcp.7.html" target="_blank" rel="noopener noreferrer">tcp(7) ↗</a> <a href="https://man7.org/linux/man-pages/man7/udp.7.html" target="_blank" rel="noopener noreferrer">udp(7) ↗</a> <a href="https://www.rfc-editor.org/rfc/rfc9112.html" target="_blank" rel="noopener noreferrer">RFC 9112 ↗</a> <a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">RFC 9114 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>Layering &amp; Addressing <span class="tag">T4.1 · T4.2</span></h2>
 <p class="hook"><span class="zh">The program writes four bytes "hola", yet a packet of dozens of bytes travels across the wire. What is all the extra data?</span><span class="es">Cada capa añade su propia cabecera.</span></p>
+<p>The logger’s <code>21↵</code> occupies three bytes. The next example uses four bytes for <code>hola</code>. Keep separate totals for application data and the bytes sent over the link. Look at what each layer contributes for addressing or control.</p>
 <p>Network software is organized into layers. The theoretical OSI reference model defines 7 layers (Físico, Enlace, Red, Transporte, Sesión, Presentación, Aplicación); practical TCP/IP stacks collapse these into 4 layers, merging OSI layers 5–7 into the "Application Layer" and layers 1–2 into the "Link Layer". Each layer communicates strictly with its adjacent layers, prepending its own <b class="t">header (EN) / cabecera (ES)</b> to outbound data—a process known as <b class="t">encapsulation (EN) / encapsulado (ES)</b>.</p>
 <figure class="stage" data-scene="" id="sc-capas">
 <div class="stage-title"><span>Escena 1 · encapsulado</span><b>5 Steps</b></div>
@@ -478,12 +432,13 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>TCP Client &amp; Byte Stream <span class="tag">T4.7</span></h2>
 <p class="hook"><span class="zh">If the client writes twice, will the server definitely read twice?</span><span class="es">TCP es un flujo de bytes: no conserva los límites de los mensajes.</span></p>
+<p class="em-thread">When the first read returns <code>21↵2</code>, emit <code>21</code> and save the trailing <code>2</code>. Append the next <code>2↵</code> to recover <code>22↵</code>. Real TCP reads may return even shorter fragments. Append before splitting on the delimiter and the two readings survive any such partition.</p>
 <p>A TCP client requires only two calls: <code>socket</code>, followed by <code>connect</code> targeting the server's address. <code>connect</code> blocks until connection establishment succeeds (returning 0) or fails (returning -1, e.g. Connection refused when no process is listening). No <code>bind</code> is necessary: the kernel assigns an ephemeral port during connect and maintains it for the connection's lifetime.</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">int</span> fd = <span class="fn">socket</span>(AF_INET, SOCK_STREAM, <span class="nm">0</span>);</span><span class="ln-row"><span class="kw">struct</span> sockaddr_in srv;</span><span class="ln-row"><span class="fn">memset</span>(&amp;srv, <span class="nm">0</span>, <span class="kw">sizeof</span> srv);</span><span class="ln-row"><span class="rg">srv.sin_family</span> = AF_INET;</span><span class="ln-row"><span class="rg">srv.sin_port</span>   = <span class="fn">htons</span>(<span class="nm">5005</span>);</span><span class="ln-row"><span class="fn">inet_pton</span>(AF_INET, <span class="st">"192.168.1.20"</span>, &amp;<span class="rg">srv.sin_addr</span>);</span><span class="ln-row"><span class="kw">if</span> (<span class="fn">connect</span>(fd, (<span class="kw">struct</span> sockaddr *)&amp;srv, <span class="kw">sizeof</span> srv) &lt; <span class="nm">0</span>) {   <span class="cm">// Blocks until handshake completes</span></span><span class="ln-row">    <span class="fn">perror</span>(<span class="st">"connect"</span>);                       <span class="cm">// e.g. Connection refused</span></span><span class="ln-row">    <span class="kw">return</span> <span class="nm">1</span>;</span><span class="ln-row">}</span><span class="ln-row"><span class="fn">write_all</span>(fd, <span class="st">"hola\n"</span>, <span class="nm">5</span>);</span><span class="ln-row"><span class="kw">char</span> buf[<span class="nm">64</span>];</span><span class="ln-row">ssize_t n = <span class="fn">read</span>(fd, buf, <span class="kw">sizeof</span> buf);</span><span class="ln-row"><span class="fn">close</span>(fd);</span></code></pre>
 <h3>Three Return Values of read and recv</h3>
 <div class="grid3">
 <div class="cell g"><span class="k c-g">&gt; 0</span><h3>Read n Bytes</h3><p>n may be <b>smaller</b> than requested: represents only bytes currently buffered in the kernel.</p></div>
-<div class="cell o"><span class="k c-o">= 0</span><h3>Peer Closed Connection</h3><p>End of stream (EOF). No further data will arrive; close your local descriptor.</p></div>
+<div class="cell o"><span class="k c-o">= 0</span><h3>Peer Closed Connection</h3><p>For a positive read length, 0 means the peer finished sending and the input is drained. If the protocol calls for a reply, the local side may still send it before closing.</p></div>
 <div class="cell r"><span class="k c-r">= -1</span><h3>Error Occurred</h3><p>Inspect <code>errno</code>; output diagnostics via <code>perror()</code>.</p></div>
 </div>
 <p><code>recv(fd, buf, len, flags)</code> and <code>send(fd, buf, len, flags)</code> are socket-specific variants. When flags is 0, their behavior matches <code>read</code>/<code>write</code>. Useful flags include: <code>MSG_PEEK</code> (peeks at data without dequeuing), <code>MSG_OOB</code> (out-of-band data), and <code>MSG_NOSIGNAL</code> (see §7). <code>send</code>/<code>write</code> returns the count of bytes accepted by the kernel, which may also be less than requested.</p>
@@ -539,7 +494,7 @@
 <li data-dur="3800">Immediately following, it writes 4 bytes: <code>write(fd, "DEFG", 4)</code>. In the TCP stream, these bytes append directly after 'C'—<span class="c-r">with no delimiter indicating where the first message ended</span>.</li>
 <li data-dur="3800">The server executes <code>read(fd, buf, 5)</code>: requesting up to 5 bytes, it receives "ABCDE"—spanning across the client's two separate write operations.</li>
 <li data-dur="3600">The next read retrieves the remaining 2 bytes, returning "FG". Under different network conditions (higher latency or smaller packet windows), the exact same two writes could be read as "AB" + "CDEFG", or all 7 bytes "ABCDEFG" in a single read.</li>
-<li data-dur="4600">Consequently, application protocols atop TCP must establish their own framing: using delimiters (such as terminating lines with <code>\n</code>, like HTTP headers), or length-prefixing each message. The receiver must <b>loop reading</b> until an entire message is assembled.</li>
+<li data-dur="4600">Applications define boundaries on a TCP stream. Our readings use <code>\n</code>, HTTP/1.1 header lines end in <code>\r\n</code>, and some formats use a length prefix. Read in a loop and save the start of the next message.</li>
 </ol>
 <p class="stage-note">Read chunking depends on packet arrival timing; the flow shown illustrates one plausible scenario.</p>
 </figure>
@@ -552,7 +507,8 @@
 <section class="sec" id="s6">
 <h2><span class="n">§6</span>UDP: One Datagram at a Time <span class="tag">T4.8</span></h2>
 <p class="hook"><span class="zh">Without a connection, how does the receiver know who sent the packet and where to reply?</span><span class="es">sendto() y recvfrom() llevan la dirección en cada llamada.</span></p>
-<p>UDP discards listen, accept, and connect: both peers create endpoints via <code>socket(AF_INET, SOCK_DGRAM, 0)</code>. The <b>receiving</b> peer binds to a known port with <code>bind</code> and immediately exchanges data. Lacking a persistent connection, every outbound call must specify the target address, and every inbound call returns the sender's address:</p>
+<p>UDP preserves datagram boundaries. There is no <code>listen</code> or <code>accept</code>. Both ends use <code>SOCK_DGRAM</code> and a receiver can <code>bind</code> to an agreed port. On an unconnected socket, <code>sendto</code> supplies the destination and <code>recvfrom</code> can report the source. An optional <code>connect</code> sets the default peer without a TCP handshake.</p>
+<p class="em-thread">Set the <a href="#lab">receive size</a> to two bytes. A normal UDP receive copies <code>21</code> and discards the newline at the end of that datagram. The next call reads from the next datagram. Switch to TCP and locate the first newline in the read log.</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">ssize_t</span> <span class="fn">sendto</span>(<span class="kw">int</span> fd, <span class="kw">const void</span> *buf, size_t len, <span class="kw">int</span> flags,</span><span class="ln-row">               <span class="kw">const struct</span> sockaddr *to, socklen_t tolen);      <span class="cm">// Send to destination 'to'</span></span><span class="ln-row"><span class="kw">ssize_t</span> <span class="fn">recvfrom</span>(<span class="kw">int</span> fd, <span class="kw">void</span> *buf, size_t len, <span class="kw">int</span> flags,</span><span class="ln-row">                 <span class="kw">struct</span> sockaddr *from, socklen_t *fromlen);      <span class="cm">// 'from' captures sender address</span></span></code></pre>
 <p><code>fromlen</code> is a value-result parameter, identical to accept's length argument. Passing <code>from</code> directly back into <code>sendto</code> allows immediate replies. Both functions return bytes transferred, or -1 on error. Because UDP is connectionless, a return value of 0 does not denote disconnection—it merely indicates reception of a 0-byte datagram.</p>
 <figure class="stage" data-scene="" id="sc-udp">
@@ -623,7 +579,7 @@
 </tbody>
 </table>
 </div>
-<p>TCP is standard for general networking, but <b>unsuitable for strict real-time telemetry</b>: when a packet drops, subsequent packets stall until retransmission completes (head-of-line blocking), causing unpredictable latency spikes outside application control. UDP returns control to the developer: the application observes exactly when packets arrive, identifying drops immediately and deciding whether to wait, retransmit, or discard stale data. When lower-level raw frame manipulation is required, Linux provides <b class="t">raw sockets</b> to construct IP packets directly.</p>
+<p>Imagine 21 and 22 came from samples 508 and 510. Sending only the temperatures hides the gap. If each datagram also carries a sequence number, the receiver can see that 509 is missing. It might be lost or merely late. Would an archive and a live display wait for it in the same way?</p>
 
 </section>
 
@@ -708,8 +664,8 @@
 
 <section class="sec" id="s8">
 <h2><span class="n">§8</span>HTTP Messages <span class="tag">T4.10</span></h2>
-<p class="hook"><span class="zh">A web browser is simply a TCP client. What does it actually write onto the connection?</span><span class="es">HTTP: texto sobre TCP, líneas terminadas en CRLF.</span></p>
-<p><b class="t">HTTP</b> (HyperText Transfer Protocol) is an application-level text protocol layered directly over TCP. A web client initiates a TCP connection (default port 80; port 7070 in <code>http://192.168.1.20:7070/</code>), transmits an HTTP <b>request</b>, and the server returns an HTTP <b>response</b>. Both message types share a standardized structure:</p>
+<p class="hook"><span class="zh">Reading four bytes at a time, how will you know when the HTTP/1.1 headers are complete?</span><span class="es">HTTP/1.1 · líneas de cabecera terminadas en CRLF.</span></p>
+<p>Here we take apart a plain <b>HTTP/1.1</b> exchange over TCP. A request line and header fields are followed by an empty line. These lines are textual, while the body can carry arbitrary bytes. HTTP/3 uses QUIC and different framing, so this line parser is specific to this example.</p>
 <ol>
 <li>First line: Request line or Status line;</li>
 <li>Arbitrary number of headers formatted as <code>Header-Name: value</code>;</li>
@@ -741,7 +697,7 @@
 </table>
 </div>
 <h3>Detecting Message Body Boundaries</h3>
-<p>Headers terminate cleanly via the blank line delimiter, but payload bodies can contain arbitrary binary bytes. HTTP resolves body length through three mechanisms:</p>
+<p>An HTTP/1.1 message body can contain arbitrary bytes. For ordinary responses that permit a body, compare these three framing strategies. Responses to HEAD and responses such as 204 and 304 have no message body.</p>
 <ul>
 <li><b>Content-Length</b>: Header declares exact byte count; receiver reads until reaching this count.</li>
 <li><b>Connection Closure</b>: Server transmits payload and immediately closes socket; receiver detects termination when read returns 0 (communicated via <code>Connection: close</code>).</li>
@@ -762,6 +718,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>Review <span class="tag">T4.1 – T4.10</span></h2>
+<p>Draw two datagrams and the same payload as a byte stream. Use receive sizes 2 and 4 and label the bytes delivered, pending and discarded. Follow the links to revisit the examples.</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T4.1</span>
+<div class="txt"><span>State the layers of the TCP/IP stack and where the socket API resides; describe how headers are added during transmission (encapsulation)</span><span class="es">Modelo de capas, nivel de transporte y encapsulado.</span><a href="#s1">→ §1 Layering &amp; Addressing</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.1" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.2</span>
+<div class="txt"><span>Name the 5-tuple required for communication (protocol + local/remote IP and ports); distinguish fixed ports from dynamically assigned ports and client vs. server roles</span><span class="es">Direccionamiento, puertos, cliente-servidor.</span><a href="#s1">→ §1 Layering &amp; Addressing</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.2" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.3</span>
+<div class="txt"><span>Explain the meaning and return value of <code>socket(domain, type, protocol)</code>; contrast AF_INET, AF_INET6, AF_UNIX with SOCK_STREAM, SOCK_DGRAM</span><span class="es">socket(): dominio, tipo, protocolo; descriptor.</span><a href="#s2">→ §2 What is a Socket</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.3" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.4</span>
+<div class="txt"><span>Correctly initialize <code>sockaddr_in</code>; use htons/htonl/ntohs/ntohl for byte order conversion and inet_pton/inet_ntop for address conversion</span><span class="es">sockaddr_in, formato red / formato máquina.</span><a href="#s3">→ §3 Addresses &amp; Byte Order</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.4" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.5</span>
+<div class="txt"><span>Write the TCP server call sequence in order: socket → bind → listen → accept → read/write → close; explain the purpose of each step (including backlog and INADDR_ANY)</span><span class="es">Servidor orientado a conexión.</span><a href="#s4">→ §4 TCP Server</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.5" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.6</span>
+<div class="txt"><span>Explain where the three-way handshake occurs relative to system calls, why accept returns a new socket descriptor, and what the original listening socket continues to do</span><span class="es">accept() crea un nuevo conector.</span><a href="#s4">→ §4 TCP Server</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.6" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.7</span>
+<div class="txt"><span>Implement a TCP client (connect does not require bind); explain the three return value categories of read/recv, why byte streams lack message boundaries, and why I/O must loop</span><span class="es">Cliente TCP, read/recv, flujo de bytes.</span><a href="#s5">→ §5 TCP Client</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.7" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.8</span>
+<div class="txt"><span>Send and receive UDP datagrams using sendto/recvfrom; explain message boundaries, buffer truncation on undersized reads, potential loss/reordering, and compare TCP vs. UDP use cases</span><span class="es">Orientado a datagrama; ¿TCP o UDP?</span><a href="#s6">→ §6 UDP</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.8" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.9</span>
+<div class="txt"><span>Identify blocking calls; compare "one thread per client" with select; resolve common networking pitfalls using SO_REUSEADDR, close/shutdown, and MSG_NOSIGNAL</span><span class="es">Bloqueo, multitarea vs select, cierre del canal, SIGPIPE.</span><a href="#s7">→ §7 Blocking &amp; Multiplexing</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.9" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T4.10</span>
+<div class="txt"><span>Identify HTTP request and response structures: request line / status line, headers, blank line, body, and how receivers detect message termination</span><span class="es">Formato de mensajes HTTP.</span><a href="#s8">→ §8 HTTP Messages</a></div>
+<button aria-pressed="false" class="chk" data-obj="T4.10" type="button"><span class="box"></span><span class="lab">Mark Mastered</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T4"><span class="val">0 / 10 Mastered</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>Self-Test <span class="tag plain">12 Questions</span></h2>
 <p class="aside">Self-test questions based on this chapter. Only one attempt per question; explanations appear after answering.</p>
@@ -919,7 +932,8 @@
 <p><a href="../../index.html">← Back to Keep Learning Lab Portal</a> · <a href="../../index.html#sync">Google Account Progress Sync</a> · Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=6f711b3941ec"></script>
+<script src="../../zh/emp/assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

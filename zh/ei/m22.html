@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M22 Sensores y actuadores · EI</title>
+<title>M22 传感器、执行器与信号融合 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .m22-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 10px 14px; }
@@ -53,19 +54,20 @@
 .chip:disabled { cursor: default; }
 .m22-q { font-size: 1.02rem; font-weight: 500; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 2 章节" class="chain" data-chain="M22"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · M22</div>
-<h1>Sensores y actuadores</h1>
-<p class="zh">传感器与执行器</p>
+<h1>传感器、执行器与信号融合</h1>
+<p class="zh" lang="es">Sensores y actuadores</p>
 <div class="meta">
 
 <span><b>7</b> 个学习目标</span>
@@ -73,54 +75,23 @@
 
 
 </div>
-<p class="lede">智能环境靠 <b class="t">sensor (ES/EN)</b>——传感器去“感知”，靠 <b class="t">actuador (ES) / actuator (EN)</b>——执行器去“行动”。这一章先认识各类传感器和执行器，再看三项让它们变得又小又聪明的技术：MEMS、传感器融合（代表是 <b class="t">IMU (Inertial Measurement Unit)</b>——惯性测量单元）和可穿戴设备；最后动手读一份真实的加速度计 <b class="t">datasheet (EN)</b>——数据手册。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">2.2.1</span>
-<div class="txt"><span>把传感器和它测量的物理量对应起来</span><span class="es">Relacionar sensores con la magnitud física que miden.</span><a href="#s1">→ §1 传感器与执行器的类型</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.2.2</span>
-<div class="txt"><span>为具体应用选出合适的传感器</span><span class="es">Identificar sensores para una aplicación concreta.</span><a href="#s2">→ §2 为应用挑传感器</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.2.3</span>
-<div class="txt"><span>定义 MEMS 技术</span><span class="es">Definir la tecnología MEMS.</span><a href="#s3">→ §3 MEMS</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.2.4</span>
-<div class="txt"><span>举例解释传感器融合</span><span class="es">Explicar el concepto de fusión de sensores con ejemplos.</span><a href="#s4">→ §4 传感器融合</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.2.5</span>
-<div class="txt"><span>定义 IMU（惯性测量单元）</span><span class="es">Definir el concepto de IMU (Inertial Measurement Unit).</span><a href="#s5">→ §5 IMU</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.2.6</span>
-<div class="txt"><span>定义可穿戴技术（wearable）</span><span class="es">Definir el concepto de tecnología wearable.</span><a href="#s6">→ §6 可穿戴设备</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.2.7</span>
-<div class="txt"><span>分析一个传感器的特性（练习题）</span><span class="es">Analizar las características de un sensor (ejercicio).</span><a href="#s7">→ §7 读一份 datasheet</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M22"><span class="val">0 / 7 已掌握</span><span class="bar"><i></i></span></div>
+<p class="lede">把手机放回水平桌面，画面怎么还在慢慢倾斜？再快速转动一次，另一条曲线却突然跳起来。两种传感器在不同时间尺度上犯错，恰好给了我们交叉校正的机会。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">把漂移和噪声叠在一张图上 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 7 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>传感器与执行器：谁测什么，谁做什么</a>
+<a href="#s2"><span>&#167;2</span>为具体应用挑传感器</a>
+<a href="#s3"><span>&#167;3</span>MEMS：把机械做进芯片</a>
+<a href="#s4"><span>&#167;4</span>传感器融合：1 + 1 &gt; 2</a>
+<a href="#s5"><span>&#167;5</span>IMU：惯性测量单元</a>
+<a href="#s6"><span>&#167;6</span>可穿戴设备与多传感器平台</a>
+<a href="#s7"><span>&#167;7</span>分析传感器特性：读一份 datasheet</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>传感器与执行器：谁测什么，谁做什么 <span class="tag">2.2.1</span></h2>
+<p class="ei-entry">要解释倾斜，先分清仪器直接测到什么。加速度计给出比力，陀螺仪给出角速度。角度往往是通过参考方向或时间积分估出来的。把“测得”和“算得”的量分成两列，再来选传感器。</p>
 <p>智能环境里的传感器有两类测量对象。一类是<b>用户</b>的参数：localización（定位）、tracking（跟踪，即朝向和位置）、identificación（身份识别）、comunicación（交流）和 señales biológicas（生理信号）；另一类是<b>环境</b>的物理量。执行器负责断开、打开、锁定和移动各种装置，负责照明和声音提醒，也通过显示、声音或振动和用户交互。</p>
 <p>切换两张表看看：</p>
 <div class="stack" data-seg="">
@@ -407,7 +378,7 @@
 <table>
 <thead><tr><th>传感器</th><th>测什么</th><th>能给出什么</th><th>短板（点击揭晓）</th></tr></thead>
 <tbody>
-<tr class="reveal"><td><b>Acelerómetro</b></td><td>加速度；静止时就是重力矢量</td><td>roll、pitch 方向的倾斜；突然的运动（摔倒、撞击）</td><td class="ans">测不了 yaw；和磁力计组成的 3D 传感器噪声大、不够准，快速转动时不灵；对振动敏感</td></tr>
+<tr class="reveal"><td><b>Acelerómetro</b></td><td>比力。静止时沿支撑方向，大小约为 1 g</td><td>roll、pitch 方向的倾斜；突然的运动（摔倒、撞击）</td><td class="ans">测不了 yaw；和磁力计组成的 3D 传感器噪声大、不够准，快速转动时不灵；对振动敏感</td></tr>
 <tr class="reveal"><td><b>Magnetómetro</b></td><td>磁场的变化，例如地磁场</td><td>yaw（heading），像指南针</td><td class="ans">一倾斜就不准；怕磁干扰</td></tr>
 <tr class="reveal"><td><b>Giróscopo</b></td><td>转动的速度（角速度）</td><td>三个轴的转动，积分得到角度；精确、响应快</td><td class="ans">deriva——漂移，也叫 zero bias drift（零偏漂移）</td></tr>
 </tbody>
@@ -508,7 +479,10 @@
 <p class="aside">上图把三颗传感器画在 IMU 框的外面，框里只有处理部分；但有些资料的定义是 IMU 组合这三类传感器。答定义题按有些资料写（§5）。</p>
 </div>
 </div>
-<p><b>动手试试：</b>下面是一段虚构的转动过程。拖动 α，看融合结果怎样同时躲开加速度计的噪声和陀螺仪的漂移。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>把漂移和噪声叠在一张图上</h3>
+<p>同一次虚构转动，先把 α 调到 1，看十秒结束时陀螺仪漂了多少。再调到 0，找出快速转动时最容易抖的一段。最后在中间找一个使均方根误差更小的值。</p>
+</div>
 <div class="stack" id="fusim">
 <figure>
 <div class="fig">
@@ -538,6 +512,8 @@
 <polyline class="m22-gyr" points=""></polyline>
 <polyline class="m22-true" points=""></polyline>
 <polyline class="m22-fus" points=""></polyline>
+<line id="fu-cursor" x1="50" x2="50" y1="20" y2="210" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"/>
+<circle id="fu-sample" cx="50" cy="134" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
 </svg>
 </div>
 <figcaption>数据是虚构的：1 s 和 7.5 s 处有两次快速转动，4–7 s 是一次缓慢倾斜。加速度计那一路在快速转动时误差变大（<i>no funcionan bien si los giros son rápidos</i>）。</figcaption>
@@ -548,6 +524,15 @@
 <span><i class="k-gyr"></i>只用陀螺仪积分</span>
 <span><i class="k-fus"></i>融合结果</span>
 </div>
+<div class="ei-probe">
+<div class="m22-range"><label for="fu-i">读取曲线上的时刻</label><input id="fu-i" type="range" min="0" max="10" step="0.02" value="1.24"/><output for="fu-i" id="fu-i-o"></output></div>
+<p data-e="probe" role="status"></p>
+</div>
+<div class="ei-actions" role="group" aria-label="快速比较融合权重">
+<button class="ei-run" type="button" data-alpha="1">只用陀螺仪</button>
+<button class="ei-run" type="button" data-alpha="0">只用 acc + mag</button>
+<button class="ei-run" type="button" data-alpha="0.96">混合 · α = 0.96</button>
+</div>
 <div class="m22-range"><label for="fu-a">α：信陀螺仪的比重</label><input id="fu-a" max="1" min="0" step="0.01" type="range" value="0.96"/><output for="fu-a" id="fu-a-o">0.96</output></div>
 <div class="m22-range"><label for="fu-b">陀螺仪零偏（°/s）</label><input id="fu-b" max="5" min="0" step="0.5" type="range" value="2.5"/><output for="fu-b" id="fu-b-o">2.5</output></div>
 <div aria-live="polite" class="m22-err">
@@ -556,8 +541,10 @@
 <div>融合 · RMS 误差<b data-e="fus">—</b></div>
 <div>时间常数 τ<b data-e="tau">—</b></div>
 </div>
+<p class="ei-feedback" data-e="insight" role="status"></p>
 <p class="aside">每一步：θ<sub>fus</sub> ← α·(θ<sub>fus</sub> + ω·Δt) + (1 − α)·θ<sub>acc+mag</sub>，Δt = 0.02 s，τ = α·Δt / (1 − α)。陀螺仪那一路相当于高通，acc + mag 那一路相当于低通，正是上面融合框图的结构。这种写法常叫 <b class="t">filtro complementario (ES) / complementary filter (EN)</b>——互补滤波。α = 0 只信 acc + mag，α = 1 只信陀螺仪。</p>
 </div>
+<details class="ei-debrief"><summary>怎样把角速度零偏换成角度误差？</summary><p>零偏为 2.5 °/s 时，单靠积分，十秒内仅偏置就会积累约 25°。改成 0 °/s 再找一次最合适的权重，原来的答案还好吗？这段模拟固定了噪声，方便做对照。真实设备要重新标定。</p></details>
 <p>更多融合的例子：</p>
 <div class="grid3">
 <div class="cell"><span class="eyebrow">必学</span><h3>倾斜补偿的指南针</h3><p>磁力计当 brújula 用，一倾斜就不准；加上加速度计测出倾角，就能修正读数。</p></div>
@@ -1065,6 +1052,49 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>写一份测量说明 <span class="tag plain">学习目标</span></h2>
+<p>把要测的物理量、传感器直接输出、换算条件、主要误差各写一行。能说出何时融合反而会引入误差后，再用规格表核对量程、分辨率和灵敏度。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">2.2.1</span>
+<div class="txt"><span>把传感器和它测量的物理量对应起来</span><span class="es">Relacionar sensores con la magnitud física que miden.</span><a href="#s1">→ §1 传感器与执行器的类型</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.2.2</span>
+<div class="txt"><span>为具体应用选出合适的传感器</span><span class="es">Identificar sensores para una aplicación concreta.</span><a href="#s2">→ §2 为应用挑传感器</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.2.3</span>
+<div class="txt"><span>定义 MEMS 技术</span><span class="es">Definir la tecnología MEMS.</span><a href="#s3">→ §3 MEMS</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.2.4</span>
+<div class="txt"><span>举例解释传感器融合</span><span class="es">Explicar el concepto de fusión de sensores con ejemplos.</span><a href="#s4">→ §4 传感器融合</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.2.5</span>
+<div class="txt"><span>定义 IMU（惯性测量单元）</span><span class="es">Definir el concepto de IMU (Inertial Measurement Unit).</span><a href="#s5">→ §5 IMU</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.2.6</span>
+<div class="txt"><span>定义可穿戴技术（wearable）</span><span class="es">Definir el concepto de tecnología wearable.</span><a href="#s6">→ §6 可穿戴设备</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.2.7</span>
+<div class="txt"><span>分析一个传感器的特性（练习题）</span><span class="es">Analizar las características de un sensor (ejercicio).</span><a href="#s7">→ §7 读一份 datasheet</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M22"><span class="val">0 / 7 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">20 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1098,7 +1128,7 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1205,6 +1235,28 @@
   function Y(a) { return 210 - (Math.max(-40, Math.min(60, a)) + 40) * 1.9; }
   function pts(arr) { return arr.map(function (v, k) { return X(k).toFixed(1) + "," + Y(v).toFixed(1); }).join(" "); }
   function rms(arr) { var s = 0; for (var k = 0; k < N; k++) { var d = arr[k] - T[k]; s += d * d; } return Math.sqrt(s / N); }
+  var inTime = document.getElementById("fu-i"), trace;
+  function inspect() {
+    var i = Math.round(+inTime.value / DT), x = X(i);
+    var mark = svg.querySelector("#fu-cursor");
+    mark.setAttribute("x1", x);
+    mark.setAttribute("x2", x);
+    var dot = svg.querySelector("#fu-sample");
+    dot.setAttribute("cx", x);
+    dot.setAttribute("cy", Y(trace.fused[i]));
+    document.getElementById("fu-i-o").textContent = (+inTime.value).toFixed(2) + " s";
+    E("probe").textContent = "真值 " + T[i].toFixed(1) + "°  ·  acc + mag " + trace.acc[i].toFixed(1) +
+      "°  ·  陀螺仪 " + trace.gyr[i].toFixed(1) + "°  ·  融合 " + trace.fused[i].toFixed(1) + "°";
+  }
+  inTime.addEventListener("input", inspect);
+  svg.addEventListener("click", function (event) {
+    var matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    var pt = svg.createSVGPoint();
+    pt.x = event.clientX; pt.y = event.clientY;
+    inTime.value = (pt.matrixTransform(matrix.inverse()).x - 50) / 54;
+    inspect();
+  });
   pTrue.setAttribute("points", pts(T));
   function run() {
     var a = +inA.value, b = +inB.value;
@@ -1218,16 +1270,31 @@
         g += wm * DT;
         f = a * (f + wm * DT) + (1 - a) * am;
       }
-      acc.push(am); gyr.push(g); fus.push(f);
+      acc.push(am); gyr.push(g); fus.push(a === 0 ? am : f);
     }
     pAcc.setAttribute("points", pts(acc));
     pGyr.setAttribute("points", pts(gyr));
     pFus.setAttribute("points", pts(fus));
+    trace = { acc: acc, gyr: gyr, fused: fus };
+    inspect();
     E("acc").textContent = rms(acc).toFixed(1) + "°";
     E("gyr").textContent = rms(gyr).toFixed(1) + "°";
     E("fus").textContent = rms(fus).toFixed(1) + "°";
+    var last = N - 1, gyroEnd = gyr[last] - T[last];
+    var clipping = [acc, gyr, fus].some(function (series) { return series.some(function (value) { return value > 60 || value < -40; }); });
+    var note = a === 1 ?
+      "10 秒的零偏累计为 " + (b * 10).toFixed(1) + "°。加上噪声后，末端角度与真值相差 " + Math.abs(gyroEnd).toFixed(1) + "°。RMS 衡量的是整段误差。" :
+      a === 0 ?
+        "留意 1.0 至 1.5 秒那段快速转动。模拟给这一路叠加了与角速度相关的误差，连续积分产生的漂移已经不参与计算。" :
+        rms(fus) < Math.min(rms(acc), rms(gyr)) ?
+          "这次混合比两路各自的均方根误差都小。试着把零偏调为 0，再比较。" :
+          "混合后仍有一路单独使用更准。比较上面的三个误差，找出目前更可靠的一路。";
+    E("insight").textContent = note + (clipping ? "曲线超出纵轴时贴在边界，误差按完整数值计算。" : "");
     E("tau").textContent = a >= 1 ? "∞ · 只信陀螺仪" : (a <= 0 ? "0 · 只信 acc + mag" : (a * DT / (1 - a)).toFixed(2) + " s");
   }
+  root.querySelectorAll("[data-alpha]").forEach(function (b) {
+    b.addEventListener("click", function () { inA.value = b.dataset.alpha; run(); });
+  });
   inA.addEventListener("input", run);
   inB.addEventListener("input", run);
   run();

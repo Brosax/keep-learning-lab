@@ -9,22 +9,22 @@
   ];
 
   var CHAPTERS = [
-    { t: 1, code: "M11", file: "m11.html", es: "El mapa del tesoro", zh: "智能环境涉及的技术一张图：处理器、软件层、网络、IA、电源、软硬件协同设计", obj: "1.1.", n: 11, auto: "", ready: true },
-    { t: 1, code: "M12", file: "m12.html", es: "Edificios inteligentes", zh: "domótica 与 inmótica、hogar digital、ICT、KNX 和 X10 等楼宇协议、pasarela residencial", obj: "1.2.", n: 10, auto: "", ready: true },
-    { t: 1, code: "M13", file: "m13.html", es: "Entornos inteligentes", zh: "普适计算与 AmI、情境感知、瓶颈与伦理、casa inteligente 与 hogar digital", obj: "1.3.", n: 8, auto: "", ready: true },
-    { t: 1, code: "M14", file: "m14.html", es: "La Internet de las Cosas y más allá", zh: "IoT 的演变、M2M/CPS/Digital Twin、Big Data、smart grid、smart city、IPv4 与 IPv6", obj: "1.4.", n: 7, auto: "", ready: true },
-    { t: 2, code: "M21", file: "m21.html", es: "Arquitectura de un entorno inteligente", zh: "中间件、服务发现、语义网、OSGi，以及 Gator 智能屋的分层", obj: "2.1.", n: 6, auto: "", ready: true },
-    { t: 2, code: "M22", file: "m22.html", es: "Sensores y actuadores", zh: "传感器分类、MEMS、传感器融合、IMU、可穿戴设备", obj: "2.2.", n: 7, auto: "", ready: true },
-    { t: 2, code: "M23", file: "m23.html", es: "Redes", zh: "fog 与 cloud、WSN、white space、MAC 与路由、IPSO、IMT-2020、SDN/NFV", obj: "2.3.", n: 9, auto: "", ready: true },
-    { t: 2, code: "M24", file: "m24.html", es: "Localización", zh: "室内外定位技术、RTLS 与近场方案、BLE/WiFi/UWB/RFID 对比", obj: "2.4.", n: 4, auto: "", ready: true },
-    { t: 2, code: "M25", file: "m25.html", es: "Nodos", zh: "节点类型、ARM 家族、8/32 位 MCU、MCU/FPGA/SoC/DSP/ASIP", obj: "2.5.", n: 5, auto: "", ready: true },
-    { t: 2, code: "M26", file: "m26.html", es: "Consumo energético", zh: "电化学储能、mota 功耗、占空比、能量收集、电池续航计算", obj: "2.6.", n: 6, auto: "", ready: true },
-    { t: 3, code: "M31", file: "m31.html", es: "Inteligencia", zh: "IA 的定义、强 IA 与弱 IA、Turing 测试、IA 技术、智能体与环境、神经网络", obj: "3.1.", n: 8, auto: "", ready: true },
-    { t: 3, code: "M32", file: "m32.html", es: "Interacción", zh: "触觉、语音对话、手势、情绪、多模态、眼动与 BCI、情感计算、IPA、Web 3D", obj: "3.2.", n: 11, auto: "", ready: true },
-    { t: 3, code: "M33", file: "m33.html", es: "Privacidad y seguridad", zh: "隐私和安全问题、seguridad/privacidad/confiabilidad、生物识别、加密的软硬件实现", obj: "3.3.", n: 6, auto: "", ready: true },
-    { t: 3, code: "M34", file: "m34.html", es: "Normativa y estándares", zh: "de facto 与 de iure、标准化组织与厂商联盟、AENOR", obj: "3.4.", n: 4, auto: "", ready: true },
-    { t: 3, code: "M35", file: "m35.html", es: "Aplicaciones I", zh: "智能交通与 eCall、车联网通信标准、smart house、e-salud 与 Digital Twin", obj: "3.5.", n: 6, auto: "", ready: true },
-    { t: 3, code: "M36", file: "m36.html", es: "Aplicaciones II", zh: "智能电表、Santander 智慧城市、Iberdrola 智能电网、农业 WSN", obj: "3.6.", n: 5, auto: "", ready: true },
+    { t: 1, code: "M11", file: "m11.html", es: "El mapa del tesoro", zh: "追踪座椅上的一个信号，再算算把处理器时钟调快一倍需要多少功率。", topic: "从一盏灯看懂智能环境", obj: "1.1.", n: 11, auto: "", ready: true },
+    { t: 1, code: "M12", file: "m12.html", es: "Edificios inteligentes", zh: "比较住宅和公共建筑的控制路径，从一张年账单反推节能改造的回收条件。", topic: "楼宇控制与改造预算", obj: "1.2.", n: 10, auto: "", ready: true },
+    { t: 1, code: "M13", file: "m13.html", es: "Entornos inteligentes", zh: "让同一个人进门后静止八秒，比较运动计时器和有记忆的判断。", topic: "从情境推断需求", obj: "1.3.", n: 8, auto: "", ready: true },
+    { t: 1, code: "M14", file: "m14.html", es: "La Internet de las Cosas y más allá", zh: "给教室建一份温度模型。先预测下一刻，再打开窗户，用实测修正预测。", topic: "从物联网到数字孪生", obj: "1.4.", n: 7, auto: "", ready: true },
+    { t: 2, code: "M21", file: "m21.html", es: "Arquitectura de un entorno inteligente", zh: "换掉温度计，让服务注册表重新选路。名称相同，单位和位置合适吗？", topic: "设备来去时，服务如何继续", obj: "2.1.", n: 6, auto: "", ready: true },
+    { t: 2, code: "M22", file: "m22.html", es: "Sensores y actuadores", zh: "把手机转动十秒，分辨瞬间的抖动与随时间累积的漂移。", topic: "传感器、执行器与信号融合", obj: "2.2.", n: 7, auto: "", ready: true },
+    { t: 2, code: "M23", file: "m23.html", es: "Redes", zh: "选一台中继暂时离线，看温度报告如何绕路，什么时候会失去连接。", topic: "从节点到云的网络路径", obj: "2.3.", n: 9, auto: "", ready: true },
+    { t: 2, code: "M24", file: "m24.html", es: "Localización", zh: "移动终端，给三个距离加入不同大小的误差。三条圆弧不再相交时，该信哪一点？", topic: "室内定位的三个圆", obj: "2.4.", n: 4, auto: "", ready: true },
+    { t: 2, code: "M25", file: "m25.html", es: "Nodos", zh: "翻开 Waspmote 的规格表。网关离线后，8 KB SRAM 能暂存多少条记录？", topic: "一块节点能装下多少读数", obj: "2.5.", n: 5, auto: "", ready: true },
+    { t: 2, code: "M26", file: "m26.html", es: "Consumo energético", zh: "把 250 mAh 的电池拆成四份电流开销，比较缩短唤醒时间和换大电池的收益。", topic: "为一次唤醒算清电量", obj: "2.6.", n: 6, auto: "", ready: true },
+    { t: 3, code: "M31", file: "m31.html", es: "Inteligencia", zh: "让两个开关控制一个输出。藏在中间层的哪条负权重，让两灯齐亮时输出反而归零？", topic: "从智能体到一张真值表", obj: "3.1.", n: 8, auto: "", ready: true },
+    { t: 3, code: "M32", file: "m32.html", es: "Interacción", zh: "把一句西班牙语窗帘指令换个动词，看看系统在哪一步失去了你的意思。", topic: "从一句话到一个动作", obj: "3.2.", n: 11, auto: "", ready: true },
+    { t: 3, code: "M33", file: "m33.html", es: "Privacidad y seguridad", zh: "替阅览室拟一份最少记录的数据清单。灯照常亮起，还需要把入座时间存一年吗？", topic: "智能住宅需要记住什么", obj: "3.3.", n: 6, auto: "", ready: true },
+    { t: 3, code: "M34", file: "m34.html", es: "Normativa y estándares", zh: "两件产品都写着兼容同一标准。翻开支持清单，找出功能仍然对不上的一层。", topic: "从标准文本到互通测试", obj: "3.4.", n: 4, auto: "", ready: true },
+    { t: 3, code: "M35", file: "m35.html", es: "Aplicaciones I", zh: "车速不变，把 50 毫秒换成 1 毫秒。这两个数字落到道路上究竟差多远？", topic: "把通信延迟换成距离", obj: "3.5.", n: 6, auto: "", ready: true },
+    { t: 3, code: "M36", file: "m36.html", es: "Aplicaciones II", zh: "沿五个农田节点追踪一天的数据。采得更密，究竟多看见了什么，又多发了多少包？", topic: "从城市电表走到葡萄园", obj: "3.6.", n: 5, auto: "", ready: true },
   ];
 
   
@@ -76,10 +76,10 @@
       var cls = "node" + (ch.ready ? " ready" : " soon") + (ch.code === cur ? " current" : "");
       var n;
       if (ch.ready) {
-        n = el("a", { "class": cls, href: ch.file, title: ch.code + " " + ch.es });
+        n = el("a", { "class": cls, href: ch.file, title: ch.code + " " + ch.topic });
         if (ch.code === cur) n.setAttribute("aria-current", "page");
       } else {
-        n = el("span", { "class": cls, title: ch.code + " " + ch.es + "（即将生成）", "aria-disabled": "true" });
+        n = el("span", { "class": cls, title: ch.code + " " + ch.topic + "（即将生成）", "aria-disabled": "true" });
       }
       n.innerHTML = '<span class="dot"></span>' + ch.code;
       nav.appendChild(n);
@@ -92,7 +92,7 @@
     var prev = i > 0 ? CHAPTERS[i - 1] : null;
     var next = i < CHAPTERS.length - 1 ? CHAPTERS[i + 1] : null;
     var p = prev && prev.ready
-      ? el("a", { href: prev.file, "class": "prev" }, '<span class="dir">← 上一章 · ' + prev.code + '</span><span class="ttl">' + prev.es + "</span>")
+      ? el("a", { href: prev.file, "class": "prev" }, '<span class="dir">← 上一章 · ' + prev.code + '</span><span class="ttl">' + prev.topic + "</span>")
       : el("a", { href: "index.html", "class": "prev" }, '<span class="dir">← 返回主页</span><span class="ttl">EI · 课程总览</span>');
     box.appendChild(p);
     var nx;
@@ -100,9 +100,9 @@
       nx = el("a", { href: "index.html", "class": "next" }, '<span class="dir">全部章节结束 · 返回主页 →</span><span class="ttl">EI · 课程总览</span>');
     } else if (next.ready) {
       var cross = next.t !== CHAPTERS[i].t ? "Tema " + next.t + " · " : "";
-      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">下一章 · ' + cross + next.code + ' →</span><span class="ttl">' + next.es + "</span>");
+      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">下一章 · ' + cross + next.code + ' →</span><span class="ttl">' + next.topic + "</span>");
     } else {
-      nx = el("span", { "class": "next soon", "aria-disabled": "true" }, '<span class="dir">下一章 · ' + next.code + ' · 即将生成</span><span class="ttl">' + next.es + "</span>");
+      nx = el("span", { "class": "next soon", "aria-disabled": "true" }, '<span class="dir">下一章 · ' + next.code + ' · 即将生成</span><span class="ttl">' + next.topic + "</span>");
     }
     box.appendChild(nx);
   });
@@ -146,12 +146,12 @@
       var k = mastered(ch);
       var best = state.quiz[ch.code];
       var pill = !ch.ready ? '<span class="pill wait">即将生成</span>'
-        : (k === ch.n ? '<span class="pill done">目标全部掌握</span>' : '<span class="pill go">可以学了</span>');
+        : (k === ch.n ? '<span class="pill done">目标全部掌握</span>' : '<span class="pill go">' + (k ? '学习中' : '开始学习') + '</span>');
       var foot = ch.ready
         ? "<span>" + k + "/" + ch.n + " 目标" + (best != null ? " · 自测最佳 " + best : "") + "</span><span>" + ch.auto + "</span>"
         : "<span>" + ch.n + " 个学习目标</span><span>" + ch.auto + "</span>";
       var inner = '<div class="row"><span class="code">' + ch.code + "</span>" + pill + "</div>" +
-        "<h3>" + ch.es + "</h3><p>" + ch.zh + '</p><div class="foot">' + foot + "</div>";
+        "<h3>" + ch.topic + "</h3><small lang=\"es\">" + ch.es + "</small><p>" + ch.zh + '</p><div class="foot">' + foot + "</div>";
       var card = ch.ready ? el("a", { "class": "chcard", href: ch.file }, inner) : el("div", { "class": "chcard soon", "aria-disabled": "true" }, inner);
       grid.appendChild(card);
     });
@@ -370,6 +370,44 @@
     if (state.banco.sim) n.textContent = "模拟最佳 " + state.banco.sim;
   });
 
+  // The interactive diagrams include named child controls. Preserve them in the accessibility tree.
+  document.addEventListener("DOMContentLoaded", function () {
+    $$('svg[role="img"]').forEach(function (svg) {
+      if ($('[role="button"]', svg)) svg.setAttribute('role', 'group');
+    });
+    function updatePane(pane) {
+      var wide = pane.scrollWidth > pane.clientWidth + 2;
+      if (wide) {
+        var caption = $("svg[aria-label]", pane);
+        pane.tabIndex = 0;
+        pane.setAttribute("role", "region");
+        pane.setAttribute("aria-label", (caption ? caption.getAttribute("aria-label") : "图表") + "，可左右滚动");
+        pane.setAttribute("data-ei-scroll", "");
+      } else if (pane.hasAttribute("data-ei-scroll")) {
+        ["role", "aria-label", "tabindex", "data-ei-scroll"].forEach(function (key) { pane.removeAttribute(key); });
+      }
+    }
+    $$("#mesh .fig, #tri .fig, #nn .fig, #fusim .fig").forEach(function (pane) {
+      var action = el("button", { type: "button", "class": "ei-zoom" });
+      action.textContent = "放大图形";
+      pane.classList.add("ei-fit");
+      pane.parentNode.insertBefore(action, pane);
+      action.addEventListener("click", function () {
+        var fit = pane.classList.toggle("ei-fit");
+        action.textContent = fit ? "放大图形" : "适应屏幕";
+        updatePane(pane);
+        if (!fit) pane.focus({ preventScroll: true });
+      });
+    });
+    var observer = window.ResizeObserver && new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) { updatePane(entry.target); });
+    });
+    $$(".fig, .tbl-wrap, pre.code").forEach(function (pane) {
+      if (pane.hasAttribute("role") || pane.hasAttribute("tabindex")) return;
+      updatePane(pane);
+      if (observer) observer.observe(pane);
+    });
+  });
   refreshMeters();
   window.EI = { chapters: CHAPTERS, state: state, persist: persist };
 })();

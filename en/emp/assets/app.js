@@ -3,17 +3,17 @@
   "use strict";
 
   var TEMAS = [
-    { t: 1, es: "Sistemas empotrados, ARM y Linux embebido" },
-    { t: 2, es: "Multitarea: procesos y threads" },
-    { t: 3, es: "Señales y temporización POSIX" },
-    { t: 4, es: "Comunicaciones: sockets" }
+    { t: 1, es: "ARM and embedded Linux" },
+    { t: 2, es: "Processes and threads" },
+    { t: 3, es: "Signals and POSIX timers" },
+    { t: 4, es: "Sockets and message boundaries" }
   ];
 
   var CHAPTERS = [
-    { t: 1, code: "T1", mods: "Tema 1", file: "t1.html", es: "Sistemas empotrados, ARM y Linux embebido", zh: "Embedded systems & MPUs, ARM architecture & Thumb, embedded Linux, cross-compilation toolchain, Buildroot, Raspberry Pi", obj: "T1.", n: 10, auto: "", ready: true },
-    { t: 2, code: "T2", mods: "Tema 2", file: "t2.html", es: "Multitarea: procesos y threads", zh: "Multitasking: processes & threads, fork/exec/wait, pthread_create/join, race conditions, mutexes, semaphores, condition variables, scheduling", obj: "T2.", n: 10, auto: "", ready: true },
-    { t: 3, code: "T3", mods: "Tema 3", file: "t3.html", es: "Señales y temporización POSIX", zh: "Signals & POSIX timers: signal handlers, sigaction, signal masks, real-time signals, POSIX clocks, nanosleep, timer_create/timer_settime, drift", obj: "T3.", n: 10, auto: "", ready: true },
-    { t: 4, code: "T4", mods: "Tema 4", file: "t4.html", es: "Comunicaciones: sockets", zh: "Communications: sockets, TCP/IP layering, addresses & byte order, TCP server/client, UDP, blocking & select, HTTP basics", obj: "T4.", n: 10, auto: "", ready: true }
+    { t: 1, code: "T1", mods: "Chapter 1", file: "t1.html", es: "Get the first reading on the board", zh: "Trace ARM and Thumb from cross-compilation to Linux. Inspect ELF files and a Buildroot system to locate loading failures.", obj: "T1.", n: 10, auto: "", ready: true },
+    { t: 2, code: "T2", mods: "Chapter 2", file: "t2.html", es: "Find the missing increment", zh: "Try two increments with fork, threads and a mutex. Change the order and trace a lost update.", obj: "T2.", n: 10, auto: "", ready: true },
+    { t: 3, code: "T3", mods: "Chapter 3", file: "t3.html", es: "Keep the sampling interval steady", zh: "Separate signal generation from delivery. Plot wake-up delays on a common scale and find cumulative drift.", obj: "T3.", n: 10, auto: "", ready: true },
+    { t: 4, code: "T4", mods: "Chapter 4", file: "t4.html", es: "Recover two readings from bytes", zh: "Read the same data through TCP and UDP. Shrink the receive buffer and test which bytes you can recover.", obj: "T4.", n: 10, auto: "", ready: true }
   ];
 
   
@@ -52,15 +52,15 @@
     if (i < 0) {
       TEMAS.forEach(function (tm) {
         var any = CHAPTERS.some(function (c) { return c.t === tm.t && c.ready; });
-        var n = el("a", { "class": "node" + (any ? " ready" : " soon"), href: "index.html#bloque" + tm.t, title: "Tema " + tm.t + " · " + tm.es });
+        var n = el("a", { "class": "node" + (any ? " ready" : " soon"), href: "index.html#bloque" + tm.t, title: "Unit " + tm.t + " · " + tm.es });
         n.innerHTML = '<span class="dot"></span>B' + tm.t;
         nav.appendChild(n);
       });
       return;
     }
     var t = CHAPTERS[i].t;
-    var lab = el("a", { "class": "node tema-lbl", href: "index.html#bloque" + t, title: "Tema " + t + " · " + TEMAS[t - 1].es });
-    lab.innerHTML = '<span class="tl">B' + t + "</span>Tema";
+    var lab = el("a", { "class": "node tema-lbl", href: "index.html#bloque" + t, title: "Unit " + t + " · " + TEMAS[t - 1].es });
+    lab.innerHTML = '<span class="tl">B' + t + "</span>Unit";
     nav.appendChild(lab);
     CHAPTERS.forEach(function (ch) {
       if (ch.t !== t) return;
@@ -95,8 +95,7 @@
     if (!next) {
       nx = el("a", { href: "index.html", "class": "next" }, '<span class="dir">End of course · Back to overview →</span><span class="ttl">EMP · Course Overview</span>');
     } else if (next.ready) {
-      var cross = next.t !== CHAPTERS[i].t ? "Tema " + next.t + " · " : "";
-      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">Next chapter · ' + cross + next.mods + ' →</span><span class="ttl">' + next.es + "</span>");
+      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">Next chapter · ' + next.mods + ' →</span><span class="ttl">' + next.es + "</span>");
     } else {
       nx = el("span", { "class": "next soon", "aria-disabled": "true" }, '<span class="dir">Next chapter · ' + next.mods + ' · Coming soon</span><span class="ttl">' + next.es + "</span>");
     }
@@ -116,7 +115,7 @@
       var bar = $(".bar i", m);
       if (bar) bar.style.width = (n ? Math.round((k / n) * 100) : 0) + "%";
       var t = $(".val", m);
-      if (t) t.textContent = n ? k + " / " + n + " Mastered" : "No chapters generated yet for this Tema";
+      if (t) t.textContent = n ? k + " / " + n + " Mastered" : "No chapters generated yet for this unit";
     });
   }
   $$(".chk[data-obj]").forEach(function (b) {

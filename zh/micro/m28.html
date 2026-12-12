@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M28 Arquitecturas de programación · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -34,6 +35,7 @@
 .cmp td.num { font: 600 13px/1.5 var(--f-mono); white-space: nowrap; }
 .cmp td .sub { font-size: 12px; color: var(--muted); white-space: nowrap; }
 </style>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -57,8 +59,8 @@
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 2 · Interrupciones, reloj y bajo consumo · M28</div>
-<h1>Arquitecturas de programación</h1>
-<p class="zh">程序架构：从无限循环到 RTOS</p>
+<h1>抢占能省下多少等待时间</h1>
+<p class="subtitle" lang="es">Arquitecturas de programación</p>
 <div class="meta">
 
 
@@ -67,50 +69,19 @@
 
 
 </div>
-<p class="lede">M21 教会了我们写一个 RTI。可真实的程序里有好几个外设、好几件事要做：整个程序的"骨架"怎么搭？这一章给出 5 种 <b class="t">arquitectura de programa (ES) / program architecture (EN)</b>——程序架构，按复杂度从低到高排成一条阶梯。每往上一级，就多用一项微控制器的能力，也多解决上一级留下的一个问题。</p>
+<p class="lede">第 2 格，外设 P2 发来一件要做 6 格的工作。第 6 格，更紧急的 P1 到了。示波器上，中断几乎立刻有了响应，可负责 P1 的函数还得等。把这两个时刻分别标出来，才知道应该缩短中断、改任务顺序，还是允许抢占。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m28-sim">看第 6 格的 P1</a>
+<a href="#m28-cmp">横向比较五种架构</a>
+<a href="#m28-sc-rtos" data-at="4">停在 T2 被抢占时</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M28.1</span>
-<div class="txt"><span>说出实现全部 5 种架构的前提（中断、低功耗、足够的内存和处理速度），按复杂度排出顺序，并说明选择依据</span><span class="es">Arquitecturas de programa: orden y criterios de elección.</span><a href="#s0">→ §0 一条阶梯</a></div>
-<button aria-pressed="false" class="chk" data-obj="M28.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M28.2</span>
-<div class="txt"><span>描述 bucle infinito：CPU 轮询外设；优点是简单；说明它为什么不适合需要紧急处理的外设</span><span class="es">Arquitectura de bucle infinito.</span><a href="#s1">→ §1 Bucle infinito</a></div>
-<button aria-pressed="false" class="chk" data-obj="M28.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M28.3</span>
-<div class="txt"><span>解释"RTI 改 flag、主循环执行 tarea"的模型；区分 interrupción、tarea、interacción，判断哪些中断需要 tarea</span><span class="es">Arquitectura de bucle infinito con interrupciones.</span><a href="#s2">→ §2 加上中断</a></div>
-<button aria-pressed="false" class="chk" data-obj="M28.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M28.4</span>
-<div class="txt"><span>用火灾探测器的例子说明为什么要加入低功耗，这种架构和上一种的主要区别，以及 RTI 怎样通过栈上保存的 SR 让 CPU 醒着返回</span><span class="es">Arquitectura de bucle infinito con bajo consumo e interrupciones.</span><a href="#s3">→ §3 加上低功耗</a></div>
-<button aria-pressed="false" class="chk" data-obj="M28.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M28.5</span>
-<div class="txt"><span>说明前面几种架构的优先级问题、为什么不把任务直接搬进 RTI，以及 planificador 的函数队列怎样解决</span><span class="es">Arquitectura de planificador.</span><a href="#s4">→ §4 Planificador</a></div>
-<button aria-pressed="false" class="chk" data-obj="M28.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M28.6</span>
-<div class="txt"><span>说明 RTOS 架构：中断向 RTOS 发信号，RTOS 按优先级立即执行或等待；每个任务是一个无限循环；它的资源代价，以及 F5529 能不能用</span><span class="es">Arquitectura de sistema operativo en tiempo real.</span><a href="#s5">→ §5 RTOS</a></div>
-<button aria-pressed="false" class="chk" data-obj="M28.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M28"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>五种架构，一条阶梯 <span class="tag">M28.1</span></h2>
-<p class="hook"><span class="zh">同一块 MSP430F5529，程序的"骨架"可以完全不同。由什么决定？</span><span class="es">¿Qué arquitectura de programa elegir?</span></p>
+<p class="hook"><span class="zh">P1 的响应期限有多紧？先写下可接受的等待时间，再决定在主循环里处理，还是让调度器插手。</span><span class="es">¿Qué arquitectura de programa elegir?</span></p>
 <p>先把视野拉远一点：编程只是开发周期中的一步，其余任务同样必不可少，也会消耗大量开发资源。设计一个微控制器系统分成四个阶段，程序架构属于第二个（图里加粗的那一框）：</p>
 <ol>
 <li><b>ANÁLISIS</b>（Especificación）——分析：写规格</li>
@@ -724,6 +695,7 @@
 </ul>
 <figure class="stage" id="m28-sim">
 <div class="stage-title"><span>Simulador · 5 arquitecturas</span><b>自己动手</b></div>
+<p class="lab-tip">只跟踪默认事件中第一个 P1。架构 2 在第 6 格已经受理它，第 17 格才开始任务。改选架构 4、5，检查开工时刻怎样提前到第 11 格和第 8 格。把允许等待时间设成 3 格，检查每个 P1，别让平均值掩盖最长的那一次。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m28-sim-t" role="img" viewbox="0 0 800 236">
 <title id="m28-sim-t">事件与 CPU 时间线：上面三行是 P1、P2、P3 的事件和等待时间，下面一行是 CPU 每个时间单位在做什么</title>
@@ -766,6 +738,12 @@
 <button class="mini" id="m28-clear" type="button">清空</button>
 </div>
 <p aria-live="polite" class="out" id="m28-out">载入示例事件后，这里会说明当前架构的表现。</p>
+<div class="wait-probe">
+<label for="m28-deadline">P1 最多可等 <output id="m28-limit" for="m28-deadline">3</output> 格</label>
+<input aria-label="P1 允许等待的格数" id="m28-deadline" type="range" min="0" max="15" step="1" value="3">
+<ol id="m28-delays" aria-label="P1 每次从到达到开始执行的等待"></ol>
+<p id="m28-decision" role="status"></p>
+</div>
 </div>
 <p class="stage-note">这是一个简化模型，用来比较架构的定性差别，数值不是 MSP430 的真实时间。模型的约定：轮询或检查一个 flag 占 1 u；同一外设还没被取走的多个事件合并处理；架构 3 只在一轮开始时、没有待处理的 flag 才睡（§3 的流程是每轮查完就回去睡）；架构 4、5 在没有任务时画成"空转"，因为 §4、§5 的流程图里都没有画睡眠；RTOS 每次切换任务算 1 u 开销，只是为了体现"RTOS 要消耗 CPU"。</p>
 </figure>
@@ -788,7 +766,7 @@
 <p class="aside">点表格的一行也能切换架构。CPU 时间条：蓝 = 有用的工作（任务 + RTI），灰 = 醒着但没做有用的事（轮询、检查、空转、切换），青 = 睡眠。</p>
 <div class="note">
 <span class="lbl">试试看</span>
-<p>只放一个 P2 事件和紧跟其后的一个 P1 事件（例如 t = 10 和 t = 12），依次切换 1 → 5：架构 2、3 把"首次响应"降到 0，但 P1 的任务照样排队；架构 3 多出了睡眠；架构 4 让 P1 插队，但仍要等 P2 做完；只有架构 5 让 P1 立刻执行。</p>
+<p>只放一个 P2 事件和紧跟其后的一个 P1 事件（例如 t = 10 和 t = 12），依次切换 1 → 5：架构 2、3 把"首次响应"降到 0，但 P1 的任务照样排队；架构 3 多出了睡眠；架构 4 让 P1 插队，但仍要等 P2 做完；架构 5 允许抢占，但 RTI 和切换都要占用时间。</p>
 </div>
 <p>最后，把五种架构放在一张表里：</p>
 <div class="tbl-wrap">
@@ -805,6 +783,44 @@
 </div>
 <p class="takeaway">每往上一级，都是在解决上一级的一个具体问题：等一整圈 → 用中断立即知道；空转耗电 → 睡觉；没有优先级 → 队列插队；不能打断正在执行的任务 → RTOS。代价是复杂度和资源一路上升。</p>
 
+</section>
+
+<section class="sec" id="objetivos">
+<h2>抢占能省下多少等待时间 <span class="tag">回顾</span></h2>
+<p>把 P1 的要求写成一条能测量的约束，例如从事件到任务开始最多 3 格。先用默认负载筛选，再塞进一个新事件。每种架构究竟牺牲了什么，能解释再勾选。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M28.1</span>
+<div class="txt"><span>说出实现全部 5 种架构的前提（中断、低功耗、足够的内存和处理速度），按复杂度排出顺序，并说明选择依据</span><span class="es">Arquitecturas de programa: orden y criterios de elección.</span><a href="#s0">→ §0 一条阶梯</a></div>
+<button aria-pressed="false" class="chk" data-obj="M28.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M28.2</span>
+<div class="txt"><span>描述 bucle infinito：CPU 轮询外设；优点是简单；说明它为什么不适合需要紧急处理的外设</span><span class="es">Arquitectura de bucle infinito.</span><a href="#s1">→ §1 Bucle infinito</a></div>
+<button aria-pressed="false" class="chk" data-obj="M28.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M28.3</span>
+<div class="txt"><span>解释"RTI 改 flag、主循环执行 tarea"的模型；区分 interrupción、tarea、interacción，判断哪些中断需要 tarea</span><span class="es">Arquitectura de bucle infinito con interrupciones.</span><a href="#s2">→ §2 加上中断</a></div>
+<button aria-pressed="false" class="chk" data-obj="M28.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M28.4</span>
+<div class="txt"><span>用火灾探测器的例子说明为什么要加入低功耗，这种架构和上一种的主要区别，以及 RTI 怎样通过栈上保存的 SR 让 CPU 醒着返回</span><span class="es">Arquitectura de bucle infinito con bajo consumo e interrupciones.</span><a href="#s3">→ §3 加上低功耗</a></div>
+<button aria-pressed="false" class="chk" data-obj="M28.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M28.5</span>
+<div class="txt"><span>说明前面几种架构的优先级问题、为什么不把任务直接搬进 RTI，以及 planificador 的函数队列怎样解决</span><span class="es">Arquitectura de planificador.</span><a href="#s4">→ §4 Planificador</a></div>
+<button aria-pressed="false" class="chk" data-obj="M28.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M28.6</span>
+<div class="txt"><span>说明 RTOS 架构：中断向 RTOS 发信号，RTOS 按优先级立即执行或等待；每个任务是一个无限循环；它的资源代价，以及 F5529 能不能用</span><span class="es">Arquitectura de sistema operativo en tiempo real.</span><a href="#s5">→ §5 RTOS</a></div>
+<button aria-pressed="false" class="chk" data-obj="M28.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M28"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
 </section>
 
 <section class="sec" id="quiz">
@@ -972,7 +988,7 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1096,10 +1112,10 @@
   function say(arch, s) {
     var t = "<b>" + NAME[arch] + "</b>：";
     if (arch === 1) t += "没有中断，CPU 一直醒着轮询（醒着但没干活 " + pct(s.awake) + "）。事件要等循环转到对应外设才被处理：首次响应平均 <b>" + fmt(s.resp) + "</b>，P1 任务平均等 <b>" + fmt(s.w1) + "</b>。";
-    else if (arch === 2) t += "RTI 立即响应（首次响应 <b>" + fmt(s.resp) + "</b>），但 P1 的 tarea 平均仍等 <b>" + fmt(s.w1) + "</b>：主循环按顺序检查 flag。CPU 从不睡（醒着但没干活 " + pct(s.awake) + "）。";
+    else if (arch === 2) t += "RTI 首次响应平均 <b>" + fmt(s.resp) + "</b>，但 P1 的 tarea 平均仍等 <b>" + fmt(s.w1) + "</b>：主循环按顺序检查 flag。CPU 从不睡（醒着但没干活 " + pct(s.awake) + "）。";
     else if (arch === 3) t += "响应方式和 2 一样（P1 任务平均等 <b>" + fmt(s.w1) + "</b>），但没有 flag 时 CPU 睡觉：睡眠 <b>" + pct(s.sleep) + "</b>。";
-    else if (arch === 4) t += "RTI 把函数按优先级插进队列，P1 平均只等 <b>" + fmt(s.w1) + "</b>：只需等正在执行的函数做完。";
-    else t += "更高优先级的任务立即得到 CPU：P1 平均等 <b>" + fmt(s.w1) + "</b>（RTI + 切换）。低优先级任务等得更久；示意的 RTOS 切换共 " + s.c.os + " u。";
+    else if (arch === 4) t += "RTI 把函数按优先级插进队列，P1 平均等 <b>" + fmt(s.w1) + "</b>。正在执行的函数仍会先做完，新的中断也会占用时间。";
+    else t += "允许高优先级任务抢占。P1 平均等 <b>" + fmt(s.w1) + "</b>（RTI + 切换）。低优先级任务等得更久；示意的 RTOS 切换共 " + s.c.os + " u。";
     if (s.pend) t += " 窗口结束时还有 " + s.pend + " 个事件没轮到。";
     if (!st.events.length) t = "<b>" + NAME[arch] + "</b>：还没有事件。用滑块选时刻，再点 + P1 / + P2 / + P3。";
     out.innerHTML = t;
@@ -1153,6 +1169,43 @@
   }
 
   
+  var deadline = $("m28-deadline");
+  function inspectJobs(result) {
+    var limit = +deadline.value, missed = 0, pending = 0;
+    $("m28-limit").textContent = limit;
+    var list = $("m28-delays");
+    list.textContent = "";
+    var jobs = result.ev.filter(function (e) { return e.s === 0; });
+    var scale = jobs.reduce(function (max, e) {
+      return Math.max(max, (e.start == null ? T : e.start) - e.t);
+    }, Number(deadline.max));
+    jobs.forEach(function (e) {
+      var delay = (e.start == null ? T : e.start) - e.t;
+      var late = delay > limit;
+      if (late) missed++;
+      else if (e.start == null) pending++;
+      var row = document.createElement("li");
+      row.className = late ? "late" : "";
+      var start = document.createElement("span");
+      start.textContent = e.t + " → " + (e.start == null ? "未开始" : e.start);
+      var track = document.createElement("span");
+      track.className = "wait-track";
+      track.style.setProperty("--limit", (100 * limit / scale) + "%");
+      var bar = document.createElement("i");
+      bar.style.width = 100 * delay / scale + "%";
+      track.appendChild(bar);
+      var label = document.createElement("span");
+      label.textContent = (e.start == null ? "≥ " : "") + delay + " 格 · " + (late ? "超时" : e.start == null ? "待定" : "按时");
+      row.appendChild(start); row.appendChild(track); row.appendChild(label);
+      list.appendChild(row);
+    });
+    $("m28-decision").textContent = jobs.length
+      ? "P1 共 " + jobs.length + " 次，超时 " + missed + " 次" + (pending ? "，窗口内还不能判定 " + pending + " 次。" : "。") +
+        "黄线是允许等待的上限。每条从到达时刻重新计时，到任务实际开始为止。"
+      : "时间线上没有 P1。先添加一个 P1，再和其他架构对照。";
+  }
+  deadline.addEventListener("input", function () { inspectJobs(simulate(st.arch, st.events)); });
+
   var archBtns = Array.prototype.slice.call(document.querySelectorAll("#m28-sim [data-arch]"));
   function render() {
     stopAnim();
@@ -1161,6 +1214,7 @@
     $("m28-sim-name").textContent = st.arch + " · " + NAME[st.arch];
     archBtns.forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-arch") === st.arch ? "true" : "false"); });
     say(st.arch, stats(r));
+    inspectJobs(r);
     table();
   }
   function setArch(a) { if (a < 1 || a > 5) return; st.arch = a; render(); }
@@ -1188,5 +1242,6 @@
   render();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

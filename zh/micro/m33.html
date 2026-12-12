@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M33 Comunicaciones serie · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -49,7 +50,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -72,8 +74,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 3 · Temporizadores y comunicaciones serie · M31–M34</div>
-<h1>Comunicaciones serie</h1>
-<p class="zh">串行通信与 UART 帧</p>
+<h1>把一帧 UART 读成字母</h1>
+<p class="subtitle" lang="es">Comunicaciones serie</p>
 <div class="meta">
 
 
@@ -82,61 +84,15 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">微控制器经常要接外部外设。线该怎么连？这一章从"几根线"讲起：并行还是串行、要不要传时钟、能不能双向；然后把最常用的异步串口 <b class="t">UART (Universal Asynchronous Receiver/Transmitter)</b>——通用异步收发器的一帧拆开，看发送端怎样把位一个个移出去、接收端怎样在每一位的中间采样；最后接到 PC 上：RS-232 和虚拟 COM 口。下一章 <a href="m34.html">M34</a> 再讲 MSP430 的 USCI 怎样实现它。</p>
+<p class="lede">逻辑分析仪从左到右记下了 <code>1 0 0 0 0 0 1 0</code> 八个数据位。终端显示的是 A，可 A 的二进制明明写成 <code>01000001</code>。先找出线上最早到达的是哪一位，再让接收端的时钟慢一点，看 A 还能不能认出来。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m33-builder">让采样点偏移 8%</a>
+<a href="#m33-sc-vote" data-at="3">看三个样本怎么表决</a>
+<a href="#m33-sc-board" data-at="4">追到电脑的串口</a>
+<a href="#m33-obj">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="m33-obj">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M33.1</span>
-<div class="txt"><span>区分并行与串行接口，说出串行的 5 个优点和 1 个缺点</span><span class="es">Interfaz paralela vs serie; tiempo de bit.</span><a href="#m33-s0">→ §0 几根线</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.2</span>
-<div class="txt"><span>区分同步与异步：时钟是否传输、最少几根线、异步为什么要约定频率</span><span class="es">Comunicaciones síncronas y asíncronas.</span><a href="#m33-s1">→ §1 时钟传不传</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.3</span>
-<div class="txt"><span>说出 símplex、semi-dúplex、dúplex 的含义、最少线数和例子</span><span class="es">Clasificación según la dirección de la comunicación.</span><a href="#m33-s2">→ §2 方向</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.4</span>
-<div class="txt"><span>比较 SPI 与 I2C：主从、地址、起止条件、ACK、选择线、半双工与全双工、各自适合什么</span><span class="es">Interfaces serie síncronos SPI e I2C.</span><a href="#m33-s3">→ §3 SPI 与 I2C</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.5</span>
-<div class="txt"><span>画出 UART 帧：空闲高电平、起始位、7/8 个数据位（低位先发）、可选校验位、1/2 个停止位；说出要约定的 4 个参数</span><span class="es">Estructura de un carácter o trama UART.</span><a href="#m33-s4">→ §4 一帧</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.6</span>
-<div class="txt"><span>由帧格式和波特率算出每帧位数、tiempo de bit 和传输时间</span><span class="es">Velocidad en baudios y tiempo de bit.</span><a href="#m33-s4b">→ §4 算时间</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.7</span>
-<div class="txt"><span>描述 UART 发送器和接收器的结构：移位寄存器、下降沿检测、在位中心采样、计数器</span><span class="es">Esquema general del transmisor y receptor de la UART.</span><a href="#m33-s5">→ §5 发送与接收</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.8</span>
-<div class="txt"><span>解释时钟偏差为什么会读错、多数表决怎样抗干扰；记住标准波特率和 5% 的界限</span><span class="es">Deriva de relojes, mayoría de voto, tasas estándar.</span><a href="#m33-s6">→ §6 时钟偏差</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M33.9</span>
-<div class="txt"><span>说出 RS-232 的电平（mark / space）、DB9、15 m、点对点；为什么要电平转换；虚拟 COM 口和开发板上的 MSP Application UART1</span><span class="es">RS-232 y puertos COM virtuales.</span><a href="#m33-s7">→ §7 接到 PC</a></div>
-<button aria-pressed="false" class="chk" data-obj="M33.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M33"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="m33-s0">
 <h2><span class="n">§0</span>传一个字节，要几根线？ <span class="tag">M33.1</span></h2>
@@ -401,8 +357,8 @@ window.MathJax = {
 </div>
 <ol class="captions">
 <li><b>símplex</b>（单向）：信息只朝一个方向走。至少 2 根线：数据线和地线。例子：单向的 UART。</li>
-<li data-dur="4000"><b>semi-dúplex</b>（半双工）：双向，但只有<b>一根</b>数据线，两个方向轮流用，<span class="c-r">不能同时</span>。至少 2 根线。例子：I2C 接口。</li>
-<li data-dur="4000"><b>dúplex</b>（全双工）：有<b>两根</b>数据线，两个方向可以同时传。至少 3 根线：两根数据线加地线。例子：SPI 和双向 UART。</li>
+<li data-dur="4000"><b>semi-dúplex</b>（半双工）允许双向传输，但两个方向<span class="c-r">不能同时</span>使用。图中共用一根数据线。以 I2C 为例，另有时钟线和参考地。</li>
+<li data-dur="4000"><b>dúplex</b>（全双工）允许同时收发。图中收发各有一根数据线，再加参考地。典型双向 UART 和常规四线 SPI 都支持全双工。</li>
 <li data-dur="4200">UART 出现了两次。有些资料一边把 UART 定义为双向、全双工，一边又拿“单向的 UART”作 símplex 的例子：只用一个方向时就是 símplex，收发都用时是 dúplex。</li>
 </ol>
 
@@ -417,7 +373,7 @@ window.MathJax = {
 </tbody>
 </table>
 </div>
-<p class="takeaway">半双工和全双工的分界就是数据线的根数：一根只能轮流，两根才能同时。</p>
+<p class="takeaway">判断双工方式，问的是能否同时双向传输。I2C 的两端轮流驱动同一条 SDA。常见的双线 UART 把 TX 和 RX 分开，可以同时收发。总线还可能有地线、时钟线和片选线，不能只数导线总数。</p>
 
 </section>
 
@@ -538,7 +494,7 @@ window.MathJax = {
 <section class="sec" id="m33-s4">
 <h2><span class="n">§4</span>一帧 UART <span class="tag">M33.5 · M33.6</span></h2>
 <p class="hook"><span class="zh">没有时钟线，接收端怎么知道"一个字符从这里开始"？</span><span class="es">La estructura de un carácter o trama.</span></p>
-<p>UART 定义了实现异步串行通信的物理接口，典型应用是 PC 和微控制器之间的通信。按定义，UART 是双向、全双工、<b>不传时钟</b>的通信，<b>一个字符一个字符</b>（一帧一帧）地传；帧与帧之间的间隔没有规定，但<b>帧内部的时序是刚性的</b>：每一位占一个 tiempo de bit，各位的顺序也永远不变。</p>
+<p>UART 是异步串行收发器。常见 UART 接法可以双向全双工通信，线上<b>不传时钟</b>，<b>一个字符一个字符</b>（一帧一帧）地传；帧与帧之间的间隔没有规定，但<b>帧内部的时序是刚性的</b>：每一位占一个 tiempo de bit，各位的顺序也永远不变。</p>
 <figure class="stage" data-ms="3600" data-scene="" id="m33-sc-frame">
 <div class="stage-title"><span>Escena 4 · estructura de la trama</span><b>核心场景</b></div>
 <div aria-label="动画：UART 一帧的结构，空闲、起始位、数据位、校验位、停止位" class="stage-canvas" tabindex="0">
@@ -633,9 +589,9 @@ window.MathJax = {
 </div>
 </div>
 <h3>动手：帧构造器</h3>
-<p>输入一个字符，改数据位、校验、停止位和波特率，看 TX 线上的波形和时间。打开"RX 采样"能看到接收端在哪里采样（§5）；拖动偏差滑块，模拟接收端时钟偏快或偏慢（§6 详解）。</p>
 <figure class="stage" id="m33-builder">
 <div class="stage-title"><span>Simulador · trama UART</span><b>自己动手</b></div>
+<p class="lab-tip">先按默认的 A、8N1、9600 baud 发一次。10 位只用约 1.042 ms。把<b>接收端位时间</b>偏差调到 +8%，这表示接收端更慢。红点从哪个数据位开始出现？再改成 −8%，检查停止位是不是也读错了。这里用单点采样，<a href="#m33-s6">§6</a> 会再引入多数表决。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m33-builder-t" role="img" viewbox="0 0 800 280">
 <title id="m33-builder-t">UART 帧构造器：按所选字符和格式画出 TX 线的波形；下方是接收端在每一位中间的采样点和读到的值</title>
@@ -652,11 +608,14 @@ window.MathJax = {
 <label class="m33-range" for="m33-fb-drift">接收端 tiempo de bit 偏差 <input id="m33-fb-drift" max="10" min="-10" step="0.5" type="range" value="0"/><output for="m33-fb-drift" id="m33-fb-dv">0.0 %</output></label>
 <button aria-pressed="true" class="sw" id="m33-fb-rx" type="button"><span class="knob"></span><span class="lab">RX 采样</span></button>
 <button class="press" id="m33-fb-send" type="button">▶ 发送</button>
+<button class="mini" id="m33-early" type="button">位时间 −8%</button>
+<button class="mini" id="m33-late" type="button">位时间 +8%</button>
 <button class="mini" id="m33-fb-zero" type="button">偏差归零</button>
 <p aria-live="polite" class="out" id="m33-fb-out">'A' = 0x41：8 个数据位、无校验、1 个停止位，9600 baudios。</p>
 </div>
 <p class="stage-note">只支持 0–255 的单字节字符。7 个数据位时只发低 7 位。偏差 e &gt; 0 表示接收端的 tiempo de bit 比发送端长（时钟偏慢），e &lt; 0 表示偏短。</p>
 </figure>
+<p>回看默认字符 A。位时间长 8% 时，接收器原本要在第 6.5 个位时间读 b5，却拖到 6.5 × 1.08 = 7.02，读到 b6。结果变为 <code>0xA1</code>，停止位仍然读到 1。反过来缩短 8%，停止位落在 9.5 × 0.92 = 8.74，读成 b7 的 0。前一种错误可能悄悄通过，后一种能被帧错误标志抓住。</p>
 <h3 id="m33-s4b">一帧要多久 <span class="tag">M33.6</span></h3>
 <p>每一位都占一个 tiempo de bit，所以只要数清一帧有几位：</p>
 <div class="formula" data-tex="N = 1 + \class{c-b}{n_d} + n_p + n_s \qquad T_{bit} = \frac{1}{v} \qquad t = \frac{n_{car}\cdot N}{v}">N = 1 + n_d + n_p + n_s　　T_bit = 1 / v　　t = n_car · N / v</div>
@@ -1021,6 +980,59 @@ window.MathJax = {
 </div>
 </section>
 
+<section class="sec" id="m33-obj">
+<h2>把一帧 UART 读成字母 <span class="tag">回顾</span></h2>
+<p>拿到未知的串口截图，先圈起始位和停止位，再按时间顺序给 b0 到 b7 编号。若末尾开始读错，把线路电平、接收位宽和帧格式分别列为待查条件。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M33.1</span>
+<div class="txt"><span>区分并行与串行接口，说出串行的 5 个优点和 1 个缺点</span><span class="es">Interfaz paralela vs serie; tiempo de bit.</span><a href="#m33-s0">→ §0 几根线</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.2</span>
+<div class="txt"><span>区分同步与异步：时钟是否传输、最少几根线、异步为什么要约定频率</span><span class="es">Comunicaciones síncronas y asíncronas.</span><a href="#m33-s1">→ §1 时钟传不传</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.3</span>
+<div class="txt"><span>说出 símplex、semi-dúplex、dúplex 的含义、最少线数和例子</span><span class="es">Clasificación según la dirección de la comunicación.</span><a href="#m33-s2">→ §2 方向</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.4</span>
+<div class="txt"><span>比较 SPI 与 I2C：主从、地址、起止条件、ACK、选择线、半双工与全双工、各自适合什么</span><span class="es">Interfaces serie síncronos SPI e I2C.</span><a href="#m33-s3">→ §3 SPI 与 I2C</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.5</span>
+<div class="txt"><span>画出 UART 帧：空闲高电平、起始位、7/8 个数据位（低位先发）、可选校验位、1/2 个停止位；说出要约定的 4 个参数</span><span class="es">Estructura de un carácter o trama UART.</span><a href="#m33-s4">→ §4 一帧</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.6</span>
+<div class="txt"><span>由帧格式和波特率算出每帧位数、tiempo de bit 和传输时间</span><span class="es">Velocidad en baudios y tiempo de bit.</span><a href="#m33-s4b">→ §4 算时间</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.7</span>
+<div class="txt"><span>描述 UART 发送器和接收器的结构：移位寄存器、下降沿检测、在位中心采样、计数器</span><span class="es">Esquema general del transmisor y receptor de la UART.</span><a href="#m33-s5">→ §5 发送与接收</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.8</span>
+<div class="txt"><span>解释时钟偏差为什么会读错、多数表决怎样抗干扰；记住标准波特率和 5% 的界限</span><span class="es">Deriva de relojes, mayoría de voto, tasas estándar.</span><a href="#m33-s6">→ §6 时钟偏差</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M33.9</span>
+<div class="txt"><span>说出 RS-232 的电平（mark / space）、DB9、15 m、点对点；为什么要电平转换；虚拟 COM 口和开发板上的 MSP Application UART1</span><span class="es">RS-232 y puertos COM virtuales.</span><a href="#m33-s7">→ §7 接到 PC</a></div>
+<button aria-pressed="false" class="chk" data-obj="M33.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M33"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="m33-quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -1180,7 +1192,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1292,12 +1304,23 @@ window.MathJax = {
       }
       for (i = 0; i < ns; i++) if (rx[1 + nd + np + i] !== 1) { probs.push("停止位读到 0"); break; }
       var good = !wrongVal.length;
+      // Show the exact crossing, even if adjacent bits happen to be equal.
+      var crossing = "";
+      for (i = 0; i < N; i++) {
+        var sample = (i + 0.5) * (1 + e), slot = Math.floor(sample);
+        if (slot === i) continue;
+        var source = slot >= N ? "空闲区" : L[slot].n;
+        crossing = "<br>首次越界在 <b>" + L[i].n + "</b>。原定 " + (i + 0.5) +
+          " 个位时间，实际 " + fmt(sample, 4) + "，落到 " + source +
+          (rx[i] === L[i].v ? "。两格数值恰好相同。" : "。这一位从 " + L[i].v + " 读成了 " + rx[i] + "。");
+        break;
+      }
       h += "<br>RX · 偏差 e = " + (st.drift > 0 ? "+" : "") + fmt(st.drift, 1) + " %：" +
         (good ? "<span class=\"ok\">每一位都读对</span>" : "<span class=\"bad\">读错 " + wrongVal.join("、") + "</span>") +
         (wrongPos.length ? "；<span class=\"y\">" + wrongPos.join("、") + " 的采样点已落进相邻位，只是值碰巧相同</span>" : "") +
         " → 收到 " + hex2(got) + " " + shown(got) + (good ? " <span class=\"ok\">✓</span>" : " <span class=\"bad\">✗</span>") +
         (probs.length ? "（" + probs.join("，") + "）" : "") +
-        "。这一帧的理想界限 ±1/(2N−1) = ±" + fmt(100 / (2 * N - 1), 2) + " %（见 §6）。";
+        "。这一帧的理想界限 ±1/(2N−1) = ±" + fmt(100 / (2 * N - 1), 2) + " %（见 §6）。" + crossing;
     }
     out.innerHTML = h;
   }
@@ -1356,6 +1379,14 @@ window.MathJax = {
     rxBtn.setAttribute("aria-pressed", st.rx ? "true" : "false");
     changed();
   });
+  function compareDrift(value) {
+    st.rx = true;
+    rxBtn.setAttribute("aria-pressed", "true");
+    st.drift = value; drIn.value = value;
+    showDrift(); changed();
+  }
+  $("m33-early").addEventListener("click", function () { compareDrift(-8); });
+  $("m33-late").addEventListener("click", function () { compareDrift(8); });
   zero.addEventListener("click", function () { st.drift = 0; drIn.value = "0"; showDrift(); changed(); });
   sendBtn.addEventListener("click", send);
 
@@ -1367,5 +1398,6 @@ window.MathJax = {
   draw();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

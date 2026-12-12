@@ -1,0 +1,29 @@
+.office-hours { background: var(--tint); padding: clamp(16px,3cqw,30px); border-block: 1px solid var(--tone); }
+.queue-request h2 { margin: 0 0 5px -.45em; }
+.queue-request p { color: var(--body); font-size: 15px; }
+.queue-case { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr); gap: 20px 4cqw; margin-bottom: 15px; }
+.queue-evidence { display: grid; gap: 10px; align-self: start; }
+.queue-evidence button { display: grid; gap: 5px; background: var(--surface); padding: 14px; border: 1px solid var(--line); font-size: 14px; text-align: left; }
+.queue-evidence button:hover { border-color: var(--tone); }
+.queue-evidence button[aria-pressed=true] { border-color: var(--tone); box-shadow: inset 4px 0 0 var(--tone); }
+.queue-evidence button > span:first-child { display: flex; justify-content: space-between; font-weight: 650; font-size: 15px; }
+.queue-evidence button > span:first-child::after { content: '＋ 加入'; font-size: 13px; color: var(--tone); }
+.queue-evidence button[aria-pressed=true] > span:first-child::after { content: '✓ 已加入'; }
+.queue-evidence small { color: var(--muted); font-size: 12px; }
+.queue-row { display: grid; align-items: center; grid-template-columns: max-content 1fr 2ch; gap: 9px; font: 500 13px/1.7 var(--mono); }
+.queue-row i { display: grid; grid-template-columns: repeat(14, minmax(0,1fr)); gap: 3px; }
+.queue-row b { background: var(--tone); height: 12px; border-radius: 2px; }
+.queue-analysis { display: flex; flex-direction: column; min-width: 0; align-items: flex-start; }
+.queue-trace { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--tone); font: 550 12px/1.4 var(--mono); }
+.queue-trace span { border: 1px solid var(--tone); padding: 4px 9px; }
+.queue-analysis blockquote { margin: 15px 0; font-size: clamp(18px,2.4cqw,23px); font-weight: 600; line-height: 1.65; }
+.queue-analysis p { font-size: 14px; color: var(--body); margin: 0; }
+.queue-analysis button { padding: 9px 0; background: transparent; color: var(--body); text-decoration: underline; text-underline-offset: 3px; border: none; font-size: 13px; }
+.queue-analysis button:disabled { text-decoration: none; }
+@container opening (max-width: 695px) {
+  .queue-case { grid-template-columns: 1fr; }
+  .queue-evidence button { padding: 10px 12px; gap: 3px; }
+  .queue-row { font-size: 12px; }
+  .queue-trace { gap: 5px; }
+  .queue-trace span { padding-inline: 5px; }
+}

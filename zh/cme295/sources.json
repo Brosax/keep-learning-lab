@@ -3,7 +3,7 @@
   "title": "Transformer 与大语言模型",
   "offering": "2026 秋季 · 2025 完整资料补充",
   "source_url": "https://cme295.stanford.edu/syllabus/",
-  "verified_at": "2026-11-20T20:13:46.285357+00:00",
+  "verified_at": "2026-12-12T04:08:49.735382+00:00",
   "scope": "Official publicly accessible course materials discovered from course pages and official repositories; videos and restricted materials remain source links. See discovery metadata for crawl scope and failures.",
   "resources": [
     {
@@ -635,7 +635,13 @@
       "status": "downloaded",
       "bytes": 3526772,
       "sha256": "2a4952960f350e50a3a4a847371b80b8aaa09ba82d1c2a8f6b30450e392a1fe4",
-      "lesson_references": []
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "CLIP 论文 · 图文配对示意图",
+          "url": "https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2"
+        }
+      ]
     },
     {
       "title": "均匀仿射量化背景 · Jacob 等 2018（非NF4）",
@@ -723,6 +729,81 @@
           "lesson_id": "08",
           "title": "2026 第 8 讲官方课件 · 生成速度与缓存",
           "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture8.pdf#page=108"
+        }
+      ]
+    },
+    {
+      "title": "2026 第 7 讲官方录像",
+      "url": "https://www.youtube.com/watch?v=uoSynlTDyMs",
+      "type": "video",
+      "status": "external_link",
+      "lesson_references": [
+        {
+          "lesson_id": "07",
+          "title": "2026 第 7 讲官方录像",
+          "url": "https://www.youtube.com/watch?v=uoSynlTDyMs"
+        }
+      ]
+    },
+    {
+      "title": "2026 第 8 讲官方录像",
+      "url": "https://www.youtube.com/watch?v=rkByitBwAQo",
+      "type": "video",
+      "status": "external_link",
+      "lesson_references": [
+        {
+          "lesson_id": "08",
+          "title": "2026 第 8 讲官方录像",
+          "url": "https://www.youtube.com/watch?v=rkByitBwAQo"
+        }
+      ]
+    },
+    {
+      "title": "2026 第 9 讲官方课件 · Trending topics",
+      "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf",
+      "type": "slides",
+      "local": "materials/fall26-cme295-lecture9.pdf",
+      "status": "downloaded",
+      "bytes": 10449658,
+      "sha256": "27374fd74d487edf8cf4fcebf6379e43457be62b184fa22b951a83c410cd8dc6",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "2026 第 9 讲官方课件 · 多模态与 Vision Transformer",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=43"
+        },
+        {
+          "lesson_id": "09",
+          "title": "2026 第 9 讲官方课件 · 图文对齐与 VLM",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=65"
+        },
+        {
+          "lesson_id": "09",
+          "title": "2026 第 9 讲官方课件 · 决策模型与概率校准",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=75"
+        },
+        {
+          "lesson_id": "09",
+          "title": "2026 第 9 讲官方课件 · 循环 Transformer 与研究方向",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=100"
+        },
+        {
+          "lesson_id": "09",
+          "title": "2026 第 9 讲官方课件 · 编程助手与结课反思",
+          "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf#page=113"
+        }
+      ]
+    },
+    {
+      "title": "2026 第 9 讲官方录像",
+      "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY",
+      "type": "video",
+      "status": "external_link",
+      "lesson_references": [
+        {
+          "lesson_id": "09",
+          "title": "2026 第 9 讲官方录像",
+          "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY"
         }
       ]
     }
@@ -1053,23 +1134,24 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-11-20T20:13:46.285357+00:00",
+  "lesson_references_updated_at": "2026-12-12T04:08:49.735382+00:00",
   "local_files_verification": {
-    "verified_at": "2026-11-20T20:13:46.285357+00:00",
+    "verified_at": "2026-12-12T04:08:49.735382+00:00",
     "algorithm": "SHA-256",
-    "published_files": 40,
-    "published_bytes": 118525852,
+    "published_files": 41,
+    "published_bytes": 128975510,
     "verified_historical_downloads": 37,
     "discovery_only_files": [],
     "newly_archived_files": [
       "materials/clip-radford2021.pdf",
       "materials/fall26-cme295-lecture7.pdf",
-      "materials/fall26-cme295-lecture8.pdf"
+      "materials/fall26-cme295-lecture8.pdf",
+      "materials/fall26-cme295-lecture9.pdf"
     ],
-    "result": "All 40 published files have verified sizes and hashes; 37 historical downloads retain matching metadata."
+    "result": "All 41 published files have verified sizes and hashes; 37 historical downloads retain matching metadata."
   },
   "official_schedule_snapshot": {
-    "checked_at": "2026-11-20T20:13:46.285357+00:00",
+    "checked_at": "2026-12-12T04:08:49.735382+00:00",
     "url": "https://cme295.stanford.edu/syllabus/",
     "slides": [
       "01",
@@ -1079,7 +1161,8 @@
       "05",
       "06",
       "07",
-      "08"
+      "08",
+      "09"
     ],
     "videos": [
       "01",
@@ -1087,7 +1170,11 @@
       "03",
       "04",
       "05",
-      "06"
-    ]
+      "06",
+      "07",
+      "08",
+      "09"
+    ],
+    "verification": "All nine current slide files match the public Stanford syllabus downloads. Video IDs are those listed in the syllabus. Playback was not tested."
   }
 }

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M33 Privacidad y seguridad · EI</title>
+<title>M33 智能住宅需要记住什么 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .m33-k { display: inline-block; font: 700 11px/1 var(--f-mono); padding: 3px 6px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
@@ -28,19 +29,20 @@
 .m33-bio .tn { font-weight: 600; }
 .m33-mn { font-family: var(--f-display); font-weight: 700; letter-spacing: .04em; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M33"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 3 · Otros aspectos · M33</div>
-<h1>Privacidad y Seguridad</h1>
-<p class="zh">隐私与安全</p>
+<h1>智能住宅需要记住什么</h1>
+<p class="zh" lang="es">Privacidad y Seguridad</p>
 <div class="meta">
 
 <span><b>6</b> 个学习目标</span>
@@ -48,50 +50,24 @@
 
 
 </div>
-<p class="lede">智能环境要“懂你”，就得一直看着你、听着你、记下你。它越聪明，你的生活就越透明，攻击者能下手的地方也越多。这一章先讨论隐私为什么是一个社会问题，再在一栋智能住宅里找风险点，然后分清 <b class="t">seguridad</b>、<b class="t">privacidad</b> 和 <b class="t">confiabilidad</b>，最后看两类技术手段：<b class="t">biometría</b>（生物识别），以及密码算法该用硬件还是软件实现。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">3.3.1</span>
-<div class="txt"><span>讨论智能环境中隐私的社会层面</span><span class="es">Discutir aspectos sociales de la privacidad en entornos inteligentes.</span><a href="#s1">→ §1 El lado oscuro：隐私的社会层面</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.3.2</span>
-<div class="txt"><span>识别智能环境中的隐私和安全问题</span><span class="es">Identificar problemas de privacidad y seguridad en un entorno inteligente.</span><a href="#s2">→ §2 六个特点 · §3 住宅风险地图</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.3.3</span>
-<div class="txt"><span>定义 seguridad、privacidad、confiabilidad 三个概念</span><span class="es">Definir los conceptos de seguridad, privacidad y confiabilidad.</span><a href="#s4">→ §4 三个概念</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.3.4</span>
-<div class="txt"><span>列举一种生物特征测量应具备的特征</span><span class="es">Enumerar las características de una medida biométrica.</span><a href="#s5">→ §5 认证与生物特征的六个要求</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.3.5</span>
-<div class="txt"><span>区分各种生物识别技术（优点与弱点）</span><span class="es">Distinguir entre técnicas biométricas (fortalezas y debilidades).</span><a href="#s6">→ §6 生物识别技术比一比</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.3.6</span>
-<div class="txt"><span>区分用硬件和用软件实现的密码算法</span><span class="es">Distinguir entre algoritmos criptográficos implementados por hardware o por software.</span><a href="#s7">→ §7 硬件还是软件 · §8 安全启动</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M33"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">座椅传感器可以帮读者开灯。若每次入座都记下身份、时间和座位，一张照明日志也能描出一个人的作息。请从开灯这个目的出发，决定哪些数据有理由留下。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">删到只剩完成任务所需的数据 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 8 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>El lado oscuro：隐私的社会层面</a>
+<a href="#s2"><span>&#167;2</span>智能环境哪里不一样</a>
+<a href="#s3"><span>&#167;3</span>在智能住宅里找风险点</a>
+<a href="#s4"><span>&#167;4</span>Seguridad · Privacidad · Confiabilidad</a>
+<a href="#s5"><span>&#167;5</span>证明“你是你”：认证与生物特征</a>
+<a href="#s6"><span>&#167;6</span>生物识别技术比一比</a>
+<a href="#s7"><span>&#167;7</span>密码算法：用硬件还是用软件？</a>
+<a href="#s8"><span>&#167;8</span>应用：安全启动与安全下载</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>El lado oscuro：隐私的社会层面 <span class="tag">3.3.1</span></h2>
+<p class="ei-entry">先把场景中的两位使用者分开。读者希望灯亮，管理者希望知道哪里最常被使用。二者的目的不同，所需数据和合理保留时间也会不同。下面的隐私讨论，就从“谁为了什么可以看见什么”开始。</p>
 <p>Bloque 1 读过 Jean-Claude Burgelman 的 <i>La visión de la inteligencia ambiental</i>，其中一节叫 “El lado oscuro”（黑暗面）。这一章就从它开始：如果我们对安全的渴望变得过于执着，AmI 可能滑向 “el control total y hacia la pérdida total de intimidad”——彻底的控制与隐私的彻底丧失。</p>
 <p>从美剧 <i>Person of Interest</i> 说起：一台连着全世界所有摄像头、麦克风和电话的超级计算机。第一反应是“不可能”，但背后的想法是真的：无处不在的 ICT 可以在我们同意或不同意的情况下，了解我们生活的公私方方面面。</p>
 <div class="note">
@@ -353,16 +329,24 @@
 <div class="panel" data-pane="lss" hidden="">
 <span class="verdict star">从设计上避开图像</span>
 <p>Lensless smart sensor（无透镜智能传感器）用微小的衍射光栅代替镜头，CMOS 上得到的是一团 “blob”（点扩散函数的集合）。算法能据此数人、定位，但处理链上任何地方都不形成人眼可识别的图像；分辨率低到 320 × 320 像素，处理在传感器本地完成，blob 数据不输出也不保存。</p>
-<p class="aside">注意：LSS 出自芯片厂商对自家产品的推介。可以把它看作 privacidad por diseño（隐私始于设计）的一个例子。</p>
+<p class="aside">这是厂商说明里的 <b>privacidad por diseño</b>（隐私始于设计）案例。评估类似产品时，除了问是否输出人脸图像，还要追问是否保留可关联的时间、地点或标识符。下面的座位日志把这个问题单独拿出来讨论。</p>
 </div>
 </div>
 <p class="aside">规模再放大就是 smart city，已经有真实事件：例如 2016 年旧金山公交售票机被勒索软件锁定、达拉斯的警报系统被黑、基辅一座变电站被攻破导致部分停电、波兰有轨电车系统被劫持导致车辆脱轨（补充）。</p>
 
+
+<div id="ei-lab" class="ei-experiment" data-ei-case="33" tabindex="-1">
+<h3>删到只剩完成任务所需的数据</h3>
+<p>让阅览室做到两件事，一是现场自动开灯，二是统计每天的使用次数。逐个关掉上传字段，看看什么条件下这两件事仍能完成。这里使用虚构记录，不读取你的设备。</p>
+<div data-workbench=""></div>
+<noscript>启用 JavaScript 即可操作这个案例。也可以直接展开下面的讨论。</noscript>
+</div>
+<details class="ei-debrief"><summary>记录里不写姓名就足够了吗？</summary><p>去掉姓名仍可能留下可关联的座位和时刻。汇总能减少暴露，但在人数很少的房间里也可能泄露活动规律。保留期限、访问权限和用户是否知情，都值得另行检查。</p></details>
 </section>
 
 <section class="sec" id="s4">
 <h2><span class="n">§4</span>Seguridad · Privacidad · Confiabilidad <span class="tag">3.3.3</span></h2>
-<p>三个词常被混用，其实可以分得很清楚：</p>
+<p>为刚才的日报分别写三条要求。谁有权打开日报，事先有没有说清用途，系统发生故障还能不能按时出表？读过下列定义后，把这些问题与相应概念配对。</p>
 <div class="note">
 <span class="lbl">定义 · 3.3.3</span>
 <ul>
@@ -909,6 +893,45 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>替读者审阅一份数据说明 <span class="tag plain">学习目标</span></h2>
+<p>用自己的话答复“我离开以后还留下什么，谁能看到，多久删除”。再把需要保密、需要本人同意和需要可靠运行的要求分别归类。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">3.3.1</span>
+<div class="txt"><span>讨论智能环境中隐私的社会层面</span><span class="es">Discutir aspectos sociales de la privacidad en entornos inteligentes.</span><a href="#s1">→ §1 El lado oscuro：隐私的社会层面</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.3.2</span>
+<div class="txt"><span>识别智能环境中的隐私和安全问题</span><span class="es">Identificar problemas de privacidad y seguridad en un entorno inteligente.</span><a href="#s2">→ §2 六个特点 · §3 住宅风险地图</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.3.3</span>
+<div class="txt"><span>定义 seguridad、privacidad、confiabilidad 三个概念</span><span class="es">Definir los conceptos de seguridad, privacidad y confiabilidad.</span><a href="#s4">→ §4 三个概念</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.3.4</span>
+<div class="txt"><span>列举一种生物特征测量应具备的特征</span><span class="es">Enumerar las características de una medida biométrica.</span><a href="#s5">→ §5 认证与生物特征的六个要求</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.3.5</span>
+<div class="txt"><span>区分各种生物识别技术（优点与弱点）</span><span class="es">Distinguir entre técnicas biométricas (fortalezas y debilidades).</span><a href="#s6">→ §6 生物识别技术比一比</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.3.6</span>
+<div class="txt"><span>区分用硬件和用软件实现的密码算法</span><span class="es">Distinguir entre algoritmos criptográficos implementados por hardware o por software.</span><a href="#s7">→ §7 硬件还是软件 · §8 安全启动</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M33"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -940,7 +963,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/field.js?v=ef996be17908"></script>
 <script>
 
 (function () {

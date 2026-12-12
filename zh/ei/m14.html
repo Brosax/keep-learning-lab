@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M14 La Internet de las Cosas · EI</title>
+<title>M14 从物联网到数字孪生 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
   
   .msg.on .s-box { fill: var(--signal-soft); stroke: var(--signal); stroke-width: 2; }
@@ -36,19 +37,20 @@
   .conv th { white-space: nowrap; width: 1%; }
   .conv td { overflow-wrap: anywhere; word-break: break-all; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M14"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 1 · Introducción · M14</div>
-<h1>La Internet de las Cosas y más allá</h1>
-<p class="zh">物联网及其之后</p>
+<h1>从物联网到数字孪生</h1>
+<p class="zh" lang="es">La Internet de las Cosas y más allá</p>
 <div class="meta">
 
 <span><b>7</b> 个学习目标</span>
@@ -56,56 +58,25 @@
 
 
 </div>
-<p class="lede">Internet 先把计算机连起来，又把人连起来；<b class="t">Internet de las Cosas (ES) / Internet of Things, IoT (EN)</b>——物联网，要把“物”也连上。这一章先沿时间线看 IoT 从哪里来，再分清四个常被混用的词：IoT、M2M、CPS、gemelo digital；然后看三个大主题 Big Data、smart grid、smart city（以 Santander 为例）；最后用计算器体会，为什么说 IPv6 是 IoT 的前提。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">1.4.1</span>
-<div class="txt"><span>讲清 IoT 的起源和演变</span><span class="es">Explicar los orígenes y evolución de IoT (Internet Of Things).</span><a href="#s1">→ §1 从 ARPANET 到 IoT</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.4.2</span>
-<div class="txt"><span>区分 IoT、M2M、CPS 和 Digital Twins</span><span class="es">Distinguir entre IoT, M2M (Machine To Machine), CPS (Cyber Physical Systems) y Digital Twins.</span><a href="#s4">→ §4 四个概念对照（§2、§3 先分别讲）</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.4.3</span>
-<div class="txt"><span>定义 Big Data</span><span class="es">Definir Big Data.</span><a href="#s5">→ §5 Big Data</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.4.4</span>
-<div class="txt"><span>解释 smart grid 的概念</span><span class="es">Explicar el concepto de smart grid.</span><a href="#s6">→ §6 Smart grid</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.4.5</span>
-<div class="txt"><span>解释 smart city 的概念</span><span class="es">Explicar el concepto de smart city.</span><a href="#s7">→ §7 Smart city</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.4.6</span>
-<div class="txt"><span>分析几个 smart city 的实例</span><span class="es">Analizar algunos ejemplos de smart city.</span><a href="#s8">→ §8 Santander 与 Málaga</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.4.7</span>
-<div class="txt"><span>区分 IPv6 和 IPv4（ejercicio）</span><span class="es">Distinguir entre IPv6 y IPv4 (ejercicio).</span><a href="#s9">→ §9 IPv4 与 IPv6 · 计算器</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.4.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M14"><span class="val">0 / 7 已掌握</span><span class="bar"><i></i></span></div>
-<p class="aside">标 <span class="tag plain">补充</span> 的内容属于拓展，可以略读；其余内容是本章重点。</p>
-
+<p class="lede">墙上的屏幕显示教室 24 °C。打开窗，屏幕能跟着更新，这算有了数字孪生吗？让屏幕先回答一个更难的问题。窗户关着和开着，十分钟以后分别会有多冷？</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">给教室开一扇虚拟的窗 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 9 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>从 ARPANET 到“物”的互联网</a>
+<a href="#s2"><span>&#167;2</span>IoT 与 M2M</a>
+<a href="#s3"><span>&#167;3</span>CPS 与 gemelo digital</a>
+<a href="#s4"><span>&#167;4</span>四个概念放在一起比</a>
+<a href="#s5"><span>&#167;5</span>Big Data</a>
+<a href="#s6"><span>&#167;6</span>Smart grid：会“思考”的电网</a>
+<a href="#s7"><span>&#167;7</span>Smart city</a>
+<a href="#s8"><span>&#167;8</span>实例：Santander 与 Málaga</a>
+<a href="#s9"><span>&#167;9</span>IPv4 与 IPv6</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>从 ARPANET 到“物”的互联网 <span class="tag">1.4.1</span></h2>
+<p class="ei-entry">同一支温度计，可以只在本机显示，可以把读数发给楼里的控制器，也可以成为在线模型的数据源。读时间线时，留意每次变化究竟增加了哪一种能力。</p>
 <p>IoT 不是某一天突然发明的，而是几条线慢慢汇合的结果：Internet 本身、<b class="t">informática ubicua (ES) / ubiquitous computing (EN)</b>——泛在计算、<b class="t">RFID (Radio Frequency IDentification)</b>——射频识别、M2M 遥测，以及后来的 CPS 和数字孪生。点「下一步」把时间线走一遍：</p>
 <div class="stepper" id="tl">
 <figure>
@@ -445,7 +416,7 @@
 <div class="note">
 <span class="lbl">定义 · Digital twin</span>
 <p><b class="t">gemelo digital (ES) / digital twin (EN)</b>——数字孪生：一个对象或系统的<b>虚拟表示</b>，覆盖它的整个生命周期，用实时数据更新，并用仿真、machine learning 和推理来辅助决策。它可以看作物理世界与虚拟世界之间的<b>双向结合</b>，用来做智能数据分析和系统监控。</p>
-<p>要记住：它比 CPS <b>更进一步</b>（“un paso más allá”）。简短版：通过传感器或自动化装置获得的信息，建立一个过程、产品或服务的虚拟模型。</p>
+<p>以开窗为例，CPS 关注传感、计算和物理过程如何组成反馈回路。加入与这间教室对应、能被读数持续校正的模型后，我们可以在模型里先试两个互斥方案。两种描述可以同时成立。</p>
 </div>
 <figure>
 <div class="fig">
@@ -473,12 +444,20 @@
 <figcaption>以一枚火箭及其部件为例：实线 Data 从真实空间到虚拟空间，虚线 Information / Process 从虚拟空间回到真实空间。底部一行就是定义里的“双向结合”。</figcaption>
 </figure>
 
-<p>读图：真实产品把<b>数据</b>送进虚拟空间；虚拟空间里的模型经过分析、仿真后，把<b>信息和流程</b>送回真实空间，指导真实产品的制造和运行。两边是同一个对象的两份“孪生”。</p>
+<p>沿图中的实线走一次，温度计把读数送给模型。沿虚线走回来，模型把开窗前后两种预测交给管理者或控制器。执行决定后，下一次读数又会沿实线返回。断开其中一个方向，试想系统还能做什么。</p>
 <p><b>来历</b>：David Gelernter 1992 年的书 <i>Mirror Worlds</i> 里已经有这个想法；Michael Grieves 2003 年最早把它用于工业制造；NASA 的 John Vickers（Grieves 的合作者）2010 年创造了 digital twin 这个词。其实 NASA 在 1960 年代的太空任务中已经在用这个概念。</p>
-<p><b>应用</b>：一个很有前景的方向——人或某个器官的数字孪生：模拟你的生理状态，用植入的纳米传感器提供真实数据来预测健康，必要时通过纳米执行器干预。</p>
+<p>也可以设想个人或器官的数字孪生。与教室温度不同，健康模型需要专门的数据授权、医学验证和临床判断。这里保留楼宇案例来演示双向更新。</p>
 <p class="aside"><span class="tag plain">补充</span> “Sin datos reales, no hay digital twin”：传感器实时采集数据 → 云端处理并与情境参数比较 → 先在虚拟中修改，满足要求后才实际生产。好处：在问题发生前避免它、减少停机、通过仿真规划未来、按客户要求定制生产。</p>
 <p class="aside">有些资料说 digital twin 这个词是 NASA 的 John Vickers 在 2010 年创造的；也有资料说是 NASA 在 2012 年。</p>
 
+
+<div id="ei-lab" class="ei-experiment" data-ei-case="14" tabindex="-1">
+<h3>给教室开一扇虚拟的窗</h3>
+<p>传感器报告的是已经发生的事。先在模型里比较两种开窗方案，选择一个执行，再等新读数回来。故意改变室外条件，观察上一次预测会从哪一步开始失准。</p>
+<div data-workbench=""></div>
+<noscript>启用 JavaScript 即可操作这个案例。也可以直接展开下面的讨论。</noscript>
+</div>
+<details class="ei-debrief"><summary>这份预测模型还缺哪些现场证据？</summary><p>真实楼宇还要标定模型、跟踪设备身份和参数版本，并核对模型与现场是否长期一致。这个短实验只保留了预测、执行、回读三步。假如回读时<a href="m21.html#ei-lab">换进一支用华氏度的温度计</a>，哪一步最先失准？</p></details>
 </section>
 
 <section class="sec" id="s4">
@@ -1115,6 +1094,51 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>检查模型有没有跟上现场 <span class="tag plain">学习目标</span></h2>
+<p>画两支方向相反的箭头，标出哪条送读数，哪条带回控制选择。再从 IoT、M2M、CPS 与数字孪生的定义里找证据，解释它们为何会出现在同一个系统里。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">1.4.1</span>
+<div class="txt"><span>讲清 IoT 的起源和演变</span><span class="es">Explicar los orígenes y evolución de IoT (Internet Of Things).</span><a href="#s1">→ §1 从 ARPANET 到 IoT</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.4.2</span>
+<div class="txt"><span>区分 IoT、M2M、CPS 和 Digital Twins</span><span class="es">Distinguir entre IoT, M2M (Machine To Machine), CPS (Cyber Physical Systems) y Digital Twins.</span><a href="#s4">→ §4 四个概念对照（§2、§3 先分别讲）</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.4.3</span>
+<div class="txt"><span>定义 Big Data</span><span class="es">Definir Big Data.</span><a href="#s5">→ §5 Big Data</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.4.4</span>
+<div class="txt"><span>解释 smart grid 的概念</span><span class="es">Explicar el concepto de smart grid.</span><a href="#s6">→ §6 Smart grid</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.4.5</span>
+<div class="txt"><span>解释 smart city 的概念</span><span class="es">Explicar el concepto de smart city.</span><a href="#s7">→ §7 Smart city</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.4.6</span>
+<div class="txt"><span>分析几个 smart city 的实例</span><span class="es">Analizar algunos ejemplos de smart city.</span><a href="#s8">→ §8 Santander 与 Málaga</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.4.7</span>
+<div class="txt"><span>区分 IPv6 和 IPv4（ejercicio）</span><span class="es">Distinguir entre IPv6 y IPv4 (ejercicio).</span><a href="#s9">→ §9 IPv4 与 IPv6 · 计算器</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.4.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M14"><span class="val">0 / 7 已掌握</span><span class="bar"><i></i></span></div>
+<p class="aside">标 <span class="tag plain">补充</span> 的内容属于拓展，可以略读；其余内容是本章重点。</p>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1146,7 +1170,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/field.js?v=ef996be17908"></script>
 <script>
 
 (function () {

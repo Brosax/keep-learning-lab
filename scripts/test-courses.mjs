@@ -16,7 +16,12 @@ let assertions=0;
 function check(value,message){assert.ok(value,message);assertions++;}
 function eq(actual,expected,message){assert.equal(actual,expected,message);assertions++;}
 function session(course,storage=new Map(),hash='') {
-  const {window}=parseHTML('<!doctype html><html><head></head><body><div id="course-app"></div></body></html>');
+  const dom=parseHTML('<!doctype html><html><head></head><body><div id="course-app"></div></body></html>');
+
+  const window=new Proxy(Object.create(null), {
+    get:(target,key)=>key==='window'?window:Object.hasOwn(target,key)?target[key]:dom.window[key],
+    set:(target,key,value)=>{target[key]=value;return true;}
+  });
   const {document}=window;
   Object.defineProperty(window.HTMLInputElement.prototype,'checked',{configurable:true,get(){return this.hasAttribute('checked');},set(v){this.toggleAttribute('checked',!!v);}});
   window.COURSE=course;window.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});window.scrollTo=()=>{};
@@ -24,6 +29,12 @@ function session(course,storage=new Map(),hash='') {
   const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))};
   class MutationObserver {observe(){} disconnect(){}}
   const context=vm.createContext({window,document,location,localStorage,CustomEvent:window.CustomEvent,MutationObserver,console});
+  if (course.experimentsMode === 'lesson') {
+    for (const asset of ['assets/overview.js','assets/studio.js','../ai/assets/references.js']) {
+      const file = path.join(root,'zh',course.id,asset);
+      if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
+    }
+  }
   vm.runInContext(script,context,{filename:'course.js'});vm.runInContext(labs,context,{filename:'labs.js'});
   const api={window,document,storage,location,context,
     go(hash){location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));window.CourseLabs.mount();},
@@ -60,6 +71,9 @@ function checkLectureSearch(s, course) {
 function runCourse(course){
   const s=session(course),d=s.document;
   eq(d.querySelectorAll('.lesson-card').length,course.lessons.length,`${course.code}: all lessons listed`);
+  for (const l of course.lessons.filter(item=>item.activity)) {
+    check(d.querySelector('.quick-activity[href="#lesson-'+l.id+'/activity"]'),course.code+' direct exercise link '+l.id);
+  }
   eq(d.querySelector('[data-home-link]').getAttribute('href'),'../../','home path');
   check(d.querySelector('.header-links a[href]') || d.querySelector('.header-links select'),'cross-course navigation');
   const f=course.lessons[0];s.input('#lesson-search','__no_match_765__');eq(d.querySelectorAll('.lesson-card').length,0,'no-match lesson search');s.input('#lesson-search','');eq(d.querySelectorAll('.lesson-card').length,course.lessons.length,'clear lesson search');
@@ -68,6 +82,7 @@ function runCourse(course){
     eq(d.querySelectorAll('[data-objective]').length,lesson.objectives.length,`objectives ${lesson.id}`);
     eq(d.querySelectorAll('.quiz-question').length,lesson.quiz.length,`quizzes ${lesson.id}`);
     eq(d.querySelectorAll('.lesson-section').length,lesson.sections.length,`sections ${lesson.id}`);
+    if(lesson.activity)check(!d.querySelector('.activity-body').textContent.includes('互动内容未加载'),lesson.id+' mounts a course activity');
     check(d.querySelector('#lesson-note'),'note editor');safeLinks(d);
   }
   s.go('#lesson-'+f.id);

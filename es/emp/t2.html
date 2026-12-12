@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T2 Multitarea: procesos y threads · EMP</title>
+<title>T2 · Procesos e hilos · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -23,83 +25,35 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="Volver al portal Keep Learning Lab">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>Apuntes interactivos</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="Volver al portal Keep Learning Lab">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">Apuntes interactivos</span></a></span>
 <nav aria-label="Tema 2 Capítulos" class="chain" data-chain="T2"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 2 · Procesos ligeros · Hilos y sincronización</div>
-<h1>Multitarea: procesos y threads</h1>
-<p class="zh">Control de ejecución concurrente: desde fork y pthreads hasta cerrojos y variables de condición</p>
+<div class="eyebrow">Registrador de temperatura · T2 · Registro</div>
+<h1>Procesos e hilos</h1>
+<p class="zh">¿Dónde quedó el incremento?</p>
 <div class="meta">
 <span><b>10</b> Objetivos clave</span>
 <span>Lectura aprox. 25 min</span>
 </div>
-<p class="lede">En el mundo físico los sucesos ocurren de forma simultánea: llegan datos por la interfaz de red, el usuario pulsa un botón y los temporizadores avanzan. Un programa con un único hilo de ejecución difícilmente puede atender todas estas demandas con garantías temporales. Linux ofrece dos mecanismos fundamentales: crear múltiples <b class="t">procesos (processes)</b> aislados o lanzar múltiples <b class="t">hilos (threads)</b> compartiendo el mismo espacio de memoria. Este tema aborda cómo crearlos, sincronizarlos y gestionarlos, cómo planifica la CPU el sistema operativo y cómo resolver los tres grandes desafíos del acceso compartido: condiciones de carrera, sincronización y bloqueos mutuos.</p>
+<p class="lede">El registrador lleva cinco muestras. A y B añaden una cada uno y la pantalla marca seis. Toma el control del planificador y haz que ambos lean antes de escribir. Después prueba con dos procesos. ¿Sigue significando lo mismo ese seis?</p>
+<nav class="em-jump" aria-label="Accesos del tema">
+<a href="#lab">Experimentar</a><a href="#sc-fork">Seguir fork</a><a href="#objetivos">Repaso</a><a href="#quiz">Preguntas</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>Objetivos clave <span class="tag">Objetivos del tema</span></h2>
-<p>A continuación se detallan los conceptos esenciales de este tema. Tras estudiar cada sección, comprueba tu comprensión y pulsa el botón lateral para registrar tu avance.</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T2.1</span>
-<div class="txt"><span>Justificar la necesidad de multitarea en software de control; distinguir concurrencia de paralelismo y multitarea de grano grueso frente a grano fino</span><span class="es">Multitarea de grano grueso y de grano fino; concurrencia frente a paralelismo.</span><a href="#s1">→ §1 ¿Por qué multitarea?</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.1" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.2</span>
-<div class="txt"><span>Gestionar procesos desde la consola de comandos: ejecución en segundo plano (&amp;), persistencia (nohup), inspección (ps), prioridad (renice) y finalización (kill)</span><span class="es">Ejecución desde la línea de comandos.</span><a href="#s2">→ §2 Gestión de procesos</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.2" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.3</span>
-<div class="txt"><span>Explicar por qué la familia de llamadas <code>exec</code> no retorna en caso de éxito y comparar su modelo destructivo con la creación no destructiva mediante <code>posix_spawn</code></span><span class="es">Ejecución destructiva (exec) y no destructiva (posix_spawn).</span><a href="#s2b">→ §2 Ejecutar nuevos programas</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.3" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.4</span>
-<div class="txt"><span>Diferenciar proceso padre e hijo según el valor de retorno de <code>fork</code>; gestionar la sincronización y salida con <code>exit</code>, <code>wait</code> y <code>waitpid</code> para evitar procesos zombi</span><span class="es">Bifurcación: fork, exit, wait, waitpid.</span><a href="#s2c">→ §2 Bifurcación con fork</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.4" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.5</span>
-<div class="txt"><span>Identificar qué recursos comparten los hilos de un mismo proceso y cuáles son privados; enumerar las ventajas operativas de los hilos frente a los procesos</span><span class="es">¿Qué es un thread? Recursos compartidos y datos particulares.</span><a href="#s3">→ §3 Concepto de hilo (thread)</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.5" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.6</span>
-<div class="txt"><span>Crear y recolectar hilos POSIX con <code>pthread_create</code>, <code>pthread_exit</code> y <code>pthread_join</code>; pasar parámetros por puntero correctamente y enlazar con <code>-lpthread</code></span><span class="es">Creación, finalización y espera de threads.</span><a href="#s3b">→ §3 Ciclo de vida de un hilo</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.6" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.7</span>
-<div class="txt"><span>Describir el ciclo de estados de un hilo y la rodaja de tiempo; diferenciar las políticas SCHED_OTHER, SCHED_FIFO y SCHED_RR, y configurar prioridades con atributos</span><span class="es">Scheduling: políticas, prioridad, atributos, sched_yield.</span><a href="#s4">→ §4 Planificación (Scheduling)</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.7" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.8</span>
-<div class="txt"><span>Definir condición de carrera y sección crítica; proteger datos compartidos mediante cerrojos <code>pthread_mutex</code> diferenciando lock frente a trylock y tipos de mutex</span><span class="es">Sincronización: mutex.</span><a href="#s5">→ §5 Cerrojos (Mutex)</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.8" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.9</span>
-<div class="txt"><span>Sincronizar hilos mediante variables de condición y semáforos POSIX; estructurar el patrón clásico productor-consumidor</span><span class="es">Variables condicionales y semáforos.</span><a href="#s6">→ §6 Sincronización avanzada</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.9" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.10</span>
-<div class="txt"><span>Analizar las cuatro condiciones de Coffman que provocan bloqueo mutuo (deadlock) y aplicar técnicas de prevención (orden jerárquico de recursos); identificar fallos típicos</span><span class="es">Bloqueo mutuo (deadlock) y errores habituales.</span><a href="#s7">→ §7 Bloqueo mutuo y depuración</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.10" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T2"><span class="val">0 / 10 dominados</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>Dos tareas, cuatro accesos a memoria</h2>
+<div data-emp-trace="count"><noscript>Los ejemplos se explican paso a paso más abajo. Activa JavaScript para modificar el modelo.</noscript></div>
+<details class="em-refs"><summary>Consultar la documentación</summary><p><a href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener noreferrer">fork(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener noreferrer">pthreads(7) ↗</a> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html" target="_blank" rel="noopener noreferrer">pthread_mutex_lock ↗</a> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html" target="_blank" rel="noopener noreferrer">POSIX §4.15 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>¿Por qué necesitamos multitarea? <span class="tag">T2.1</span></h2>
 <p class="hook"><span class="zh">¿Puede un bucle while(1) atender la red, leer sensores y actualizar la pantalla sin retrasos?</span><span class="es">El mundo físico es concurrente.</span></p>
+<p>Una escritura en disco tarda 80 ms y toca medir de nuevo a los 50 ms. Si un único hilo se bloquea al escribir, ¿bastaría con añadir otro núcleo? Al delegar la escritura en otro hilo, incluso un solo núcleo puede seguir tomando muestras mientras el primero espera.</p>
 <p>El esquema habitual en microcontroladores simples es un super-bucle (super-loop) que consulta secuencialmente el estado de cada periférico (sondeo / polling). Este diseño presenta un grave inconveniente: si una tarea se bloquea esperando una respuesta de red o realizando un cálculo largo, todas las demás tareas quedan congeladas. La programación secuencial se vuelve frágil y difícil de mantener.</p>
 <p>Linux proporciona soporte nativo para <b class="t">multitarea (multitasking)</b>: cada tarea se programa como una secuencia de código lineal independiente que puede bloquearse cuando no hay trabajo, dejando que el planificador del sistema operativo asigne la CPU a las tareas preparadas para ejecutarse.</p>
 <div class="grid2">
@@ -124,6 +78,7 @@
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>Gestión de procesos <span class="tag">T2.2 · T2.3 · T2.4</span></h2>
 <p class="hook"><span class="zh">¿Cómo se controla un proceso desde la terminal y qué ocurre cuando un programa bifurca a otro?</span><span class="es">Cada proceso posee un identificador numérico único: PID (Process ID).</span></p>
+<p>Escribe <code>count = 5</code> justo antes de <code>fork()</code>. Padre e hijo incrementan su copia privada y ambos leen 6. Ahora piensa en la posición de un archivo abierto antes de la llamada. Los descriptores heredados apuntan a la misma descripción de archivo abierto y comparten la posición.</p>
 <p>Desde la consola de Linux, un proceso en primer plano mantiene ocupada la terminal hasta su terminación. Añadir el operador <code>&amp;</code> al final del comando lo ejecuta en segundo plano (background). Para evitar que un proceso finalice al cerrar la sesión de terminal (señal SIGHUP), se antepone la utilidad <code>nohup</code>.</p>
 <div class="tbl-wrap">
 <table class="cmp">
@@ -182,6 +137,7 @@
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>Hilos de ejecución (Threads) <span class="tag">T2.5 · T2.6</span></h2>
 <p class="hook"><span class="zh">¿Por qué usar hilos en lugar de múltiples procesos para controlar sensores y actuadores?</span><span class="es">Los hilos comparten el mismo mapa de memoria: no hay barrera de MMU entre ellos.</span></p>
+<p>Dibuja una zona compartida y dos pilas. Pon el contador en la zona común y apunta en cada lado el último valor leído por ese hilo. Aunque el contador pase a 6, el hilo que leyó 5 puede seguir calculando con su copia local.</p>
 <p>Un <b class="t">hilo (thread)</b> es la unidad más pequeña de procesamiento que puede ser planificada por el sistema operativo. Mientras que dos procesos diferentes tienen espacios de memoria virtuales aislados, todos los hilos creados dentro de un mismo proceso comparten el mismo espacio de direcciones.</p>
 <div class="grid2">
 <div class="panel">
@@ -233,7 +189,8 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>Condiciones de carrera y cerrojos (Mutex) <span class="tag">T2.8</span></h2>
 <p class="hook"><span class="zh">Dos hilos incrementan un contador 1000 veces cada uno. ¿Por qué el resultado final es 1650 en lugar de 2000?</span><span class="es">Una condición de carrera ocurre cuando el resultado depende del orden de entrelazado de instrucciones.</span></p>
-<p>La instrucción en C <code>contador++</code> no es atómica: el procesador debe leer la variable de memoria a un registro, incrementarla en el registro y volver a escribirla en memoria. Si un cambio de contexto ocurre a mitad de esta secuencia, un hilo sobreescribe los cambios del otro, produciendo una <b class="t">condición de carrera (race condition)</b>.</p>
+<p>Lee <code>5</code>, suma uno localmente y escribe <code>6</code>. En el modelo inicial cada lectura y escritura es por separado una operación atómica con consistencia secuencial. Otro hilo puede intervenir entre ambas. Dos lecturas de 5 permiten dos escrituras de 6. Con <code>atomic_fetch_add</code> o un mismo mutex que cubra la lectura y la escritura se conservan ambos incrementos.</p>
+<p class="em-thread">En C, los accesos conflictivos a un contador ordinario desde hilos distintos sin la sincronización debida provocan una carrera de datos y comportamiento indefinido. No se puede deducir un intervalo de resultados para ese programa. Leer, sumar y escribir son pasos lógicos. El compilador elige las instrucciones.</p>
 <p>El fragmento de código que accede a datos compartidos se denomina <b>sección crítica</b>. Para garantizar que solo un hilo acceda a la sección crítica en un instante determinado se utiliza un cerrojo de <b class="t">exclusión mutua (mutex)</b>:</p>
 <pre class="code"><code><span class="ln-row">pthread_mutex_t cerrojo = PTHREAD_MUTEX_INITIALIZER;</span><span class="ln-row"> </span><span class="ln-row"><span class="fn">pthread_mutex_lock</span>(&amp;cerrojo);     <span class="cm">// Adquiere el cerrojo; si está ocupado, se bloquea</span></span><span class="ln-row">contador++;                       <span class="cm">// Sección crítica protegida</span></span><span class="ln-row"><span class="fn">pthread_mutex_unlock</span>(&amp;cerrojo);   <span class="cm">// Libera el cerrojo y despierta a los que esperan</span></span></code></pre>
 <p class="aside">La variante <code>pthread_mutex_trylock()</code> intenta adquirir el cerrojo de inmediato: si está libre lo adquiere y retorna 0; si está ocupado retorna <code>EBUSY</code> de forma no bloqueante, permitiendo al hilo realizar otra tarea alternativa.</p>
@@ -260,6 +217,7 @@
 <section class="sec" id="s6">
 <h2><span class="n">§6</span>Sincronización avanzada <span class="tag">T2.9</span></h2>
 <p class="hook"><span class="zh">¿Cómo espera un hilo a que ocurra un evento sin consumir el 100% de la CPU en un bucle vacío?</span><span class="es">Variables condicionales y semáforos permiten la espera pasiva.</span></p>
+<p>Llega una muestra y se despiertan dos consumidores. El primero retira la muestra. Cuando el segundo consigue el mutex, la cola vuelve a estar vacía. Sigue al segundo a través de <code>while (empty)</code>. El aviso le indica que vuelva a comprobar la condición.</p>
 <p>Una espera activa con un bucle <code>while(!listo);</code> desperdicia ciclos de CPU e impide la ejecución de otros hilos. Para evitarlo, POSIX proporciona mecanismos de sincronización basados en suspensión pasiva:</p>
 <h3>Variables de condición (pthread_cond_t)</h3>
 <p>Permiten suspender un hilo de forma atómica hasta que otro hilo notifique que se cumple una determinada condición de negocio. Siempre van asociadas a un mutex:</p>
@@ -279,6 +237,7 @@
 <section class="sec" id="s7">
 <h2><span class="n">§7</span>Bloqueo mutuo y errores habituales <span class="tag">T2.10</span></h2>
 <p class="hook"><span class="zh">El hilo A tiene el recurso 1 y espera el 2; el hilo B tiene el 2 y espera el 1. ¿Qué ocurre?</span><span class="es">Bloqueo mutuo (Deadlock): el sistema queda congelado para siempre.</span></p>
+<p class="em-thread">A bloquea primero la cola y B bloquea primero el registro. Ahora cada uno solicita el recurso del otro. Traza una flecha desde cada hilo hacia el hilo al que espera. ¿Vuelves al punto de partida? Si ambos empiezan por la cola, desaparece este ciclo.</p>
 <p>El problema del <b class="t">bloqueo mutuo (deadlock)</b> se produce cuando dos o más hilos quedan detenidos indefinidamente esperando recursos que están retenidos por los demás. Ilustrado célebremente por el problema de los filósofos comensales (donde cada filósofo necesita dos tenedores adyacentes para comer y todos toman primero el izquierdo, bloqueándose mutuamente).</p>
 <p>Para que se produzca un interbloqueo deben cumplirse simultáneamente las cuatro <b>condiciones de Coffman</b>:</p>
 <ol>
@@ -305,6 +264,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>Repaso <span class="tag">T2.1 – T2.10</span></h2>
+<p>Dibuja una ejecución que termina en 6 y otra que acaba en 7. Señala quién lee, quién escribe y quién debe esperar. Usa ambos dibujos para revisar los objetivos.</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T2.1</span>
+<div class="txt"><span>Justificar la necesidad de multitarea en software de control; distinguir concurrencia de paralelismo y multitarea de grano grueso frente a grano fino</span><span class="es">Multitarea de grano grueso y de grano fino; concurrencia frente a paralelismo.</span><a href="#s1">→ §1 ¿Por qué multitarea?</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.1" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.2</span>
+<div class="txt"><span>Gestionar procesos desde la consola de comandos: ejecución en segundo plano (&amp;), persistencia (nohup), inspección (ps), prioridad (renice) y finalización (kill)</span><span class="es">Ejecución desde la línea de comandos.</span><a href="#s2">→ §2 Gestión de procesos</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.2" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.3</span>
+<div class="txt"><span>Explicar por qué la familia de llamadas <code>exec</code> no retorna en caso de éxito y comparar su modelo destructivo con la creación no destructiva mediante <code>posix_spawn</code></span><span class="es">Ejecución destructiva (exec) y no destructiva (posix_spawn).</span><a href="#s2b">→ §2 Ejecutar nuevos programas</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.3" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.4</span>
+<div class="txt"><span>Diferenciar proceso padre e hijo según el valor de retorno de <code>fork</code>; gestionar la sincronización y salida con <code>exit</code>, <code>wait</code> y <code>waitpid</code> para evitar procesos zombi</span><span class="es">Bifurcación: fork, exit, wait, waitpid.</span><a href="#s2c">→ §2 Bifurcación con fork</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.4" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.5</span>
+<div class="txt"><span>Identificar qué recursos comparten los hilos de un mismo proceso y cuáles son privados; enumerar las ventajas operativas de los hilos frente a los procesos</span><span class="es">¿Qué es un thread? Recursos compartidos y datos particulares.</span><a href="#s3">→ §3 Concepto de hilo (thread)</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.5" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.6</span>
+<div class="txt"><span>Crear y recolectar hilos POSIX con <code>pthread_create</code>, <code>pthread_exit</code> y <code>pthread_join</code>; pasar parámetros por puntero correctamente y enlazar con <code>-lpthread</code></span><span class="es">Creación, finalización y espera de threads.</span><a href="#s3b">→ §3 Ciclo de vida de un hilo</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.6" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.7</span>
+<div class="txt"><span>Describir el ciclo de estados de un hilo y la rodaja de tiempo; diferenciar las políticas SCHED_OTHER, SCHED_FIFO y SCHED_RR, y configurar prioridades con atributos</span><span class="es">Scheduling: políticas, prioridad, atributos, sched_yield.</span><a href="#s4">→ §4 Planificación (Scheduling)</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.7" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.8</span>
+<div class="txt"><span>Definir condición de carrera y sección crítica; proteger datos compartidos mediante cerrojos <code>pthread_mutex</code> diferenciando lock frente a trylock y tipos de mutex</span><span class="es">Sincronización: mutex.</span><a href="#s5">→ §5 Cerrojos (Mutex)</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.8" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.9</span>
+<div class="txt"><span>Sincronizar hilos mediante variables de condición y semáforos POSIX; estructurar el patrón clásico productor-consumidor</span><span class="es">Variables condicionales y semáforos.</span><a href="#s6">→ §6 Sincronización avanzada</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.9" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.10</span>
+<div class="txt"><span>Analizar las cuatro condiciones de Coffman que provocan bloqueo mutuo (deadlock) y aplicar técnicas de prevención (orden jerárquico de recursos); identificar fallos típicos</span><span class="es">Bloqueo mutuo (deadlock) y errores habituales.</span><a href="#s7">→ §7 Bloqueo mutuo y depuración</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.10" type="button"><span class="box"></span><span class="lab">Marcar dominado</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T2"><span class="val">0 / 10 dominados</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>Preguntas de repaso <span class="tag plain">12 preguntas</span></h2>
 <p class="aside">Cuestiones de repaso sobre los contenidos de este tema. Un único intento por pregunta; la justificación aparece al responder.</p>
@@ -464,7 +480,8 @@
 <p><a href="../../index.html">← Volver al portal Keep Learning Lab</a> · <a href="../../index.html#sync">Sincronización de progreso con Google</a> · Contenido compartido bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=42cb6245a81e"></script>
+<script src="../../zh/emp/assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

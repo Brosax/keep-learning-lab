@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>MICRO 互动笔记</title>
+<title>微控制器 · MICRO 互动笔记</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+</head>
+<body>
 <header class="topbar">
 <div class="topbar-in">
 <span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">MICRO<span> · </span>互动笔记</a></span>
@@ -16,23 +20,122 @@
 <main class="wrap wide">
 <section class="home-head">
 <div>
-<div class="eyebrow">Keep Learning Lab · 开放互动课程</div>
-<h1>Microcontroladores</h1>
-<p class="zh">Técnicas de Diseño de Sistemas Empotrados basados en Microcontroladores 的互动笔记。主线是 TI 的 MSP430F5529，最后一个 bloque 换成 ESP32-S3。22 个 módulos 合成 12 章：每章先提一个问题，再用动画把机制一步一步搭出来，最后是公式、自测和随机数值练习。</p>
+<div class="eyebrow"><span lang="es">Microcontroladores</span> · 12 章</div>
+<h1>微控制器</h1>
+<p class="zh">从 MSP430 的第一个地址，到 ESP32-S3 复位时读入的电平。</p>
 </div>
+<div class="bench-meter">
+<div class="meter" data-meter="ALL"><span class="val">0 / 110 已掌握</span><span class="bar"><i></i></span></div>
+<a href="#bloque1">浏览课程 ↓</a>
+</div>
+</section>
+<section id="bench" aria-labelledby="bench-title" class="bench">
+<div class="bench-caption"><div>
+<div class="bench-label">MSP430F5529 · S2 → LED1</div>
+<h2 id="bench-title">按过了，灯怎么没亮？</h2>
+</div>
+<div class="bench-options" role="group" aria-label="CPU 检测按键的方式">
+<button type="button" aria-pressed="true" data-bench-mode="poll">每 8 ms 轮询</button>
+<button type="button" aria-pressed="false" data-bench-mode="irq">下降沿中断</button>
+</div></div>
+<div class="bench-diagrams">
+<svg class="bench-board" viewBox="0 0 310 176" role="img" aria-labelledby="bench-board-title">
+<title id="bench-board-title">LaunchPad 逻辑示意图。S2 接 P1.1，按下时接地。P1.0 输出高电平时 LED1 亮。</title>
+<defs>
+<pattern id="bench-contacts" width="13" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="7" height="7" rx="1" fill="#af9160"/><circle cx="4.5" cy="4.5" r="2" fill="#181923"/></pattern>
+<pattern id="bench-legs" width="4" height="7" patternUnits="userSpaceOnUse"><path d="M0 3H4" stroke="#cbc6b1" stroke-width="2.5"/></pattern>
+<radialGradient id="bench-glow"><stop stop-color="#ffd8a9"/><stop offset=".22" stop-color="#ff5144"/><stop offset="1" stop-color="#ff3129" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="2" y="2" width="306" height="172" rx="9" fill="#351d25" stroke="#89515a" stroke-width="2"/>
+<path d="M13 16H297M13 160H297" stroke="#74404a" stroke-width="16" stroke-linecap="round"/>
+<rect x="13" y="11" width="286" height="9" fill="url(#bench-contacts)"/><rect x="13" y="156" width="286" height="9" fill="url(#bench-contacts)"/>
+<g fill="none" stroke="#76434b" stroke-width="1.5"><path d="M100 16V35L119 54H138M74 16V31L104 61H122M177 132L202 157H246M178 68L222 24H240M123 109L86 146H54M135 129L107 157M180 104H209L267 162"/></g>
+<rect x="112" y="53" width="86" height="70" rx="3" fill="url(#bench-legs)"/><rect x="112" y="53" width="86" height="70" rx="3" transform="rotate(90 155 88)" fill="url(#bench-legs)"/>
+<rect x="117" y="50" width="76" height="76" rx="4" fill="#17191d" stroke="#93959a"/>
+<circle cx="124" cy="57" r="3" fill="#aaa69b"/>
+<path id="bench-in-wire" d="M51 88H117" stroke="#58c4dd" stroke-width="3"/>
+<path id="bench-out-wire" d="M193 88H260" stroke="#aa9394" stroke-width="3"/>
+<rect x="208" y="80" width="24" height="16" rx="2" fill="#17191d" stroke="#e9dfa8"/>
+<path d="M214 88h12" stroke="#e9dfa8" stroke-linecap="round" stroke-width="4"/>
+<rect x="21" y="65" width="46" height="46" rx="5" fill="#918d87" stroke="#ece0d7" stroke-width="2"/>
+<circle id="bench-key" cx="44" cy="88" r="16" fill="#17181d" stroke="#201416" stroke-width="4"/>
+<rect x="250" y="71" width="22" height="34" rx="2" fill="#aaa39a"/><rect id="bench-led" x="250" y="77" width="22" height="22" rx="1" fill="#511b21"/>
+<circle id="bench-halo" cx="261" cy="88" r="39" fill="url(#bench-glow)" opacity="0"/>
+<g fill="#e9e3de" text-anchor="middle" font-size="12">
+<text x="44" y="53">S2</text><text x="261" y="53">LED1</text>
+<text x="220" y="72">JP8</text><text x="92" y="77">P1.1</text><text x="219" y="112">P1.0</text>
+<text x="155" y="80" font-size="14">MSP430</text><text x="155" y="100" fill="#b9bbbc">F5529</text>
+<text x="44" y="136" id="bench-switch">松开</text><text x="261" y="136" id="bench-light">灭</text>
+</g>
+</svg>
+<div class="bench-scope">
+<svg id="bench-trace" viewBox="0 0 420 146" role="img" aria-labelledby="bench-trace-title">
+<title id="bench-trace-title">上方是按钮输入，中间是 CPU 的观察时刻，下方是 LED 输出。拖动时间线逐步查看。</title>
+<defs>
+<pattern id="bench-grid" width="20" height="22" x="76" y="10" patternUnits="userSpaceOnUse"><path d="M0 22V0H20" fill="none" stroke="#394852" stroke-width="1"/></pattern>
+</defs>
+<rect x="76" y="10" width="320" height="110" fill="url(#bench-grid)"/>
+<g fill="currentColor"><text x="5" y="31">P1IN.1</text><text id="bench-cpu-label" x="5" y="72">读取</text><text x="5" y="111">P1OUT.0</text></g>
+<path d="M76 20H136V41H176V20H396" id="bench-in" fill="none" stroke="#58c4dd" stroke-width="3" stroke-linejoin="round"/>
+<path d="M76 114H396" id="bench-out" fill="none" stroke="#f68278" stroke-width="3" stroke-linejoin="round"/>
+<g id="bench-poll" fill="#f4d345"><circle cx="76" cy="67" r="4.5"/><circle cx="236" cy="67" r="4.5"/><circle cx="396" cy="67" r="4.5"/></g>
+<g id="bench-irq" visibility="hidden"><path id="bench-irq-path" fill="none" stroke="#f4d345" stroke-width="2" d="M136 67H156"/><circle id="bench-rising" cx="156" cy="67" r="4.5" fill="#f4d345"/></g>
+<rect id="bench-future" fill="#101620" opacity=".65" x="240" y="5" width="162" height="117"/>
+<path id="bench-cursor" d="M236 6V121" stroke="#f5efcc" stroke-dasharray="3 3" stroke-width="1.5"/>
+<g text-anchor="middle" fill="#b4c3cd"><text x="76" y="138">0</text><text x="156" y="138">4</text><text x="236" y="138">8</text><text x="316" y="138">12</text><text x="390" y="138">16 ms</text></g>
+</svg>
+<div class="bench-play"><button type="button" id="bench-play">播放</button><input id="bench-time" aria-label="观察时刻，单位毫秒" type="range" min="0" max="16" step="1" value="8"><output for="bench-time" id="bench-t">8 ms</output></div>
+</div>
+</div>
+<div class="bench-options" role="group" aria-label="S2 按住的时间区间">
+<span>按住 S2</span>
+<button type="button" aria-pressed="true" data-pulse="3,5">3 – 5 ms</button>
+<button type="button" aria-pressed="false" data-pulse="7,9">7 – 9 ms</button>
+<button type="button" aria-pressed="false" data-pulse="3,13">3 – 13 ms</button>
+</div>
+<p id="bench-read" role="status">第 0 和第 8 毫秒两次读取都是 1。中间那次短按已经结束了。把同样长的按键挪到 7 – 9 ms 试试。</p>
+<details><summary>看模型假设和板上接线</summary>
+<p>按 <a href="https://www.ti.com/lit/ug/slau533d/slau533d.pdf">LaunchPad 用户指南 SLAU533D</a> 的原理图简化绘制。P1.1 开内部上拉，S2 按下接地，P1.0 通过 JP8 驱动 LED1。这里只记录一次干净的低脉冲，检测到按键后就点亮 LED 并保持，忽略机械抖动。</p>
+<p>黄点标出轮询读取或中断服务的时刻。中断模式下 P1IE.1 与 GIE 已打开，按下时置 P1IFG.1，下一格在中断服务程序中清标志并点灯。图中一格 1 ms，方便观察先后顺序，实际响应时间取决于时钟、指令与中断状态。</p></details>
+</section>
+<nav class="bench-path" aria-label="跟着按键信号学"><a href="m11.html">从内存开始 →</a><a href="m14.html#m14-sim">配置上拉</a><a href="m21.html#sc-chain">关掉 GIE</a><a href="m28.html#m28-sim">测任务延迟</a></nav>
+<section class="tema" id="bloque1">
+<div class="tema-hd">
+<div><span class="eyebrow">Bloque 1 · M11–M16</span><h2>从内存到按钮</h2></div>
+<div class="meter tema-meter" data-meter="B1"><span class="val"></span><span class="bar"><i></i></span></div>
+</div>
+<div class="chapters" data-chapters="1"></div>
+
+</section>
+<section class="tema" id="bloque2">
+<div class="tema-hd">
+<div><span class="eyebrow">Bloque 2 · M21–M28</span><h2>等待、唤醒与调度</h2></div>
+<div class="meter tema-meter" data-meter="B2"><span class="val"></span><span class="bar"><i></i></span></div>
+</div>
+<div class="chapters" data-chapters="2"></div>
+
+</section>
+<section class="tema" id="bloque3">
+<div class="tema-hd">
+<div><span class="eyebrow">Bloque 3 · M31–M34</span><h2>数时钟、调亮度、发字符</h2></div>
+<div class="meter tema-meter" data-meter="B3"><span class="val"></span><span class="bar"><i></i></span></div>
+</div>
+<div class="chapters" data-chapters="3"></div>
+
+</section>
+<section class="tema" id="bloque4">
+<div class="tema-hd">
+<div><span class="eyebrow">Bloque 4 · M41–M44</span><h2>换到 ESP32-S3</h2></div>
+<div class="meter tema-meter" data-meter="B4"><span class="val"></span><span class="bar"><i></i></span></div>
+</div>
+<div class="chapters" data-chapters="4"></div>
 
 </section>
 
-
-
-<div class="home-grid">
-
-<div class="panel">
-<span class="eyebrow">我的进度</span>
-<div class="meter" data-meter="ALL"><span class="val">0 / 110 已掌握</span><span class="bar"><i></i></span></div>
-<p class="aside">在每章的「要点」里点“标记掌握”，这里会汇总（只统计已经生成的章节）。默认保存在当前浏览器里；在 Keep Learning Lab 主页使用 Google 账号登录后可跨设备云端同步。</p>
-</div>
-</div>
+<details class="micro-scope">
+<summary>关于课程、学习进度与图例</summary>
+<p>这门课把 <span lang="es">Técnicas de Diseño de Sistemas Empotrados basados en Microcontroladores</span> 的 22 个模块串成 12 章。先用 TI MSP430F5529 LaunchPad 看程序怎样影响引脚，再换到 ESP32-S3。原课的西语术语保留在图示和章节里。</p>
+<p>每章末尾可以逐项标记掌握情况。默认保存在当前浏览器里，在 Keep Learning Lab 主页登录后可跨设备同步。图中数值与步骤用于教学，实际板卡请核对器件型号和数据手册。</p>
 <section aria-label="颜色语言" class="tema">
 <div class="tema-hd">
 <div><span class="eyebrow">每一张动画都用同一套颜色</span><h2>颜色语言</h2></div>
@@ -94,53 +197,22 @@
 <tbody>
 <tr><td>方框图</td><td colspan="2">都有 CPU、存储、外设和总线；MPU 的每一块都复杂得多</td></tr>
 <tr><td>总线</td><td>一套地址 / 数据总线（F5529：MAB、MDB）</td><td>分层的总线和互连网络，传输更高效</td></tr>
-<tr><td>MMU</td><td>没有</td><td>有 MMU（memory management unit）：虚拟内存，每个任务有自己的逻辑地址空间，能跑完整的操作系统（Linux、Windows）</td></tr>
+<tr><td>MMU</td><td>通常没有支持虚拟内存的 MMU</td><td>常带 MMU（memory management unit）：虚拟内存，每个任务有自己的逻辑地址空间，能跑完整的操作系统（Linux、Windows）</td></tr>
 <tr><td>外设</td><td>定时器、ADC、比较器</td><td>视频、网络、完整的 USB、外部存储器接口</td></tr>
 <tr><td>功耗 · 成本</td><td>低</td><td>高</td></tr>
 </tbody>
 </table>
 </div>
 
-<p class="aside">两者之间没有一刀切的边界，也有一个物体里同时装着 MCU 和 MPU 的情况。判断标准：能支撑完整的操作系统（关键是 MMU），就是微处理器。</p>
+<p class="aside">这里比较的是典型器件。同一台设备里，MPU 可以负责带图形界面的操作系统，MCU 单独负责按键和低功耗值守。是否有支持虚拟内存的 MMU 是一条线索，还要结合存储器、外设和实际负载来判断。</p>
 
 </section>
-<section class="tema" id="bloque1">
-<div class="tema-hd">
-<div><span class="eyebrow">Bloque 1 · M11–M16</span><h2>Aspectos básicos del MSP430F5529 y E/S por sondeo</h2></div>
-<div class="meter tema-meter" data-meter="B1"><span class="val"></span><span class="bar"><i></i></span></div>
-</div>
-<div class="chapters" data-chapters="1"></div>
-
-</section>
-<section class="tema" id="bloque2">
-<div class="tema-hd">
-<div><span class="eyebrow">Bloque 2 · M21–M28</span><h2>Interrupciones, reloj y bajo consumo</h2></div>
-<div class="meter tema-meter" data-meter="B2"><span class="val"></span><span class="bar"><i></i></span></div>
-</div>
-<div class="chapters" data-chapters="2"></div>
-
-</section>
-<section class="tema" id="bloque3">
-<div class="tema-hd">
-<div><span class="eyebrow">Bloque 3 · M31–M34</span><h2>Temporizadores y comunicaciones serie</h2></div>
-<div class="meter tema-meter" data-meter="B3"><span class="val"></span><span class="bar"><i></i></span></div>
-</div>
-<div class="chapters" data-chapters="3"></div>
-
-</section>
-<section class="tema" id="bloque4">
-<div class="tema-hd">
-<div><span class="eyebrow">Bloque 4 · M41–M44</span><h2>Otras arquitecturas: ESP32-S3</h2></div>
-<div class="meter tema-meter" data-meter="B4"><span class="val"></span><span class="bar"><i></i></span></div>
-</div>
-<div class="chapters" data-chapters="4"></div>
-
-</section>
-
+</details>
 <footer class="community-foot">
 <p><strong>Keep Learning Lab · 电子与智能系统开放课程</strong> · 由学习者自己整理与编写的社区版互动笔记，不是任何大学或机构的官方资料。动画与练习题均为原创编写。</p>
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
-</head></html>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
+</body></html>

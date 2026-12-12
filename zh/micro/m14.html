@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M14 Puertos de E/S y sondeo · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -48,7 +49,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -71,8 +73,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 1 · Aspectos básicos del MSP430F5529 y E/S por sondeo · M14–M16</div>
-<h1>Puertos de E/S y sondeo</h1>
-<p class="zh">端口 E/S 与轮询：引脚、寄存器和一直在问的 CPU</p>
+<h1>给松开的按钮一个确定电平</h1>
+<p class="subtitle" lang="es">Puertos de E/S y sondeo</p>
 <div class="meta">
 
 
@@ -82,65 +84,19 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">按钮和 LED 是单片机最简单的"外界"。这一章看它们怎样接进 MSP430F5529：<b class="t">puerto de E/S (ES) / I/O port (EN)</b>——输入输出端口的寄存器、一个引脚内部的结构、上拉电阻和 LED 的限流电阻；然后在 CCS 里用位运算改寄存器；最后用最朴素的办法——<b class="t">sondeo (ES) / polling (EN)</b>——轮询——去等一个事件。</p>
+<p class="lede">手指按住 S2，P1.1 被接到地，读到 0。松手以后，触点断开了，谁负责把引脚拉到 1？先把这个输入接稳，再试一次点灯。给 P1.0 写值时若覆盖了整个 P1OUT，刚配好的按钮也会跟着变。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m14-sim">给按钮接上拉</a>
+<a href="#m14-pg">比较 = 和 |=</a>
+<a href="#m14-sc-poll" data-at="3">停在等待松手的循环</a>
+<a href="#m14-obj">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="m14-obj">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M14.1</span>
-<div class="txt"><span>说出 F5529 的端口结构：P1–P8（P8 只有 3 位）、两两组成 PA–PD、按字节或按字访问</span><span class="es">Puertos P1–P8, agrupación PA–PD.</span><a href="#m14-s1">→ §1 八个端口</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.2</span>
-<div class="txt"><span>说出每个端口寄存器的作用和复位后的值（PxOUT、P1IES、P2IES 不确定，其余为 0）</span><span class="es">Registros PxIN, PxOUT, PxDIR, PxREN, PxDS, PxSEL y su estado tras PUC.</span><a href="#m14-s1">→ §1 寄存器表</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.3</span>
-<div class="txt"><span>解释一个引脚的内部结构：PxDIR 控制输出 driver、PxIN 只读、PxSEL 把引脚交给外设</span><span class="es">Esquema de un pin de E/S digital; funcionalidad adicional.</span><a href="#m14-s2">→ §2 一个引脚</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.4</span>
-<div class="txt"><span>用 PxREN + PxOUT 配置上拉或下拉，说明浮空输入的问题和按钮为什么要上拉</span><span class="es">Resistencias de pull-up / pull-down.</span><a href="#m14-s3">→ §3 上拉还是下拉</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.5</span>
-<div class="txt"><span>用 V<sub>OH</sub> = I<sub>D</sub>·R + V<sub>D</sub> 算 LED 限流电阻；说出 PxDS 的两种驱动强度</span><span class="es">Características eléctricas y corriente de ataque.</span><a href="#m14-s4">→ §4 LED 电阻</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.6</span>
-<div class="txt"><span>用 =、|=、&amp;= ~ 修改寄存器，知道哪一种会破坏其他位</span><span class="es">Configuración de registros con máscaras.</span><a href="#m14-s5">→ §5 写寄存器</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.7</span>
-<div class="txt"><span>用 &amp; 测试一个位；避开 BIT1||BIT0 和 BIT1&amp;BIT0 两个陷阱</span><span class="es">Evaluación de bits de un registro.</span><a href="#m14-s6">→ §6 测试一个位</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.8</span>
-<div class="txt"><span>说明标签、msp430f5529.h、BITx 的作用，以及 CCS 的基本调试操作</span><span class="es">Etiquetas, fichero de cabecera y depuración básica.</span><a href="#m14-s5">→ §5</a> <a href="#m14-s6">§6</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M14.9</span>
-<div class="txt"><span>描述轮询的步骤和三种方案（事件、读数据、写数据），说出 espera activa 的缺点</span><span class="es">Gestión por sondeo y espera activa.</span><a href="#m14-s7">→ §7 轮询</a></div>
-<button aria-pressed="false" class="chk" data-obj="M14.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M14"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="m14-s0">
-<h2><span class="n">§0</span>引脚就是一个地址</h2>
-<p class="hook"><span class="zh">CPU 只会读写内存。它怎么"看见"按钮、怎么"点亮"LED？</span><span class="es">¿Cómo intercambia el micro información con el exterior?</span></p>
+<h2><span class="n">§0</span>通过端口寄存器读写引脚</h2>
+<p class="hook"><span class="zh">S2 与 LED1 都接在端口 P1。读取按钮和点亮 LED，分别应该访问哪个寄存器？</span><span class="es">¿Cómo intercambia el micro información con el exterior?</span></p>
 <p>端口的用途分成两类：<b class="t">entrada digital (ES) / digital input (EN)</b>——数字输入，用来读外部器件产生的数字信号（按钮、键盘……）；<b class="t">salida digital (ES) / digital output (EN)</b>——数字输出，用来产生控制外部器件的信号（LED、继电器……）。两者在 CPU 看来是一回事：</p>
 <figure class="stage" data-ms="3000" data-scene="" id="m14-sc-io">
 <div class="stage-title"><span>Escena 0 · el pin como dirección</span><b>按 ▶ 播放</b></div>
@@ -331,7 +287,7 @@ window.MathJax = {
 <h3>中断相关的四个寄存器在 M21 讲</h3>
 <p>PxIE、PxIES、PxIFG、PxIV 和中断条件，都放在中断那一章：事件链见 <a href="m21.html#s1">M21 §1</a>，用 PxIFG 或 PxIV 判断中断源见 <a href="m21.html#s7">M21 §7</a>。这一章只用"轮询"，不开中断。</p>
 </div>
-<p class="takeaway">P1–P8（P8 只有 3 位）两两组成 PA–PD；寄存器地址 = 基地址 + 偏移；PUC 后只有 PxOUT 和 P1IES/P2IES 不确定。</p>
+<p class="takeaway">P1–P8（P8 只有 3 位）两两组成 PA–PD；寄存器地址 = 基地址 + 偏移；PUC 后不要依赖 PxOUT 或 P1IES/P2IES 的初值。PxIN 则始终取决于引脚电平。</p>
 
 </section>
 
@@ -444,9 +400,9 @@ window.MathJax = {
 <span class="lbl">细节</span>
 <p>PxSEL = 1 <b>不会自动设置方向</b>，外设需要什么方向，要自己设 PxDIR。另外，P1、P2 的某一位 PxSEL = 1 时，这个引脚的中断功能被关掉。施密特输入的阈值（VCC = 3 V）：上升阈值 V<sub>IT+</sub> 1.50–2.10 V，下降阈值 V<sub>IT−</sub> 0.75–1.65 V，迟滞 0.4–1.0 V（完整的电气特性表在 <a href="#m14-s4">§4</a>）。有些资料说的“低于 1 V 读 0、高于 2 V 读 1”是简化说法；上面这组是数据手册给的准确阈值。</p>
 </div>
-<p>下面这个模拟器只看一个引脚 <b>Px.y</b>。改 PxDIR.y、PxOUT.y、PxREN.y，换外接器件，按下按钮，看引脚电平和 PxIN.y 怎么变。规则就是 §3 那张表。</p>
 <figure class="stage" id="m14-sim">
 <div class="stage-title"><span>Simulador · un pin Px.y</span><b>自己动手</b></div>
+<p class="lab-tip">把 Px.y 当作接地按钮 S2。保持 <b>DIR = 0</b>，先只开 REN，按下再松开。若两次都读到 0，试着把 OUT 改成 1。此时 OUT 决定内部电阻接哪一端。换到 LED 之前先松开按钮，避免把高电平输出直接接地。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m14-sim-t" role="img" viewbox="0 0 800 280">
 <title id="m14-sim-t">一个引脚的简化模型：寄存器、输出 driver、内部电阻、施密特输入、外接按钮或 LED</title>
@@ -877,9 +833,9 @@ window.MathJax = {
 </figure>
 <div class="formula" data-tex="x \mathbin{|}{=}\, m:\ x_i \lor m_i \qquad x \mathbin{\&amp;}{=}\, {\sim}m:\ x_i \land \lnot m_i \qquad x \mathbin{\hat{}}{=}\, m:\ x_i \oplus m_i">|= → x_i OR m_i　·　&amp;= ~ → x_i AND NOT m_i　·　^= → x_i XOR m_i</div>
 <p class="aside">逐位看：掩码 m 里为 1 的位被置 1、清 0 或取反；为 0 的位原样保留。<code>^=</code>（异或，把位取反）在 M21 的 RTI 里会用到。</p>
-<p>自己试：选掩码的位和运算，看结果；按"执行"把结果写回寄存器，再接着改。</p>
 <figure class="stage" id="m14-pg">
 <div class="stage-title"><span>Laboratorio de bits · P1OUT</span><b>自己动手</b></div>
+<p class="lab-tip">把初值 <code>0x03</code> 的最低两位当作正在亮的 LED 与按钮的上拉选择。目标是只置第 6 位。先点 <code>=</code> 预览，再切到 <code>|=</code>，比较结果是 <code>0x40</code> 还是 <code>0x43</code>。确认最低两位还在，再按“执行”写回。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m14-pg-t" role="img" viewbox="0 0 800 250">
 <title id="m14-pg-t">位运算实验台：寄存器、掩码、结果三行，每行 8 位，右边是十六进制</title>
@@ -1046,6 +1002,7 @@ window.MathJax = {
 <li data-dur="4200">整个过程 CPU 都在执行查询指令：这就是 espera activa。它不能进入低功耗，也做不了别的事——处理器"被锁住"了。</li>
 </ol>
 </figure>
+<p>图中 CPU 连续等电平变化，若还得处理串口，下一次读 P1IN 就可能来迟。回到<a href="index.html#bench">首页的 16 ms 波形</a>，比较 3–5 ms 和 7–9 ms 两次短按。它们宽度相同，只有后一次盖住了第 8 毫秒的采样点。</p>
 <p>轮询有三种方案：<b>polling de un evento</b>（查"事件引脚"→ 激活了就执行动作）、<b>polling para lectura de dato</b>（查"数据到达引脚"→ 读输入端口）、<b>polling para entrega de dato</b>（查"数据请求引脚"→ 写输出端口 → 再查，直到引脚撤销 → 撤下数据）。三种方案画成流程图如下：每张图里"没激活"都回到查询框。</p>
 
 <p>下面换成时序图，按 Codigo3、4、5 画；三个例子都用 P1.1 当"通知"引脚（aviso），P3 当数据端口：</p>
@@ -1146,6 +1103,59 @@ window.MathJax = {
 <div class="drill" data-drill="bitop"></div>
 <div class="drill" data-drill="led"></div>
 </div>
+</section>
+
+<section class="sec" id="m14-obj">
+<h2>给松开的按钮一个确定电平 <span class="tag">回顾</span></h2>
+<p>在同一个 P1 上画出 S2 和 LED1。给每根线写出 DIR、OUT、REN 的取值，指出哪一个位改变后，按钮按下与松开都会读成 0。按这个电路核对下面各项。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M14.1</span>
+<div class="txt"><span>说出 F5529 的端口结构：P1–P8（P8 只有 3 位）、两两组成 PA–PD、按字节或按字访问</span><span class="es">Puertos P1–P8, agrupación PA–PD.</span><a href="#m14-s1">→ §1 八个端口</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.2</span>
+<div class="txt"><span>说出每个端口寄存器的作用和复位后的值（PxOUT、P1IES、P2IES 不确定，其余为 0）</span><span class="es">Registros PxIN, PxOUT, PxDIR, PxREN, PxDS, PxSEL y su estado tras PUC.</span><a href="#m14-s1">→ §1 寄存器表</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.3</span>
+<div class="txt"><span>解释一个引脚的内部结构：PxDIR 控制输出 driver、PxIN 只读、PxSEL 把引脚交给外设</span><span class="es">Esquema de un pin de E/S digital; funcionalidad adicional.</span><a href="#m14-s2">→ §2 一个引脚</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.4</span>
+<div class="txt"><span>用 PxREN + PxOUT 配置上拉或下拉，说明浮空输入的问题和按钮为什么要上拉</span><span class="es">Resistencias de pull-up / pull-down.</span><a href="#m14-s3">→ §3 上拉还是下拉</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.5</span>
+<div class="txt"><span>用 V<sub>OH</sub> = I<sub>D</sub>·R + V<sub>D</sub> 算 LED 限流电阻；说出 PxDS 的两种驱动强度</span><span class="es">Características eléctricas y corriente de ataque.</span><a href="#m14-s4">→ §4 LED 电阻</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.6</span>
+<div class="txt"><span>用 =、|=、&amp;= ~ 修改寄存器，知道哪一种会破坏其他位</span><span class="es">Configuración de registros con máscaras.</span><a href="#m14-s5">→ §5 写寄存器</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.7</span>
+<div class="txt"><span>用 &amp; 测试一个位；避开 BIT1||BIT0 和 BIT1&amp;BIT0 两个陷阱</span><span class="es">Evaluación de bits de un registro.</span><a href="#m14-s6">→ §6 测试一个位</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.8</span>
+<div class="txt"><span>说明标签、msp430f5529.h、BITx 的作用，以及 CCS 的基本调试操作</span><span class="es">Etiquetas, fichero de cabecera y depuración básica.</span><a href="#m14-s5">→ §5</a> <a href="#m14-s6">§6</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M14.9</span>
+<div class="txt"><span>描述轮询的步骤和三种方案（事件、读数据、写数据），说出 espera activa 的缺点</span><span class="es">Gestión por sondeo y espera activa.</span><a href="#m14-s7">→ §7 轮询</a></div>
+<button aria-pressed="false" class="chk" data-obj="M14.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M14"><span class="val">0 / 9 已掌握</span><span class="bar"><i></i></span></div>
 </section>
 
 <section class="sec" id="m14-quiz">
@@ -1308,7 +1318,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1357,8 +1367,9 @@ window.MathJax = {
         }
       } else if (st.ext === "btn" && st.ren && !st.out) {
         
-        lvl = "?"; inv = "?";
-        msg = "按钮接 GND，再配下拉电阻，会怎样？这里不演示结果——请用 §3 那张组合表自己推理，或在板子上试。";
+        lvl = "0"; inv = "0";
+        msg = (st.pressed ? "按下，按钮把引脚接到地。" : "松开，内部下拉电阻仍把引脚拉到地。") +
+          "两种状态都是 0，程序分不出来。保持 REN = 1，把 OUT 改为 1，改用上拉。";
       } else if (st.ext === "btn") {
         if (st.pressed) { lvl = "0"; msg = "输入模式，按钮按下：引脚被直接接到 GND，PxIN.y = 0。" + (st.ren && st.out ? " 电流从 VCC 经上拉电阻流进 GND。" : ""); }
         else if (st.ren) { lvl = st.out ? "1" : "0"; msg = "输入模式，按钮没按：内部电阻把引脚拉到 " + (st.out ? "VCC → PxIN.y = 1。" : "GND → PxIN.y = 0。"); }
@@ -1366,8 +1377,10 @@ window.MathJax = {
         inv = lvl;
       } else {
         
-        lvl = "?"; inv = "?";
-        msg = "PxDIR.y = 0 时，LED 会怎样？这里不演示结果——请根据 §2 的寄存器规则和 §3 的组合表自己推理，或在板子上试。";
+        lvl = st.ren && !st.out ? "0" : "?"; inv = lvl;
+        msg = st.ren && !st.out ? "输入带下拉，LED 两端没有足够的正向电压。PxIN.y = 0。" :
+          st.ren ? "输入带弱上拉。实际电流和引脚电压取决于电阻及 LED 特性，图中不推断亮度或输入位。要主动驱动 LED，可把 DIR 设为 1。" :
+          "输入处于高阻态，没有确定的高电平驱动。仅切换 OUT 位不会给 LED 供电，试试配置输出方向。";
       }
       E.rdir.textContent = "PxDIR.y = " + st.dir;
       E.rout.textContent = "PxOUT.y = " + st.out;
@@ -1401,7 +1414,7 @@ window.MathJax = {
     E.bext.addEventListener("click", function () { st.ext = st.ext === "btn" ? "led" : "btn"; st.pressed = false; render(); });
     E.bpress.addEventListener("click", function () { if (st.ext !== "btn") return; st.pressed = !st.pressed; render(); });
     render();
-    E.msg.innerHTML = "<b>0 0 x → 输入，没有电阻</b>　现在三个位都是 0。先按下、松开按钮，再打开 PxREN.y 试试。";
+    E.msg.innerHTML = "<b>0 0 x → 输入，没有电阻</b>　松开时引脚悬空。先开 PxREN.y，按下、松开各读一次，再把 PxOUT.y 也置 1。";
   })();
 
   
@@ -1508,5 +1521,6 @@ window.MathJax = {
   })();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

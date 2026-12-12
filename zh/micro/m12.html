@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M12 Sistema de desarrollo · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -65,20 +66,7 @@
 .keys td:first-child { font: 600 13px/1.5 var(--f-mono); white-space: nowrap; color: var(--blue); }
 .pins td:first-child { white-space: nowrap; font-weight: 600; }
 </style>
-<script>
-window.MathJax = {
-  tex: { packages: { "[+]": ["html"] } },
-  svg: { fontCache: "global" },
-  options: { enableMenu: false },
-  startup: {
-    typeset: false,
-    pageReady: function () {
-      return MathJax.startup.defaultPageReady().then(function () { if (window.MICROMath) window.MICROMath(); });
-    }
-  }
-};
-</script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -102,8 +90,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 1 · Aspectos básicos del MSP430F5529 y E/S por sondeo · M12–M13</div>
-<h1>Sistema de desarrollo</h1>
-<p class="zh">开发系统：LaunchPad、工具链与 CCS</p>
+<h1>沿着开发板追一行代码</h1>
+<p class="subtitle" lang="es">Sistema de desarrollo</p>
 <div class="meta">
 
 <span>Tutorial <b>T13</b></span>
@@ -112,66 +100,15 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">一段 C 代码要变成板子上一闪一闪的 LED，中间要经过三样东西：一块带调试器的开发板、一条把 C 翻译成机器码的工具链、一个把这一切串起来的 IDE。这一章先拆开 <b class="t">placa de desarrollo (ES) / development board (EN)</b>——开发板，再沿着"源码 → 可执行代码 → Flash"走一遍，最后在 <b class="t">Code Composer Studio (CCS)</b> 里把程序停下来、单步、看寄存器。</p>
+<p class="lede">CCS 能下载程序，断点也停在预期的行上，电脑里的串口终端却一个字都收不到。两件事走的是同一根 USB 线，经过 eZ-FET 以后就分开了。先沿板上的跳线查通信方向，再去代码里找 LED 真正翻转的那一行。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m12-jmp">拔下 TXD 跳线</a>
+<a href="#m12-sim">停在第 9 行</a>
+<a href="#m12-sc-link" data-at="3">查链接后的地址</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M12.1</span>
-<div class="txt"><span>说出开发系统的三部分，以及 LaunchPad 的四个区块和板上的两颗 MSP430</span><span class="es">Placa MSP-EXP430F5529LP, CCS, MSP430ware; bloques de la placa.</span><a href="#s1">→ §1 四个区块</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.2</span>
-<div class="txt"><span>画出供电路径：VBUS 5 V、TPS62237 降到 3,3 V，各给谁；TUSB2046 hub 接了哪两个口</span><span class="es">Bloque de alimentación y hub USB.</span><a href="#s1">→ §1 四个区块</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.3</span>
-<div class="txt"><span>解释 eZ-FET 为什么是"复合 USB 设备"：调试接口（Spy-Bi-Wire）和 Application UART（USCI_A1）</span><span class="es">Programador/depurador eZ-FET.</span><a href="#s2">→ §2 eZ-FET</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.4</span>
-<div class="txt"><span>说出隔离跳线块上有哪些信号，以及什么时候要拔掉哪一个</span><span class="es">Bloque de jumpers de aislamiento.</span><a href="#s2">→ §2 eZ-FET</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.5</span>
-<div class="txt"><span>记住 S1、S2、LED1、LED2 接的引脚，为什么按钮要上拉、JP8 有什么用；RESET、BSL、XT1、XT2</span><span class="es">Bloque de aplicación: pulsadores, LEDs, cristales.</span><a href="#s3">→ §3 应用区</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.6</span>
-<div class="txt"><span>按抽象层级排出汇编、C、DriverLib、Energia，说出每往上一级"不用管"的是什么、代价是什么</span><span class="es">Niveles de abstracción.</span><a href="#s4">→ §4 抽象的梯子</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.7</span>
-<div class="txt"><span>说明为什么选 C：它的高级语言特性和低级特性各举几条</span><span class="es">¿Por qué C?</span><a href="#s5">→ §5 为什么是 C</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.8</span>
-<div class="txt"><span>定义机器码、汇编语言、汇编器、编译器、链接器，按顺序画出开发流程</span><span class="es">Flujo de desarrollo software.</span><a href="#s6">→ §6 工具链</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.9</span>
-<div class="txt"><span>区分 workspace 和 project，会新建工程（目标芯片、连接、编译器）并 Build</span><span class="es">Espacio de trabajo, proyecto, construcción.</span><a href="#s7">→ §7 CCS</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M12.10</span>
-<div class="txt"><span>用 Run/Suspend/Step Over/断点调试，读 Registers、Variables、Expressions、Memory 窗口</span><span class="es">Aspectos básicos de depuración.</span><a href="#s8">→ §8 调试</a></div>
-<button aria-pressed="false" class="chk" data-obj="M12.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M12"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>从一行代码到一盏灯</h2>
@@ -229,7 +166,7 @@ window.MathJax = {
 <li data-dur="3800">开发系统 = 开发板 <b>MSP-EXP430F5529LP</b> + 开发调试环境 <b>CCS</b> + 软件包 <b>MSP430ware</b>。下面逐一拆开。</li>
 </ol>
 </figure>
-<p class="takeaway">开发板负责"连上并调试"，工具链负责"翻译"，CCS 把编辑、编译、下载、调试放进同一个窗口。</p>
+<p class="takeaway">先把终端放到一边，只让板子闪灯。源文件经过编译、汇编、链接，变成可以写入 Flash 的指令。CCS 经调试通道把它装进去，之后每次翻转 P1OUT 都由目标 CPU 执行。接下来沿这条路径逐个检查。</p>
 
 </section>
 
@@ -641,9 +578,9 @@ window.MathJax = {
 <p>调试接口是 JTAG 的 Spy-Bi-Wire 版本。更准确地说：MSP430F5xx 同时支持标准的四线 JTAG 和两线的 <b>Spy-Bi-Wire（SBW）</b>，而板上的 eZ-FET lite <b>只支持 SBW</b>。两根线在跳线块上标作 "SBW RST" 和 "SBW TST"。两个接口在 PC 上都是虚拟串口（CDC 接口，虚拟 COM 口）。</p>
 </div>
 <h3>隔离跳线：拔掉一根会怎样？</h3>
-<p>跳线块一共 10 个位置。点下面的开关拔插跳线（GND 和 N/C 固定不动），看哪些功能还能用：</p>
 <figure class="stage" id="m12-jmp">
 <div class="stage-title"><span>Simulador · jumpers de aislamiento</span><b>自己动手</b></div>
+<p class="lab-tip">用两次断线定位故障。第一次只拔 <b>TXD</b>，看板子到 PC 的方向，再检查从 PC 发往板子的线。恢复全部跳线后，第二次改拔 <b>SBW TST</b>。哪次还能用 CCS 停住程序？这里按目标板经 3V3 供电、串口不依赖硬件流控来判断。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m12-jmp-t" role="img" viewbox="0 0 800 200">
 <title id="m12-jmp-t">隔离跳线块：上方是 eZ-FET，下方是 MSP430F5529；10 个位置从左到右是 GND、5V、3V3、RTS、CTS、RXD、TXD、SBW RST、SBW TST、N/C</title>
@@ -674,6 +611,7 @@ window.MathJax = {
 <p class="stage-note">跳线的顺序和丝印（RTS &gt;&gt;、CTS &lt;&lt;……）和板上一样；第 10 位板上没有丝印，记为 N/C。模拟器假设没有外接电源。</p>
 
 </figure>
+<p class="aside">图中 GND 和 N/C 固定。这里检查连通性，还没有运行串口程序。TXD 与 RXD 连通后仍然没有文字，就要接着核对 <a href="m34.html#m34-frame">帧格式</a> 和 <a href="m34.html#m34-calc">波特率</a>。引脚和跳线方向见 <a href="https://www.ti.com/lit/ug/slau533d/slau533d.pdf">LaunchPad 用户指南的 Backchannel UART 一节</a>。</p>
 <div class="grid2">
 <div class="panel">
 <h3>什么时候拔跳线</h3>
@@ -1339,9 +1277,9 @@ window.MathJax = {
 <li data-dur="5000"><b>断点</b>：在代码左边的蓝色栏双击，程序 Resume 后跑到那一行就自动停下。<b>Run – Terminate（Ctrl+F2）</b>：结束调试，回到 CCS Edit。</li>
 </ol>
 </figure>
-<p>下面是一个调试模拟器，步骤和 CCS 里一样，程序就是 <code>MSP430F55xx_1.c</code>。点代码左边的圆点设断点（相当于 CCS 里双击蓝色栏）。</p>
 <figure class="stage" id="m12-sim">
 <div class="stage-title"><span>Simulador · sesión de depuración</span><b>自己动手</b></div>
+<p class="lab-tip">点 <code>MSP430F55xx_1.c</code> 第 9 行左侧的小圆点，再依次选 Debug 和 Resume。停住时对比 P1DIR 与 P1OUT 的最低位。断点停在第 9 行执行<b>之前</b>，这时方向已经配好。用 Step Over 走一行，再去看 LED1。</p>
 <div class="dbg">
 <div>
 <div class="dbg-tab">main.c</div>
@@ -1431,6 +1369,64 @@ window.MathJax = {
 <p class="aside">结束后可以右键工程 Close Project；之后用 Open Project 重新打开。</p>
 <p class="takeaway">F11 下载进调试 → F8 跑 → Alt+F8 停 → F6 单步；断点让程序自己停；变了的寄存器标黄；Ctrl+F2 收工。</p>
 
+</section>
+
+<section class="sec" id="objetivos">
+<h2>沿着开发板追一行代码 <span class="tag">回顾</span></h2>
+<p>假设同伴发来两张照片，一张是空白终端，一张是停在断点处的 CCS。你能凭哪张确认 CPU 已经运行？把能区分供电、下载、执行、串口四个环节的证据逐项勾出来。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M12.1</span>
+<div class="txt"><span>说出开发系统的三部分，以及 LaunchPad 的四个区块和板上的两颗 MSP430</span><span class="es">Placa MSP-EXP430F5529LP, CCS, MSP430ware; bloques de la placa.</span><a href="#s1">→ §1 四个区块</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.2</span>
+<div class="txt"><span>画出供电路径：VBUS 5 V、TPS62237 降到 3,3 V，各给谁；TUSB2046 hub 接了哪两个口</span><span class="es">Bloque de alimentación y hub USB.</span><a href="#s1">→ §1 四个区块</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.3</span>
+<div class="txt"><span>解释 eZ-FET 为什么是"复合 USB 设备"：调试接口（Spy-Bi-Wire）和 Application UART（USCI_A1）</span><span class="es">Programador/depurador eZ-FET.</span><a href="#s2">→ §2 eZ-FET</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.4</span>
+<div class="txt"><span>说出隔离跳线块上有哪些信号，以及什么时候要拔掉哪一个</span><span class="es">Bloque de jumpers de aislamiento.</span><a href="#s2">→ §2 eZ-FET</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.5</span>
+<div class="txt"><span>记住 S1、S2、LED1、LED2 接的引脚，为什么按钮要上拉、JP8 有什么用；RESET、BSL、XT1、XT2</span><span class="es">Bloque de aplicación: pulsadores, LEDs, cristales.</span><a href="#s3">→ §3 应用区</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.6</span>
+<div class="txt"><span>按抽象层级排出汇编、C、DriverLib、Energia，说出每往上一级"不用管"的是什么、代价是什么</span><span class="es">Niveles de abstracción.</span><a href="#s4">→ §4 抽象的梯子</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.7</span>
+<div class="txt"><span>说明为什么选 C：它的高级语言特性和低级特性各举几条</span><span class="es">¿Por qué C?</span><a href="#s5">→ §5 为什么是 C</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.8</span>
+<div class="txt"><span>定义机器码、汇编语言、汇编器、编译器、链接器，按顺序画出开发流程</span><span class="es">Flujo de desarrollo software.</span><a href="#s6">→ §6 工具链</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.9</span>
+<div class="txt"><span>区分 workspace 和 project，会新建工程（目标芯片、连接、编译器）并 Build</span><span class="es">Espacio de trabajo, proyecto, construcción.</span><a href="#s7">→ §7 CCS</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M12.10</span>
+<div class="txt"><span>用 Run/Suspend/Step Over/断点调试，读 Registers、Variables、Expressions、Memory 窗口</span><span class="es">Aspectos básicos de depuración.</span><a href="#s8">→ §8 调试</a></div>
+<button aria-pressed="false" class="chk" data-obj="M12.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M12"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
 </section>
 
 <section class="sec" id="quiz">
@@ -1591,7 +1587,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1670,14 +1666,16 @@ window.MathJax = {
     });
     var pw = J["3v3"];
     var dbg = pw && J.rst && J.tst;
-    var uart = pw && J.rxd && J.txd;
+    var tx = pw && J.txd, rx = pw && J.rxd;
     var flow = J.rts && J.cts;
     var usb = pw && J["5v"];
     var h = last ? "<b>" + (J[last] ? "插上 " : "拔掉 ") + "</b>" + JDESC[last] : "全部跳线都插着：正常使用时就该这样。";
     h += "<ul>";
     h += row(pw, "目标供电", pw ? "3,3 V 接通" : "断开。可以在 3V3 两针之间串电流表测目标电流；或者从排针外接 3,3 V（这时必须拔掉它，免得反向给 eZ-FET 供电）");
     h += row(dbg, "CCS 下载 / 调试", dbg ? "可以（Spy-Bi-Wire 两根线都通）" : (!pw ? "目标没电" : "不行：Spy-Bi-Wire 断了，eZ-FET 够不到目标"));
-    h += row(uart, "Application UART", uart ? (flow ? "可用，带硬件流控" : "可用，没有硬件流控（只拔 RTS/CTS 时 TXD/RXD 照常）") : (!pw ? "目标没电" : "不可用：TXD/RXD 断开，P4.4/P4.5 可以另作他用"));
+    h += row(tx, "目标 → PC", tx ? "P4.4 经 TXD 发送" : (pw ? "TXD 断开，PC 收不到板端输出" : "目标没电"));
+    h += row(rx, "PC → 目标", rx ? "P4.5 经 RXD 接收" : (pw ? "RXD 断开，板端收不到 PC 输入" : "目标没电"));
+    h += row(pw && flow, "硬件流控", !pw ? "目标没电" : (flow ? "RTS 和 CTS 都已接通" : "流控线不全。双方禁用硬件流控时，已接通的数据方向仍可用"));
     h += row(usb, "F5529 的 USB 应用", usb ? "可以（有 VBUS）" : (!pw ? "目标没电" : "USB 模块拿不到 VBUS"));
     h += "</ul>";
     jout.innerHTML = h;
@@ -1759,7 +1757,7 @@ window.MathJax = {
   function tick() {
     if (st.mode !== "run") { stopTimer(); return; }
     exec();
-    if (st.bp[st.pc]) { suspendAt("碰到第 " + st.pc + " 行的断点，程序自动停下（还没执行这一行）。看看 Registers 里哪些值变黄了。"); return; }
+    if (st.bp[st.pc]) { suspendAt("停在第 " + st.pc + " 行之前。当前 P1DIR.0 = " + (st.dir & 1) + "，P1OUT.0 = " + (st.out & 1) + "。" + (st.pc === 9 ? "再点 Step Over，观察哪一个位翻转。" : "变黄的寄存器显示了上次暂停以来的变化。")); return; }
     render();
   }
   $("m12-b-debug").addEventListener("click", function () {
@@ -1818,5 +1816,6 @@ window.MathJax = {
   render();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

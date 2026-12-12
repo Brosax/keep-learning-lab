@@ -17,6 +17,59 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_scene(page, lesson):
+    """Try every state of the exercise and compare it with the edited text."""
+    lid, scene = lesson['id'], lesson['scene']
+    page.goto(origin + '/zh/spanish-grammar/#lesson-' + lid)
+    root = page.locator('.escena')
+    expect(root.locator('h3')).to_have_text(scene['title'])
+    assert root.get_attribute('data-scene') == scene['kind'], lid
+    if scene['kind'] == 'order':
+        words, pool = scene['words'], root.locator('.escena-words')
+        pool.get_by_role('button', name=words[-1], exact=True).click()
+        expect(root.locator('.escena-note')).to_contain_text(scene['hint'])
+        root.get_by_text('撤回一块').click()
+        expect(pool.get_by_role('button', name=words[-1], exact=True)).to_be_focused()
+        for word in words:
+            pool.get_by_role('button', name=word, exact=True).press('Enter')
+        expect(root.locator('.assembled .escena-word')).to_have_text(words)
+        expect(root.locator('.escena-note')).to_have_text(scene['cases'][0]['note'])
+        root.get_by_text('重新拼').click()
+        assert not root.locator('.escena-word').count(), lid
+        assert not pool.locator('button:disabled').count(), lid
+    else:
+        groups = root.locator('.escena-select .escena-options')
+        for index, row in enumerate(scene['cases']):
+            if scene['kind'] == 'grid':
+                a, b = divmod(index, len(scene['axes'][1]))
+                groups.nth(0).locator('button').nth(a).click()
+                groups.nth(1).locator('button').nth(b).click()
+            elif scene['kind'] == 'time':
+                slider = root.get_by_role('slider')
+                if index:
+                    slider.press('ArrowRight')
+                expect(slider).to_have_attribute('aria-valuetext', row['label'])
+                expect(root.locator('.escena-time-art svg')).to_be_visible()
+            else:
+                groups.locator('button').nth(index).click()
+            sentence = row['es'].replace('[', '').replace(']', '')
+            expect(root.locator('.escena-view .escena-es')).to_have_text(sentence)
+            expect(root.locator('.escena-zh')).to_have_text(row['zh'])
+            expect(root.locator('.escena-note')).to_have_text(row['note'])
+            if row.get('reply'):
+                expect(root.locator('.escena-reply .escena-es')).to_have_text(row['reply'].replace('[','').replace(']',''))
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), (lid, index)
+        marks = root.locator('.escena-view mark')
+        initial = marks.count()
+        root.get_by_text('隐藏重点').click()
+        expect(marks).to_have_count(0)
+        expect(root.get_by_text('标出变化')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(marks).to_have_count(initial)
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), lid
+    return len(scene['cases'])
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -131,9 +184,11 @@ try:
         expect(page.locator('#solved-metric')).to_have_text(f'0 / {total}')
 
         page.set_viewport_size({'width': 320, 'height': 812})
-        for lesson_id in ['m10-l2', 'm15-l1', 'm18-l1', 'm26-l1']:
-            page.goto(origin + '/zh/spanish-grammar/#lesson-' + lesson_id)
-            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), lesson_id
+        page.emulate_media(color_scheme='dark')
+        lessons = [lesson for module in embedded['modules'] for lesson in module['lessons']]
+        cases = sum(check_scene(page, lesson) for lesson in lessons)
+        expect(page.locator('#solved-metric')).to_have_text(f'0 / {total}')
+        print(f'PASS Spanish scenes: {len(lessons)} lessons, {cases} branches, wrong orders, keyboard, dark mode and 320px layout.')
 
         offline = browser.new_context(offline=True)
         offline_page = offline.new_page()

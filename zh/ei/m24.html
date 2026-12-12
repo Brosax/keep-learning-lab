@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M24 Localización · EI</title>
+<title>M24 室内定位的三个圆 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 table.tec td:first-child { font-weight: 700; white-space: nowrap; }
@@ -36,19 +37,20 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 .out b { color: var(--accent); }
 .out .warn { color: var(--bad); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 2 章节" class="chain" data-chain="M24"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · M24</div>
-<h1>Localización</h1>
-<p class="zh">定位</p>
+<h1>室内定位的三个圆</h1>
+<p class="zh" lang="es">Localización</p>
 <div class="meta">
 
 <span><b>4</b> 个学习目标</span>
@@ -56,40 +58,23 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 
 
 </div>
-<p class="lede">在室外，GPS、Galileo 或运营商网络基本够用；可我们大部分时间待在室内，那里卫星信号进不来，也没有一种像 GPS 那样包打天下的方案。这一章依次回答室内定位的三个选择——<b>选哪类方案、选哪种技术、选哪种架构</b>，最后再看下一代的厘米级定位。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">2.4.1</span>
-<div class="txt"><span>列举室外和室内的定位技术</span><span class="es">Enumerar tecnologías de localización de exteriores e interiores.</span><a href="#s1">→ §1 室外与室内</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.4.2</span>
-<div class="txt"><span>区分 RTLS（实时定位系统）和 soluciones de proximidad（邻近方案）</span><span class="es">Diferenciar entre RTLS (Real Time Location System) y soluciones de proximidad.</span><a href="#s2">→ §2 三类方案</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.4.3</span>
-<div class="txt"><span>比较室内定位技术：BTLE、WiFi、MEMS、UWB、IR、RFID</span><span class="es">Comparar tecnologías de localización en interiores (BTLE, WiFi, MEMS, UWB, IR, RFID).</span><a href="#s3">→ §3 技术对比（测量原理见 §4、§5）</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.4.4</span>
-<div class="txt"><span>区分两种定位架构：基于服务器、基于客户端</span><span class="es">Distinguir entre arquitecturas de localización (servidor y cliente).</span><a href="#s6">→ §6 两种架构</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M24"><span class="val">0 / 4 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">图书馆想让你找到一本书。知道你进了哪层楼、走到了哪排书架、站在书架的哪一侧，是三种不同精度的任务。先选出你真正需要的答案，再索要传感器。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">移动终端，量三次距离 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 7 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>室外与室内：有哪些定位技术</a>
+<a href="#s2"><span>&#167;2</span>三类方案：RTLS、proximidad、analítica</a>
+<a href="#s3"><span>&#167;3</span>室内定位技术对比</a>
+<a href="#s4"><span>&#167;4</span>位置是怎么算出来的</a>
+<a href="#s5"><span>&#167;5</span>下一代：micro-localización</a>
+<a href="#s6"><span>&#167;6</span>两种架构：server based 与 client based</a>
+<a href="#s7"><span>&#167;7</span>选 RTLS 时要考虑什么</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>室外与室内：有哪些定位技术 <span class="tag">2.4.1</span></h2>
+<p class="ei-entry">如果需求只是“到门口提醒我还书”，一个近场触发事件就有价值。若要在书架间画逐步导航路线，才需要连续位置。先做这个选择，再解释为什么室内反射和遮挡会改变测量。</p>
 <p><b class="t">localización (ES) / localization, positioning (EN)</b>——定位：指能<b>无线地</b>确定物体或人位置的定位系统。按场景分两类，这就是目标 2.4.1 的答案：</p>
 <div class="grid3">
 <div class="cell">
@@ -433,11 +418,14 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 </table>
 </div>
 <p class="aside">Fingerprint 的两个阶段（了解即可）：离线阶段做 site survey，生成 radio map；在线阶段把测得的值和 radio map 匹配。缺点是建库费时费力，环境一变还要更新。§6 的 client based 架构用的就是这种数据库。</p>
-<p><b>动手试试 trilateración：</b>三个位置已知的传感器（anchors）各测出一个到终端的距离，每个距离画一个圆，三个圆的交点就是位置。测距有误差时，三个圆不会交于一点，就用最小二乘求一个最接近的点（最小二乘这部分了解即可；按上面的表，trilateración 通常基于 RSSI 测距）。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>移动终端，量三次距离</h3>
+<p>先选理想测距，把终端移到房间中间，再换到角落。切到 RSSI，保留这组扰动换成 ToF。点“重新测量”时终端不动，为什么估计位置还在跳？</p>
+</div>
 <div class="stack" id="tri">
 <figure>
 <div class="fig">
-<svg aria-label="三边测量模拟：16 米乘 11.2 米的房间，三个锚点，点击放置终端" class="tri-svg" role="img" viewbox="0 0 440 320">
+<svg aria-label="三边测量模拟，16 米乘 11.2 米的房间，三个锚点，点击或按方向键移动终端" class="tri-svg" role="group" tabindex="0" viewbox="0 0 440 320">
 <rect class="s-soft" height="280" rx="4" width="400" x="20" y="20"></rect>
 <circle class="m24-c" cx="40" cy="40" data-c="0" r="10"></circle>
 <circle class="m24-c" cx="400" cy="40" data-c="1" r="10"></circle>
@@ -456,7 +444,7 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 </g>
 </svg>
 </div>
-<figcaption>房间 16 m × 11.2 m，anchors：A1 (0.8, 0.8)、A2 (15.2, 0.8)、A3 (8.0, 10.4)。黑点是终端的真实位置，叉是算出来的位置，圆是测得的距离。<span class="hint">点击平面图移动终端</span></figcaption>
+<figcaption>房间 16 m × 11.2 m，anchors：A1 (0.8, 0.8)、A2 (15.2, 0.8)、A3 (8.0, 10.4)。实心圆点是终端的真实位置，叉是算出来的位置，圆的半径表示测得的距离。<span class="hint">点击平面图，或聚焦后用方向键移动终端，每次 0.5 m</span></figcaption>
 </figure>
 <div aria-label="测距误差" class="chips" role="group">
 <button aria-pressed="true" class="chip" data-sigma="2" type="button">RSSI（Bluetooth / Wi-Fi） <small>±2 m</small></button>
@@ -465,11 +453,14 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 </div>
 <div class="stepper-ctl">
 <button class="btn primary" data-act="measure" type="button">重新测量</button>
+<button class="btn" data-act="anchor" type="button">移到 A1</button>
 <button class="btn" data-act="random" type="button">随机放置终端</button>
 </div>
 <div aria-live="polite" class="out"></div>
-<p class="aside">误差档位是示意值：RSSI 受 multipath 影响大，取 ±2 m；UWB 取 ±0.1 m，对应 §5 的约 10 cm。解法是线性化最小二乘（LLS）：三个圆方程两两相减，消去 x² 和 y²，得到两条直线再联立。</p>
+<p class="ei-feedback" id="tri-note"></p>
+<p class="aside">圆心是三处已知锚点，圆的半径表示测出的距离。三组扰动在换档和移动位置时保持不变，重新测量或随机放置会抽取新的一组。RSSI 的 ±2 m 与 UWB 的 ±0.1 m 都是教学示例。测得的距离最低按 0 处理，估计位置可能超出房间。</p>
 </div>
+<details class="ei-debrief"><summary>三条圆弧不再相交时，估计点从哪里来？</summary><p>每个圆的半径都带有测量误差。程序把三个平方距离方程两两相减，解出两条直线的交点。它提供一个代数估计，未必能让原始距离残差最小。图上的误差同时受到测距精度和锚点布局影响。若改成统计访客，<a href="m33.html#ei-lab">哪些位置数据可以省掉</a>？</p></details>
 <div class="note">
 <span class="lbl">根本问题：multipath</span>
 <p>所有这些技术都在用手头的数据尽量提高精度，也都要对付同一个根本问题：<b class="t">efecto multipath (ES) / multipath effect (EN)</b>——多径效应，即信号在物体上发生反射、折射、衍射和散射。§5 的新技术都在这一点上下了功夫。</p>
@@ -812,6 +803,35 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>给书架旁的定位需求选方案 <span class="tag plain">学习目标</span></h2>
+<p>写下需要的空间精度、更新频率和允许的设备成本。若任务从逐步导航改成匿名统计访客，重新检查原本打算持续收集的轨迹还有没有必要。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">2.4.1</span>
+<div class="txt"><span>列举室外和室内的定位技术</span><span class="es">Enumerar tecnologías de localización de exteriores e interiores.</span><a href="#s1">→ §1 室外与室内</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.4.2</span>
+<div class="txt"><span>区分 RTLS（实时定位系统）和 soluciones de proximidad（邻近方案）</span><span class="es">Diferenciar entre RTLS (Real Time Location System) y soluciones de proximidad.</span><a href="#s2">→ §2 三类方案</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.4.3</span>
+<div class="txt"><span>比较室内定位技术：BTLE、WiFi、MEMS、UWB、IR、RFID</span><span class="es">Comparar tecnologías de localización en interiores (BTLE, WiFi, MEMS, UWB, IR, RFID).</span><a href="#s3">→ §3 技术对比（测量原理见 §4、§5）</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.4.4</span>
+<div class="txt"><span>区分两种定位架构：基于服务器、基于客户端</span><span class="es">Distinguir entre arquitecturas de localización (servidor y cliente).</span><a href="#s6">→ §6 两种架构</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M24"><span class="val">0 / 4 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">20 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -846,7 +866,7 @@ table.tec tr.extra td:first-child { color: var(--muted); }
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -935,7 +955,7 @@ table.tec tr.extra td:first-child { color: var(--muted); }
     A.forEach(function (a, i) {
       var t = Math.sqrt((P.x - a.x) * (P.x - a.x) + (P.y - a.y) * (P.y - a.y));
       dt.push(t);
-      d.push(Math.max(0.1, t + U[i] * sigma));
+      d.push(Math.max(0, t + U[i] * sigma));
       circles[i].setAttribute("cx", px(a.x));
       circles[i].setAttribute("cy", py(a.y));
       circles[i].setAttribute("r", (d[i] * S).toFixed(1));
@@ -948,6 +968,11 @@ table.tec tr.extra td:first-child { color: var(--muted); }
     var det = a11 * a22 - a12 * a21;
     var ex = (b1 * a22 - a12 * b2) / det, ey = (a11 * b2 - a21 * b1) / det;
     var err = Math.sqrt((ex - P.x) * (ex - P.x) + (ey - P.y) * (ey - P.y));
+    var outside = ex < 0 || ex > W || ey < 0 || ey > H;
+    document.getElementById("tri-note").textContent = sigma === 0 ?
+      "三次测距都准确。真实位置和估计位置重合。将终端移到 A1 看看，此时第一条距离为 0。" :
+      outside ? "解落在房间外。程序没有把它拉回边界，保留了测距误差带来的结果。试着切到 ToF。" :
+      "目前估计位置偏离真实位置约 " + Math.round(err * 100) + " cm。换档时沿用同一组扰动，便于比较。";
     dot.setAttribute("cx", px(P.x).toFixed(1));
     dot.setAttribute("cy", py(P.y).toFixed(1));
     est.setAttribute("transform", "translate(" + px(ex).toFixed(1) + " " + py(ey).toFixed(1) + ")");
@@ -962,6 +987,17 @@ table.tec tr.extra td:first-child { color: var(--muted); }
       "估计位置 (" + f(ex, 1) + ", " + f(ey, 1) + ") m → 误差 <b>" + f(err) + " m</b><br>" +
       "方程：(x − x<sub>i</sub>)² + (y − y<sub>i</sub>)² = d<sub>i</sub>²，i = 1, 2, 3";
   }
+  svg.addEventListener("keydown", function (e) {
+    var step = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowDown: [0, 0.5], ArrowUp: [0, -0.5] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    P.x = clamp(P.x + step[0], 0.2, W - 0.2);
+    P.y = clamp(P.y + step[1], 0.2, H - 0.2);
+    draw();
+  });
+  root.querySelector('[data-act="anchor"]').addEventListener("click", function () {
+    P.x = A[0].x; P.y = A[0].y; draw();
+  });
   svg.addEventListener("click", function (e) {
     var m = svg.getScreenCTM();
     if (!m) return;
@@ -970,7 +1006,6 @@ table.tec tr.extra td:first-child { color: var(--muted); }
     var p = pt.matrixTransform(m.inverse());
     P.x = clamp((p.x - OX) / S, 0.2, W - 0.2);
     P.y = clamp((p.y - OY) / S, 0.2, H - 0.2);
-    resample();
     draw();
   });
   chips.forEach(function (c) {

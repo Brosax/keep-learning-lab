@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M41 ESP32-S3 · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -34,6 +35,7 @@ h3[id] { scroll-margin-top: 80px; }
 .tt td.hi { color: var(--green); }
 .tt td:last-child { font-family: var(--f-body); font-size: 14px; }
 </style>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -57,8 +59,8 @@ h3[id] { scroll-margin-top: 80px; }
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 4 · Otras arquitecturas: ESP32-S3 · M41–M44</div>
-<h1>ESP32-S3</h1>
-<p class="zh">另一种架构：ESP32-S3 与 ESP-IDF</p>
+<h1>ESP32-S3 在复位时读到了什么</h1>
+<p class="subtitle" lang="es">ESP32-S3</p>
 <div class="meta">
 
 
@@ -68,64 +70,19 @@ h3[id] { scroll-margin-top: 80px; }
 
 
 </div>
-<p class="lede">前三个 Bloque 都围着一颗 16 位、单核、没有无线的 MSP430F5529 转。Bloque 4 换一颗很不一样的芯片：Espressif 的 ESP32-S3，一颗双核 32 位、自带 Wi-Fi 和 Bluetooth LE 的 <b class="t">SoC (ES/EN: sistema en chip / system on chip)</b>——片上系统。这一章做两件事：先看懂芯片和板子，再把"写代码 → 编译 → 烧录 → 调试"这条链路走通。</p>
+<p class="lede">程序烧录完成，串口却只等着下一次下载。松开 BOOT 也没有变化。ESP32-S3 记住的是 EN 释放时采到的电平，之后手指放在哪里是另一回事。先重演一次启动，再分清 DevKitC-1 上的 USB 接口、模块和芯片各负责哪一步。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m41-ap-sim">重演 BOOT 和 RST</a>
+<a href="#m41-sc-nest" data-at="4">分辨两个 USB 口</a>
+<a href="#m41-sc-flow" data-at="3">追踪烧录流程</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M41.1</span>
-<div class="txt"><span>对比 MSP430F5529 与 ESP32-S3：位宽、核心数、主频、存储、无线、供电与低功耗</span><span class="es">¿Por qué otra arquitectura? Comparativa MSP430F5529 – ESP32-S3.</span><a href="#s0">→ §0 为什么换一种架构</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.2</span>
-<div class="txt"><span>说出 ESP32-S3 SoC 的主要模块：双核 LX7、ROM/SRAM、RTC 与 ULP、Wi-Fi + BLE、射频、外设、interrupt matrix</span><span class="es">Diagrama de bloques funcional del SoC.</span><a href="#s1">→ §1 芯片里有什么</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.3</span>
-<div class="txt"><span>解释为什么要引脚复用，以及 IO MUX 与 GPIO Matrix 的区别和代价</span><span class="es">IO MUX y GPIO Matrix.</span><a href="#m41-iomux">→ §1 IO MUX 与 GPIO Matrix</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.4</span>
-<div class="txt"><span>区分芯片、模块（WROOM-1）、开发板（DevKitC-1）；说出板上两个 USB 口、RGB LED（GPIO38）和两个按键的作用</span><span class="es">Chip, módulo y placa de desarrollo ESP32-S3-DevKitC-1.</span><a href="#s2">→ §2 芯片、模块、开发板</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.5</span>
-<div class="txt"><span>用 strapping 引脚（GPIO0、GPIO46）和 auto-program 真值表，解释芯片怎样进入下载模式</span><span class="es">Modos de arranque y circuito de auto-programación (DTR/RTS → EN/IO0).</span><a href="#m41-ap">→ §2 Auto-program</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.6</span>
-<div class="txt"><span>说出 ESP-IDF 工具链的组成，以及安装要点：EIM、v6.0.2 / 6.0.3、Java 21+、路径规则</span><span class="es">Toolchain, CMake/Ninja, OpenOCD, ESP-IDF, Espressif-IDE.</span><a href="#s3">→ §3 工具链</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.7</span>
-<div class="txt"><span>描述 build → flash → monitor 的流程，以及每一步由谁完成</span><span class="es">Construcción, carga en la placa y monitorización.</span><a href="#s4">→ §4 从代码到板子</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M41.8</span>
-<div class="txt"><span>画出调试链 Espressif-IDE → ESP-GDB → OpenOCD → USB Serial/JTAG → CPU0/CPU1；知道超时错误怎么处理、命令行怎么备选</span><span class="es">Configuración del depurador.</span><a href="#s5">→ §5 调试链</a></div>
-<button aria-pressed="false" class="chk" data-obj="M41.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M41"><span class="val">0 / 8 已掌握</span><span class="bar"><i></i></span></div>
-<div class="note warm">
-<span class="lbl">模块编号</span>
-
-</div>
-</section>
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>为什么要换一种架构 <span class="tag">M41.1</span></h2>
-<p class="hook"><span class="zh">MSP430F5529 已经学了三个 Bloque，为什么最后还要学一颗完全不同的芯片？</span><span class="es">¿Por qué otra arquitectura?</span></p>
+<p class="hook"><span class="zh">一台记录器要通过 Wi-Fi 上传数据，还要同时读取传感器。哪些硬件值得集成在同一颗芯片上？</span><span class="es">¿Qué aporta el ESP32-S3 a un registrador conectado?</span></p>
 <p>MSP430 的强项是超低功耗和简单。可是设备如果要联网（Wi-Fi、Bluetooth），或者要跑更重的计算，就需要另一类芯片。先把两颗芯片并排放在一起，看看量级差多少：</p>
 <figure class="stage" data-scene="" id="m41-sc-intro">
 <div class="stage-title"><span>Escena 0 · MSP430F5529 vs ESP32-S3</span><b>按 ▶ 播放</b></div>
@@ -542,6 +499,7 @@ h3[id] { scroll-margin-top: 80px; }
 </div>
 <figure class="stage" id="m41-ap-sim">
 <div class="stage-title"><span>Simulador · DTR / RTS → EN / IO0 → modo de arranque</span><b>自己动手</b></div>
+<p class="lab-tip">先只按 BOOT，GPIO0 已经变低，当前程序仍会运行。保持 BOOT，点一次 RST，等 EN 重新变成 1 再松开 BOOT。记录里哪一列决定了下一次启动？松开 BOOT 后再复位一次，比较两次采样。这个模型假定 GPIO46 为默认低电平，并把复位释放时的采样窗口简化成一个时刻。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m41-ap-t" role="img" viewbox="0 0 800 260">
 <title id="m41-ap-t">CP2102N 的 DTR、RTS 经 auto-program 电路变成 EN 和 IO0；RST 键拉低 EN，BOOT 键拉低 IO0；右边是芯片当前的状态</title>
@@ -584,9 +542,15 @@ h3[id] { scroll-margin-top: 80px; }
 <button class="mini" id="m41-seq-dl" type="button">自动：进入下载模式</button>
 <button class="mini" id="m41-seq-run" type="button">自动：复位并运行</button>
 <p aria-live="polite" class="out" id="m41-ap-out">现在 DTR = 1、RTS = 1 → EN = 1、IO0 = 1：芯片在运行。试试"自动：进入下载模式"，或者手动按住 BOOT 再按一下 RST。</p>
+<div class="strap-log">
+<div>最近六个状态 · 从左向右读</div>
+<div id="m41-history" role="list" aria-label="EN、GPIO0 及复位释放时的采样结果"></div>
+<p id="m41-latch" role="status"></p>
+</div>
 </div>
 
 </figure>
+<p class="aside">自动下载序列中，拉低 EN、释放并采样、恢复控制线是三个不同的动作。最后一列即使是 EN = 1、GPIO0 = 1，之前锁存的下载模式仍然有效。实际采样有建立与保持时间，见 <a href="https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf">ESP32-S3 数据手册第 3 章</a>。</p>
 <div class="note">
 <span class="lbl">读这张真值表</span>
 <p>两根线同为 1 或同为 0 时，EN 和 IO0 都是 1（0 / 1 按原理图表格的约定）：串口软件把这两根线一起拉高或拉低，不会误复位芯片。"自动"按钮演示的是这张真值表能实现的一种顺序（不一定是烧录工具实际用的顺序）：先 (1, 0) 把芯片按在复位里，再 (0, 1) 在 IO0 = 0 时释放复位。</p>
@@ -878,6 +842,58 @@ h3[id] { scroll-margin-top: 80px; }
 
 
 
+<section class="sec" id="objetivos">
+<h2>ESP32-S3 在复位时读到了什么 <span class="tag">回顾</span></h2>
+<p>为同一块开发板写两条启动记录，一条进入下载模式，一条运行 Flash 应用。把 EN 上升时采到的值圈出来，再解释构建、烧录、串口监视和双核调试分别经过哪些工具。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M41.1</span>
+<div class="txt"><span>对比 MSP430F5529 与 ESP32-S3：位宽、核心数、主频、存储、无线、供电与低功耗</span><span class="es">¿Por qué otra arquitectura? Comparativa MSP430F5529 – ESP32-S3.</span><a href="#s0">→ §0 为什么换一种架构</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.2</span>
+<div class="txt"><span>说出 ESP32-S3 SoC 的主要模块：双核 LX7、ROM/SRAM、RTC 与 ULP、Wi-Fi + BLE、射频、外设、interrupt matrix</span><span class="es">Diagrama de bloques funcional del SoC.</span><a href="#s1">→ §1 芯片里有什么</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.3</span>
+<div class="txt"><span>解释为什么要引脚复用，以及 IO MUX 与 GPIO Matrix 的区别和代价</span><span class="es">IO MUX y GPIO Matrix.</span><a href="#m41-iomux">→ §1 IO MUX 与 GPIO Matrix</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.4</span>
+<div class="txt"><span>区分芯片、模块（WROOM-1）、开发板（DevKitC-1）；说出板上两个 USB 口、RGB LED（GPIO38）和两个按键的作用</span><span class="es">Chip, módulo y placa de desarrollo ESP32-S3-DevKitC-1.</span><a href="#s2">→ §2 芯片、模块、开发板</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.5</span>
+<div class="txt"><span>用 strapping 引脚（GPIO0、GPIO46）和 auto-program 真值表，解释芯片怎样进入下载模式</span><span class="es">Modos de arranque y circuito de auto-programación (DTR/RTS → EN/IO0).</span><a href="#m41-ap">→ §2 Auto-program</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.6</span>
+<div class="txt"><span>说出 ESP-IDF 工具链的组成，以及安装要点：EIM、v6.0.2 / 6.0.3、Java 21+、路径规则</span><span class="es">Toolchain, CMake/Ninja, OpenOCD, ESP-IDF, Espressif-IDE.</span><a href="#s3">→ §3 工具链</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.7</span>
+<div class="txt"><span>描述 build → flash → monitor 的流程，以及每一步由谁完成</span><span class="es">Construcción, carga en la placa y monitorización.</span><a href="#s4">→ §4 从代码到板子</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M41.8</span>
+<div class="txt"><span>画出调试链 Espressif-IDE → ESP-GDB → OpenOCD → USB Serial/JTAG → CPU0/CPU1；知道超时错误怎么处理、命令行怎么备选</span><span class="es">Configuración del depurador.</span><a href="#s5">→ §5 调试链</a></div>
+<button aria-pressed="false" class="chk" data-obj="M41.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M41"><span class="val">0 / 8 已掌握</span><span class="bar"><i></i></span></div>
+<div class="note warm">
+<span class="lbl">模块编号</span>
+
+</div>
+</section>
+
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -1035,7 +1051,7 @@ h3[id] { scroll-margin-top: 80px; }
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1095,6 +1111,38 @@ h3[id] { scroll-margin-top: 80px; }
     CTL.forEach(function (id) { $(id).disabled = st.busy; });
   }
   
+  var trace = [], serial = 0;
+  function record(e, g, sampled) {
+    var values = [e, g, sampled ? (g ? "运行" : "下载") : "—"];
+    trace.push({ values: values, captured: sampled, id: serial++ });
+    if (trace.length > 6) trace.shift();
+    var box = $("m41-history");
+    box.textContent = "";
+    function column(parts, captured) {
+      var col = document.createElement("div");
+      col.setAttribute("role", "listitem");
+      if (captured) col.className = "captured";
+      parts.forEach(function (part) {
+        var line = document.createElement("span");
+        line.textContent = part;
+        col.appendChild(line);
+      });
+      box.appendChild(col);
+      return col;
+    }
+    column(["序号", "EN", "IO0", "采样"], false);
+    trace.forEach(function (entry) {
+      var col = column([entry.id].concat(entry.values), entry.captured);
+      col.setAttribute("aria-label", "第 " + entry.id + " 步，EN 为 " + entry.values[0] +
+        "，GPIO0 为 " + entry.values[1] + (entry.captured ? "，采样为" + entry.values[2] : "，没有采样"));
+    });
+    if (sampled) $("m41-latch").textContent =
+      "第 " + (serial - 1) + " 步，EN 从 0 回到 1，GPIO0 = " + g + (g ? "，从 Flash 运行。" : "，进入下载模式。");
+    else if (!e) $("m41-latch").textContent = "EN 为 0，保持复位。等 EN 升高再锁存。";
+    else if (serial === 1) $("m41-latch").textContent = "初始假定已从 Flash 启动，等待下一次复位。";
+  }
+  record(en(), io0(), false);
+
   function step(why) {
     var e = en(), g = io0(), note;
     if (st.prevEn === 1 && e === 0) {
@@ -1109,6 +1157,7 @@ h3[id] { scroll-margin-top: 80px; }
     } else {
       note = "EN 没有变化，芯片保持当前状态：strapping 引脚只在复位释放时采样，现在改 GPIO0 不会改变启动方式。";
     }
+    record(e, g, st.prevEn === 0 && e === 1);
     st.prevEn = e;
     render();
     out.innerHTML = why + " → EN = " + e + "、IO0 = " + g + "。" + note;
@@ -1165,5 +1214,6 @@ h3[id] { scroll-margin-top: 80px; }
   render();
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M21 Arquitectura · EI</title>
+<title>M21 设备来去时，服务如何继续 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
   details.see-orig { margin-top: .2rem; }
   details.see-orig > summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); color: var(--accent); }
@@ -17,19 +18,20 @@
   .hot.on .s-ta { fill: var(--signal); }
   .hot .hit { fill: var(--surface); fill-opacity: 0; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 2 章节" class="chain" data-chain="M21"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · M21</div>
-<h1>Arquitectura de un entorno inteligente</h1>
-<p class="zh">智能环境的架构</p>
+<h1>设备来去时，服务如何继续</h1>
+<p class="zh" lang="es">Arquitectura de un entorno inteligente</p>
 <div class="meta">
 
 <span><b>6</b> 个学习目标</span>
@@ -37,50 +39,24 @@
 
 
 </div>
-<p class="lede">一个智能环境里有几十种技术、成百上千台设备，随时有设备加入或离开。它们怎么协同工作？这一章先看智能环境的整体结构，再看把这一切粘在一起的 <b class="t">middleware (ES/EN)</b>——中间件。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">2.1.1</span>
-<div class="txt"><span>判断哪种 middleware 适合智能环境（答案：SSOA）</span><span class="es">Identificar el middleware adecuado para entornos inteligentes (SSOA).</span><a href="#s2">→ §2 为什么需要 middleware</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.1.2</span>
-<div class="txt"><span>定义 descubrimiento de servicios（服务发现）</span><span class="es">Definir el concepto de descubrimiento de servicios.</span><a href="#s3">→ §3 服务发现</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.1.3</span>
-<div class="txt"><span>区分 servicios web 的三个协议：UDDI、WSDL、SOAP</span><span class="es">Distinguir entre los protocolos de los servicios Web (UDDI, WSDL, SOAP).</span><a href="#s4">→ §4 Servicios web</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.1.4</span>
-<div class="txt"><span>定义 web semántica（语义网）</span><span class="es">Definir el concepto de web semántica.</span><a href="#s6">→ §6 语义网与本体</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.1.5</span>
-<div class="txt"><span>定义 ontología（本体）</span><span class="es">Definir el concepto de ontología.</span><a href="#s6">→ §6 语义网与本体</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">2.1.6</span>
-<div class="txt"><span>定义 OSGi 的 bundle</span><span class="es">Definir el concepto de bundle de OSGi.</span><a href="#s5">→ §5 OSGi 与 bundle</a></div>
-<button aria-pressed="false" class="chk" data-obj="2.1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M21"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">阅览室的温度计退役了。新设备一接入就报告 75.2，旧设备昨天还在 24 左右。房间突然热了，还是两台设备给同一件事用了不同的说法？</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">给阅览室换一支温度计 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 8 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>像人一样：感知、思考、行动</a>
+<a href="#s2"><span>&#167;2</span>为什么需要 middleware</a>
+<a href="#s3"><span>&#167;3</span>服务发现与协调</a>
+<a href="#s4"><span>&#167;4</span>Servicios web：七步走</a>
+<a href="#s5"><span>&#167;5</span>OSGi 与 bundle</a>
+<a href="#s6"><span>&#167;6</span>语义网与本体</a>
+<a href="#s7"><span>&#167;7</span>Plataformas IoT</a>
+<a href="#s8"><span>&#167;8</span>Gator smart house 的分层</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>像人一样：感知、思考、行动</h2>
+<p class="ei-entry">从显示屏反向追踪。屏幕需要一个温度值，负责决策的模块需要一个带单位、房间和时间的读数，最底层驱动才关心硬件接口。换掉硬件后，哪些层应当继续照常工作？</p>
 <p>智能环境的架构可以类比 <b class="t">modelo de proceso humano (ES)</b>——人的信息处理模型。系统与 <b class="t">mundo físico</b>——物理世界（环境和人）互动：通过 entradas——输入采集信息，percepción——感知模块提取最相关的特征并分类，存进 conocimiento——知识模块的记忆；conocimiento 再做决策，要么改变系统自身的状态，要么通过 salidas——输出对物理世界采取行动。它还会从经验中学习，不仅能适应变化，还能<b>预测</b>变化。</p>
 <div class="stack" data-explain="conocimiento">
 <figure>
@@ -231,7 +207,7 @@
 </div>
 <div class="panel" data-panel="soa" hidden="">
 <span class="verdict ok">可选方案</span>
-<p><b class="t">SOA (Services Oriented Architecture)</b>——面向服务的架构。功能以“服务”的形式提供，可以发布、发现、组合。后面讲的 servicios web 和 OSGi 都属于这条路线。</p>
+<p><b class="t">SOA (Service-Oriented Architecture)</b>——面向服务的架构。功能以“服务”的形式提供，可以发布、发现、组合。后面讲的 servicios web 和 OSGi 都属于这条路线。</p>
 </div>
 <div class="panel" data-panel="ssoa" hidden="">
 <span class="verdict star">首选 · 目标 2.1.1 的答案</span>
@@ -243,12 +219,12 @@
 
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>服务发现与协调 <span class="tag">2.1.2</span></h2>
-<p>middleware 要处理好两件事：服务的<b>发现</b>，以及服务之间的<b>通信与协调</b>。</p>
+<p>屏幕启动时，可能还没有温度计在线。旧设备走了，新设备又来了。中间件要能回答当前有哪些服务可用，选定提供者以后还要让双方按照约定通信。</p>
 <div class="note">
 <span class="lbl">定义 · 2.1.2</span>
 <p><b class="t">descubrimiento de servicios (ES) / service discovery (EN)</b>——服务发现：向“cliente”（客户端）提供环境中<b>所有可用服务</b>的信息。</p>
 </div>
-<p>看一个 Bluetooth 的例子：一台 PDA 想知道周围的设备能做什么，于是发出一条服务查询；只有被问到的那台设备回答。</p>
+<p>蓝牙的例子里，掌上电脑向附近一台设备询问它支持的服务，由对方直接答复。稍后的小实验换成共享注册表。一个是当面询问，一个是先查目录，两者都把设备的可用能力告诉了调用者。</p>
 
 <p><b>配对：</b>发现协议有很多种。先点左边的协议，再点右边它所属的技术。</p>
 <div class="stack">
@@ -270,6 +246,14 @@
 </div>
 <span class="match-status"></span>
 </div>
+
+<div id="ei-lab" class="ei-experiment" data-ei-case="21" tabindex="-1">
+<h3>给阅览室换一支温度计</h3>
+<p>你负责给显示屏提供阅览室的摄氏温度。先让原设备离线，再接入另一台设备，只按服务名字找一次。最后加上地点和单位约束，看看匹配到的设备怎样变化。</p>
+<div data-workbench=""></div>
+<noscript>启用 JavaScript 即可操作这个案例。也可以直接展开下面的讨论。</noscript>
+</div>
+<details class="ei-debrief"><summary>找到服务之后还要验证什么？</summary><p>发现服务解决“谁能提供”。成功绑定以后还要解释读数、检查新鲜度、处理设备再次离线。收到了消息，仍要确认双方是否约定了温度单位和房间编号。把这个思路用在<a href="m34.html#ei-lab">新控制器与旧灯的验收</a>上，列出调光还需核实的条件。</p></details>
 <p>发现服务之后，靠什么<b>通信和协调</b>？举三种机制：</p>
 <div class="grid3">
 <div class="cell"><h3>Servicios web</h3><p>为网络上的 M2M 通信设计的软件组件，接口用标准语言定义。§4 详细讲。</p></div>
@@ -869,6 +853,45 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>给下一位接手者留一张接口图 <span class="tag plain">学习目标</span></h2>
+<p>在图上标出提供者、注册表、调用者。写清服务消失以后，谁发现变化、谁负责换算、谁决定显示缺测。能够解释这些职责时，对照目标做一次回顾。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">2.1.1</span>
+<div class="txt"><span>判断哪种 middleware 适合智能环境（答案：SSOA）</span><span class="es">Identificar el middleware adecuado para entornos inteligentes (SSOA).</span><a href="#s2">→ §2 为什么需要 middleware</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.1.2</span>
+<div class="txt"><span>定义 descubrimiento de servicios（服务发现）</span><span class="es">Definir el concepto de descubrimiento de servicios.</span><a href="#s3">→ §3 服务发现</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.1.3</span>
+<div class="txt"><span>区分 servicios web 的三个协议：UDDI、WSDL、SOAP</span><span class="es">Distinguir entre los protocolos de los servicios Web (UDDI, WSDL, SOAP).</span><a href="#s4">→ §4 Servicios web</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.1.4</span>
+<div class="txt"><span>定义 web semántica（语义网）</span><span class="es">Definir el concepto de web semántica.</span><a href="#s6">→ §6 语义网与本体</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.1.5</span>
+<div class="txt"><span>定义 ontología（本体）</span><span class="es">Definir el concepto de ontología.</span><a href="#s6">→ §6 语义网与本体</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">2.1.6</span>
+<div class="txt"><span>定义 OSGi 的 bundle</span><span class="es">Definir el concepto de bundle de OSGi.</span><a href="#s5">→ §5 OSGi 与 bundle</a></div>
+<button aria-pressed="false" class="chk" data-obj="2.1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M21"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -901,7 +924,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/field.js?v=ef996be17908"></script>
 <script>
 
 (function () {

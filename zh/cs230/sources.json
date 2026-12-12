@@ -1215,6 +1215,179 @@
           "url": "https://cs230.stanford.edu/syllabus/fall_2025/10/C5_W4.pdf#page=2"
         }
       ]
+    },
+    {
+      "title": "Papineni et al. (2002) · BLEU · 短句惩罚与总分，第 5 页",
+      "url": "https://aclanthology.org/P02-1040.pdf",
+      "type": "paper",
+      "status": "downloaded",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "local": "materials/bleu-papineni2002.pdf",
+      "bytes": 282048,
+      "sha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+      "note": "Papineni, Roukos, Ward & Zhu (ACL 2002) · https://aclanthology.org/P02-1040/ · CC BY-NC-SA 3.0 · 原文未修改",
+      "downloaded_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "12",
+          "title": "Papineni et al. (2002) · BLEU · 短句惩罚与总分，第 5 页",
+          "url": "https://aclanthology.org/P02-1040.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "title": "Goodfellow et al. (2014) · Generative Adversarial Nets · 目标函数，第 3 页",
+      "url": "https://arxiv.org/pdf/1406.2661",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "14",
+          "title": "Goodfellow et al. (2014) · Generative Adversarial Nets · 目标函数，第 3 页",
+          "url": "https://arxiv.org/pdf/1406.2661#page=3"
+        }
+      ]
+    },
+    {
+      "title": "Simonyan et al. (2013) · Deep Inside Convolutional Networks · 显著图，第 4 页",
+      "url": "https://arxiv.org/pdf/1312.6034",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "Simonyan et al. (2013) · Deep Inside Convolutional Networks · 显著图，第 4 页",
+          "url": "https://arxiv.org/pdf/1312.6034#page=4"
+        }
+      ]
+    },
+    {
+      "title": "Zeiler & Fergus · Visualizing and Understanding Convolutional Networks · 遮挡实验，第 5 页",
+      "url": "https://arxiv.org/pdf/1311.2901",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "Zeiler & Fergus · Visualizing and Understanding Convolutional Networks · 遮挡实验，第 5 页",
+          "url": "https://arxiv.org/pdf/1311.2901#page=5"
+        }
+      ]
+    },
+    {
+      "title": "Zhou et al. · Learning Deep Features for Discriminative Localization · CAM，第 2 页",
+      "url": "https://arxiv.org/pdf/1512.04150",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "Zhou et al. · Learning Deep Features for Discriminative Localization · CAM，第 2 页",
+          "url": "https://arxiv.org/pdf/1512.04150#page=2"
+        }
+      ]
+    },
+    {
+      "title": "Adebayo et al. (2018) · Sanity Checks for Saliency Maps · 随机化实验，第 4 页",
+      "url": "https://arxiv.org/pdf/1810.03292",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "15",
+          "title": "Adebayo et al. (2018) · Sanity Checks for Saliency Maps · 随机化实验，第 4 页",
+          "url": "https://arxiv.org/pdf/1810.03292#page=4"
+        }
+      ]
+    },
+    {
+      "title": "Sutton & Barto · Reinforcement Learning, second edition · 出版社书目",
+      "url": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
+      "type": "book",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "17",
+          "title": "Sutton & Barto · Reinforcement Learning, second edition · 出版社书目",
+          "url": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/"
+        }
+      ]
+    },
+    {
+      "title": "Williams (1992) · Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+      "url": "https://link.springer.com/article/10.1007/BF00992696",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T04:43:01+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "17",
+          "title": "Williams (1992) · Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+          "url": "https://link.springer.com/article/10.1007/BF00992696"
+        }
+      ]
+    },
+    {
+      "title": "Human-level control through deep reinforcement learning · Mnih 等 2015",
+      "url": "https://www.nature.com/articles/nature14236",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:01:33+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "17",
+          "title": "Human-level control through deep reinforcement learning · Mnih 等 2015",
+          "url": "https://www.nature.com/articles/nature14236"
+        }
+      ]
+    },
+    {
+      "title": "Croce 等（2021）· RobustBench，原始准确率与鲁棒准确率的比较",
+      "url": "https://arxiv.org/pdf/2010.09670",
+      "type": "paper",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:02:20+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "14",
+          "title": "Croce 等（2021）· RobustBench，原始准确率与鲁棒准确率的比较",
+          "url": "https://arxiv.org/pdf/2010.09670#page=7"
+        }
+      ]
+    },
+    {
+      "title": "NCHS · Age adjustment，直接标准化方法",
+      "url": "https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm",
+      "type": "website",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:02:20+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "16",
+          "title": "NCHS · Age adjustment，直接标准化方法",
+          "url": "https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm"
+        }
+      ]
+    },
+    {
+      "title": "DeepMind · Specification gaming，奖励塑形与竞速游戏",
+      "url": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+      "type": "website",
+      "status": "external_link",
+      "checked_at": "2026-12-12T05:02:20+00:00",
+      "lesson_references": [
+        {
+          "lesson_id": "17",
+          "title": "DeepMind · Specification gaming，奖励塑形与竞速游戏",
+          "url": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+        }
+      ]
     }
   ],
   "discovery": {
@@ -1563,21 +1736,16 @@
     ],
     "note": "Historical website links may be stale; successful archive replacements are mapped in course resources. A failed URL is not represented as a local file."
   },
-  "lesson_references_updated_at": "2026-11-06T20:55:45.761185+00:00",
+  "lesson_references_updated_at": "2026-12-12T05:02:20+00:00",
   "local_files_verification": {
-    "verified_at": "2026-11-06T20:55:45.761185+00:00",
+    "verified_at": "2026-12-12T04:43:01+00:00",
     "algorithm": "SHA-256",
-    "published_files": 34,
-    "published_bytes": 170690779,
-    "verified_historical_downloads": 32,
+    "published_files": 50,
+    "published_bytes": 199862142,
     "discovery_only_files": [
-      "honor-code.pdf"
-    ],
-    "newly_archived_files": [
       "materials/batch-normalization-ioffe2015.pdf",
-      "materials/calibration-guo2017.pdf",
-      "materials/attention-vaswani2017.pdf"
+      "materials/calibration-guo2017.pdf"
     ],
-    "result": "All 34 published files have verified sizes and hashes; 32 historical downloads retain matching metadata. Discovery-only files are not counted as published course resources."
+    "result": "All 50 published files match the archived byte counts and hashes. Other entries reflect previous discovery and are not linked by this course."
   }
 }

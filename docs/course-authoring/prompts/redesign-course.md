@@ -24,7 +24,7 @@
    - 用老师的例子和术语，中文讲解，保留英文原词
    - 不跨讲预支内容，不照抄原文
    - 公式用 `math`（行间）和 `\(` … `\)`（行内）写成 TeX；在图比文字更清楚的地方加讲义配图（见 `lesson-schema.md` 的"公式"和"配图"两节）
-3. **逐讲决定模块。** 按 `module-decision.md` 决定 `visual`、`codeDemo`、`exercise`、`flow`、`table` 和手算例题：
+3. **逐讲决定模块。** 先选一个本讲才有的疑问，写下学生可以改变什么、会看到什么以及为什么。单独设计开场、操作、反馈与笔记提示。用 `activity` 做课堂互动，用 `motion` 解释关键中间步骤。读完相邻两讲，再消除重复文案和重复动作。 按 `module-decision.md` 决定 `visual`、`codeDemo`、`exercise`、`flow`、`table` 和手算例题：
    - 不需要的就删掉，包括 `labs-*.js` 里的注册和 oracle 里的 `mark`
    - 需要的就重写，让它对应讲义内容
    - 不同讲次的模块组合**可以不一样**
@@ -37,7 +37,7 @@
    - `python scripts/validate-courses.py`
 6. **浏览器检查。** 用 `python -m http.server` 打开以下页面，确认没有横向溢出：
    - 一讲有模块的
-   - 一讲没有模块的
+   - 一讲有不同观察方式的
    - 一讲有 `sourceStatus` 的
    - 手机宽度 375px
 

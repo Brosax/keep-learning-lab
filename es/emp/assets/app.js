@@ -3,17 +3,17 @@
   "use strict";
 
   var TEMAS = [
-    { t: 1, es: "Sistemas empotrados, ARM y Linux embebido" },
-    { t: 2, es: "Multitarea: procesos y threads" },
+    { t: 1, es: "ARM y Linux embebido" },
+    { t: 2, es: "Procesos e hilos" },
     { t: 3, es: "Señales y temporización POSIX" },
-    { t: 4, es: "Comunicaciones: sockets" }
+    { t: 4, es: "Sockets y límites de los mensajes" }
   ];
 
   var CHAPTERS = [
-    { t: 1, code: "T1", mods: "Tema 1", file: "t1.html", es: "Sistemas empotrados, ARM y Linux embebido", zh: "Sistemas empotrados y microprocesadores, arquitectura ARM y Thumb, Linux embebido, cadena de compilación cruzada, Buildroot, Raspberry Pi", obj: "T1.", n: 10, auto: "", ready: true },
-    { t: 2, code: "T2", mods: "Tema 2", file: "t2.html", es: "Multitarea: procesos y threads", zh: "Multitarea: procesos e hilos, fork/exec/wait, pthread_create/join, condiciones de carrera, cerrojos (mutex), semáforos, variables de condición, planificación", obj: "T2.", n: 10, auto: "", ready: true },
-    { t: 3, code: "T3", mods: "Tema 3", file: "t3.html", es: "Señales y temporización POSIX", zh: "Señales y temporización POSIX: manejadores de señales, sigaction, máscaras de señales, señales en tiempo real, relojes POSIX, nanosleep, timer_create/timer_settime, deriva", obj: "T3.", n: 10, auto: "", ready: true },
-    { t: 4, code: "T4", mods: "Tema 4", file: "t4.html", es: "Comunicaciones: sockets", zh: "Comunicaciones: conectores (sockets), capas TCP/IP, direcciones y orden de bytes, cliente/servidor TCP, UDP, bloqueo y select, fundamentos de HTTP", obj: "T4.", n: 10, auto: "", ready: true }
+    { t: 1, code: "T1", mods: "Tema 1", file: "t1.html", es: "La primera medida en la placa", zh: "Sigue el código ARM y Thumb desde la compilación cruzada hasta Linux. Examina el ELF y el sistema generado con Buildroot para localizar el fallo.", obj: "T1.", n: 10, auto: "", ready: true },
+    { t: 2, code: "T2", mods: "Tema 2", file: "t2.html", es: "¿Dónde quedó el incremento?", zh: "Suma dos veces con fork, hilos y un mutex. Cambia el orden y explica cómo se pierde una actualización.", obj: "T2.", n: 10, auto: "", ready: true },
+    { t: 3, code: "T3", mods: "Tema 3", file: "t3.html", es: "Muestras a intervalos regulares", zh: "Distingue la generación de una señal de su entrega. Dibuja los retrasos de activación y localiza la deriva acumulada.", obj: "T3.", n: 10, auto: "", ready: true },
+    { t: 4, code: "T4", mods: "Tema 4", file: "t4.html", es: "Recuperar dos medidas a partir de bytes", zh: "Lee los mismos datos con TCP y UDP. Reduce el búfer de recepción y averigua qué bytes puedes recuperar.", obj: "T4.", n: 10, auto: "", ready: true }
   ];
 
   
@@ -95,8 +95,7 @@
     if (!next) {
       nx = el("a", { href: "index.html", "class": "next" }, '<span class="dir">Fin del curso · Volver al índice →</span><span class="ttl">EMP · Índice del curso</span>');
     } else if (next.ready) {
-      var cross = next.t !== CHAPTERS[i].t ? "Tema " + next.t + " · " : "";
-      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">Tema siguiente · ' + cross + next.mods + ' →</span><span class="ttl">' + next.es + "</span>");
+      nx = el("a", { href: next.file, "class": "next" }, '<span class="dir">Tema siguiente · ' + next.mods + ' →</span><span class="ttl">' + next.es + "</span>");
     } else {
       nx = el("span", { "class": "next soon", "aria-disabled": "true" }, '<span class="dir">Tema siguiente · ' + next.mods + ' · Próximamente</span><span class="ttl">' + next.es + "</span>");
     }

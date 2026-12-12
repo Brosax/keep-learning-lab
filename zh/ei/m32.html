@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M32 Interacción · EI</title>
+<title>M32 从一句话到一个动作 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .m32-pre { margin: 0; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r); padding: .8rem 1rem; overflow-x: auto; white-space: pre; font: 400 12.5px/1.6 var(--f-mono); color: var(--ink); max-width: 100%; tab-size: 2; }
@@ -53,19 +54,20 @@
 .m32-orig > summary { cursor: pointer; font: 600 13px/1.5 var(--f-body); color: var(--accent); padding: .3rem 0; }
 .m32-orig[open] > summary { margin-bottom: .5rem; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 3 章节" class="chain" data-chain="M32"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 3 · Otros aspectos · M32</div>
-<h1>Interacción</h1>
-<p class="zh">交互：触觉、语音、手势、情绪、目光、脑机接口，以及智能助理和 Web 3D</p>
+<h1>从一句话到一个动作</h1>
+<p class="zh" lang="es">Interacción</p>
 <div class="meta">
 
 <span><b>11</b> 个学习目标</span>
@@ -73,75 +75,28 @@
 
 
 </div>
-<p class="lede">当计算机“消失”在环境里，键盘和屏幕就不够用了。我们要用说话、触摸、目光、表情，甚至念头去和环境打交道；而一个有情境感知、会主动行动的环境，还得猜出我们的意图和情绪。这一章按 学习目标 的 11 个目标，把这些 <b class="t">nuevas formas de interacción (ES)</b>——新的交互方式逐一过一遍。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">3.2.1</span>
-<div class="txt"><span>区分两类 háptica 设备：触觉反馈和力反馈</span><span class="es">Distinguir entre dispositivos hápticos de retroalimentación táctil y de fuerza.</span><a href="#s2">→ §2 触觉</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.2</span>
-<div class="txt"><span>说出口语对话系统的各个组件</span><span class="es">Identificar los componentes de un sistema de diálogo hablado.</span><a href="#s3">→ §3 语音与对话</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.3</span>
-<div class="txt"><span>给交互用的身体手势分类（5 类）</span><span class="es">Clasificar los gestos corporales interactivos.</span><a href="#s4">→ §4 身体手势</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.4</span>
-<div class="txt"><span>列出 6 种普遍情绪</span><span class="es">Enumerar las 6 emociones universales.</span><a href="#s5">→ §5 情绪</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.5</span>
-<div class="txt"><span>定义 interacción multimodal（多模态交互）</span><span class="es">Definir el concepto de interacción multimodal.</span><a href="#s6">→ §6 多模态</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.6</span>
-<div class="txt"><span>描述 eye tracking 和 BCI 这类高级接口</span><span class="es">Describir interfaces avanzados como eye tracking y Brain Computer Interface (BCI).</span><a href="#s7">→ §7 眼动追踪与脑机接口</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.7</span>
-<div class="txt"><span>区分眼动交互的两类技术</span><span class="es">Distinguir entre técnicas de interacción ocular.</span><a href="#s8">→ §8 眼动交互技术</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.8</span>
-<div class="txt"><span>定义 computación afectiva（情感计算）</span><span class="es">Definir el concepto de computación afectiva.</span><a href="#s9">→ §9 情感计算</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.9</span>
-<div class="txt"><span>定义 agente conversacional antropomórfico（拟人化对话智能体，ECA）</span><span class="es">Definir el concepto de agente conversacional antropomórfico.</span><a href="#s10">→ §10 ECA</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.10</span>
-<div class="txt"><span>定义 IPA（智能个人助理）</span><span class="es">Definir el concepto de IPA (Intelligent Personal Assistant).</span><a href="#s11">→ §11 IPA</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.2.11</span>
-<div class="txt"><span>动手做一个基本的交互式 Web 3D 场景</span><span class="es">Crear un escenario Web 3D interactivo básico.</span><a href="#s12">→ §12 Web 3D</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.2.11" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M32"><span class="val">0 / 11 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">客厅太暗。你说“把窗帘拉起来”，又换成“打开窗帘”，人听来意思很近，示例程序却只认其中一种。试着找到它能理解的最小句子，再给它设计一句有用的追问。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">拆开一句西语窗帘指令 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 12 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>看不见的计算机，需要新的交互</a>
+<a href="#s2"><span>&#167;2</span>触觉：触觉反馈与力反馈</a>
+<a href="#s3"><span>&#167;3</span>语音与口语对话系统</a>
+<a href="#s4"><span>&#167;4</span>身体手势的 5 种风格</a>
+<a href="#s5"><span>&#167;5</span>情绪：Ekman 的 6 种普遍情绪</a>
+<a href="#s6"><span>&#167;6</span>多模态交互</a>
+<a href="#s7"><span>&#167;7</span>眼动追踪与脑机接口</a>
+<a href="#s8"><span>&#167;8</span>眼动交互的两类技术</a>
+<a href="#s9"><span>&#167;9</span>情感计算</a>
+<a href="#s10"><span>&#167;10</span>Avatar 与拟人化对话智能体</a>
+<a href="#s11"><span>&#167;11</span>智能个人助理 IPA</a>
+<a href="#s12"><span>&#167;12</span>融合的世界与 Web 3D</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>看不见的计算机，需要新的交互</h2>
+<p class="ei-entry">想象双手端着杯子，刚走进阅览室。触屏、语音、手势和目光都可能控制灯。若同桌的人正在开会，你会选择哪个通道？把使用者的处境写在前面，才能解释交互方式的取舍。</p>
 <p>Weiser 设想的 <b class="t">computación invisible (ES) / invisible computing (EN)</b>——隐形计算，是智能环境的出发点。推论很直接：如果我们不再“看见”机器，交互就必须是<b>自然的</b>，而且是<b>和环境</b>交互；如果机器有情境感知、会主动行动，它就得设法弄清我们的<b>意图和情绪</b>。</p>
 <p>传统界面和智能环境里的界面差在哪？下面这张图把两种情况并排画了出来：</p>
 
@@ -876,24 +831,38 @@
 }</code></pre>
 <p class="aside">一个示例模型，格式有简化。</p>
 </div>
-<p><b>当一回 Alexa：</b>输入一句话（或点下面的例句），看能不能触发 intent。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>拆开一句西语窗帘指令</h3>
+<p>点 sube la persiana del salón，再把 sube 换成 abre。比较两次的 JSON，判断先出问题的是动作、房间还是句型。输入框只模拟转写后的文本，不会开启麦克风或控制真实设备。</p>
+</div>
 <div class="stack" id="m32-alexa">
-<div aria-label="例句" class="chips" role="group">
+<div aria-label="例句" lang="es" class="chips" role="group">
 <button class="chip" data-say="sube la persiana del salón" type="button">sube la persiana del salón</button>
 <button class="chip" data-say="Baja la persiana del dormitorio" type="button">Baja la persiana del dormitorio</button>
 <button class="chip" data-say="abre la persiana del salón" type="button">abre la persiana del salón</button>
 <button class="chip" data-say="sube la persiana de la cocina" type="button">sube la persiana de la cocina</button>
 </div>
 <div class="m32-row">
-<input aria-label="对 Alexa 说的话" class="m32-in" placeholder="例如：sube la persiana del salón" type="text"/>
+<input autocomplete="off" lang="es" aria-label="对 Alexa 说的话" class="m32-in" placeholder="例如：sube la persiana del salón" type="text"/>
 <button class="btn primary" data-do="send" type="button">发送</button>
 </div>
+<div class="ei-windows" role="status" aria-label="虚拟住宅的两扇窗">
+<div id="ei-living">
+<div class="ei-window" aria-hidden="true"><i></i></div>
+<p>客厅 <span>窗帘已降下</span></p>
+</div>
+<div id="ei-bedroom" class="raised">
+<div class="ei-window" aria-hidden="true"><i></i></div>
+<p>卧室 <span>窗帘已升起</span></p>
+</div>
+</div>
 <div class="panel">
-<p aria-live="polite" class="m32-out">还没有输入。</p>
+<p aria-live="polite" class="m32-out">客厅和卧室各有一扇窗。选一句指令，观察哪一扇有反应。</p>
 <pre class="m32-pre"><code class="m32-json">// 等待语音转写结果…</code></pre>
 </div>
-<p class="aside">这个模拟按“完全匹配”做了简化；真实的 Alexa 对自定义 slot 的匹配更宽松，列表外的值也可能被接受。</p>
+<p class="aside">示例先统一大小写、重音和标点，再匹配固定句型。失败时 JSON 里的 intent 为 null，两扇窗都保持原状。实际助手还可能支持同义词和追问。</p>
 </div>
+<details class="ei-debrief"><summary>怎样让用户少背一句命令？</summary><p>示例只接受 sube、baja 和两个房间。真实对话系统可以先确认“你是想升起客厅的窗帘吗？”再执行。对不明确的输入保留一次纠正机会，也就减少了用户背命令的成本。</p></details>
 <p class="aside">了解即可：在一个把 Alexa 用作机器人语音接口的系统里，用户对 Echo Dot 说话，经互联网连到运行在 AWS 上的 Alexa Voice Service；远程服务器用 Node-RED 和 RedBot 做聊天机器人逻辑，用 Mosquitto（MQTT 协议，发布 / 订阅）把命令发给运行 ROS 的机器人。</p>
 <div class="note">
 <span class="lbl">范围</span>
@@ -1266,6 +1235,70 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>给一次失败的交互补一句反馈 <span class="tag plain">学习目标</span></h2>
+<p>从刚才未匹配的句子出发，说出系统已经知道什么，还需要问什么。若用户无法说话或看不清屏幕，补一条能完成同一任务的替代路径。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">3.2.1</span>
+<div class="txt"><span>区分两类 háptica 设备：触觉反馈和力反馈</span><span class="es">Distinguir entre dispositivos hápticos de retroalimentación táctil y de fuerza.</span><a href="#s2">→ §2 触觉</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.2</span>
+<div class="txt"><span>说出口语对话系统的各个组件</span><span class="es">Identificar los componentes de un sistema de diálogo hablado.</span><a href="#s3">→ §3 语音与对话</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.3</span>
+<div class="txt"><span>给交互用的身体手势分类（5 类）</span><span class="es">Clasificar los gestos corporales interactivos.</span><a href="#s4">→ §4 身体手势</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.4</span>
+<div class="txt"><span>列出 6 种普遍情绪</span><span class="es">Enumerar las 6 emociones universales.</span><a href="#s5">→ §5 情绪</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.5</span>
+<div class="txt"><span>定义 interacción multimodal（多模态交互）</span><span class="es">Definir el concepto de interacción multimodal.</span><a href="#s6">→ §6 多模态</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.6</span>
+<div class="txt"><span>描述 eye tracking 和 BCI 这类高级接口</span><span class="es">Describir interfaces avanzados como eye tracking y Brain Computer Interface (BCI).</span><a href="#s7">→ §7 眼动追踪与脑机接口</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.7</span>
+<div class="txt"><span>区分眼动交互的两类技术</span><span class="es">Distinguir entre técnicas de interacción ocular.</span><a href="#s8">→ §8 眼动交互技术</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.8</span>
+<div class="txt"><span>定义 computación afectiva（情感计算）</span><span class="es">Definir el concepto de computación afectiva.</span><a href="#s9">→ §9 情感计算</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.9</span>
+<div class="txt"><span>定义 agente conversacional antropomórfico（拟人化对话智能体，ECA）</span><span class="es">Definir el concepto de agente conversacional antropomórfico.</span><a href="#s10">→ §10 ECA</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.10</span>
+<div class="txt"><span>定义 IPA（智能个人助理）</span><span class="es">Definir el concepto de IPA (Intelligent Personal Assistant).</span><a href="#s11">→ §11 IPA</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.2.11</span>
+<div class="txt"><span>动手做一个基本的交互式 Web 3D 场景</span><span class="es">Crear un escenario Web 3D interactivo básico.</span><a href="#s12">→ §12 Web 3D</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.2.11" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M32"><span class="val">0 / 11 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">20 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1299,7 +1332,7 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1510,15 +1543,28 @@
     var m = RE.exec(t);
     if (m) {
       var est = m[2] === "salon" ? "salón" : "dormitorio";
+      var target = root.querySelector(m[2] === "salon" ? "#ei-living" : "#ei-bedroom");
+      var raised = m[1] === "sube";
+      target.classList.toggle("raised", raised);
+      target.querySelector("span").textContent = raised ? "窗帘已升起" : "窗帘已降下";
       json.textContent = JSON.stringify({ intent: "controlarPersiana", slots: { accion: m[1], estancia: est } }, null, 2);
       out.innerHTML = '<span class="verdict ok">intent 已触发</span> 句子匹配 <code>{accion} la persiana del {estancia}</code>，两个 slot 的值都在列表里。数据交给系统其他部分；如果加了反馈，NLG 阶段会说：<i>Vale, ' + (m[1] === "sube" ? "subo" : "bajo") + " la persiana del " + est + ".</i>";
     } else {
-      json.textContent = "// sin coincidencia: no se dispara ningún intent";
-      out.innerHTML = '<span class="verdict no">没有匹配</span> 这句话对不上任何 utterance，或者 slot 的值不在列表里。这时助手什么也不做。';
+      json.textContent = "{\"intent\": null, \"slots\": {}}";
+      var action = /^(sube|baja)( |$)/.test(t);
+      var room = / (salon|dormitorio)$/.test(t);
+      var form = /^[^ ]+ la persiana del [^ ]+$/.test(t);
+      var feedback;
+      if (form && room && !action) feedback = "房间能识别，动作槽却只接受 sube 或 baja。把开头的动词换掉再发一次。";
+      else if (action && / de la cocina$/.test(t)) feedback = "动作能识别。厨房不在房间清单里，de la 也不符合示例句型。可以试试 del dormitorio。";
+      else if (form && action && !room) feedback = "句型和动作都符合，房间只能选 salón 或 dormitorio。";
+      else if (action && room) feedback = "动作和房间都找到了。核对中间的固定短语 la persiana del。";
+      else feedback = "请先选一个例句。把动作、固定短语和房间逐一替换，观察从哪一步开始不再触发。";
+      out.textContent = "没有匹配，未执行动作。" + feedback;
     }
   }
   root.querySelector('[data-do="send"]').addEventListener("click", run);
-  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); run(); } });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); run(); } });
   Array.prototype.slice.call(root.querySelectorAll("[data-say]")).forEach(function (b) {
     b.addEventListener("click", function () { inp.value = b.getAttribute("data-say"); run(); });
   });

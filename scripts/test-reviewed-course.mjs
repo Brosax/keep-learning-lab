@@ -69,7 +69,7 @@ eq(s.window.COURSE.id,slug,'real generated course has requested identity');
 eq(s.window.COURSE.experimentsMode,'lesson',`${slug} uses explicit lesson experiments`);
 assert.deepEqual(plain(s.window.COURSE),expectedCourse,'generated data.js matches editable course source');checks++;
 eq(s.window.COURSE.lessons.length,lessonCount,'all lessons retained');
-for (const [kind, field, selector] of [['visual', 'visual', '.geometry-lab'], ['code', 'codeDemo', '.code-playground']]) {
+for (const [kind, field, selector] of [['activity', 'activity', '.teaching-activity'], ['visual', 'visual', '.geometry-lab'], ['code', 'codeDemo', '.code-playground']]) {
  const lesson = expectedCourse.lessons.find(item => item[field]);
  if (lesson) {
   const route = `lesson-${lesson.id}/${kind}`;
@@ -101,9 +101,40 @@ for(const lesson of s.window.COURSE.lessons){
  if(hasVisual)eq(lesson.visual,id,`lesson ${lesson.id} explicit visual key`);if(hasCode)eq(lesson.codeDemo,id,`lesson ${lesson.id} explicit code key`);
  const visual=hasVisual?s.window.COURSE_VISUALS?.[id]:null,code=hasCode?s.window.COURSE_CODE?.[id]:null;if(hasVisual)check(visual,`${id} visual registered`);if(hasCode)check(code,`${id} code registered`);
  s.go(lesson.id);eq(d.querySelector('h1').textContent,lesson.title,`${id} renders the correct lesson`);
+ if (lesson.activity) {
+  const block = d.querySelector('.teaching-activity');
+  check(block?.querySelector('.activity-body')?.firstElementChild,`${id} opens its own teaching activity`);
+  check(!block.textContent.includes('互动内容未加载'), `${id} activity mounted without errors`);
+  eq(block.querySelector('h2').textContent, lesson.activity.title, `${id} activity matches its title`);
+  check(block.querySelector('.section-source').textContent.includes(lesson.activity.source),`${id} example provenance`);
+  check(d.querySelector('#note-prompt')?.textContent.trim(),`${id} has a specific observation prompt`);
+ }
+ if (lesson.motion) {
+  const {section,id:key,title} = lesson.motion;
+  const diagram = d.querySelector('[data-part="part-'+section+'"] [data-motion="'+key+'"]');
+  check(diagram?.firstElementChild && diagram.querySelector('button'),id+' inline motion is interactive');
+  eq(diagram.getAttribute('aria-label'),title,id+' accessible animation title');
+  check(d.querySelector('.jump-shortcuts [href="#lesson-'+lesson.id+'/motion"]'),id+' animation shortcut');
+ }
+ const order = Array.from(d.querySelectorAll('.lesson-content > [data-part]')).map(el=>el.dataset.part);
+ for (const [part,position] of [['activity',lesson.activity?.after],['visual',lesson.visualAfter],['code',lesson.codeAfter]]) {
+  if (position === undefined) continue;
+  check(order.includes(part),`${id} has the correct ${part} slot`);
+  eq(order.slice(0, order.indexOf(part)).filter(p=>p.startsWith('part-')).length,position,`${id} ${part} follows the cited section`);
+ }
  // Formulas must compile in KaTeX; figures are archived on this site and credit their source.
  check(!(lesson.title+lesson.originalTitle).includes('\\('),`${id} lesson titles stay plain text (they appear in navigation and <title>)`);
  eq(d.querySelectorAll('.katex-error').length,0,`${id} every TeX formula compiles`);eq(d.querySelectorAll('.tex-fallback').length,0,`${id} formulas render through KaTeX`);
+ const citations = [...lesson.sections, lesson.activity].filter(part=>part?.source);
+ const links = [...d.querySelectorAll('.lesson-content .section-source a')];
+ eq(links.length,citations.length,id+' original notes and worked examples link to their readings');
+ for (const link of links) {
+  const href=link.getAttribute('href');
+  check(href && href!=='#',id+' citation is usable');
+  if (/^https?:/.test(href)) continue;
+  const local=path.resolve(root,'zh',slug,href.split('#')[0]);
+  check(local.startsWith(path.resolve(root,'zh',slug)+path.sep) && fs.existsSync(local),id+' local reading exists: '+href);
+ }
  for(const section of lesson.sections){
   if(section.math!==undefined)check(Array.isArray(section.math)&&section.math.every(line=>typeof line==='string'&&line.trim()),`${id} math is a list of TeX strings`);
   for(const figure of section.figures||(section.figure?[section.figure]:[])){

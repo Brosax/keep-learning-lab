@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M13 Entornos inteligentes · EI</title>
+<title>M13 从情境推断需求 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .fig .hot:hover .s-line, .fig .hot:focus-visible .s-line { stroke: var(--signal); }
@@ -41,19 +42,20 @@
 .orig-d figure { margin-top: .6rem; }
 @media (max-width: 560px) { .wc-stage { grid-template-columns: 1fr; } }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 1 章节" class="chain" data-chain="M13"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 1 · Introducción · M13</div>
-<h1>Entornos inteligentes</h1>
-<p class="zh">智能环境</p>
+<h1>从情境推断需求</h1>
+<p class="zh" lang="es">Entornos inteligentes</p>
 <div class="meta">
 
 <span><b>8</b> 个学习目标</span>
@@ -61,61 +63,25 @@
 
 
 </div>
-<p class="lede">“最深刻的技术是那些会消失的技术。”1991 年 Mark Weiser 这样描绘计算机的未来。这一章从他的泛在计算出发，看智能环境比它<b>多了什么</b>：情境感知、智能和有分寸的交互；再看两个具体的东西（一个智能电视平台、一间会“想”的房子），最后看 AmI 还卡在哪里，以及它的阴暗面。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">1.3.1</span>
-<div class="txt"><span>区分 computación ubicua（泛在计算）和 entorno inteligente（智能环境）</span><span class="es">Distinguir entre computación ubicua y entorno inteligente.</span><a href="#s4">→ §4 泛在计算 ≠ 智能环境</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.2</span>
-<div class="txt"><span>定义 computación sensible al contexto（情境感知计算）</span><span class="es">Definir la computación sensible al contexto.</span><a href="#s2">→ §2 情境感知计算</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.3</span>
-<div class="txt"><span>定义 entorno inteligente（智能环境）</span><span class="es">Definir el concepto de entorno inteligente.</span><a href="#s3">→ §3 什么是智能环境</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.4</span>
-<div class="txt"><span>指出 AmI 可能的 cuellos de botella（瓶颈）</span><span class="es">Identificar posibles cuellos de botella para AmI (Ambient Intelligence).</span><a href="#s8">→ §8 还卡在哪里</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.5</span>
-<div class="txt"><span>讨论 AmI 的伦理问题（隐私和安全）</span><span class="es">Discutir aspectos éticos de AmI (privacidad y seguridad).</span><a href="#s9">→ §9 阴暗面</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.6</span>
-<div class="txt"><span>指出智能环境的研究课题</span><span class="es">Identificar tópicos de investigación en entornos inteligentes.</span><a href="#s5">→ §5 研究课题</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.7</span>
-<div class="txt"><span>区分 casa inteligente（智能住宅）和 hogar digital（数字家庭）</span><span class="es">Distinguir entre casa inteligente y hogar digital.</span><a href="#s7">→ §7 casa inteligente ≠ hogar digital</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.3.8</span>
-<div class="txt"><span>指出一个智能平台（例如电视）的功能模块</span><span class="es">Identificar los módulos funcionales de una plataforma inteligente (por ejemplo, TV).</span><a href="#s6">→ §6 智能电视平台</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.3.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M13"><span class="val">0 / 8 已掌握</span><span class="bar"><i></i></span></div>
-<p class="aside">标着“para saber más”的内容只帮助理解，不必背；正文里要读的文章属于主线。</p>
-
+<p class="lede">读者刚坐稳，灯却灭了。传感器没有报告运动，这条记录能证明房间里没有人吗？把同一段行动交给两种控制规则，看看它们到底分歧在哪里。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">重演静止八秒的房间 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 9 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>Weiser 的“隐形计算机”</a>
+<a href="#s2"><span>&#167;2</span>情境感知计算</a>
+<a href="#s3"><span>&#167;3</span>什么是智能环境</a>
+<a href="#s4"><span>&#167;4</span>泛在计算 ≠ 智能环境</a>
+<a href="#s5"><span>&#167;5</span>研究课题</a>
+<a href="#s6"><span>&#167;6</span>智能电视平台的功能模块</a>
+<a href="#s7"><span>&#167;7</span>casa inteligente ≠ hogar digital</a>
+<a href="#s8"><span>&#167;8</span>还卡在哪里：瓶颈</a>
+<a href="#s9"><span>&#167;9</span>阴暗面：隐私与安全</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>Weiser 的“隐形计算机” <span class="tag plain">背景</span></h2>
+<p class="ei-entry">Weiser 在 1991 年写道，最深刻的技术会消失。想象读者从头到尾都没有摸过开关。他察觉不到计算机的存在，通常是因为灯恰好照着书。灯若突然熄灭，藏在身边的计算规则也就露了出来。</p>
 <p>90 年代，Xerox PARC 的 Mark Weiser 观察到：一台昂贵的 mainframe（大型机）被很多人共用的时代已经过去，每人一台 PC 的时代已经到来，而下一个时代已隐约可见：每个人都能即时用上成百万台计算机。<b>点击图中的曲线或方框：</b></p>
 <div class="stack" data-explain="ubicua">
 <figure>
@@ -634,7 +600,10 @@
 <div class="cell"><span class="eyebrow">Casa inteligente</span><p>一个<b>智能环境</b>（AmI 的实例）：用传感器和执行器感知情境，依据实时和历史信息<b>推理、学习、替住户做决定</b>。重点是<b>智能</b>。</p></div>
 </div>
 </div>
-<p>看一个例子：酒吧洗手间装了存在检测器，检测到运动就开灯一段时间；如果你在这段时间里一动不动，灯就灭了。<b>模拟一下：</b>先点「进门」，然后什么都别点。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>重演静止八秒的房间</h3>
+<p>这是教材里酒吧洗手间的灯。先用定时器进门，静止 8 秒，或直接快进。记下人和灯的状态。切到第二个系统，再做完全相同的动作。两次实验只改变了系统可以利用的证据。</p>
+</div>
 <div class="sim" id="wc">
 <div class="sim-row">
 <span class="lb">系统</span>
@@ -644,6 +613,25 @@
 </div>
 </div>
 <p class="wc-rule"></p>
+<svg class="ei-occupancy" viewBox="0 0 448 118" aria-hidden="true">
+<rect width="448" height="118" rx="8" fill="#223f51"/>
+<path d="M24 96H423M53 96V24H93V96" fill="none" stroke="#688b9e" stroke-width="2"/>
+<path d="M60 96V31H86V96" fill="#456272"/>
+<circle cx="76" cy="68" r="3" fill="#e7c194"/>
+<path d="M244 0V15" stroke="#acc7d3" stroke-width="3"/>
+<path class="ei-cone" d="M222 23L156 96H332L266 23Z" fill="#ffe993" opacity=".34"/>
+<path d="M230 14H258L268 25H220Z" fill="#e4a654"/>
+<path class="ei-cone" d="M225 26H263" stroke="#ffeda4" stroke-width="4" stroke-linecap="round"/>
+<g class="ei-person" fill="none" stroke="#8be3d3" stroke-width="8" stroke-linecap="round">
+<circle cx="242" cy="43" r="8" fill="#8be3d3" stroke="none"/>
+<path d="M242 57V76M242 74L233 91M242 74L251 91M230 65L242 57L254 65"/>
+</g>
+<g transform="translate(378 48)" fill="none" stroke="#b1d0e0">
+<circle cx="0" cy="0" r="20" stroke-width="2"/>
+<path d="M0 -12V0L9 6" stroke-width="3" stroke-linecap="round"/>
+<circle class="ei-timer-ring" cx="0" cy="0" r="26" pathLength="100" stroke="#ffcf72" stroke-width="4" transform="rotate(-90)"/>
+</g>
+</svg>
 <div class="wc-stage">
 <div class="wc-cell" data-c="luz"><span class="k">LUZ · 灯</span><span class="v">OFF</span></div>
 <div class="wc-cell" data-c="persona"><span class="k">PERSONA · 人</span><span class="v">不在</span></div>
@@ -652,12 +640,14 @@
 <div class="stepper-ctl">
 <button class="btn primary" data-do="in" type="button">进门</button>
 <button class="btn" data-do="move" type="button">动一下</button>
+<button class="btn" data-do="skip" type="button">快进静止的 8 秒</button>
 <button class="btn" data-do="out" type="button">出门</button>
 <button class="btn" data-do="reset" type="button">重置</button>
 </div>
 <div aria-live="polite" class="log"></div>
 </div>
-<p class="aside">模拟里的 8 秒只作演示。只靠运动传感器、门上没有传感器时，一个静静看书的人会被系统留在黑暗里，因为它把“没有运动”当成了“没有人”：灯虽然亮过，这个推理可算不上“bright”（para saber más）。</p>
+<details class="ei-debrief"><summary>如果有人结伴进入，会发生什么？</summary><p>第二个模型记住了一次进入事件，并假设进出方向可辨、只有一人、没有漏记。普通门磁通常只报告开或关。若有人结伴进入，先走一位就会让灯提前熄灭。换成<a href="index.html#reading-room">阅览室的座椅传感器</a>，又会怎样判断站着看书的人？</p></details>
+<p class="aside">8 秒是为了方便观察而缩短的等待时间。再试一次，这次进门后立刻出去。第一种系统留下了一段空房间的照明，延长倒计时会让这一段更长。</p>
 <div class="tbl-wrap">
 <table>
 <thead><tr><th></th><th>Hogar digital</th><th>Casa inteligente</th></tr></thead>
@@ -669,7 +659,7 @@
 </table>
 </div>
 <p class="aside">西班牙 2011 年修订的 ICT 规范把 hogar digital 定义为：一个通过服务、基础设施和设备的融合，满足居住者在安全与控制、通信、休闲与舒适、环境融合和无障碍方面需求的地方（见 M12）。注意这个定义里没有“智能”。智能环境区别于“用户可控的环境”的一个特征，是能为居住者的行为<b>建模</b>（para saber más）。</p>
-<p class="aside">也有资料把 casa inteligente、domótica、inmótica、hogar conectado、hogar digital 并列混用，称为一场术语“baile”（混乱）。那是市场上的旧说法；</p>
+<p class="aside">也有资料把 casa inteligente、domótica、inmótica、hogar conectado、hogar digital 并列混用，称为一场术语“baile”（混乱）。这里沿用本章的区分方式。观察一个具体系统时，直接问它知道哪些事实、能做哪些推断，通常比争论名称更有用。</p>
 <div class="note warm">
 <span class="lbl">小任务</span>
 <p>浏览一篇介绍 Gator Tech Smart House 的文章（副标题把它称为 programmable pervasive space——可编程的泛在空间；作者、题目见本节末“资料”），了解一间智能住宅是什么样（不用花太多时间，Bloque 2 会细讲，见 <a href="m21.html#s8">M21 §8</a>）。屋里的一些“hot spots”：smart floor 识别并追踪所有住户的位置，还在开发跌倒检测；smart mirror 在需要时提醒服药；smart bed 监测睡眠模式；smart front door 用 RFID 免钥匙进门，还能和访客对话。</p>
@@ -900,6 +890,56 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>把观察和猜测分开 <span class="tag plain">学习目标</span></h2>
+<p>列出系统亲眼观测到的事实，再用另一种颜色标出从这些事实推断的意图。能举出至少一个容易误判的反例，也能说明人如何接管，再检查下面的目标。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">1.3.1</span>
+<div class="txt"><span>区分 computación ubicua（泛在计算）和 entorno inteligente（智能环境）</span><span class="es">Distinguir entre computación ubicua y entorno inteligente.</span><a href="#s4">→ §4 泛在计算 ≠ 智能环境</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.2</span>
+<div class="txt"><span>定义 computación sensible al contexto（情境感知计算）</span><span class="es">Definir la computación sensible al contexto.</span><a href="#s2">→ §2 情境感知计算</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.3</span>
+<div class="txt"><span>定义 entorno inteligente（智能环境）</span><span class="es">Definir el concepto de entorno inteligente.</span><a href="#s3">→ §3 什么是智能环境</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.4</span>
+<div class="txt"><span>指出 AmI 可能的 cuellos de botella（瓶颈）</span><span class="es">Identificar posibles cuellos de botella para AmI (Ambient Intelligence).</span><a href="#s8">→ §8 还卡在哪里</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.5</span>
+<div class="txt"><span>讨论 AmI 的伦理问题（隐私和安全）</span><span class="es">Discutir aspectos éticos de AmI (privacidad y seguridad).</span><a href="#s9">→ §9 阴暗面</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.6</span>
+<div class="txt"><span>指出智能环境的研究课题</span><span class="es">Identificar tópicos de investigación en entornos inteligentes.</span><a href="#s5">→ §5 研究课题</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.7</span>
+<div class="txt"><span>区分 casa inteligente（智能住宅）和 hogar digital（数字家庭）</span><span class="es">Distinguir entre casa inteligente y hogar digital.</span><a href="#s7">→ §7 casa inteligente ≠ hogar digital</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.3.8</span>
+<div class="txt"><span>指出一个智能平台（例如电视）的功能模块</span><span class="es">Identificar los módulos funcionales de una plataforma inteligente (por ejemplo, TV).</span><a href="#s6">→ §6 智能电视平台</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.3.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M13"><span class="val">0 / 8 已掌握</span><span class="bar"><i></i></span></div>
+<p class="aside">标着“para saber más”的内容只帮助理解，不必背；正文里要读的文章属于主线。</p>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -931,7 +971,7 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1016,8 +1056,8 @@
   var bar = cT.querySelector(".wc-bar i");
   var bIn = root.querySelector('[data-do="in"]'), bMove = root.querySelector('[data-do="move"]'), bOut = root.querySelector('[data-do="out"]');
   var RULE = {
-    hd: "<b>Hogar digital</b>：规则是写死的，检测到运动就开灯 " + T + " 秒，每次运动重新计时。它不知道人在不在，只知道刚才有没有动。",
-    ci: "<b>Casa inteligente</b>：门上的传感器记下“进来了、还没出去”，于是推断<b>里面有人</b>，不管人动不动都开着灯；人一出门就关灯。"
+    hd: "<b>Hogar digital</b> 的定时规则在检测到运动时开灯 " + T + " 秒，每次运动重新计时。它不知道人在不在，只知道刚才有没有动。",
+    ci: "<b>Casa inteligente</b> 将“已进入、未离开”作为<b>里面有人</b>的依据。检测到离开时才关灯。"
   };
   function say(s) {
     var d = document.createElement("div");
@@ -1036,6 +1076,9 @@
     draw();
   }
   function draw() {
+    root.querySelector(".ei-occupancy").classList.toggle("occupied", inside);
+    root.querySelector(".ei-occupancy").classList.toggle("lit", light);
+    root.querySelector(".ei-timer-ring").setAttribute("stroke-dasharray", (mode === "hd" ? left / T * 100 : 0) + " 100");
     cL.classList.toggle("lamp-on", light);
     cL.querySelector(".v").textContent = light ? "ON" : "OFF";
     var dark = inside && !light;
@@ -1051,6 +1094,7 @@
     rule.innerHTML = RULE[mode];
     bIn.disabled = inside;
     bMove.disabled = !inside;
+    root.querySelector('[data-do="skip"]').disabled = !inside;
     bOut.disabled = !inside;
   }
   function reset(msg) {
@@ -1074,6 +1118,15 @@
     if (!b) return;
     var act = b.getAttribute("data-do");
     if (act === "reset") { reset(); return; }
+    if (act === "skip" && inside) {
+      if (mode === "hd" && light) {
+        left = 1;
+        tick();
+      } else {
+        say(light ? "又过了 8 秒。没有离开记录，灯仍然亮着。" : "又过了 8 秒。没有新的运动记录，灯仍然熄灭。");
+      }
+      return;
+    }
     if (act === "in") {
       inside = true;
       if (mode === "hd") { light = true; left = T; start(); say("进门：运动传感器检测到运动，开灯，倒计时 " + T + " 秒。"); }

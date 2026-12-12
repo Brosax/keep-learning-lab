@@ -1,0 +1,190 @@
+/* CME295 · L2. A moving pair beside its view in the query's coordinates. */
+.cm-rope {
+  --cmr-purple: var(--tone, #5640a4);
+  --cmr-teal: light-dark(#08725c,#6fe0c3);
+  --cmr-gold: light-dark(#a45108,#ffc16b);
+  --cmr-hair: color-mix(in srgb,var(--ink) 24%,var(--paper));
+  --cmr-faint: color-mix(in srgb,var(--tone) 5%,var(--paper));
+  margin: 20px 0 24px;
+  padding: 16px 0 14px;
+  border-block: 1px solid var(--line);
+  container: cmrope / inline-size;
+  color: var(--body);
+  font: 15px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cm-rope .cmr-q { color: var(--cmr-purple); }
+.cm-rope .cmr-k { color: var(--cmr-teal); }
+.cm-rope .cmr-tokens {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cm-rope .cmr-tokens > span { display: flex; align-items: baseline; gap: 0 8px; flex-wrap: wrap; font-weight: 600; }
+.cm-rope .cmr-tokens > span:last-child { justify-content: end; }
+.cm-rope .cmr-tokens i { font: italic 700 21px/1.2 Georgia,serif; }
+.cm-rope .cmr-tokens b { font: 500 14px/1.5 var(--mono); white-space: nowrap; }
+.cm-rope .cmr-ruler {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  margin: 3px 6px 12px;
+}
+.cm-rope .cmr-ruler::before {
+  content: "";
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: var(--cmr-hair);
+}
+.cm-rope .cmr-ruler i { height: 6px; border-left: 1px solid var(--cmr-hair); }
+.cm-rope .cmr-ruler i:nth-of-type(5n+1) { height: 12px; }
+.cm-rope .cmr-ruler span {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.cm-rope .cmr-ruler .cmr-k { border-radius: 2px; }
+.cm-rope .cmr-views {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  padding: 12px 0 14px;
+  background: var(--cmr-faint);
+  border-radius: 8px;
+}
+.cm-rope .cmr-views > div {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.cm-rope .cmr-view-name { font-size: 15px; color: var(--body); }
+.cm-rope svg { display: block; width: min(100%,274px); overflow: visible; }
+.cm-rope .cmr-aligned svg { width: min(100%,304px); }
+.cm-rope svg text {
+  font: italic 700 26px/1 Georgia,serif;
+  text-anchor: middle;
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--cmr-faint);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.cm-rope .cmr-marks text { font: 500 17px/1 var(--mono); color: var(--body); }
+.cm-rope .cmr-ring { fill: color-mix(in srgb,var(--paper) 60%,transparent); stroke: var(--cmr-hair); stroke-width: 1.4; }
+.cm-rope .cmr-axes { stroke: var(--cmr-hair); stroke-width: 1.4; fill: none; }
+.cm-rope .cmr-ticks { stroke: var(--muted); stroke-width: 1.35; opacity: .8; fill: none; }
+.cm-rope .cmr-trail { fill: none; stroke: currentColor; stroke-width: 3; opacity: .4; stroke-linecap: round; }
+.cm-rope .cmr-views g.cmr-q, .cm-rope .cmr-views g.cmr-k { fill: currentColor; }
+.cm-rope .cmr-fan { fill: color-mix(in srgb,var(--cmr-gold) 18%,transparent); }
+.cm-rope .cmr-arc { fill: none; stroke: var(--cmr-gold); stroke-width: 2.3; }
+.cm-rope .cmr-origin { fill: var(--ink); }
+.cm-rope .cmr-plumb { stroke: var(--cmr-gold); stroke-width: 2; stroke-dasharray: 4 4; }
+.cm-rope .cmr-square { fill: none; stroke: var(--cmr-gold); stroke-width: 1.6; }
+.cm-rope .cmr-shadow { stroke: var(--cmr-gold); stroke-width: 8; stroke-linecap: round; }
+.cm-rope .cmr-foot { fill: var(--cmr-gold); stroke: var(--paper); stroke-width: 1.5; }
+.cm-rope .cmr-directions, .cm-rope .cmr-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  font: 500 15px/1.6 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cm-rope .cmr-directions { gap: 0 16px; }
+.cm-rope .cmr-score strong { font-weight: 700; color: var(--cmr-gold); }
+.cm-rope .cmr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.cm-rope button {
+  min-height: 41px;
+  padding: 7px 12px;
+  font: 600 14px/1.5 var(--sans);
+  border-radius: 6px;
+  border: 1px solid var(--cmr-hair);
+  color: var(--ink);
+  background: var(--paper);
+  touch-action: manipulation;
+}
+.cm-rope [data-rope-action=shift] { color: light-dark(#fff,#231839); background: var(--cmr-purple); border-color: var(--cmr-purple); }
+.cm-rope [data-rope-action=reset] { margin-left: auto; font-weight: 500; border-color: transparent; background: transparent; }
+.cm-rope [aria-disabled=true] { color: var(--muted); cursor: default; }
+.cm-rope :is(input,button):focus-visible { outline: 3px solid var(--cmr-gold); outline-offset: 3px; }
+@media (hover:hover) {
+  .cm-rope button:not([aria-disabled=true]):hover { box-shadow: 0 0 0 1px var(--cmr-purple); }
+}
+.cm-rope .cmr-sliders {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 26px;
+  margin: 6px 0 10px;
+}
+.cm-rope .cmr-gap {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) 2.8em;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.cm-rope .cmr-gap input { margin: 0; width: 100%; min-width: 0; height: 39px; accent-color: var(--cmr-teal); cursor: pointer; }
+.cm-rope .cmr-gap b { font-variant-numeric: tabular-nums; color: var(--cmr-teal); text-align: right; }
+.cm-rope .cmr-gap:first-child input { accent-color: var(--cmr-purple); }
+.cm-rope .cmr-gap:first-child b { color: var(--cmr-purple); }
+.cm-rope .cmr-note {
+  padding: 0 0 0 12px;
+  border-left: 3px solid var(--cmr-gold);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 8px 0 11px;
+}
+.cm-rope figcaption { font-size: 13px; line-height: 1.75; color: var(--muted); }
+@container cmrope (max-width: 495px) {
+  .cm-rope .cmr-tokens b { flex-basis: 100%; }
+  .cm-rope .cmr-tokens .cmr-k b { text-align: right; }
+  .cm-rope .cmr-tokens > span { gap: 2px 6px; }
+  .cm-rope .cmr-views { grid-template-columns: minmax(0,1fr); gap: 5px; padding: 5px; }
+  .cm-rope .cmr-views > div {
+    grid-template-columns: minmax(0,1fr) 108px;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+  .cm-rope .cmr-view-name { grid-column: 2; align-self: end; font-size: 14px; }
+  .cm-rope .cmr-views svg { grid-area: 1 / 1 / 3 / 2; width: min(100%,212px); }
+  .cm-rope .cmr-directions, .cm-rope .cmr-score {
+    align-self: start;
+    grid-column: 2;
+    gap: 0 6px;
+  }
+  .cm-rope .cmr-directions { flex-direction: column; }
+  .cm-rope .cmr-score > span { flex-basis: 100%; text-align: center; }
+  .cm-rope svg text { font-size: 30px; }
+  .cm-rope .cmr-marks text { font-size: 21px; }
+  .cm-rope .cmr-aligned { border-top: 1px solid var(--line); padding-block: 4px; }
+  .cm-rope .cmr-ruler { margin-block: 2px 8px; }
+  .cm-rope .cmr-ruler span { width: 9px; height: 9px; box-shadow: 0 0 0 1px var(--bg); }
+  .cm-rope .cmr-actions { gap: 6px; }
+  .cm-rope button { padding: 7px 9px; }
+  .cm-rope .cmr-sliders { grid-template-columns: minmax(0,1fr); }
+  .cm-rope .cmr-gap { grid-template-columns: 5.4em minmax(0,1fr) 2.8em; gap: 8px; white-space: nowrap; }
+}
+@container cmrope (max-width: 320px) {
+  .cm-rope .cmr-actions { gap: 4px; }
+  .cm-rope button { padding: 6px; font-size: 13px; }
+}

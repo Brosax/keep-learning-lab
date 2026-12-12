@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M35 Aplicaciones I · EI</title>
+<title>M35 把通信延迟换成距离 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 .calc { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
 .calc .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; }
@@ -27,19 +28,20 @@
 .orig-more > summary { cursor: pointer; font: 600 13px/1.4 var(--f-body); color: var(--accent); padding: .3rem 0; }
 .orig-more > figure { margin-top: .5rem; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M35"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 3 · Otros aspectos · M35</div>
-<h1>Aplicaciones I</h1>
-<p class="zh">应用（一）：智能交通、智能家居与 e-salud</p>
+<h1>把通信延迟换成距离</h1>
+<p class="zh" lang="es">Aplicaciones I</p>
 <div class="meta">
 
 <span><b>6</b> 个学习目标</span>
@@ -47,50 +49,23 @@
 
 
 </div>
-<p class="lede">前面几章讲的是智能环境“由什么组成”，这一章看它“用在哪里”。先看一张应用领域的清单，再深入三个案例：<b>coche conectado</b>（车联网与 eCall）、<b>smart house</b>（Gator 智能屋）和 <b>e-salud</b>（Digital Twin、Alexa Eldercare）。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">3.5.1</span>
-<div class="txt"><span>定义 Sistema de Transporte Inteligente（智能交通系统）</span><span class="es">Definir el concepto de Sistema de Transporte Inteligente.</span><a href="#s2">→ §2 智能交通系统</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.5.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.5.2</span>
-<div class="txt"><span>描述 IVS (In-Vehicle eCall System) 的特点</span><span class="es">Describir las características de IVS (In-Vehicle eCall System).</span><a href="#s3">→ §3 eCall 与 IVS</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.5.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.5.3</span>
-<div class="txt"><span>区分交通通信标准（802.11p、LTE-V 等）</span><span class="es">Distinguir entre estándares de comunicaciones para el transporte (802.11p, LTE-V, etc.)</span><a href="#s4">→ §4 V2X 通信标准</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.5.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.5.4</span>
-<div class="txt"><span>分析 smart house 的特点</span><span class="es">Analizar las características de una smart house.</span><a href="#s5">→ §5 Smart house</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.5.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.5.5</span>
-<div class="txt"><span>分析健康服务的架构和应用（Digital Twin、Alexa Eldercare）</span><span class="es">Analizar arquitecturas y aplicaciones para servicios de Salud (Digital Twin, Alexa Eldercare).</span><a href="#s6">→ §6 e-salud</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.5.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.5.6</span>
-<div class="txt"><span>识别生物医学设备参数的数量级</span><span class="es">Identificar órdenes de magnitud de parámetros de dispositivos biomédicos.</span><a href="#s7">→ §7 参数的数量级</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.5.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M35"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">屏幕上的 50 毫秒只是一瞬。在每小时 100 公里的车上，这段时间已经足够越过一米多。把时间换成距离，再看车联网、家居和远程健康为什么在意不同的指标。</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">把毫秒投到一把米尺上 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 7 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>智能环境用在哪里</a>
+<a href="#s2"><span>&#167;2</span>智能交通系统</a>
+<a href="#s3"><span>&#167;3</span>eCall 与 IVS</a>
+<a href="#s4"><span>&#167;4</span>V2X 通信标准</a>
+<a href="#s5"><span>&#167;5</span>Smart house 的特点</a>
+<a href="#s6"><span>&#167;6</span>e-salud：架构与应用</a>
+<a href="#s7"><span>&#167;7</span>生物医学设备参数的数量级</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>智能环境用在哪里 <span class="tag plain">了解即可</span></h2>
+<p class="ei-entry">给每种应用写上最有意义的单位。消息是否及时，可以落在米上。家用设备能否协作，要看功能和接口。可穿戴设备要撑多久，要回到毫瓦和电池容量。同样是联网，验收的证据各不相同。</p>
 <p>智能环境的应用领域很多（西语原名）：</p>
 <div aria-label="应用领域" class="chips">
 <span class="chip">Automoción (smart cars)</span><span class="chip">Casas inteligentes (smart homes)</span><span class="chip">Ciudades inteligentes</span><span class="chip">Edificios inteligentes</span><span class="chip">Educación a distancia</span><span class="chip">Gestión administrativa</span><span class="chip">Gestión de emergencias</span><span class="chip">Gestión de tráfico</span><span class="chip">Gestión energética (smart grids)</span><span class="chip">Mantenimiento</span><span class="chip">Teleasistencia</span><span class="chip">Telemetría</span><span class="chip">Telecontrol</span><span class="chip">Teleentretenimiento</span><span class="chip">Televigilancia</span><span class="chip">Trazabilidad</span>
@@ -180,7 +155,7 @@
 <text class="s-tm" text-anchor="middle" x="592" y="200">2030s</text>
 </svg>
 </div>
-<figcaption>Evolución de tecnologías del “coche conectado”——车联网技术的演进。从左到右四个阶段：路侧通信 → 蜂窝车载信息服务 → 802.11p 与 LTE-V2X（4.5G）支持的安全驾驶 → 5G 的舒适驾驶（完全自动化）。第三阶段有两个时间点：2015s 是车 + 闪电，2020s 是基站塔，分别对应 802.11p 和 LTE-V2X；之后一条虚线箭头向上“跃升”到 2030s 的 5G。</figcaption>
+<figcaption>Evolución de tecnologías del “coche conectado”——车联网技术的演进。从左到右四个阶段：路侧通信 → 蜂窝车载信息服务 → 802.11p 与 LTE-V2X（4.5G）支持的安全驾驶 → 5G 的舒适驾驶（完全自动化）。第三阶段有两个时间点：2015s 是车 + 闪电，2020s 是基站塔，分别对应 802.11p 和 LTE-V2X；虚线表示当时对 2030 年代应用情景的预测。</figcaption>
 </figure>
 
 
@@ -245,18 +220,18 @@
 <li><b>发送</b> <b class="t">MSD (Minimum Set of Data)</b>——最小数据集：包括事故现场的<b>精确位置</b>，还有行驶方向、车辆类型等；即使乘员受伤无法说话，数据照样送到。</li>
 <li><b>语音通道</b>：接线员尝试与车内人员通话；无人回应就直接派出救援。</li>
 <li><b>平时“休眠”</b>（eCall normally ‘sleeps’）：紧急情况以外不能用来追踪车辆，保护隐私。</li>
-<li><b>强制安装</b>：欧洲议会 2015-04-28 投票通过法规，<b>2018 年 4 月</b>起所有新车必须配备 eCall。</li>
+<li><b>适用范围</b>见 <a href="https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency-assistance-vehicles-ecall/index_en.htm">欧盟 eCall 说明</a>。2018 年 3 月 31 日后获批的新车型中，适用的乘用车和轻型商用车须配备基于 112 的 eCall。已登记车辆无需因此改装。</li>
 <li><b>效果</b>：缩短应急响应时间，“goes down to 50% in the countryside and 60% in built-up areas”（乡村降到原来的 50%，城区降到原来的 60%）；每年在欧盟挽救数百条生命，数万例减轻伤势。</li>
 </ul>
 </div>
-<p>为什么车联网行业关心 eCall？因为法规让每辆新车都“de serie”（出厂标配）具备 M2M 连接，这被视为部署其他车联网服务的大机会；eCall 的到来也被称为车联网的一个 “factor de cambio”（变革因素）。</p>
+<p>车辆预装紧急呼叫能力，意味着更多车型具备了机器间通信接口。能在紧急情况下传递位置，是否意味着其他服务也可以随时读取位置？回想 <a href="m33.html#ei-lab">M33 的数据清单</a>，给每个用途分别找依据。</p>
 <p class="aside">IVS 通常由 GNSS 接收机、移动通信模块、麦克风/扬声器、按钮和与气囊等传感器的接口组成；MNO = Mobile Network Operator（移动运营商），PSAP = Public Safety Answering Point（应急呼叫中心），E112 = 带位置信息的增强型 112。</p>
 
 </section>
 
 <section class="sec" id="s4">
 <h2><span class="n">§4</span>V2X 通信标准 <span class="tag">3.5.3</span></h2>
-<p>车要连起来，有四条路。切换看每一种的要点：</p>
+<p>教材把三种通信方案和车载传感器放在一起，比较它们在不同场景中能提供的线索。下表来自当时的产业材料，包含厂商观点、历史试验和对 2025 年的预测。延迟数字需要结合测试条件解读。</p>
 <div class="stack" data-seg="">
 <div aria-label="切换通信技术" class="seg" role="group">
 <button aria-pressed="true" data-view="p" type="button">802.11p / DSRC</button>
@@ -289,8 +264,8 @@
 <ul>
 <li>超低延迟 <b>1 ms</b>，每平方公里 <b>100 万</b>连接，可靠性 <b>99.999 %</b>。</li>
 <li>Huawei 试验：100 MHz 带宽下平均 3.6 Gbit/s，约为 LTE 的 10 倍；预计 2025 年全球约 270 张网络具备完整 5G 能力。</li>
-<li>只有 5G 的可靠性能满足 functional safety（功能安全）要求；但要很多年才能为汽车应用充分部署。</li>
-<li>需要 5G 的用例：协同驾驶（自动并道）、超过 3 辆车的 platooning（编队行驶）、远程驾驶（往返延迟 &lt; 10 ms）、传感器/摄像头共享（“透视”前车）、增强现实高清 3D 地图。</li>
+<li>教材强调可靠性对功能安全的重要性。验证实际系统还需要分析设备、软件、链路和失效处理，单看无线代际无法判断。</li>
+<li>材料讨论的 5G 用例：协同驾驶（自动并道）、超过 3 辆车的 platooning（编队行驶）、远程驾驶（往返延迟 &lt; 10 ms）、传感器/摄像头共享（“透视”前车）、增强现实高清 3D 地图。</li>
 </ul>
 </div>
 <div class="panel" data-pane="sens" hidden="">
@@ -308,7 +283,7 @@
 <tr><th>带宽</th><td>N/A</td><td>30 MHz（欧盟）</td><td>20 MHz</td><td>&lt; 100 MHz</td></tr>
 <tr><th>覆盖</th><td>N/A</td><td>Medium</td><td>High</td><td>Very high</td></tr>
 <tr><th>多普勒/时延鲁棒性</th><td>N/A</td><td>高（子载波间隔大）</td><td>中，接收端需补偿</td><td>高，新波形</td></tr>
-<tr><th>成熟度</th><td>已有</td><td>SAE J2735 BSM、IEEE 1609.x、802.11p</td><td>2019</td><td>2020 起，2025 普及</td></tr>
+<tr><th>成熟度</th><td>已有</td><td>SAE J2735 BSM、IEEE 1609.x、802.11p</td><td>2019</td><td>当时预计 2025 普及</td></tr>
 <tr><th>协议</th><td>N/A</td><td>CAM DENM</td><td>ProSec, Day 1&amp;2</td><td>Day 1,2,3</td></tr>
 </tbody>
 </table>
@@ -329,22 +304,31 @@
 </table>
 </div>
 
-<p><b>算一算：</b>延迟期间车还在往前开。Huawei 的 Ken Hu 说，100 km/h 的车在 4G 上从发现故障到刹车会多走 1.4 m，在 5G 上只有 2.8 cm。拖动车速、换一种延迟试试：</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>把毫秒投到一把米尺上</h3>
+<p>先固定车速为 100 km/h，分别选 50 ms 和 1 ms，看看两端点相隔多远。再把车速调成 50 km/h，预测哪一项会减半。这里仅计算匀速行进的距离。</p>
+</div>
 <div class="calc" id="lat">
 <label class="row"><span>车速</span><input data-in="v" max="150" min="10" step="5" type="range" value="100"/><b class="mono" data-show="v">100 km/h</b></label>
 <div class="row"><span>延迟</span>
 <select aria-label="延迟" data-in="t">
-<option value="50">DSRC 上限 · 50 ms</option>
+<option value="50">50 ms · DSRC 示例</option>
 <option value="25">有人建议的上限 · 25 ms</option>
-<option value="5">C-V2X 典型 · 5 ms</option>
-<option value="1">5G · 1 ms</option>
+<option value="5">5 ms · C-V2X 示例</option>
+<option value="1">1 ms · 5G 示例</option>
 <option value="100">802.11p/LTE-V 自动驾驶 · 100 ms</option>
 </select>
 </div>
+<div class="ei-ruler" aria-hidden="true">
+<div class="ei-track"><i></i><b></b></div>
+<div class="ei-ruler-key"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 m</span></div>
+</div>
 <div aria-live="polite" class="out" data-out=""></div>
+<p class="ei-feedback" id="lat-delta" role="status"></p>
 <div class="formula" data-formula=""></div>
 </div>
-<p class="aside">验算：d = v · t。100 km/h ≈ 27.8 m/s，1.4 m 对应约 50 ms，2.8 cm 对应约 1 ms，正好和上面 DSRC、5G 的延迟数量级一致。</p>
+<details class="ei-debrief"><summary>车联网的端到端延迟还要算上什么？</summary><p>教材用 50 ms 和 1 ms 展示延迟量级。它们是情境假设，不能当成任一网络的端到端保证。感知、排队、处理和执行所需的时间还要另外核对。</p></details>
+<p class="aside">把 100 km/h 除以 3.6，得到约 27.8 m/s。再乘 0.05 s 或 0.001 s，得到约 1.39 m 和 2.8 cm。尺上的距离只对应所选的延迟区间。</p>
 
 </section>
 
@@ -774,7 +758,7 @@
 <p class="why"><b>B。</b>802.11p/WAVE 来自 WiFi，DSRC 和欧洲的 C-ITS G5 都基于它。A 说的是 LTE-V，C 是 5G（§4）。</p>
 </div>
 <div class="q" data-a="a">
-<p class="qt"><span class="qn">06</span>按 §4，C-V2X 的典型延迟是多少？</p>
+<p class="qt"><span class="qn">06</span>§4 引用的产业材料里，C-V2X 的典型延迟是多少？</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span>&lt; 5 ms</button>
 <button data-o="b" type="button"><span class="k">B</span>&lt; 50 ms</button>
@@ -848,6 +832,45 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>把场景和指标重新配对 <span class="tag plain">学习目标</span></h2>
+<p>给车辆、家庭控制器、可穿戴设备各选一个时间尺度和一个功耗约束。若替换通信方式，写出你要重新测量的量，再自评目标。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">3.5.1</span>
+<div class="txt"><span>定义 Sistema de Transporte Inteligente（智能交通系统）</span><span class="es">Definir el concepto de Sistema de Transporte Inteligente.</span><a href="#s2">→ §2 智能交通系统</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.5.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.5.2</span>
+<div class="txt"><span>描述 IVS (In-Vehicle eCall System) 的特点</span><span class="es">Describir las características de IVS (In-Vehicle eCall System).</span><a href="#s3">→ §3 eCall 与 IVS</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.5.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.5.3</span>
+<div class="txt"><span>区分交通通信标准（802.11p、LTE-V 等）</span><span class="es">Distinguir entre estándares de comunicaciones para el transporte (802.11p, LTE-V, etc.)</span><a href="#s4">→ §4 V2X 通信标准</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.5.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.5.4</span>
+<div class="txt"><span>分析 smart house 的特点</span><span class="es">Analizar las características de una smart house.</span><a href="#s5">→ §5 Smart house</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.5.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.5.5</span>
+<div class="txt"><span>分析健康服务的架构和应用（Digital Twin、Alexa Eldercare）</span><span class="es">Analizar arquitecturas y aplicaciones para servicios de Salud (Digital Twin, Alexa Eldercare).</span><a href="#s6">→ §6 e-salud</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.5.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.5.6</span>
+<div class="txt"><span>识别生物医学设备参数的数量级</span><span class="es">Identificar órdenes de magnitud de parámetros de dispositivos biomédicos.</span><a href="#s7">→ §7 参数的数量级</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.5.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M35"><span class="val">0 / 6 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">19 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -855,14 +878,14 @@
 <button class="card" type="button"><span class="front">STI / ITS<small>Sistema de Transporte Inteligente</small></span><span class="back"><b>智能交通系统</b><br/>交通环境中所有元素通信合作，驾驶更安全高效。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">M2M<small>Machine to Machine</small></span><span class="back"><b>机器对机器通信</b><br/>机器之间无人干预的自动通信。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">V2X<small>vehicle-to-everything</small></span><span class="back"><b>车联万物</b><br/>V2V、V2I、V2P、V2A 等连接的总称。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">eCall</span><span class="back"><b>欧盟车载紧急呼叫</b><br/>事故时自动拨 112 并发送位置；2018-04 起新车强制。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">eCall</span><span class="back"><b>欧盟车载紧急呼叫</b><br/>事故时自动拨 112 并发送位置。欧盟自 2018 年 3 月底起对适用的新车型有强制要求。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">IVS<small>In-Vehicle System</small></span><span class="back"><b>车载 eCall 系统</b><br/>车上负责触发呼叫、定位、发 MSD、通话的设备。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">MSD<small>Minimum Set of Data</small></span><span class="back"><b>最小数据集</b><br/>eCall 发送的数据：精确位置、行驶方向、车型等。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">PSAP</span><span class="back"><b>应急呼叫中心</b><br/>接收 112/eCall 的中心，接线员与乘员通话并派出救援。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">IEEE 802.11p<small>WAVE</small></span><span class="back"><b>车载 WiFi 标准</b><br/>由 WiFi 发展而来，5.9 GHz，用于交通。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">DSRC<small>Dedicated Short Range Communications</small></span><span class="back"><b>专用短程通信</b><br/>基于 802.11p 的安全类 V2X；约 300 m，&lt; 50 ms。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">BSM<small>basic safety message</small></span><span class="back"><b>基本安全消息</b><br/>位置、方向、速度、刹车状态，每秒广播 10 次。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">LTE-V<small>C-V2X</small></span><span class="back"><b>蜂窝车联网</b><br/>3GPP、基于 4G，兼容现有基站；延迟 &lt; 5 ms。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">LTE-V<small>C-V2X</small></span><span class="back"><b>蜂窝车联网</b><br/>LTE-V 基于 4G。材料示例中的典型延迟低于 5 ms。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">platooning</span><span class="back"><b>车辆编队行驶</b><br/>车距很近的车队；超过 3 辆需要 5G 的低延迟。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">smart home</span><span class="back"><b>智能家居</b><br/>家中组件通过本地网络通信的 ICT 总称。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">smart plug<small>Gator Tech Smart House</small></span><span class="back"><b>智能插座</b><br/>插座 RFID 读写器读插头标签，自动注册设备。</span><span class="flipcue"></span></button>
@@ -881,7 +904,7 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -928,8 +951,14 @@
   function calc() {
     var kmh = +v.value, ms = +t.value, mps = kmh / 3.6, d = mps * ms / 1000;
     sv.textContent = kmh + " km/h";
-    out.textContent = "延迟期间多走 " + fmt(d);
-    f.textContent = "d = v · t = (" + kmh + " / 3.6) m/s × " + ms + " ms = " + mps.toFixed(1) + " × " + (ms / 1000) + " s = " + fmt(d);
+    out.textContent = "延迟期间行进 " + fmt(d);
+    var ref = mps * 0.05;
+    root.querySelector(".ei-track i").style.width = d * 20 + "%";
+    root.querySelector(".ei-track b").style.left = ref * 20 + "%";
+    var difference = ms === 50 ? "当前行程与标记重合。试着改成 1 ms。" :
+      "当前行程比标记" + (d > ref ? "多 " : "少 ") + fmt(Math.abs(d - ref)) + "。";
+    document.getElementById("lat-delta").textContent = "色条是当前行程，竖线标出同一车速下 50 ms 的行程 " + fmt(ref) + "。" + difference;
+    f.textContent = "d = v · t = (" + kmh + " / 3.6) m/s × " + (ms / 1000) + " s ≈ " + fmt(d);
   }
   v.addEventListener("input", calc);
   t.addEventListener("change", calc);

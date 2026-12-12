@@ -18,6 +18,10 @@
 - [ ] 手机宽度下长公式可以横向滚动，图片清晰
 
 ## 模块
+- [ ] 本讲的开头、数值、观察任务和笔记提示能对应到具体材料，和相邻讲次有实质差别
+- [ ] 变动 `sections` 后复查 `activity.after`、`motion.section`、`visualAfter` 和 `codeAfter`
+- [ ] 图像尺寸准确。动画可暂停或分步，切出本讲后不继续播放
+- [ ] 在手机和键盘下操作，核对首帧、中间状态和边界情况
 - [ ] 每个 `visual` / `codeDemo` / `exercise` 都能说出它对应讲义的哪一页
 - [ ] 没有为了凑数加模块；去掉的模块已同时从 `labs-*.js` 和 oracle 中删除
 - [ ] 交互图示的参数确实会改变结论
@@ -40,4 +44,4 @@
 - [ ] `python scripts/build-courses.py`
 - [ ] `node scripts/test-reviewed-course.mjs <课程>` 通过
 - [ ] `node scripts/test-courses.mjs` 和 `python scripts/validate-courses.py` 通过
-- [ ] 浏览器检查：有模块的讲次、无模块的讲次、375px 手机宽度
+- [ ] `python scripts/test-teaching.py <课程>`，打开首页和章节深链，检查深浅色、窄屏和代码运行

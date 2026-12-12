@@ -15,7 +15,7 @@ import json
 import re
 import sys
 import zipfile
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -46,6 +46,31 @@ def check_table(table, where):
     for row in rows:
         if not (isinstance(row, list) and len(row) == len(headers) and all(isinstance(cell, str) for cell in row)):
             fail(f'{where}: every table row must have {len(headers)} text cells')
+
+
+def check_scene(scene, lid):
+    kind = scene.get('kind')
+    if kind not in ('grid', 'time', 'order', 'inspect', 'shift', 'chat', 'edit'):
+        fail(f'{lid}: unknown scene format')
+    rows = scene.get('cases', [])
+    if not scene.get('title') or not scene.get('lead') or len(rows) < (1 if kind == 'order' else 2):
+        fail(f'{lid}: incomplete scene')
+    check_examples(rows, lid)
+    if any(not row.get('label') or not row.get('note') or
+           re.search(r'[\[\]]', re.sub(r'\[[^\[\]]+\]', '', row['es'])) for row in rows):
+        fail(f'{lid}: check labels, teaching notes and highlight brackets')
+    if kind == 'grid':
+        axes = scene.get('axes', [])
+        if len(axes) != 2 or [row['label'] for row in rows] != [a + ' · ' + b for a in axes[0] for b in axes[1]]:
+            fail(f'{lid}: grid must cover both axes in order')
+    if kind == 'order':
+        words = scene.get('words', [])
+        if len(words) < 3 or len(set(words)) != len(words) or ' '.join(words) != rows[0]['es'] or not scene.get('hint'):
+            fail(f'{lid}: word tiles must be distinct and reproduce the target sentence')
+    if kind == 'chat' and (not scene.get('opening') or any(not row.get('reply') for row in rows)):
+        fail(f'{lid}: incomplete conversation')
+    if kind == 'edit' and not scene.get('original'):
+        fail(f'{lid}: editing exercise requires original text')
 
 
 def load_course(allow_missing=False):
@@ -87,6 +112,7 @@ def validate(course, strict_sequence=True):
             lesson_ids.add(lid)
             if not (lesson['title'] and lesson['goal'] and isinstance(lesson.get('minutes'), int)):
                 fail(f'{lid}: needs title, goal and integer minutes')
+            check_scene(lesson.get('scene', {}), lid)
             notice = lesson['notice']
             if not (notice['prompt'] and notice['answer']):
                 fail(f'{lid}: notice needs prompt and answer')
@@ -141,16 +167,36 @@ def write_csv(course):
     return '﻿' + stream.getvalue()
 
 
+def stable_archive(buffer, course):
+    """Keep package bytes stable across builds of the same lesson revision."""
+    release = date.fromisoformat(course['revisionDate'])
+    result = io.BytesIO()
+    with zipfile.ZipFile(buffer) as original, zipfile.ZipFile(result, 'w') as archive:
+        for name in original.namelist():
+            info = zipfile.ZipInfo(name, (release.year, release.month, release.day, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, original.read(name))
+    return result.getvalue()
+
+
 def build_teacher_guide(course):
     import docx
     from docx.shared import Pt
 
     modules, lessons, questions = counts(course)
     doc = docx.Document()
+    metadata = doc.core_properties
+    metadata.title = course['title'] + ' · 教师用书'
+    metadata.author = 'Keep Learning Lab'
+    metadata.comments = 'CC BY-NC-SA 4.0'
+    metadata.subject = course['subtitle']
+    metadata.created = metadata.modified = datetime.fromisoformat(course['revisionDate'])
     doc.styles['Normal'].font.size = Pt(10.5)
     doc.add_heading(course['title'], 0)
     doc.add_paragraph(course['subtitle'], style='Subtitle')
-    doc.add_paragraph(f'版本 {course["schemaVersion"]} · 原创课程内容 · {date.today().isoformat()}')
+    doc.add_paragraph(f'版本 {course["schemaVersion"]} · 原创课程内容 · {course["revisionDate"]}')
 
     doc.add_heading('课程定位', 1)
     doc.add_paragraph(course['scope'])
@@ -160,14 +206,18 @@ def build_teacher_guide(course):
     doc.add_paragraph('先修：A1 适合能借助注释读出简单西语词语的学习者。之后各级默认已掌握前一级的语法点，可按需从任一级开始。'
                       '例句以通用的半岛标准西语为基准，保留 vosotros 变位；拉美用法不同时在规则中说明。')
 
-    doc.add_heading('每课的教学流程', 1)
-    for step in ['观察例句（3–5分钟）：学生先指出相同与不同之处，再展开观察提示。',
+    doc.add_heading('怎样带学生进入情境', 1)
+    for step in ['用 3–5 分钟试演本课情境。让学生先说出想表达的意思，再改变一个条件，观察哪些词跟着变。课文例句可供第二次比较。',
                  '理解规则（5–10分钟）：讲解含义、句法作用与词形变化，配中西对照例句；新时态与新语式附完整变位表。',
                  '分层操练（8–10分钟）：3道选择题与3道填写题，先判断用法，再检查词形与句子组织。',
                  '表达任务（6–10分钟）：独立写作或与同伴交流；有同伴时先问答，再完成文字记录。',
                  '反馈与回顾（3分钟）：对照清单自评，教师给出一个优先修改点，再重做。']:
         doc.add_paragraph(step, style='List Bullet')
 
+    doc.add_paragraph('可以从不同入口开始。拼句课先分发词块，请同桌口述为什么换位。'
+                      '遇到双轴对照，让一人只换人物，另一人只换数量或条件。时态课由一人移动参照点，'
+                      '另一人遮住西文说出动词。对话课可以分角色演两遍，第二遍只改一件事。')
+    doc.add_paragraph('设备装有本地西语语音时，课程页可朗读示例。没有这项功能时，教师或同伴可分句示范。')
     doc.add_heading('如何反馈与评价', 1)
     doc.add_paragraph('客观练习：错答先给提示，允许再试；主动查看解析不等于独立掌握。课程分别记录首次答对和练习完成；'
                       '错题复习收录首答错误或看过解析的题。首次正确只能反映本次表现，应结合隔日新题和表达任务判断掌握程度。')
@@ -221,6 +271,23 @@ def build_teacher_guide(course):
             for lesson in module['lessons']:
                 doc.add_heading(lesson['title'], 2)
                 doc.add_paragraph(f"目标：{lesson['goal']}  |  建议时长：{lesson['minutes']} 分钟")
+                scene = lesson['scene']
+                doc.add_heading(scene['title'], 3)
+                doc.add_paragraph(scene['lead'])
+                if scene.get('opening') or scene.get('original'):
+                    doc.add_paragraph(scene.get('opening') or scene['original'])
+                if scene.get('words'):
+                    doc.add_paragraph('  /  '.join(scene['words'][1::2] + scene['words'][::2]))
+                    doc.add_paragraph(scene['hint'])
+                for case in scene['cases']:
+                    line = doc.add_paragraph()
+                    line.add_run(case['label'] + '   ').bold = True
+                    for segment in re.split(r'(\[[^\]]+\])', case['es']):
+                        line.add_run(segment.strip('[]')).bold = segment.startswith('[')
+                    line.add_run('  ' + case['zh'])
+                    if case.get('reply'):
+                        line.add_run('\n— ' + case['reply'])
+                    line.add_run('\n' + case['note'])
                 doc.add_heading('观察与发现', 3)
                 doc.add_paragraph(lesson['notice']['prompt'])
                 for example in lesson['notice']['examples']:
@@ -256,7 +323,7 @@ def build_teacher_guide(course):
                 doc.add_paragraph('参考表达：\n' + lesson['task']['model'])
     buffer = io.BytesIO()
     doc.save(buffer)
-    return buffer.getvalue()
+    return stable_archive(buffer, course)
 
 
 def update_homepage(course):
@@ -285,9 +352,10 @@ def update_homepage(course):
         'temas': [{'t': module_number[module['id']], 'es': f"{module['level']} · {module['title']}"} for module in course['modules']],
         'chapters': [{'t': module_number[module['id']], 'code': lesson['id'], 'mods': lesson['id'],
                       'file': f"index.html#lesson-{lesson['id']}", 'es': lesson['title'], 'zh': lesson['title'],
-                      'obj': lesson['id'] + '.', 'n': len(lesson['questions']), 'scenes': 0,
+                      'obj': lesson['id'] + '.', 'n': len(lesson['questions']), 'scenes': 1,
+                      'activity': lesson['scene']['title'],
                       'quizzes': len(lesson['questions']), 'drills': 1} for module, lesson in all_lessons],
-        'capitulos': lessons, 'total': questions, 'scenes': 0, 'quizzes': questions, 'drills': lessons,
+        'capitulos': lessons, 'total': questions, 'scenes': lessons, 'quizzes': questions, 'drills': lessons,
         'prefijos': [lesson['id'] + '.' for _, lesson in all_lessons],
     })
     data = json.dumps(catalog, ensure_ascii=False)
@@ -295,12 +363,12 @@ def update_homepage(course):
 
     search = ('西班牙语 西语 语法 Spanish grammar español A1 A2 B1 B2 C1 ser estar hay gustar 冠词 阴阳性 动词 变位 '
               '过去时 indefinido imperfecto 虚拟式 subjuntivo 条件句 命令式 间接引语 被动 关系从句 por para 话语标记')
-    summary = f'中文讲解 A1–C1 语法，通过 {questions} 道互动题与表达任务练习辨析、变位和造句。'
-    en_summary = f'Chinese-guided Spanish grammar from A1 to C1, with {questions} interactive questions and writing tasks.'
+    summary = '回复室友的消息，把火车出发的时间往前拨。看语境怎样改变动词。'
+    en_summary = 'Reply to a roommate or rewind a train journey. See how the situation changes the verb.'
     card = (f'<a class="course-card" href="zh/spanish-grammar/" data-course="spanish-grammar" data-category="language" '
             f'data-local-only="true" data-search="{html.escape(search)}"><div class="card-top"><span class="course-code">ES A1–C1</span>'
             '<span class="course-domain" data-zh="语言学习" data-en="LANGUAGES">语言学习</span></div>'
-            f'<h3 data-zh="{html.escape(course["title"])}" data-en="Spanish Grammar · A1–C1 Interactive Course">{html.escape(course["title"])}</h3>'
+            '<h3 data-zh="西班牙语语法" data-en="Spanish Grammar">西班牙语语法</h3>'
             f'<p data-zh="{html.escape(summary)}" data-en="{html.escape(en_summary)}">{html.escape(summary)}</p>'
             f'<div class="card-bottom"><span><span>{lessons}</span> <span data-i18n="lessons">讲</span><span class="progress-label"></span></span>'
             '<span class="card-arrow" aria-hidden="true">↗</span></div></a>')
@@ -315,6 +383,11 @@ def build():
     course = load_course(allow_missing='--allow-missing-levels' in sys.argv)
     modules, lessons, questions = counts(course)
     template = (SOURCE / 'player.template.html').read_text(encoding='utf-8')
+    for extension in ['js', 'css']:
+        slot = f'__SCENE_{extension.upper()}__'
+        if template.count(slot) != 1:
+            fail(f'expected one {slot} in the player template')
+        template = template.replace(slot, (SOURCE / f'scenes.{extension}').read_text(encoding='utf-8'))
     if template.count('__COURSE_JSON__') != 1:
         fail('template must contain __COURSE_JSON__ exactly once')
     data = json.dumps(course, ensure_ascii=False, indent=2)
@@ -353,7 +426,7 @@ def build():
     (OUT / 'materials/course.json').write_text(data + '\n', encoding='utf-8')
     (OUT / 'materials/exercises.csv').write_text(exercises, encoding='utf-8', newline='')
     (OUT / 'materials/teacher-guide.docx').write_bytes(guide)
-    (OUT / 'materials/course-package.zip').write_bytes(package.getvalue())
+    (OUT / 'materials/course-package.zip').write_bytes(stable_archive(package, course))
     update_homepage(course)
     print(f'Built Spanish grammar course: {len(course["levels"])} levels, {modules} modules, {lessons} lessons, {questions} questions.')
 

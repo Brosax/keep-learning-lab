@@ -149,6 +149,61 @@
               "使用了两次定冠词和两次不定冠词。",
               "能说明哪些对象是特定的，哪些只是首次提到的某一件。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "在旧货市场，你想找哪一件？",
+            "lead": "摊主面前摆着几件同类物品。第一次开口时，你只说想找什么。等你们认准其中一件，再说一遍，名词前的小词怎么变？",
+            "cases": [
+              {
+                "label": "书 · 第一次提起",
+                "es": "Busco [un libro].",
+                "zh": "我想找一本书。",
+                "note": "libro 是阳性名词。摊主还不知道你说的是哪本，用 un 引入。"
+              },
+              {
+                "label": "书 · 已说好是哪件",
+                "es": "Busco [el libro].",
+                "zh": "我在找那本书。",
+                "note": "刚才已经说起过它。el 提醒对方去找双方都知道的那本。"
+              },
+              {
+                "label": "桌子 · 第一次提起",
+                "es": "Busco [una mesa].",
+                "zh": "我在找一张桌子。",
+                "note": "mesa 是阴性名词。还没指明哪一张时，可以说 una mesa。"
+              },
+              {
+                "label": "桌子 · 已说好是哪件",
+                "es": "Busco [la mesa].",
+                "zh": "我在找那张桌子。",
+                "note": "摊主已经知道你指的是哪张桌子。定冠词跟着 mesa 选阴性 la。"
+              },
+              {
+                "label": "地图 · 第一次提起",
+                "es": "Busco [un mapa].",
+                "zh": "我在找一张地图。",
+                "note": "虽然 mapa 以 -a 结尾，它却是阳性名词。把 un mapa 连起来记。"
+              },
+              {
+                "label": "地图 · 已说好是哪件",
+                "es": "Busco [el mapa].",
+                "zh": "我在找那张地图。",
+                "note": "双方都知道是哪张地图，un 换成 el。再选一次桌子，看看 la mesa。"
+              }
+            ],
+            "axes": [
+              [
+                "书",
+                "桌子",
+                "地图"
+              ],
+              [
+                "第一次提起",
+                "已说好是哪件"
+              ]
+            ],
+            "picture": "counter"
           }
         },
         {
@@ -292,6 +347,47 @@
               "冠词的阴阳性与单复数正确。",
               "名词和形容词都完成了需要的复数变化。",
               "能指出形容词为何使用 -os 或 -as。"
+            ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "给书店的红色商品换标签",
+            "lead": "书店把单件商品改成一组出售。先读出一件商品的标签，再想想说好几件时，哪三个词都要改？",
+            "cases": [
+              {
+                "label": "书 · 一件",
+                "es": "[El] libr[o] roj[o].",
+                "zh": "那本红色的书。",
+                "note": "libro 是阳性单数，前面用 el，后面用 rojo。"
+              },
+              {
+                "label": "书 · 几件",
+                "es": "[Los] libr[os] roj[os].",
+                "zh": "那几本红色的书。",
+                "note": "el 变成 los，libro 和 rojo 各加一个 s。三个词一起读。"
+              },
+              {
+                "label": "笔记本 · 一件",
+                "es": "[La] libret[a] roj[a].",
+                "zh": "那本红色笔记本。",
+                "note": "libreta 是阴性，颜色也改成 roja。"
+              },
+              {
+                "label": "笔记本 · 几件",
+                "es": "[Las] libret[as] roj[as].",
+                "zh": "那几本红色笔记本。",
+                "note": "las、libretas、rojas 都以 -as 结尾。把它们和 los libros rojos 对着读。"
+              }
+            ],
+            "axes": [
+              [
+                "书",
+                "笔记本"
+              ],
+              [
+                "一件",
+                "几件"
+              ]
             ]
           }
         }
@@ -449,6 +545,60 @@
               "能区分 -ar、-er、-ir 的“我们”形式。",
               "三句表达的意思完整，并能口头读出来。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "新同学住在哪儿，会说什么语言？",
+            "lead": "轮流介绍自己、同桌和你们两人。先只换主语，再只换动作，读出 hablar 和 vivir 的词尾。",
+            "cases": [
+              {
+                "label": "我 · 说西语",
+                "es": "Yo habl[o] español.",
+                "zh": "我说西语。",
+                "note": "hablar 去掉 -ar，加 -o，得到 hablo。"
+              },
+              {
+                "label": "我 · 住在塞维利亚",
+                "es": "Yo viv[o] en Sevilla.",
+                "zh": "我住在塞维利亚。",
+                "note": "vivir 去掉 -ir，说“我”时也加 -o。"
+              },
+              {
+                "label": "她 · 说西语",
+                "es": "Ella habl[a] español.",
+                "zh": "她说西语。",
+                "note": "hablar 说到“她”时，词尾从 -o 换成 -a。"
+              },
+              {
+                "label": "她 · 住在塞维利亚",
+                "es": "Ella viv[e] en Sevilla.",
+                "zh": "她住在塞维利亚。",
+                "note": "同样是“她”，vivir 的词尾是 -e。"
+              },
+              {
+                "label": "我们 · 说西语",
+                "es": "Nosotros habl[amos] español.",
+                "zh": "我们说西语。",
+                "note": "-amos 里保留了 hablar 的 a。只说 Hablamos español，也能听出是“我们”。"
+              },
+              {
+                "label": "我们 · 住在塞维利亚",
+                "es": "Nosotros viv[imos] en Sevilla.",
+                "zh": "我们住在塞维利亚。",
+                "note": "-imos 里保留了 vivir 的 i。遮住主语再读一遍。"
+              }
+            ],
+            "axes": [
+              [
+                "我",
+                "她",
+                "我们"
+              ],
+              [
+                "说西语",
+                "住在塞维利亚"
+              ]
+            ]
           }
         },
         {
@@ -597,6 +747,35 @@
               "前往城市时保留了 a。",
               "没有把 tener 的词干变化套用到所有人称。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "去托莱多，谁有票？",
+            "lead": "检票员在确认旅客和目的地。试着一个人回答、代表两个人回答，再替安娜回答。",
+            "cases": [
+              {
+                "label": "自己去",
+                "es": "[Tengo] un billete. [Voy] a Toledo.",
+                "zh": "我有一张票。我去托莱多。",
+                "note": "tengo 和 voy 都配 yo，目的地前留着 a。",
+                "reply": "Perfecto, una persona."
+              },
+              {
+                "label": "和朋友去",
+                "es": "[Tenemos] dos billetes. [Vamos] a Toledo.",
+                "zh": "我们有两张票。我们去托莱多。",
+                "note": "把朋友算进来，主语就成了 nosotros。两个动词都要换。",
+                "reply": "Muy bien, dos personas."
+              },
+              {
+                "label": "替安娜说",
+                "es": "Ana [tiene] un billete. [Va] a Toledo.",
+                "zh": "安娜有一张票。她去托莱多。",
+                "note": "Ana 是第三人称单数。tener 变成 tiene，ir 的 va 要单独记。",
+                "reply": "Muy bien. ¿Dónde está Ana?"
+              }
+            ],
+            "opening": "¿Quién viaja hoy? ¿Adónde?"
           }
         }
       ]
@@ -753,6 +932,35 @@
               "身体或情绪状态使用了 estar。",
               "动词和形容词与人物的人称、性别一致，并保留了必要重音符号。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "在医院门口遇见安娜",
+            "lead": "朋友刚认识安娜。你可以介绍安娜的职业、家乡，也可以说说她今天感觉怎样。",
+            "cases": [
+              {
+                "label": "介绍职业",
+                "es": "Ana [es] médica.",
+                "zh": "安娜是医生。",
+                "note": "职业身份用 ser。单说职业时，médica 前通常不加冠词。",
+                "reply": "¿En qué hospital trabaja?"
+              },
+              {
+                "label": "说说今天",
+                "es": "Hoy [está] cansada.",
+                "zh": "她今天很累。",
+                "note": "谈的是此刻的身体状态。estar 在这里变成 está，别漏掉重音。",
+                "reply": "¡Pobre Ana!"
+              },
+              {
+                "label": "介绍家乡",
+                "es": "[Es] de Málaga.",
+                "zh": "她来自马拉加。",
+                "note": "ser de 说明来自哪里。即使她已经搬家，介绍家乡还是说 Es de Málaga。",
+                "reply": "¡Yo también!"
+              }
+            ],
+            "opening": "¿Qué sabes de Ana?"
           }
         },
         {
@@ -904,6 +1112,31 @@
               "首次引入物品时使用 hay，且没有随数量改变 hay。",
               "定位已知物品时使用 estar，并与主语一致。",
               "能够解释 hay 与 estar 在这段描述中的不同作用。"
+            ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "第一次进书房，先看见什么？",
+            "lead": "朋友帮你在书房找书。跟着视线从房间移到桌面，留意哪些物品刚出现，哪些已经说过。",
+            "cases": [
+              {
+                "label": "环顾房间",
+                "es": "[Hay una mesa] en la habitación.",
+                "zh": "房间里有一张桌子。",
+                "note": "先告诉朋友有这样一件家具。hay 引出未提及的对象。"
+              },
+              {
+                "label": "看桌面",
+                "es": "En la mesa [hay dos libros].",
+                "zh": "桌上有两本书。",
+                "note": "桌子已经出现，所以是 la mesa。两本书是新信息。即便说的是复数的 libros，前面也用 hay。"
+              },
+              {
+                "label": "回答位置",
+                "es": "[Los libros están] en la mesa.",
+                "zh": "那两本书在桌上。",
+                "note": "现在问的是刚才那两本书在哪里。los libros 是复数，表示位置的 estar 也变成复数 están。"
+              }
             ]
           }
         }
@@ -1074,6 +1307,35 @@
               "疑问词带正确重音，数量词与名词一致。",
               "每个问题都有前后问号，回答提供了所问的信息。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "新同学的自我介绍断了线",
+            "lead": "通话时你只听清了 Estudio…（我在学……）。你最想知道什么？选一项，读出问题，再看同学怎样回答。",
+            "cases": [
+              {
+                "label": "想知道学科",
+                "es": "¿[Qué] estudias?",
+                "zh": "你学什么？",
+                "note": "问学的内容，用 qué。对方可以用一门学科来回答。",
+                "reply": "Estudio Historia."
+              },
+              {
+                "label": "想知道地点",
+                "es": "¿[Dónde] estudias?",
+                "zh": "你在哪儿学习？",
+                "note": "dónde 问位置，回答可以是城市或学校。这里的倒问号写在 Dónde 前。",
+                "reply": "En Granada."
+              },
+              {
+                "label": "想知道时间",
+                "es": "¿[Cuándo] estudias?",
+                "zh": "你什么时候学习？",
+                "note": "cuándo 问时间。三个疑问词都带书面重音。",
+                "reply": "Por las tardes."
+              }
+            ],
+            "opening": "Estudio… ¿Me oyes?"
           }
         },
         {
@@ -1225,6 +1487,26 @@
               "否定句的 no 放在变位动词前。",
               "完整回答与想表达的肯定或否定意思一致，sí 写出重音。"
             ]
+          },
+          "scene": {
+            "kind": "order",
+            "title": "星期天也要上班吗？",
+            "lead": "朋友问 ¿Trabajas los domingos? 先用一个词答“不”，再补一句“我星期天不上班”。",
+            "cases": [
+              {
+                "label": "还原原句",
+                "es": "No, no trabajo los domingos.",
+                "zh": "不，我星期天不上班。",
+                "note": "第一个 No 回答朋友的问题。第二个 no 否定“我星期天上班”这件事，省掉它，两个回答就会互相矛盾。"
+              }
+            ],
+            "words": [
+              "No,",
+              "no",
+              "trabajo",
+              "los domingos."
+            ],
+            "hint": "逗号前单独回答，本句的第二个 no 放在 trabajo 前。"
           }
         }
       ]
@@ -1389,6 +1671,61 @@
               "指示词与名词的阴阳性、单复数一致。",
               "至少有一个复数名词短语，听者能确认我指的是哪个对象。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "从你手边指到街对面",
+            "lead": "书摊旁，你手里、同伴身边和街对面都有书。把手指向其中一处，再选一本书或几本笔记本。",
+            "cases": [
+              {
+                "label": "我手边 · 一本书",
+                "es": "[Este] libro está aquí.",
+                "zh": "这本书在这里。",
+                "note": "物品就在说话人手边，阳性单数用 este。"
+              },
+              {
+                "label": "我手边 · 几本笔记本",
+                "es": "[Estas] libretas están aquí.",
+                "zh": "这些笔记本在这里。",
+                "note": "阴性复数选 estas，位置动词也变成 están。"
+              },
+              {
+                "label": "同伴身边 · 一本书",
+                "es": "[Ese] libro está ahí.",
+                "zh": "那本书在那儿。",
+                "note": "说话人指向听话人附近，常用 ese。"
+              },
+              {
+                "label": "同伴身边 · 几本笔记本",
+                "es": "[Esas] libretas están ahí.",
+                "zh": "那些笔记本在那儿。",
+                "note": "距离不变，指示词随 libretas 换成 esas。"
+              },
+              {
+                "label": "离我们都远 · 一本书",
+                "es": "[Aquel] libro está allí.",
+                "zh": "远处那本书在那里。",
+                "note": "物品离交谈双方都很远时，常用 aquel 指那边的阳性单数物品。"
+              },
+              {
+                "label": "离我们都远 · 几本笔记本",
+                "es": "[Aquellas] libretas están allí.",
+                "zh": "远处那些笔记本在那里。",
+                "note": "远处的物品换成阴性复数 libretas，指示词也要换成 aquellas。"
+              }
+            ],
+            "axes": [
+              [
+                "我手边",
+                "同伴身边",
+                "离我们都远"
+              ],
+              [
+                "一本书",
+                "几本笔记本"
+              ]
+            ],
+            "picture": "distance"
           }
         },
         {
@@ -1543,6 +1880,47 @@
               "读者能从上下文确定每件物品属于谁，su / sus 没有造成歧义。",
               "物主词随所属物品的单复数变化，nuestro 系列还配合阴阳性。",
               "名词前的短物主词没有与多余的定冠词连用，tu 与 tú 的重音能区分。"
+            ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "合租公寓里，钥匙是谁的？",
+            "lead": "桌上有你自己的钥匙，也有你和室友共用的。先只改变持有人，再让一把钥匙变成好几把。",
+            "cases": [
+              {
+                "label": "我 · 一把钥匙",
+                "es": "Es [mi] llave.",
+                "zh": "这是我的钥匙。",
+                "note": "持有人是我，物品只有一件，用 mi。"
+              },
+              {
+                "label": "我 · 好几把钥匙",
+                "es": "Son [mis] llaves.",
+                "zh": "这些是我的钥匙。",
+                "note": "持有人依然只有我。mis 末尾的 s 来自多把钥匙。"
+              },
+              {
+                "label": "我们 · 一把钥匙",
+                "es": "Es [nuestra] llave.",
+                "zh": "这是我们的钥匙。",
+                "note": "持有人有好几个，物品只有一件。llave 是阴性，所以用 nuestra。"
+              },
+              {
+                "label": "我们 · 好几把钥匙",
+                "es": "Son [nuestras] llaves.",
+                "zh": "这些是我们的钥匙。",
+                "note": "“我们”决定用 nuestro 这一组。llaves 是阴性复数，所以选 nuestras。"
+              }
+            ],
+            "axes": [
+              [
+                "我",
+                "我们"
+              ],
+              [
+                "一把钥匙",
+                "好几把钥匙"
+              ]
             ]
           }
         }
@@ -1699,6 +2077,31 @@
               "能标出喜欢的对象是句子的主语，me 表示喜欢者。",
               "单数名词和一个动词原形使用 gusta，复数名词使用 gustan。",
               "句子表达了自己的喜好，动词原形保留原形，没有按中文词序误写成 Yo gusto…。"
+            ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "咖啡和饼干，谁决定 gusta 的词尾？",
+            "lead": "店员问你喜欢什么。说到咖啡、饼干和在这里吃早饭时，你一直在谈自己的喜好。为什么动词有时会多一个 n？",
+            "cases": [
+              {
+                "label": "咖啡",
+                "es": "Me [gusta] el café.",
+                "zh": "我喜欢咖啡。",
+                "note": "el café 在这里泛指咖啡，是单数主语，所以说 gusta。"
+              },
+              {
+                "label": "饼干",
+                "es": "Me [gustan] las galletas.",
+                "zh": "我喜欢饼干。",
+                "note": "las galletas 是复数主语，动词也变成复数 gustan。"
+              },
+              {
+                "label": "在这里吃早饭",
+                "es": "Me [gusta] desayunar aquí.",
+                "zh": "我喜欢在这里吃早饭。",
+                "note": "desayunar aquí 整体表示一项活动，动词用单数 gusta。"
+              }
             ]
           }
         },
@@ -1859,6 +2262,60 @@
               "用 A + 人名明确喜欢者，并保留对应的间接宾语代词。",
               "根据喜欢对象的主语选择 gusta / gustan，而非根据喜欢者的数量。",
               "否定词 no 放在代词前，三句能准确传达采访或设定的信息。"
+            ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "咖啡馆的喜好调查",
+            "lead": "先把咖啡换成饼干，再把安娜换成我们。观察动词左边的短词和动词结尾各跟着谁变。",
+            "cases": [
+              {
+                "label": "安娜 · 咖啡",
+                "es": "A Ana [le] [gusta] el café.",
+                "zh": "安娜喜欢咖啡。",
+                "note": "Ana 决定 le，el café 决定 gusta。"
+              },
+              {
+                "label": "安娜 · 饼干",
+                "es": "A Ana [le] [gustan] las galletas.",
+                "zh": "安娜喜欢饼干。",
+                "note": "le 没动，复数饼干让动词多了 n。"
+              },
+              {
+                "label": "我们 · 咖啡",
+                "es": "A nosotros [nos] [gusta] el café.",
+                "zh": "我们喜欢咖啡。",
+                "note": "喜欢者变为我们，代词换成 nos。咖啡依旧是单数。"
+              },
+              {
+                "label": "我们 · 饼干",
+                "es": "A nosotros [nos] [gustan] las galletas.",
+                "zh": "我们喜欢饼干。",
+                "note": "nos 和 gustan 分别由两组词决定。"
+              },
+              {
+                "label": "两位客人 · 咖啡",
+                "es": "A los dos clientes [les] [gusta] el café.",
+                "zh": "两位客人喜欢咖啡。",
+                "note": "喜欢咖啡的有两位，所以用 les。咖啡是单数，仍用 gusta。"
+              },
+              {
+                "label": "两位客人 · 饼干",
+                "es": "A los dos clientes [les] [gustan] las galletas.",
+                "zh": "两位客人喜欢饼干。",
+                "note": "les 的 s 对应两位客人，gustan 的 n 对应复数的饼干。"
+              }
+            ],
+            "axes": [
+              [
+                "安娜",
+                "我们",
+                "两位客人"
+              ],
+              [
+                "咖啡",
+                "饼干"
+              ]
             ]
           }
         }
@@ -2025,6 +2482,31 @@
               "我正确区分了 siempre（总是）和 a veces（有时）。",
               "每句的代词、动词与人物一致，读者能找到人物、时间和频率。"
             ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "三个闹钟，谁几点起床？",
+            "lead": "同一栋楼里，三户人家的起床时间不同。找到每个人的起床动作，再看谁“总是”如此，谁只是“有时”如此。",
+            "cases": [
+              {
+                "label": "06:30",
+                "es": "Yo [me levanto] a las seis y media.",
+                "zh": "我六点半起床。",
+                "note": "说自己时，me 和 levanto 是一对。"
+              },
+              {
+                "label": "07:00",
+                "es": "Tú siempre [te levantas] a las siete.",
+                "zh": "你总在七点起床。",
+                "note": "siempre 表示“总是”。说到“你起床”，te 和 levantas 一起出现。"
+              },
+              {
+                "label": "08:00",
+                "es": "Mis vecinos a veces [se levantan] a las ocho.",
+                "zh": "邻居们有时八点起床。",
+                "note": "a veces 表示“有时”。se 本身看不出单复数，levantan 的结尾给出复数线索。"
+              }
+            ]
           }
         },
         {
@@ -2183,6 +2665,27 @@
               "每个计划都保留 a，后面的具体动作使用不定式。",
               "否定句的 no 位于 voy 之前，三句计划的意思明确。"
             ]
+          },
+          "scene": {
+            "kind": "order",
+            "title": "给同伴回一条周末计划",
+            "lead": "今天是星期五。替你和同伴安排明天的图书馆自习，先告诉对方是哪一天。",
+            "cases": [
+              {
+                "label": "还原原句",
+                "es": "Mañana vamos a estudiar en la biblioteca.",
+                "zh": "明天我们打算在图书馆学习。",
+                "note": "vamos 表明是“我们”，a 后的 estudiar 保持不定式。若改成 Mañana voy a estudiar，说的就是我自己的计划。"
+              }
+            ],
+            "words": [
+              "Mañana",
+              "vamos",
+              "a",
+              "estudiar",
+              "en la biblioteca."
+            ],
+            "hint": "先交代时间，把 ir 变成“我们”这一格，再接 a 和不定式。"
           }
         }
       ]
@@ -2356,6 +2859,31 @@
               "冠词、名词和形容词的阴阳性与单复数相互一致。",
               "读者能根据五句话确定人物职业，以及物品的存在、位置和颜色。"
             ]
+          },
+          "scene": {
+            "kind": "inspect",
+            "title": "读懂新老师留在教室的三条线索",
+            "lead": "照片背面写着三句话。哪句介绍人的职业，哪句引入物品，哪句告诉你到哪里找？",
+            "cases": [
+              {
+                "label": "职业",
+                "es": "Marta [es profesora].",
+                "zh": "玛尔塔是老师。",
+                "note": "这里用 ser 介绍玛尔塔的职业。单说职业时，profesora 前通常不加冠词。"
+              },
+              {
+                "label": "新物件",
+                "es": "En la mesa [hay unas carpetas rojas].",
+                "zh": "桌上有几个红色文件夹。",
+                "note": "第一次提起文件夹，先说 hay。unas、carpetas 和 rojas 都是阴性复数。"
+              },
+              {
+                "label": "具体位置",
+                "es": "[Las carpetas están] al lado del ordenador.",
+                "zh": "文件夹在电脑旁边。",
+                "note": "读者已经能认出哪些文件夹，换成定冠词并用 están 定位。"
+              }
+            ]
           }
         },
         {
@@ -2513,6 +3041,35 @@
               "我能区分 ser 的身份表达、hay 的存在表达与 estar 的定位表达；gustar 的代词和动词分别对应喜欢者与喜好对象。",
               "自复代词与现在时动词对应正确人物；计划包含 ir 的正确变位、a 和不定式。有错误时，我能依据反馈重写；没有错误时，我能说明检查依据。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "在迎新会上介绍室友",
+            "lead": "埃娃还没到，其他同学想认识她。用第三人称说一说她喜欢什么，平时作息如何，或明天有什么计划。",
+            "cases": [
+              {
+                "label": "说喜好",
+                "es": "A Eva [le gustan] los libros.",
+                "zh": "埃娃喜欢书。",
+                "note": "喜欢读书的人是 Eva，代词用 le。los libros 是复数，所以用 gustan。",
+                "reply": "¿Qué le gusta leer?"
+              },
+              {
+                "label": "说作息",
+                "es": "Siempre [se levanta] temprano.",
+                "zh": "她总是早起。",
+                "note": "这里说埃娃的习惯。若说自己总是早起，se levanta 就要换成 me levanto。",
+                "reply": "¡Yo también!"
+              },
+              {
+                "label": "说打算",
+                "es": "Mañana [va a visitar] el museo.",
+                "zh": "她明天打算参观博物馆。",
+                "note": "va 标明第三人称单数，a 后的 visitar 保持不定式。",
+                "reply": "¿Vamos con ella?"
+              }
+            ],
+            "opening": "¿Y Eva? ¿Qué sabes de ella?"
           }
         }
       ]

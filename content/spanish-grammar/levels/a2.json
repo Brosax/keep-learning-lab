@@ -207,6 +207,47 @@
               "过去分词用了 -ado／-ido，并且没有随主语变化。",
               "时间标记都是还没结束的时间段，no 放在 haber 前面。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "给本周的进度打两个勾",
+            "lead": "这周还没结束。用西班牙常见的现在完成时汇报两件做过的事。换成小组汇报，分词需要变化吗？",
+            "cases": [
+              {
+                "label": "个人 · 完成报告",
+                "es": "Esta semana [he terminado] el informe.",
+                "zh": "这周我完成了报告。",
+                "note": "he 配第一人称单数。terminar 去掉 -ar，加 -ado。"
+              },
+              {
+                "label": "个人 · 学会生词",
+                "es": "Esta semana [he aprendido] diez palabras nuevas.",
+                "zh": "这周我学会了十个生词。",
+                "note": "aprender 去掉 -er，加 -ido。说“我学会了”用 he aprendido。"
+              },
+              {
+                "label": "小组 · 完成报告",
+                "es": "Esta semana [hemos terminado] el informe.",
+                "zh": "这周我们完成了报告。",
+                "note": "小组汇报用 hemos，后面的 terminado 不加 s。"
+              },
+              {
+                "label": "小组 · 学会生词",
+                "es": "Esta semana [hemos aprendido] diez palabras nuevas.",
+                "zh": "这周我们学会了十个生词。",
+                "note": "“我们”由 hemos 表示。切回个人汇报，注意 aprendido 仍然不变。"
+              }
+            ],
+            "axes": [
+              [
+                "个人",
+                "小组"
+              ],
+              [
+                "完成报告",
+                "学会生词"
+              ]
+            ]
           }
         },
         {
@@ -410,6 +451,35 @@
               "alguna vez 和 nunca 用于人生经历，nunca 的位置与否定正确。",
               "ya 和 todavía no 用于说明完成情况，放在 haber 前或句末。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "朋友约你看一部新电影",
+            "lead": "朋友提到阿莫多瓦的新片。你已经看过、还没看，还是从没看过这位导演的作品？",
+            "cases": [
+              {
+                "label": "已经看过",
+                "es": "Sí, [ya la he visto].",
+                "zh": "嗯，我已经看过了。",
+                "note": "ya 表示“已经”。la 代替 la película，放在助动词 he 前。",
+                "reply": "¿Y qué te ha parecido?"
+              },
+              {
+                "label": "还没看",
+                "es": "[Todavía no la he visto].",
+                "zh": "我还没看。",
+                "note": "todavía no 表示“还没”，以后仍有可能去看。visto 是 ver 的不规则分词。",
+                "reply": "¿Vamos mañana?"
+              },
+              {
+                "label": "没看过他的作品",
+                "es": "[Nunca he visto] una película suya.",
+                "zh": "我从没看过他拍的电影。",
+                "note": "nunca 放在动词前就有否定意义。把它和 una película suya 放在一起，表示这位导演的片子一部也没看过。",
+                "reply": "¡Pues esta puede ser la primera!"
+              }
+            ],
+            "opening": "¿Has visto ya la nueva película de Almodóvar?"
           }
         }
       ]
@@ -612,6 +682,31 @@
               "时间标记都指已经结束的时间。",
               "规则词尾正确，yo 和 él/ella 形式带重音符号。",
               "-car／-gar／-zar 动词的 yo 形式拼写正确（busqué、jugué、empecé）。"
+            ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "昨天的车票、收据和明信片",
+            "lead": "一张到站车票、一张午餐收据、一张寄出的明信片。把昨天的旅行按时间讲一遍，找出三个第一人称动词的词尾。",
+            "cases": [
+              {
+                "label": "09:00",
+                "es": "Ayer [llegué] a Córdoba.",
+                "zh": "昨天我到了科尔多瓦。",
+                "note": "llegar 在第一人称的 -é 前把 g 写成 gu，保留原来的辅音读音。"
+              },
+              {
+                "label": "13:00",
+                "es": "[Comí] en una plaza.",
+                "zh": "我在一个广场吃了饭。",
+                "note": "comer 是 -er 动词，简单过去时第一人称单数用带重音符号的 -í。"
+              },
+              {
+                "label": "18:00",
+                "es": "[Escribí] una postal.",
+                "zh": "我写了一张明信片。",
+                "note": "escribir 以 -ir 结尾，这一格同样用 -í。对照 comí 和 escribí 读一遍。"
+              }
             ]
           }
         },
@@ -949,6 +1044,31 @@
               "能根据语境区分 fui／fue 是 ser 还是 ir。",
               "pedir、dormir 等动词只在第三人称变化词干。"
             ]
+          },
+          "scene": {
+            "kind": "inspect",
+            "title": "旅行日记里有两个 fue",
+            "lead": "安娜的日记里有两个 fue。一个告诉你去了哪儿，一个给整趟旅行下评语。看看后面接的是地点还是形容词。",
+            "cases": [
+              {
+                "label": "去向",
+                "es": "Ana [fue a] Granada.",
+                "zh": "安娜去了格拉纳达。",
+                "note": "后面是 a 加目的地。这里的 fue 来自 ir。"
+              },
+              {
+                "label": "评价",
+                "es": "El viaje [fue] maravilloso.",
+                "zh": "这趟旅行很精彩。",
+                "note": "说的是一次完整旅行的性质。这里和形容词连用的 fue 来自 ser。"
+              },
+              {
+                "label": "插曲",
+                "es": "Ana [tuvo] un problema en la estación.",
+                "zh": "安娜在车站碰到了一个问题。",
+                "note": "再看第三个动词。tener 的简单过去时改用 tuv-，第三人称单数是 tuvo，没有重音符号。"
+              }
+            ]
           }
         }
       ]
@@ -1199,6 +1319,31 @@
               "ser、ir、ver 的不规则形式和年龄表达（tenía… años）正确。",
               "-er/-ir 动词的 í 和 -ábamos 的重音符号写对了。"
             ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "妹妹八岁那年夏天",
+            "lead": "你翻出老照片，想讲讲那时的房子、妹妹的年纪和每天下午的习惯。观察未完成时怎样把人物放回当年的场景。",
+            "cases": [
+              {
+                "label": "背景",
+                "es": "La casa [era] pequeña y [tenía] un patio.",
+                "zh": "房子很小，有一个院子。",
+                "note": "未完成时在这里提供背景，ser 变成 era。"
+              },
+              {
+                "label": "人物",
+                "es": "Mi hermana [tenía] ocho años.",
+                "zh": "我妹妹那时八岁。",
+                "note": "说当时几岁用 tenía ocho años。若说某天“满了八岁”，可以说 cumplió ocho años。"
+              },
+              {
+                "label": "习惯",
+                "es": "Cada tarde [íbamos] al río.",
+                "zh": "每天下午我们都去河边。",
+                "note": "cada tarde 说明事情反复发生。ir 变成 íbamos，别漏掉 í 上的重音符号。"
+              }
+            ]
           }
         },
         {
@@ -1352,6 +1497,31 @@
               "时间、天气、状态和进行中的动作用了过去未完成时。",
               "推动情节的事件用了简单过去时，不规则形式正确。",
               "mientras／cuando 前后的时态搭配合理。"
+            ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "雨一直下，电话在哪一刻响？",
+            "lead": "一边下雨，一边看书，电话铃突然响了。把时间线停在来电前后，看看哪些动作提供背景，哪些把故事往前推。",
+            "cases": [
+              {
+                "label": "雨声",
+                "es": "[Llovía] y yo [leía] en el sofá.",
+                "zh": "外面下着雨，我在沙发上看书。",
+                "note": "镜头停在两个正在持续的背景上，看不见起点或终点。"
+              },
+              {
+                "label": "来电",
+                "es": "Mientras [leía], [sonó] el teléfono.",
+                "zh": "我正看书，电话响了。",
+                "note": "leía 交代当时正在看书。电话响的那一刻用 sonó，读者的注意力也转了过去。"
+              },
+              {
+                "label": "接听",
+                "es": "[Dejé] el libro y [contesté].",
+                "zh": "我放下书，接了电话。",
+                "note": "这两个有边界的动作先后发生，用简单过去时排列。"
+              }
             ]
           }
         }
@@ -1559,6 +1729,47 @@
               "代词放在变位动词前或连写在不定式后，没有插在 haber 和分词之间。",
               "回答中没有重复已经提到的名词。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "室友的购物清单",
+            "lead": "室友指着购物清单上的一项问你买了没有。换一件商品，再把答复从“已经买了”改成“打算去买”。",
+            "cases": [
+              {
+                "label": "面包 el pan · 已经买了",
+                "es": "Ya [lo] he comprado.",
+                "zh": "面包我已经买了。",
+                "note": "lo 代替阳性单数 el pan。这里把 lo 放在助动词 he 前。"
+              },
+              {
+                "label": "面包 el pan · 打算去买",
+                "es": "Voy a comprar[lo].",
+                "zh": "我打算去买面包。",
+                "note": "lo 可以连写在不定式后，也可以移到前面说 Lo voy a comprar。"
+              },
+              {
+                "label": "橙子 las naranjas · 已经买了",
+                "es": "Ya [las] he comprado.",
+                "zh": "我已经买了那些橙子。",
+                "note": "把阴性复数 las naranjas 缩成 las，分词 comprado 不变。"
+              },
+              {
+                "label": "橙子 las naranjas · 打算去买",
+                "es": "Voy a comprar[las].",
+                "zh": "我打算去买那些橙子。",
+                "note": "把 las 接在不定式后面，写成一个词 comprarlas。移到前面也可以说 Las voy a comprar。"
+              }
+            ],
+            "axes": [
+              [
+                "面包 el pan",
+                "橙子 las naranjas"
+              ],
+              [
+                "已经买了",
+                "打算去买"
+              ]
+            ]
           }
         },
         {
@@ -1707,6 +1918,27 @@
               "le／les 在 lo／la／los／las 前变成了 se。",
               "两个代词连写在不定式后时写了重音符号。"
             ]
+          },
+          "scene": {
+            "kind": "order",
+            "title": "把搬家时的一句长话说短",
+            "lead": "室友问 ¿Le das el libro a Julia? 用肯定答复开头，把书和收书人都换成代词，再说清楚明天给。",
+            "cases": [
+              {
+                "label": "还原原句",
+                "es": "Sí, se lo doy mañana.",
+                "zh": "好，我明天把它给她。",
+                "note": "原句里的 le 已经指向 Julia。它遇到代表 el libro 的 lo 时，le 换成 se。若听者不知道谁收书，还可补上 a Julia。"
+              }
+            ],
+            "words": [
+              "Sí,",
+              "se",
+              "lo",
+              "doy",
+              "mañana."
+            ],
+            "hint": "先放接受者，再放物品。le 和 lo 相邻时，前一个要变形。"
           }
         }
       ]
@@ -1862,6 +2094,31 @@
               "比较级中 más／menos 配 que，tan／tanto 配 como。",
               "tanto 与名词一致，并正确使用了 mejor、peor、mayor 或 menor。",
               "最高级用 de 表示范围，-ísimo 形式拼写正确。"
+            ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "为周末旅行挑一间房",
+            "lead": "A 房每晚 80 欧，B 房 100 欧，C 房 80 欧。先比较两间，再看看把三间都算进来，哪一间最贵？",
+            "cases": [
+              {
+                "label": "A 和 B",
+                "es": "La habitación A es [más barata que] la B.",
+                "zh": "A 房比 B 房便宜。",
+                "note": "A 房每晚少 20 欧。比较便宜程度，把形容词 barata 放在 más 和 que 中间。"
+              },
+              {
+                "label": "A 和 C",
+                "es": "La habitación A es [tan barata como] la C.",
+                "zh": "A 房和 C 房一样便宜。",
+                "note": "两间同价，用 tan barata como。barata 的阴性词尾仍跟 habitación 一致。"
+              },
+              {
+                "label": "三间一起看",
+                "es": "La B es [la más cara de] las tres.",
+                "zh": "B 房是三间里最贵的。",
+                "note": "三间里只有 B 房收 100 欧。la más cara 表示最贵的那间，de las tres 划出比较范围。"
+              }
             ]
           }
         },
@@ -2096,6 +2353,35 @@
               "不规则 tú 形式（ven、ve、haz、ten、sal 等）写对了。",
               "代词连写在命令式后，需要时写了重音符号。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "第一次来城里，怎么去车站？",
+            "lead": "你在路口给人指路。对方可能是朋友，也可能是初次见面的人，还可能在替一群朋友问路。同一条路线，动词要跟着称呼变。",
+            "cases": [
+              {
+                "label": "对一位朋友",
+                "es": "[Sigue] recto y [gira] a la derecha.",
+                "zh": "一直往前走，然后右转。",
+                "note": "对朋友用 tú。肯定命令式 sigue 和 gira 与陈述式现在时第三人称单数同形。",
+                "reply": "Gracias, ya veo la estación."
+              },
+              {
+                "label": "对一位陌生人",
+                "es": "[Siga] recto y [gire] a la derecha.",
+                "zh": "请您往前走，然后右转。",
+                "note": "这次你决定用 usted 尊称对方。指路时用 siga 和 gire。留意词尾与 sigue、gira 有何不同。",
+                "reply": "Muchas gracias."
+              },
+              {
+                "label": "对几位朋友",
+                "es": "[Seguid] recto y [girad] a la derecha.",
+                "zh": "你们往前走，然后右转。",
+                "note": "在西班牙大部分地区，对几位熟人常用 vosotros。这里把不定式末尾的 -r 换成 -d。",
+                "reply": "¡Vamos!"
+              }
+            ],
+            "opening": "¿Cómo llego a la estación?"
           }
         }
       ]
@@ -2315,6 +2601,31 @@
               "estar 随主语变位，副动词（包括不规则形式）写对了。",
               "tener que 和 hay que 的区别用对了，que 没有遗漏。",
               "acabar de、volver a、empezar a 的介词和不定式正确。"
+            ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "一通电话里的三个动作阶段",
+            "lead": "朋友打来电话问你什么时候出门。从最后一页还没开始读，到正在读，再到刚刚读完，换三次回答。",
+            "cases": [
+              {
+                "label": "正要开始",
+                "es": "[Voy a leer] la última página.",
+                "zh": "我准备读最后一页了。",
+                "note": "ir a 加不定式，把镜头放到动作开始前。"
+              },
+              {
+                "label": "正在读",
+                "es": "[Estoy leyendo] la última página.",
+                "zh": "我正在读最后一页。",
+                "note": "动作还在进行。leer 的副动词写成 leyendo，注意中间的 y。"
+              },
+              {
+                "label": "刚读完",
+                "es": "[Acabo de leer] la última página.",
+                "zh": "我刚读完最后一页。",
+                "note": "刚刚结束用 acabar de。动词 leer 回到不定式。"
+              }
             ]
           }
         },
@@ -2595,6 +2906,35 @@
               "不规则词干（tendr-、sabr-、podr-、habr- 等）写对了。",
               "预测和承诺用简单将来时，已经决定的计划用 ir a + 不定式。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "暑假后我们还会见面吗？",
+            "lead": "同学想知道分别后还能不能见面。你可以告诉他已经定好的安排，答应联系，或猜一猜以后的生活。",
+            "cases": [
+              {
+                "label": "已经有打算",
+                "es": "[Voy a volver] en septiembre.",
+                "zh": "我打算九月回来。",
+                "note": "ir a 加不定式很适合说明现有安排。",
+                "reply": "¡Entonces quedamos en septiembre!"
+              },
+              {
+                "label": "作出承诺",
+                "es": "Te [llamaré] el domingo.",
+                "zh": "我星期天给你打电话。",
+                "note": "对方担心失去联系。这里的 llamaré 用来作出承诺，llamar 后直接加 -é。",
+                "reply": "¿Me lo prometes?"
+              },
+              {
+                "label": "说说预测",
+                "es": "Creo que [viviremos] en la misma ciudad.",
+                "zh": "我觉得我们以后会住在同一座城市。",
+                "note": "这是对未来生活的预测，vivir 直接加 -emos。表达的是已有打算、承诺还是预测，比时间远近更能说明这里的时态选择。",
+                "reply": "¡Ojalá!"
+              }
+            ],
+            "opening": "¿Nos veremos después del verano?"
           }
         }
       ]

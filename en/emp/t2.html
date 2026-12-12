@@ -2,19 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T2 Multitasking: Processes and Threads · EMP</title>
+<title>T2 · Processes and threads · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
 .cmp td:first-child { font: 600 13px/1.5 var(--f-mono); white-space: nowrap; }
 .cmp td code { white-space: nowrap; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -30,15 +32,15 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>Interactive Notes</a></span>
-<nav aria-label="Temas" class="chain" data-chain="T2"></nav>
+<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">Interactive Notes</span></a></span>
+<nav aria-label="Course chapters" class="chain" data-chain="T2"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 2 · Multitarea: procesos y threads</div>
-<h1>Procesos y threads</h1>
-<p class="zh">Multitasking: processes, threads, and keeping them from clashing</p>
+<div class="eyebrow">Temperature logger · T2 · Logging</div>
+<h1>Processes and threads</h1>
+<p class="zh">Find the missing increment</p>
 <div class="meta">
 
 
@@ -49,70 +51,22 @@
 
 
 </div>
-<p class="lede">Things in the physical world happen concurrently: data arrives on the network port, the user presses a button, time ticks away. A program with only a single thread of execution struggles to handle all of them at once. Linux provides two approaches: spawn several independent <b class="t">processes (EN) / procesos (ES)</b>, or launch several <b class="t">threads (EN) / hilos (ES)</b> within a single process. This chapter first examines how to create, wait for, and terminate them; next, how the scheduler allocates CPU time; and finally, how to handle the three classic problems that arise when multiple threads share data: race conditions, synchronization, and deadlock.</p>
+<p class="lede">The logger has stored five readings. Workers A and B each record one more, yet the display says six. Take over the scheduler and let both workers read before either writes. Then give each worker its own process. Does six still mean the same thing?</p>
+<nav class="em-jump" aria-label="Chapter shortcuts">
+<a href="#lab">Try it</a><a href="#sc-fork">Follow fork</a><a href="#objetivos">Review</a><a href="#quiz">Self-test</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>Key Takeaways <span class="tag">Chapter Objectives</span></h2>
-<p>Here are the core concepts to master in this chapter. After reading each section, self-assess your understanding and click the button on the right to track your progress.</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T2.1</span>
-<div class="txt"><span>Explain why control programs need multitasking; distinguish concurrency vs. parallelism, coarse-grained vs. fine-grained multitasking</span><span class="es">Multitarea de grano grueso y de grano fino; concurrencia frente a paralelismo.</span><a href="#s1">→ §1 Why Multitasking is Needed</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.1" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.2</span>
-<div class="txt"><span>Run in the background, detach from the terminal, inspect, renice, and terminate processes from the command line (&amp;, nohup, ps, renice, kill)</span><span class="es">Ejecución desde la línea de comandos.</span><a href="#s2">→ §2 Processes</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.2" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.3</span>
-<div class="txt"><span>Explain why the exec family "does not return", and the difference between exec and posix_spawn</span><span class="es">Ejecución destructiva (exec) y no destructiva (posix_spawn).</span><a href="#s2b">→ §2 Launching Programs from Code</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.3" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.4</span>
-<div class="txt"><span>Distinguish parent and child processes using the return value of fork; clean up with exit, wait/waitpid, and explain zombie processes</span><span class="es">Bifurcación: fork, exit, wait, waitpid.</span><a href="#s2c">→ §2 fork</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.4" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.5</span>
-<div class="txt"><span>Identify what threads in the same process share vs. hold privately, and the advantages of threads over processes</span><span class="es">¿Qué es un thread? Recursos compartidos y datos particulares.</span><a href="#s3">→ §3 Threads</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.5" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.6</span>
-<div class="txt"><span>Create and join threads using pthread_create, pthread_exit, and pthread_join; pass arguments and retrieve return values safely, and compile with -lpthread</span><span class="es">Creación, finalización y espera de threads.</span><a href="#s3b">→ §3 Thread Creation and Joining</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.6" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.7</span>
-<div class="txt"><span>Describe thread states and time slicing; distinguish SCHED_FIFO, SCHED_RR, SCHED_OTHER, and configure policies and priorities using attributes</span><span class="es">Scheduling: políticas, prioridad, atributos, sched_yield.</span><a href="#s4">→ §4 Scheduling</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.7" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.8</span>
-<div class="txt"><span>Explain race conditions and critical sections; protect shared data using pthread_mutex, distinguishing lock vs. trylock and the four mutex types</span><span class="es">Sincronización: mutex.</span><a href="#s5">→ §5 Race Conditions and Mutexes</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.8" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.9</span>
-<div class="txt"><span>Use condition variables and semaphores to wait for conditions, and construct the producer-consumer pattern</span><span class="es">Variables condicionales y semáforos.</span><a href="#s6">→ §6 Synchronization</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.9" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T2.10</span>
-<div class="txt"><span>Identify causes of deadlock and prevention strategies, along with common pitfalls in multithreaded programming</span><span class="es">Bloqueo mutuo (deadlock) y errores habituales.</span><a href="#s7">→ §7 Deadlock and Common Pitfalls</a></div>
-<button aria-pressed="false" class="chk" data-obj="T2.10" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T2"><span class="val">0 / 10 Mastered</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>Two workers, four memory operations</h2>
+<div data-emp-trace="count"><noscript>The examples below also work as written notes. Enable JavaScript to change the model.</noscript></div>
+<details class="em-refs"><summary>Check the reference manuals</summary><p><a href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener noreferrer">fork(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener noreferrer">pthreads(7) ↗</a> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html" target="_blank" rel="noopener noreferrer">pthread_mutex_lock ↗</a> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html" target="_blank" rel="noopener noreferrer">POSIX §4.15 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>Why Multitasking is Needed <span class="tag">T2.1</span></h2>
 <p class="hook"><span class="zh">Can a single while(1) loop wait for network packets, poll keystrokes, and still perform calculations on time?</span><span class="es">El mundo físico es concurrente.</span></p>
+<p>A disk write takes 80 ms to complete. The next sample is due at 50 ms. If both tasks belong to a single thread doing blocking I/O, would a second CPU core alone save this deadline? Give the write to another worker and even a single core can run the sampler while the writer waits.</p>
 <p>A common idiom on bare-metal microcontrollers is a single large loop: checking each event in turn, processing whatever is ready. Its limitation is clear: if any single task takes even a little longer (waiting on a network packet, writing to a file), everything else is stalled; worse, every wait has to be restructured into a state machine ("poll and move on"), making code difficult to read.</p>
 <p>A board running Linux is a general-purpose computer. The operating system provides <b class="t">multitasking (EN) / multitarea (ES)</b>: each task is written as sequential code that simply blocks when it needs to wait, while the OS decides which task gets the CPU at any given moment. Multitasking comes in two granularities:</p>
 <div class="grid2">
@@ -180,6 +134,7 @@
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>Processes: Spawning, Duplicating, and Waiting <span class="tag">T2.2 · T2.3 · T2.4</span></h2>
 <p class="hook"><span class="zh">Every time you run a program, a new process is created. Inside code, how do you spawn another?</span><span class="es">Multitarea de grano grueso.</span></p>
+<p>Place <code>count = 5</code> just before <code>fork()</code>. Parent and child each increment their private copy and each see 6. Now consider the offset in a file opened before the fork. The inherited descriptors refer to the same open file description, so a change to that offset is visible to both.</p>
 <p>A <b>proceso</b> (process) is an executing program instance: it possesses its own address space (text, global variables, heap, stack), open file descriptors, a unique <b class="t">process ID (PID) / identificador de proceso (PID)</b>, and at least one thread.</p>
 <h3 id="s2a">On the Command Line <span class="tag">T2.2</span></h3>
 <div class="tbl-wrap">
@@ -303,6 +258,7 @@
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>Threads: Multiple Lines of Execution Within a Process <span class="tag">T2.5 · T2.6</span></h2>
 <p class="hook"><span class="zh">When you don't want to duplicate the entire process, but simply need an additional thread of execution, what do you do?</span><span class="es">Threads: líneas de ejecución concurrente dentro de un proceso.</span></p>
+<p>Draw one shared area and two stacks. Put the counter in the shared area. Give each worker a note with the last value it read. Changing the shared counter to 6 leaves the other worker free to compute with its old local value of 5.</p>
 <p>A <b>thread</b> (hilo) is the smallest execution unit that an operating system can schedule: an instruction stream executing concurrently within a process. Every process starts with at least one thread, the <b class="t">main thread (EN) / hilo principal (ES)</b>, which is the thread executing <code>main</code>.</p>
 
 <div class="tbl-wrap">
@@ -458,7 +414,8 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>Race Conditions and Mutexes <span class="tag">T2.8</span></h2>
 <p class="hook"><span class="zh">If two threads each execute count = count + 1 once, is count guaranteed to increase by 2?</span><span class="es">Condición de carrera y sección crítica.</span></p>
-<p>In C, the line <code>count = count + 1;</code> compiles down to three assembly instructions: load from memory into register (LDR), increment register (ADD), and store back to memory (STR). The scheduler may switch threads between any two instructions (and on multi-core systems, both threads may execute simultaneously). Observe what happens when two threads collide:</p>
+<p>Read <code>5</code>, add one locally and store <code>6</code>. In the opening model each load and store is separately atomic and sequentially consistent. Another thread can still run between them. Two loads of 5 can lead to two stores of 6. One <code>atomic_fetch_add</code> per increment, or one mutex held across the load and store, makes both increments count.</p>
+<p class="em-thread">Keep this trace separate from ordinary C variables. Unsynchronized conflicting accesses to a non-atomic counter in different threads create a data race and undefined behavior. The diagram cannot bound the results of that program. Load, add and store are logical steps. The compiler chooses the actual instructions.</p>
 <figure class="stage" data-scene="" id="sc-race">
 <div class="stage-title"><span>Scene 5 · Lost Update</span><b>6 steps</b></div>
 <div aria-label="Interactive animation: Two threads interleaving read-modify-write resulting in a lost update. Use left/right arrow keys to step through." class="stage-canvas" tabindex="0">
@@ -614,6 +571,7 @@
 <section class="sec" id="s6">
 <h2><span class="n">§6</span>Synchronization: Waiting Until a Condition Holds <span class="tag">T2.9</span></h2>
 <p class="hook"><span class="zh">When the buffer is empty, how should a consumer wait? Spin in a continuous loop of lock, check, and unlock?</span><span class="es">Variables condicionales, semáforos y productor–consumidor.</span></p>
+<p>One sample arrives and two consumers wake. The first takes the sample. By the time the second owns the mutex, the queue is empty again. Trace the second consumer through <code>while (empty)</code>. Waking up gives it a chance to check the condition again.</p>
 <p>Mutexes solve the problem of "preventing simultaneous access". Another fundamental challenge is "waiting for a specific event before proceeding"—for example, a consumer waiting for items to appear in a buffer. Polling repeatedly under a mutex (busy-waiting) wastes CPU cycles. A <b class="t">condition variable (EN) / variable condicional (ES)</b> enables a thread to <b>sleep</b> until notified by another thread that the condition may now hold.</p>
 <div class="tbl-wrap">
 <table class="cmp">
@@ -722,6 +680,7 @@
 <section class="sec" id="s7">
 <h2><span class="n">§7</span>Deadlock and Common Pitfalls <span class="tag">T2.10</span></h2>
 <p class="hook"><span class="zh">Two threads are each waiting for the other to let go. Who releases first?</span><span class="es">Bloqueo mutuo (deadlock).</span></p>
+<p class="em-thread">Let A lock the queue first and B lock the log first. Each now requests the other lock. Draw an arrow from each worker to the one it is waiting for. Can you reach the starting point? Having both lock the queue first breaks this particular cycle.</p>
 <p>When a thread needs to acquire multiple locks simultaneously, deadlock risks emerge. Suppose Thread 1 locks A then B, while Thread 2 locks B then A:</p>
 <figure class="stage" data-scene="" id="sc-deadlock">
 <div class="stage-title"><span>Scene 7 · Deadlock</span><b>5 steps</b></div>
@@ -802,6 +761,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>Review <span class="tag">T2.1 – T2.10</span></h2>
+<p>Sketch one execution that ends at 6 and another that ends at 7. Label who reads, who writes and who must wait. Use the sketches to review these objectives.</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T2.1</span>
+<div class="txt"><span>Explain why control programs need multitasking; distinguish concurrency vs. parallelism, coarse-grained vs. fine-grained multitasking</span><span class="es">Multitarea de grano grueso y de grano fino; concurrencia frente a paralelismo.</span><a href="#s1">→ §1 Why Multitasking is Needed</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.1" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.2</span>
+<div class="txt"><span>Run in the background, detach from the terminal, inspect, renice, and terminate processes from the command line (&amp;, nohup, ps, renice, kill)</span><span class="es">Ejecución desde la línea de comandos.</span><a href="#s2">→ §2 Processes</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.2" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.3</span>
+<div class="txt"><span>Explain why the exec family "does not return", and the difference between exec and posix_spawn</span><span class="es">Ejecución destructiva (exec) y no destructiva (posix_spawn).</span><a href="#s2b">→ §2 Launching Programs from Code</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.3" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.4</span>
+<div class="txt"><span>Distinguish parent and child processes using the return value of fork; clean up with exit, wait/waitpid, and explain zombie processes</span><span class="es">Bifurcación: fork, exit, wait, waitpid.</span><a href="#s2c">→ §2 fork</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.4" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.5</span>
+<div class="txt"><span>Identify what threads in the same process share vs. hold privately, and the advantages of threads over processes</span><span class="es">¿Qué es un thread? Recursos compartidos y datos particulares.</span><a href="#s3">→ §3 Threads</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.5" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.6</span>
+<div class="txt"><span>Create and join threads using pthread_create, pthread_exit, and pthread_join; pass arguments and retrieve return values safely, and compile with -lpthread</span><span class="es">Creación, finalización y espera de threads.</span><a href="#s3b">→ §3 Thread Creation and Joining</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.6" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.7</span>
+<div class="txt"><span>Describe thread states and time slicing; distinguish SCHED_FIFO, SCHED_RR, SCHED_OTHER, and configure policies and priorities using attributes</span><span class="es">Scheduling: políticas, prioridad, atributos, sched_yield.</span><a href="#s4">→ §4 Scheduling</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.7" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.8</span>
+<div class="txt"><span>Explain race conditions and critical sections; protect shared data using pthread_mutex, distinguishing lock vs. trylock and the four mutex types</span><span class="es">Sincronización: mutex.</span><a href="#s5">→ §5 Race Conditions and Mutexes</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.8" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.9</span>
+<div class="txt"><span>Use condition variables and semaphores to wait for conditions, and construct the producer-consumer pattern</span><span class="es">Variables condicionales y semáforos.</span><a href="#s6">→ §6 Synchronization</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.9" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T2.10</span>
+<div class="txt"><span>Identify causes of deadlock and prevention strategies, along with common pitfalls in multithreaded programming</span><span class="es">Bloqueo mutuo (deadlock) y errores habituales.</span><a href="#s7">→ §7 Deadlock and Common Pitfalls</a></div>
+<button aria-pressed="false" class="chk" data-obj="T2.10" type="button"><span class="box"></span><span class="lab">Mark mastered</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T2"><span class="val">0 / 10 Mastered</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>Self-Assessment <span class="tag plain">12 Questions</span></h2>
 <p class="aside">Review questions based on chapter concepts. Single attempt per question; explanations display immediately upon selection.</p>
@@ -877,14 +893,14 @@
 <p class="why"><b>D.</b> Both select threads based on fixed static priority; RR simply adds a time slice limit for equal-priority peers. The default policy is SCHED_OTHER (§4).</p>
 </div>
 <div class="q" data-a="a">
-<p class="qt"><span class="qn">08</span>Two threads each perform <code>c++</code> 1000 times on an unsynchronized global counter <code>c</code> (initial value 0). After joining both threads, what is the value of c?</p>
+<p class="qt"><span class="qn">08</span>Start <code>c</code> at 0. Each of two threads increments it 1000 times using a separate atomic load, local addition and atomic store as in the opening model. All accesses are sequentially consistent. After both threads finish, what can we say about c?</p>
 <div class="opts">
-<button data-o="a" type="button"><span class="k">A</span>At most 2000, likely less than 2000, and potentially different across runs</button>
+<button data-o="a" type="button"><span class="k">A</span>At most 2000, possibly less depending on the interleaving</button>
 <button data-o="b" type="button"><span class="k">B</span>Exactly 2000</button>
 <button data-o="c" type="button"><span class="k">C</span>Exactly 1000</button>
 <button data-o="d" type="button"><span class="k">D</span>Could exceed 2000</button>
 </div>
-<p class="why"><b>A.</b> Incrementing is a 3-step read-modify-write; overlapping execution causes lost updates, so the total will be at most 2000 and cannot spontaneously exceed 2000 (§5).</p>
+<p class="why"><b>A.</b> Both loads may see the same old value. Each store can increase the largest value seen so far by at most one, so 2000 stores cannot exceed 2000. Separate atomic accesses still permit lost updates (§5).</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">09</span>A mutex is currently held by another thread. If a thread calls <code>pthread_mutex_trylock(&amp;m)</code>, what happens?</p>
@@ -959,7 +975,8 @@
 <p><a href="../../index.html">← Back to Keep Learning Lab Portal</a> · <a href="../../index.html#sync">Google Account Progress Sync</a> · Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=6f711b3941ec"></script>
+<script src="../../zh/emp/assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

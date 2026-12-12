@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T1 Sistemas empotrados, ARM y Linux · EMP</title>
+<title>T1 · ARM 与嵌入式 Linux · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -24,6 +25,7 @@
 .t1-pin-out b { color: var(--st-yellow); }
 ol.steps-list li { margin: .25rem 0; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -39,15 +41,15 @@ ol.steps-list li { margin: .25rem 0; }
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">互动笔记</span></a></span>
 <nav aria-label="Tema 1 章节" class="chain" data-chain="T1"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 1 · Introducción · Linux embebido</div>
-<h1>Sistemas empotrados, ARM y Linux embebido</h1>
-<p class="zh">从"一块板子上电"到"在电脑上写程序、在板子上调试"</p>
+<div class="eyebrow">测温记录器 · T1 · 启动</div>
+<h1>ARM 与嵌入式 Linux</h1>
+<p class="zh">让第一条读数出现在板上</p>
 <div class="meta">
 
 
@@ -56,75 +58,27 @@ ol.steps-list li { margin: .25rem 0; }
 
 
 </div>
-<p class="lede">MICRO 里的单片机程序直接跑在硬件上：没有操作系统，<code>main()</code> 就是全部。这门课换了一个世界：一颗 ARM <b class="t">microprocesador (ES) / microprocessor (EN)</b>——微处理器，外面是 DRAM 和 SD 卡，上面跑着完整的 Linux。这一章先回答三个问题：什么时候值得在嵌入式设备里放一个操作系统？这样的系统由哪几块软件组成、怎样一级一级启动起来？程序在 PC 上写、在 ARM 板上跑，中间的工具链是怎么搭的？最后把这些落到课程用的 Raspberry Pi 上。</p>
+<p class="lede">笔记本上跑得好好的测温程序，复制到 ARM 板上却连第一行都印不出来。文件在，执行权限也有。先用下面的三个构建版本试出两种不同的失败，再沿着上电、内核和用户程序的顺序，找出各自失败的位置。</p>
+<nav class="em-jump" aria-label="跳到本章内容">
+<a href="#lab">动手试</a><a href="#sc-boot">看 Linux 启动</a><a href="#objetivos">回看要点</a><a href="#quiz">自测</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T1.1</span>
-<div class="txt"><span>说出嵌入式系统的定义和特点，以及嵌入式 Linux 的优点</span><span class="es">Definición de sistema empotrado; ventajas de Linux empotrado.</span><a href="#s1">→ §1 什么是嵌入式系统</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.2</span>
-<div class="txt"><span>判断一个硬件能不能跑 Linux：32 位 CPU、RAM ≥ 8 MB、存储 ≥ 4 MB；没有 MMU 时用 uClinux；更小的芯片用 bare metal 或 FreeRTOS</span><span class="es">Requisitos mínimos hardware; MMU-less, uClinux, FreeRTOS.</span><a href="#s1">→ §1 微控制器还是微处理器</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.3</span>
-<div class="txt"><span>说出 ARM 架构的特点：RISC、load/store、16 个 32 位寄存器、条件执行、只授权设计不造芯片</span><span class="es">Arquitectura ARM: características.</span><a href="#s2">→ §2 ARM</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.4</span>
-<div class="txt"><span>解释 Thumb：16 位指令、代码密度、硬件展开成 ARM 指令、它的限制；用 <code>bx</code> 地址的 bit 0 切换 ARM/Thumb（interworking）</span><span class="es">Juego de instrucciones Thumb e interworking.</span><a href="#s2b">→ §2 两套指令集</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.5</span>
-<div class="txt"><span>区分 hard float 和 soft float、VFP；说明 EABI 解决了什么问题</span><span class="es">Punto flotante en ARM; ABI y EABI.</span><a href="#s2c">→ §2 浮点与 EABI</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.6</span>
-<div class="txt"><span>说出嵌入式 Linux 的软件组成（bootloader、kernel、librería C、rootfs）和上电后的启动顺序</span><span class="es">Arquitectura global; root filesystem; bootloaders.</span><a href="#s3">→ §3 一层一层启动</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.7</span>
-<div class="txt"><span>区分用户空间和内核空间，复述一次系统调用的过程（librería C → SWI → 内核 → 返回）</span><span class="es">Espacio de usuario, kernel, llamadas al sistema.</span><a href="#s3b">→ §3 系统调用</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.8</span>
-<div class="txt"><span>说出交叉工具链的组成；分清 build / host / target 的四种组合和 host–target 的三种连接方式</span><span class="es">Cross-compilation toolchain; tipos de construcción.</span><a href="#s4">→ §4 交叉开发</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.9</span>
-<div class="txt"><span>说明 Buildroot 做什么、怎样配置、产出什么，以及它和"用发行版""全部手工"相比的好处</span><span class="es">Buildroot: configuración, construcción, resultados.</span><a href="#s5">→ §5 Buildroot</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.10</span>
-<div class="txt"><span>搭好 Raspberry Pi 开发环境：烧镜像、网络共享、排查"连不上"；换算 header、BCM、wiringPi 三种引脚编号</span><span class="es">Configuración de la Raspberry Pi; numeración de pines.</span><a href="#s6">→ §6 Raspberry Pi</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T1"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>换一个可执行文件，追到 main</h2>
+<div data-emp-trace="load"><noscript>下方正文含逐步讲解。开启 JavaScript 可以操作这组数据。</noscript></div>
+<details class="em-refs"><summary>核对原始文档</summary><p><a href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener noreferrer">execve(2) ↗</a> <a href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener noreferrer">ld.so(8) ↗</a> <a href="https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html" target="_blank" rel="noopener noreferrer">GCC · ARM ↗</a> <a href="https://github.com/ARM-software/abi-aa/blob/main/aapcs32/aapcs32.rst" target="_blank" rel="noopener noreferrer">Arm · AAPCS32 ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>什么是嵌入式系统 <span class="tag">T1.1 · T1.2</span></h2>
 <p class="hook"><span class="zh">路由器、车里的控制器、导航仪都是"电脑"。它们和桌上的 PC 差在哪里？</span><span class="es">Un sistema empotrado es un sistema informático de uso específico.</span></p>
+<p>假如需求只有每 50 ms 读一次温度、超过阈值就亮灯，一个硬件定时器和几行逻辑就够了。现在加上按天存盘、轮换日志、同时服务几个读者。你愿意自己维护文件系统和任务调度器吗？</p>
 <p>一个 <b class="t">sistema empotrado / integrado / embebido (ES) / embedded system (EN)</b>——嵌入式系统，是<b>专门用途</b>的计算机系统。和通用 PC 比，有三点不同：</p>
 <ul>
 <li><b>用途单一</b>：为某个具体任务设计，而不是什么都能干。</li>
 <li><b>板上集成</b>：PC 里插卡的东西（显卡、声卡、调制解调器……）大多直接做在主板上。</li>
-<li><b>在另一台机器上编程</b>：程序不在设备本身上开发，而是在一台 PC 上写好、编译好再放进去。§4 的交叉开发就是从这一点来的。</li>
+<li><b>交叉开发</b>常见于资源有限的设备。在主机上编译，把程序交给目标板执行。资源足够时也能直接在板子上开发（§4）。</li>
 </ul>
 <p>这个定义很宽，涵盖了很多完全不同的产品：消费电子（DVD 播放器、数码相机、游戏机）、通信设备（手机、路由器、卫星）、工业产品（过程控制、航空电子、汽车电子）。</p>
 <h3>为什么用 Linux</h3>
@@ -150,15 +104,15 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </div>
 <h3>微控制器还是微处理器</h3>
-<p>嵌入式硬件和 PC 很不一样：CPU 架构五花八门（ARM、MIPS、PowerPC、x86），存储用容量有限的 Flash，RAM 也有限，还有 PC 上少见的总线（I2C、SPI、SSP、CAN）。Linux 对硬件有<b>最低要求</b>：</p>
+<p>估算一块板能否承载 Linux，要把内核、驱动、根文件系统和应用一起算。表中是早期小型系统的量级示例，实际用量随配置变化。</p>
 <div class="tbl-wrap">
 <table class="cmp">
 <thead><tr><th>项目</th><th>Linux 的最低要求</th></tr></thead>
 <tbody>
 <tr><td>CPU</td><td>32 位，并且 GCC 和 Linux kernel 都支持这种架构</td></tr>
 <tr><td>MMU</td><td>标准 Linux 需要；没有 MMU 的 CPU 走 <b>uClinux</b> 项目</td></tr>
-<tr><td>RAM</td><td>至少 8 MB，才能做点实际的事</td></tr>
-<tr><td>存储</td><td>至少 4 MB</td></tr>
+<tr><td>RAM</td><td>8 MB（示例）</td></tr>
+<tr><td>存储</td><td>4 MB（示例）</td></tr>
 </tbody>
 </table>
 </div>
@@ -180,14 +134,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p>完整的操作系统：进程、文件系统、网络协议栈、驱动。这门课用的 Raspberry Pi 属于这一类。没有 MMU 的 32 位芯片也能跑，靠 uClinux。</p>
 </div>
 </div>
-<p class="takeaway">嵌入式系统 = 专用 + 在别的机器上开发。要不要放 Linux，看硬件够不够：32 位 CPU、有 MMU（否则 uClinux）、RAM 至少 8 MB、存储至少 4 MB。更小的芯片用 bare metal 或 FreeRTOS。</p>
+<p class="takeaway">把板子的预算分成 RAM、持久存储和处理器能力三项。完整的 Linux 通常借助 MMU 隔离进程。部分架构也有无 MMU 的 Linux 配置，内存很少时还可以考虑裸机或小型实时系统。</p>
 
 </section>
 
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>ARM：架构、寄存器、两套指令集 <span class="tag">T1.3 · T1.4 · T1.5</span></h2>
 <p class="hook"><span class="zh">为什么几乎每部手机里都有 ARM？</span><span class="es">ARM (Advanced RISC Machines): arquitectura RISC de 32/64 bits.</span></p>
-<p><b class="t">ARM (Advanced RISC Machines)</b> 是 ARM Holdings 设计的 32/64 位 <b class="t">RISC</b>——精简指令集架构。结构简单，所以功耗低：2005 年已有 98% 的手机至少用了一颗 ARM 处理器。要注意它的商业模式：<b>ARM 自己不造芯片</b>，只设计内核并授权给芯片厂商（Raspberry Pi 用的 Broadcom 芯片就是这样来的）。</p>
+<p>同一份 ARM 程序为什么能出现在不同厂商的板子上？Arm 将指令集架构或处理器内核授权给芯片厂商，厂商再把内核、内存控制器和外设集成到片上系统（SoC）中。相同的 ARM 名称下还可能有不同的指令扩展和接口约定。</p>
 <div class="grid2">
 <div class="panel">
 <h3>架构特点</h3>
@@ -216,10 +170,10 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </div>
 <h3 id="s2b">两套指令集：ARM 和 Thumb</h3>
-<p>默认的 ARM 指令是 32 位。从 ARMv4T 指令集开始，加了一套 16 位的 <b class="t">Thumb</b> 指令集。芯片名里的 <b>T</b>（ARM7TDMI、ARM9TDMI……）就表示支持 Thumb。ARMv5TE 又改进了两种模式之间的切换。</p>
-<p>Thumb 指令长度减半，好处是<b>代码密度</b>高、可执行文件小。代价是有些事做不了或要多花指令。下面是同一个 Thumb 指令怎样对应到 ARM 指令：</p>
+<p>下面只看 AArch32。在 ARM 状态，指令宽 32 位。经典 Thumb 使用紧凑的 16 位编码，很多指令只能直接访问 R0–R7，有些操作要拆开写。后来的 Thumb-2 混合了 16 位和 32 位编码，读反汇编时要先确认指令集版本。</p>
+<p>以一条加法为例，先比较它在两种指令集中的写法。</p>
 
-<p>处理器内部其实<b>只有一套指令集（ARM）</b>。在 Thumb 状态下，专门的硬件把内存里取来的 16 位 Thumb 指令先展开成 32 位 ARM 指令再执行，这一步不花额外时间。</p>
+<p>具体的解码方式和执行耗时由处理器实现决定。判断哪个版本更小，可以先数编码字节，再核对完整程序的代码段大小。</p>
 <div class="grid2">
 <div class="panel">
 <h3>Thumb 的限制</h3>
@@ -291,7 +245,7 @@ ol.steps-list li { margin: .25rem 0; }
 </svg>
 </div>
 <ol class="captions">
-<li data-dur="4200"><code>main()</code> 是用 Thumb 编译的（16 位指令，地址每次加 2）。它要调用按 ARM 编译的 <code>foo()</code>。GCC 不直接跳过去，而是 <code>bl</code> 到它生成的小包装函数 <code>__foo_from_thumb</code>。<code>bl</code> 把返回地址 0x81D0 存进 LR，并把 <b>bit 0 置 1</b>：LR = 0x81D1，记下"回来时是 Thumb"。</li>
+<li data-dur="4200"><code>main()</code> 是用 Thumb 编译的（留意这里的 <code>bl</code> 跨了两个半字）。它要调用按 ARM 编译的 <code>foo()</code>。GCC 不直接跳过去，而是 <code>bl</code> 到它生成的小包装函数 <code>__foo_from_thumb</code>。<code>bl</code> 把返回地址 0x81D0 存进 LR，并把 <b>bit 0 置 1</b>：LR = 0x81D1，记下"回来时是 Thumb"。</li>
 <li data-dur="4200">包装函数第一条是 <code>bx pc</code>。Thumb 状态下读 PC，得到的是当前地址 + 4，而且 bit 0 被清掉：0xD834。<span class="c-y">bit 0 = 0</span>，所以处理器切到 <b>ARM 状态</b>，从 0xD834 继续。（中间的 <code>nop</code> 被跳过，只是填充。）</li>
 <li data-dur="3600">0xD834 已经是一条 32 位 ARM 指令：普通跳转 <code>b foo</code>，状态不变，进入 <code>foo()</code>。</li>
 <li data-dur="4200"><code>foo()</code> 做完后用 <code>bx lr</code> 返回。LR = 0x81D1，<span class="c-y">bit 0 = 1</span>：处理器切回 <b>Thumb</b>，PC = 0x81D0（bit 0 不进 PC）。</li>
@@ -316,34 +270,45 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </div>
 <h3 id="s2c">浮点与 EABI</h3>
-<p>很多 ARM 芯片<b>没有浮点单元</b>。编译内核时就要决定：程序里的实数运算怎么办？两种仿真方式：</p>
+<p>测得 21.5 °C，准备调用 <code>log_temp(float)</code>。谁来计算这个小数？调用时，函数又会在哪个寄存器里找它？先看早期没有浮点单元的芯片怎样计算。</p>
 <div class="grid2">
 <div class="cell y">
-<span class="k c-y">内核里仿真 · Linux 的常用做法</span>
-<h3>hard float</h3>
-<p>用户程序照样用浮点指令。芯片不认识这些指令，触发 "illegal instruction" 异常，由内核里的仿真器（NWFPE，或更快但不完整、不适合科学计算的 FastFPE）代为计算。慢：每条浮点指令都要异常处理和上下文切换。好处是有硬件时不用重新编译。</p>
+<span class="k c-y">历史案例 · 内核仿真</span>
+<h3>异常处理</h3>
+<p>在配有相应模拟器的旧内核上，一条不被芯片支持的浮点指令触发未定义指令异常，内核模拟计算后返回。每次异常都有开销。没有这种模拟器，程序可能直接收到 <code>SIGILL</code>。</p>
 </div>
 <div class="cell b">
 <span class="k c-b">用户空间仿真 · 编译时决定</span>
 <h3>soft float</h3>
-<p>编译时加 <code>-msoft-float</code>，编译器直接生成调用软件浮点库的代码，不用浮点指令。</p>
+<p>GCC 的 <code>-mfloat-abi=soft</code> 让编译器为浮点运算生成软件库调用。</p>
 </div>
 </div>
-<p>ARM10、ARM11 和 Cortex 系列有 <b class="t">VFP</b> 浮点协处理器，可以真正用硬件算浮点。问题在于：按旧 ABI，hard float 和 soft float 编译的代码<b>不能混在一起</b>，一个程序和它所有的库必须选同一种。</p>
-<p><b class="t">ABI (Application Binary Interface)</b>——应用二进制接口，是程序和操作系统（或另一个程序）之间二进制层面的约定。ARM 的新标准 <b class="t">EABI (Embedded ABI)</b> 规定了文件格式、数据类型、寄存器用法、栈的组织和函数传参方式，好处是：可以混用 hard/soft float 代码，能用别的编译器生成的二进制，支持 Thumb。另外几处变化：</p>
+<p>若目标芯片带兼容的 VFP 浮点单元，可以让硬件计算。但能用硬件和函数怎么传参是两个独立问题。</p>
+<p><b class="t">ABI</b> 规定了参数、寄存器和栈等方面的约定。32 位 ARM EABI 下，<code>-mfloat-abi=softfp</code> 允许生成浮点硬件指令，传参仍用基础约定。<code>hard</code> 会把适用的浮点参数放进 VFP 寄存器。二者传参方式不同，不能把 hard 和 soft 或 softfp 的目标文件直接混合链接。程序、库和工具链必须匹配。</p>
 <ul>
 <li>结构体不再有最小对齐；函数的栈按 8 字节对齐（原来 4）；64 位整数按 8 字节对齐。</li>
 <li><b>系统调用号</b>放在寄存器 <span class="reg">r7</span>。旧 ABI 把调用号编码在 SWI 指令里，内核要把这条指令当数据读回来解码，指令就混进了数据缓存。</li>
 <li>64 位参数对齐到偶数号寄存器。</li>
 </ul>
-<p>支持情况：GCC 4.1.0 起支持 EABI，Linux kernel 2.6.16 起有 <code>CONFIG_AEABI</code>；<code>CONFIG_OABI_COMPAT</code> 让 EABI 内核还能跑旧 ABI 的二进制（只限非 Thumb）。反过来，EABI 的二进制放到不支持 EABI 的内核上<b>不能运行</b>。Raspberry Pi 的 32 位工具链前缀 <code>arm-linux-gnueabihf-</code> 里的 <b>gnueabihf</b>，意思就是 GNU + EABI + <b>h</b>ard <b>f</b>loat（用 VFP 硬件）。</p>
-<p class="takeaway">ARM 是授权出去的 RISC 架构：load/store、16 个 32 位寄存器、条件执行。Thumb 是 16 位的压缩编码，硬件展开成 ARM 执行；ARM 和 Thumb 之间用 <code>bx</code> 地址的 bit 0 切换。EABI 统一了调用约定，系统调用号放在 r7。</p>
+<p>看看交叉编译器 <code>arm-linux-gnueabihf-gcc</code> 名称末尾的 <code>hf</code>。它提示我们，除了 ARM 机器类型，还要为程序准备与硬浮点 ABI 相符的根文件系统。</p>
+<p class="takeaway">判断板子能否执行一段代码，需要分清指令集和二进制接口。读 <code>bx</code> 看地址最低位，读函数调用看参数约定，读 32 位 Linux ARM EABI 的系统调用号看 <code>r7</code>。</p>
 
+<figure class="em-abi" id="abi">
+<figcaption>这次调用去哪个寄存器取温度？</figcaption>
+<code>void log_temp(float t);</code>
+<div class="em-inputs">
+<div><code>log_temp(<output for="em-temperature">21.5f</output>)</code><input id="em-temperature" aria-label="温度，以摄氏度计" min="10" max="40" step="0.5" type="range" value="21.5"/></div>
+<label><code>-mfloat-abi=</code><select aria-label="GCC -mfloat-abi"><option>soft</option><option>softfp</option><option>hard</option></select></label>
+</div>
+<dl><div class="em-arg-active"><dt>r0</dt><dd>0x41AC0000</dd></div><div><dt>s0</dt><dd>—</dd></div></dl>
+<p role="status"></p><p class="aside">只看 32 位 ARM 上这个有原型、参数固定的函数。拖动温度会改变 IEEE 754 单精度位模式。固定温度后，从 softfp 换到 hard，看看同一串位去了哪里。横线表示此参数没有用到该寄存器。</p>
+</figure>
 </section>
 
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>一层一层启动：嵌入式 Linux 的组成 <span class="tag">T1.6 · T1.7</span></h2>
 <p class="hook"><span class="zh">按下电源，到应用程序开始运行，中间有几段软件依次接力？</span><span class="es">Bootloader → kernel → root filesystem → aplicaciones.</span></p>
+<p>沿着动画找 <code>init</code>。它一旦开始运行，就有了用户空间进程。此后某个新程序启动失败，问题可以出在这个程序自己的加载器上。在章首试着补齐加载器，观察哪一步终于亮了。</p>
 <p>要把 Linux 放进一个嵌入式系统，需要这几块软件：</p>
 <ul>
 <li><b class="t">bootloader (EN) / cargador de arranque (ES)</b>——引导加载程序：做最基本的硬件初始化，把内核装进内存并启动它。</li>
@@ -550,6 +515,7 @@ ol.steps-list li { margin: .25rem 0; }
 <section class="sec" id="s4">
 <h2><span class="n">§4</span>交叉开发：在 PC 上为 ARM 编程 <span class="tag">T1.8</span></h2>
 <p class="hook"><span class="zh">PC 上的 gcc 编出来的程序，为什么拷到 ARM 板子上跑不起来？</span><span class="es">Toolchain nativa vs. toolchain cruzada.</span></p>
+<p class="em-thread">打开同一个 ELF 文件的两处信息。文件头的 <code>Machine</code> 回答“给谁执行”，程序头的 <code>PT_INTERP</code> 回答“由谁加载”。把程序文件和这条路径写在两张纸上。即使第一张纸上的文件存在，第二张上的文件缺失也能让 <code>execve()</code> 返回 <code>ENOENT</code>。</p>
 <p>Linux 工作站上自带的开发工具叫<b>本地</b> <b class="t">toolchain</b>——工具链：它生成的代码给它自己所在的机器用。嵌入式系统一般不能、也不值得用本地工具链：板子的内存和存储太紧，速度也比工作站慢得多。于是在一个平台（<b class="t">host</b>——宿主机）上运行工具，生成另一个平台（<b class="t">target</b>——目标机）的代码，这就是<b class="t">desarrollo cruzado (ES) / cross-development (EN)</b>——交叉开发。</p>
 
 <h3>交叉工具链里有什么</h3>
@@ -696,6 +662,7 @@ ol.steps-list li { margin: .25rem 0; }
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>Buildroot：一条命令做出整个系统 <span class="tag">T1.9</span></h2>
 <p class="hook"><span class="zh">工具链、内核、根文件系统、几百个软件包，一个个手工交叉编译要多久？</span><span class="es">Buildroot: un conjunto de makefiles que automatizan la construcción.</span></p>
+<p>交叉编译时，编译器从主机上的 <code>sysroot</code> 读取目标头文件和库。运行时，板子只看到部署好的根文件系统。给前者添上库，为什么仍可能启动失败？</p>
 <p>知道了需要哪些组件，实际怎样把一个嵌入式 Linux 做出来？有三条路：</p>
 <div class="grid3">
 <div class="cell b">
@@ -863,6 +830,63 @@ ol.steps-list li { margin: .25rem 0; }
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>回看要点 <span class="tag">T1.1 – T1.10</span></h2>
+<p>遮住讲解，只看启动日志。你能从内核是否已启动、ELF 的机器类型和加载器路径判断接下来查哪里吗？能说清步骤后再勾选对应要点。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T1.1</span>
+<div class="txt"><span>说出嵌入式系统的定义和特点，以及嵌入式 Linux 的优点</span><span class="es">Definición de sistema empotrado; ventajas de Linux empotrado.</span><a href="#s1">→ §1 什么是嵌入式系统</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.2</span>
+<div class="txt"><span>根据 CPU、MMU、RAM 和存储预算为记录器选择 Linux、实时系统或裸机程序</span><span class="es">Requisitos mínimos hardware; MMU-less, uClinux, FreeRTOS.</span><a href="#s1">→ §1 微控制器还是微处理器</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.3</span>
+<div class="txt"><span>说出 ARM 架构的特点：RISC、load/store、16 个 32 位寄存器、条件执行、只授权设计不造芯片</span><span class="es">Arquitectura ARM: características.</span><a href="#s2">→ §2 ARM</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.4</span>
+<div class="txt"><span>比较经典 Thumb 与 ARM 的编码密度，跟踪 <code>bx</code> 目标地址最低位怎样切换状态</span><span class="es">Juego de instrucciones Thumb e interworking.</span><a href="#s2b">→ §2 两套指令集</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.5</span>
+<div class="txt"><span>解释 soft、softfp、hard 如何影响浮点计算和函数传参，找出与板子匹配的库</span><span class="es">Punto flotante en ARM; ABI y EABI.</span><a href="#abi">→ §2 温度参数实验</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.6</span>
+<div class="txt"><span>说出嵌入式 Linux 的软件组成（bootloader、kernel、librería C、rootfs）和上电后的启动顺序</span><span class="es">Arquitectura global; root filesystem; bootloaders.</span><a href="#s3">→ §3 一层一层启动</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.7</span>
+<div class="txt"><span>区分用户空间和内核空间，复述一次系统调用的过程（librería C → SWI → 内核 → 返回）</span><span class="es">Espacio de usuario, kernel, llamadas al sistema.</span><a href="#s3b">→ §3 系统调用</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.8</span>
+<div class="txt"><span>说出交叉工具链的组成；分清 build / host / target 的四种组合和 host–target 的三种连接方式</span><span class="es">Cross-compilation toolchain; tipos de construcción.</span><a href="#s4">→ §4 交叉开发</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.9</span>
+<div class="txt"><span>说明 Buildroot 做什么、怎样配置、产出什么，以及它和"用发行版""全部手工"相比的好处</span><span class="es">Buildroot: configuración, construcción, resultados.</span><a href="#s5">→ §5 Buildroot</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.10</span>
+<div class="txt"><span>搭好 Raspberry Pi 开发环境：烧镜像、网络共享、排查"连不上"；换算 header、BCM、wiringPi 三种引脚编号</span><span class="es">Configuración de la Raspberry Pi; numeración de pines.</span><a href="#s6">→ §6 Raspberry Pi</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T1"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -875,7 +899,7 @@ ol.steps-list li { margin: .25rem 0; }
 <button data-o="c" type="button"><span class="k">C</span>32 位 x86，有 MMU，1 GB RAM，硬盘</button>
 <button data-o="d" type="button"><span class="k">D</span>16 位微控制器，64 KB RAM，256 KB Flash</button>
 </div>
-<p class="why"><b>D。</b>Linux 至少要 32 位 CPU、8 MB RAM、4 MB 存储；只有几十 KB 内存的微控制器用 bare metal 或 FreeRTOS（§1）。</p>
+<p class="why"><b>D。</b>只有几十 KB RAM 的 16 位微控制器无法容纳这里的 Linux 系统。裸机程序或 FreeRTOS 更适合这种预算（§1）。</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">02</span>ARM 是 <b>load/store</b> 架构，意思是？</p>
@@ -888,14 +912,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p class="why"><b>B。</b>运算类指令只碰内部寄存器，数据进出内存靠专门的 load/store（§2）。</p>
 </div>
 <div class="q" data-a="c">
-<p class="qt"><span class="qn">03</span>关于 Thumb 指令集，哪一句是<b>错</b>的？</p>
+<p class="qt"><span class="qn">03</span>关于经典 Thumb（Thumb-1），哪一句是<b>错</b>的？</p>
 <div class="opts">
-<button data-o="a" type="button"><span class="k">A</span>指令是 16 位，可执行文件更小</button>
-<button data-o="b" type="button"><span class="k">B</span>处理器用专门的硬件把 Thumb 指令展开成 ARM 指令，不损失时间</button>
+<button data-o="a" type="button"><span class="k">A</span>紧凑的 16 位编码有助于节省空间</button>
+<button data-o="b" type="button"><span class="k">B</span>完成同样的操作有时需要更多条指令</button>
 <button data-o="c" type="button"><span class="k">C</span>Thumb 能做 ARM 能做的一切，包括访问协处理器和状态寄存器</button>
 <button data-o="d" type="button"><span class="k">D</span>大多数 Thumb 指令只能使用 R0–R7</button>
 </div>
-<p class="why"><b>C。</b>访问协处理器和状态寄存器正是 Thumb 做不了的事，需要时要切回 ARM（§2）。</p>
+<p class="why"><b>C。</b>经典 Thumb 的操作范围受限。后来的 Thumb-2 增加了许多操作，也允许 32 位编码（§2）。</p>
 </div>
 <div class="q" data-a="a">
 <p class="qt"><span class="qn">04</span>Thumb 代码执行 <code>bx r3</code>，r3 = 0x00009001。之后处理器？</p>
@@ -908,14 +932,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p class="why"><b>A。</b>bit 0 = 1 表示进入 Thumb，bit 0 本身不进 PC，所以从 0x9000 开始执行（§2 Escena 1）。</p>
 </div>
 <div class="q" data-a="d">
-<p class="qt"><span class="qn">05</span>一块没有浮点单元的 ARM 板，内核用 hard float 仿真。程序里每执行一条浮点指令会发生什么？</p>
+<p class="qt"><span class="qn">05</span>一块旧 ARM 板缺少相应的浮点硬件，内核已经装有这种浮点指令的模拟器。遇到该指令时会发生什么？</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span>编译器早已把它换成了库函数调用</button>
 <button data-o="b" type="button"><span class="k">B</span>处理器自动交给 VFP 协处理器</button>
 <button data-o="c" type="button"><span class="k">C</span>程序被内核终止</button>
 <button data-o="d" type="button"><span class="k">D</span>触发 illegal instruction 异常，内核里的仿真器代为计算</button>
 </div>
-<p class="why"><b>D。</b>A 是 soft float（<code>-msoft-float</code>）。hard float 靠异常进内核仿真，所以慢（§2）。</p>
+<p class="why"><b>D。</b>这里有内核模拟器来处理异常。另一个方案是在编译时就生成软件库调用，即 A（§2）。</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">06</span>在 ARM EABI 下，系统调用号放在哪里？</p>
@@ -996,14 +1020,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
 <div class="cards">
 <button class="card" type="button"><span class="front">sistema empotrado<small>embedded system</small></span><span class="back"><b>嵌入式系统</b><br/>专门用途的计算机系统，在另一台机器上开发。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">MMU<small>Memory Management Unit</small></span><span class="back"><b>内存管理单元</b><br/>虚拟地址 → 物理地址并做保护；标准 Linux 需要，没有时用 uClinux。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">MMU<small>Memory Management Unit</small></span><span class="back"><b>内存管理单元</b><br/>翻译地址并检查权限。部分架构支持无 MMU 的 Linux。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">bare metal</span><span class="back"><b>裸机</b><br/>不用操作系统，程序直接操作硬件。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">load/store</span><span class="back"><b>载入/存储架构</b><br/>只有 load/store 指令访问内存，其他指令只用寄存器。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">LR<small>link register · R14</small></span><span class="back"><b>链接寄存器</b><br/>BL 把返回地址存在这里；bit 0 记录返回时的状态。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">Thumb</span><span class="back"><b>16 位指令集</b><br/>代码更紧凑，由硬件展开成 ARM 指令执行。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">Thumb</span><span class="back"><b>Thumb</b><br/>经典 Thumb 使用 16 位编码，Thumb-2 混合 16 位和 32 位编码。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">interworking</span><span class="back"><b>ARM/Thumb 混合调用</b><br/>BX/BLX 目标地址 bit 0：1 = Thumb，0 = ARM。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">hard float · soft float</span><span class="back"><b>浮点仿真的两种方式</b><br/>内核里靠异常仿真 / 编译时用软件库（-msoft-float）。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">EABI<small>Embedded ABI</small></span><span class="back"><b>嵌入式应用二进制接口</b><br/>ARM 的新调用约定：可混用浮点方式，系统调用号在 r7。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">hard float · soft float</span><span class="back"><b>ARM 浮点 ABI</b><br/>hard 可用 VFP 传参，soft 与 softfp 都用基础调用约定。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">EABI<small>Embedded ABI</small></span><span class="back"><b>嵌入式应用二进制接口</b><br/>规定传参、寄存器和栈的用法。32 位 Linux ARM EABI 用 r7 传系统调用号。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">bootloader<small>cargador de arranque</small></span><span class="back"><b>引导加载程序</b><br/>初始化硬件，把内核装进内存并启动它。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">U-Boot</span><span class="back"><b>通用 bootloader</b><br/>ARM 上最常用；有命令行、环境变量、TFTP、bootm。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">root filesystem<small>sistema de ficheros raíz</small></span><span class="back"><b>根文件系统</b><br/>挂载在 / 上，装着库、应用和数据。</span><span class="flipcue"></span></button>
@@ -1022,7 +1046,8 @@ ol.steps-list li { margin: .25rem 0; }
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=8abf1927ec6e"></script>
+<script src="assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M34 Normativa y estándares · EI</title>
+<title>M34 从标准文本到互通测试 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .m34-sort { display: flex; flex-direction: column; gap: .7rem; }
@@ -33,19 +34,20 @@
 .m34-step.on .s-t { fill: var(--signal); }
 .m34-arr.on .s-line { stroke: var(--signal); stroke-width: 2; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 3 章节" class="chain" data-chain="M34"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 3 · Otros aspectos · M34</div>
-<h1>Normativa y estándares</h1>
-<p class="zh">规范与标准</p>
+<h1>从标准文本到互通测试</h1>
+<p class="zh" lang="es">Normativa y estándares</p>
 <div class="meta">
 
 <span><b>4</b> 个学习目标</span>
@@ -53,39 +55,25 @@
 
 
 </div>
-<p class="lede">智能建筑很长时间发展缓慢，原因之一就是各方迟迟没有就一个能互操作的共同标准达成一致。这一章回答四个问题：标准是市场“用出来”的还是官方“批出来”的？谁在制定标准？西班牙的 AENOR 做什么？拿到一份标准化文件，该怎么读？</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">3.4.1</span>
-<div class="txt"><span>区分 de facto 标准和 de iure 标准</span><span class="es">Distinguir entre estándares de facto y de iure.</span><a href="#s2">→ §2 De facto 还是 de iure（§3 接着讲 de iure 怎么诞生）</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.4.2</span>
-<div class="txt"><span>列举标准化组织（ISO、ETSI……）和厂商联盟（Zigbee、Bluetooth……）</span><span class="es">Enumerar organismos de normalización (ISO, ETSI,,..) y alianzas de fabricantes (Zigbee, Bluetooth,..).</span><a href="#s4">→ §4 组织地图</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.4.3</span>
-<div class="txt"><span>描述 AENOR 的职能</span><span class="es">Describir las funciones de AENOR.</span><a href="#s5">→ §5 AENOR</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.4.4</span>
-<div class="txt"><span>分析与智能环境标准化组织有关的文件</span><span class="es">Analizar documentos relativos a organismos de normalización para entornos inteligentes.</span><a href="#s6">→ §6–§8 读标准化文件</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M34"><span class="val">0 / 4 已掌握</span><span class="bar"><i></i></span></div>
+<p class="lede">阅览室换了照明控制器。旧灯能收到它发来的消息，却不会调暗。包装上的标准名字完全相同，你还要向厂商要哪几份证据？</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">给一对照明设备做互通验收 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 9 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>标准是什么，为什么需要</a>
+<a href="#s2"><span>&#167;2</span>De facto 还是 de iure？</a>
+<a href="#s3"><span>&#167;3</span>一个 de iure 标准是怎么诞生的</a>
+<a href="#s4"><span>&#167;4</span>谁在制定标准：组织地图</a>
+<a href="#s5"><span>&#167;5</span>AENOR</a>
+<a href="#s6"><span>&#167;6</span>怎样读一份标准化文件</a>
+<a href="#s7"><span>&#167;7</span>第一篇文章：IoT 的标准</a>
+<a href="#s8"><span>&#167;8</span>第二篇文章：联网的建筑</a>
+<a href="#s9"><span>&#167;9</span>拓展：Smart grids 与 IETF</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>标准是什么，为什么需要</h2>
+<p class="ei-entry">想象你在采购合同上只写了“符合标准”。验收时，两个厂商各自拿出证书，却没有一份说明双方是否都实现了调光。先列出要交付的行为，再沿着规范、认证和实测追证据。</p>
 <div class="note">
 <span class="lbl">关键词</span>
 <p><b class="t">estándar (ES) / standard (EN)</b>——标准：一组<b>定义和规则</b>，用来刻画一个产品或服务的某些方面。</p>
@@ -96,8 +84,16 @@
 <div class="cell"><span class="eyebrow">Desarrollador</span><h3>开发者</h3><p>可以<b>复用</b>自己积累的经验。</p></div>
 <div class="cell"><span class="eyebrow">Usuario</span><h3>用户</h3><p>得到质量和安全的<b>保证</b>；标准促进竞争，<b>成本下降</b>。</p></div>
 </div>
-<p>反过来，没有共同标准会怎样？就是开头说的智能建筑：缺少能实现 <b class="t">interoperabilidad (ES) / interoperability (EN)</b>——互操作性的共同标准，不同厂商的设备就难以协同工作。</p>
+<p>能把同一个动作从一台设备传给另一台并取得预期结果，才算验证了一项 <b class="t">interoperabilidad / interoperability</b>（互操作性）。验收“开灯”和验收“调到三成亮度”，可能得到两个完全不同的答案。</p>
 
+
+<div id="ei-lab" class="ei-experiment" data-ei-case="34" tabindex="-1">
+<h3>给一对照明设备做互通验收</h3>
+<p>站内这份简化规范规定，开关必须实现，调光可以选做。先给两端配对，只看共同标准，再打开各自的功能声明。最后选择要验收的行为，看看哪些组合能通过。</p>
+<div data-workbench=""></div>
+<noscript>启用 JavaScript 即可操作这个案例。也可以直接展开下面的讨论。</noscript>
+</div>
+<details class="ei-debrief"><summary>从功能声明到验收，中间还差哪一步？</summary><p>功能声明可以缩小候选范围，验收仍需在真实组合上测试。阅读标准化文件时，要同时核对版本、适用范围、必选项、可选项和验证方法。示例编号仅用于课堂推演。</p></details>
 </section>
 
 <section class="sec" id="s2">
@@ -410,7 +406,7 @@
 </div>
 <div class="panel" data-panel="aenor" hidden="">
 <h3>AENOR · Asociación Española de Normalización y Certificación</h3>
-<p>西班牙的国家层面：制定 UNE 标准，在区域和国际组织中代表西班牙，并做认证。详见 §5。</p>
+<p>这幅图沿用早期机构名称。标准化与认证在 2017 年分开，<a href="#s5">§5</a> 列出了新旧名称的对应关系。</p>
 </div>
 <div class="panel" data-panel="ieee" hidden="">
 <h3>IEEE · Institute of Electrical and Electronics Engineers</h3>
@@ -451,14 +447,14 @@
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>AENOR <span class="tag">3.4.3</span></h2>
 <div class="note">
-<span class="lbl">定义 · 3.4.3</span>
-<p><b class="t">AENOR · Asociación Española de Normalización y Certificación</b>——西班牙标准化与认证协会。它是一个<b>私营的非营利实体</b>（entidad privada sin fines lucrativos），工作是帮助提升企业及其产品和服务的质量与竞争力。它有两项职能：</p>
+<span class="lbl">历史背景 · 2017 年前</span>
+<p><b class="t">AENOR · Asociación Española de Normalización y Certificación</b>——原西班牙标准化与认证协会。它曾是一个<b>私营的非营利实体</b>（entidad privada sin fines lucrativos），工作是帮助提升企业及其产品和服务的质量与竞争力。它有两项职能：</p>
 <ol>
 <li><b>Normalización</b>：制定西班牙技术标准，即 <b class="t">normas UNE</b>，对所有相关方开放参与；并在区域和国际标准化组织中<b>代表西班牙</b>。</li>
 <li><b>Certificación</b>：<b>认证</b>产品、服务和企业。</li>
 </ol>
 </div>
-<p class="aside">记法：名字里就有答案——Asociación Española de <b>Normalización</b> y <b>Certificación</b>。</p>
+<p class="aside">历史资料中的协会全名同时写着 <b>Normalización</b> 和 <b>Certificación</b>。2017 年组织分拆以后，标准制定和认证由不同实体负责。下面的分类练习沿用旧组织的职能范围。</p>
 <p><b>分一分：</b>下面这些事属于 AENOR 的哪项职能？第 1 项职能包含“制定”和“代表”两件事，这里拆成两个按钮。</p>
 <div class="m34-sort" id="sort-aenor">
 <div class="m34-items">
@@ -475,7 +471,7 @@
 <div class="m34-item" data-bin="norma">
 <span class="nm">CTN178 制定 UNE 178104、UNE 178108<small>智慧城市与智能建筑</small></span>
 <div class="m34-pick"><button data-pick="norma" type="button">制定 UNE</button><button data-pick="rep" type="button">代表西班牙</button><button data-pick="cert" type="button">认证</button></div>
-<p class="m34-why" hidden="">制定西班牙技术标准（§8）。§8 的文章里这个机构写作 UNE，见下面的「注意」。</p>
+<p class="m34-why" hidden="">制定西班牙技术标准（§8）。§8 的文章发表于 2019 年，使用分拆后的名称 UNE。</p>
 </div>
 <div class="m34-item" data-bin="rep">
 <span class="nm">2012 年成立 FCSG<small>Foro de Coordinación Smart Grids</small></span>
@@ -496,8 +492,8 @@
 <div class="m34-ctl"><span aria-live="polite" class="m34-status"></span><button class="btn" data-act="reset" type="button">重来</button></div>
 </div>
 <div class="panel">
-<h3>注意：AENOR 还是 UNE？</h3>
-<p>有些资料把制定 UNE 标准、代表西班牙和认证都归给 AENOR；有的资料把西班牙的标准化机构写作 UNE（Asociación Española de Normalización）。AENOR 制定 UNE 标准、代表西班牙、做认证。</p>
+<h3>今天该向谁索取哪份文件？</h3>
+<p>按 <a href="https://www.aenor.com/conocenos/historia" lang="es">AENOR 官方沿革</a>，2017 年起，<b>UNE</b>（Asociación Española de Normalización）负责国家标准化工作并代表西班牙，<b>AENOR</b> 作为商业实体从事认证等合格评定服务。采购调光设备时，先确认标准文本的版本，再向供应商索取产品证书及其覆盖范围。两份文件回答不同的问题。</p>
 </div>
 
 </section>
@@ -884,24 +880,24 @@
 <p class="why"><b>B。</b>ZigBee Alliance 现在叫 CSA（<i>ahora csa</i>），即 Connectivity Standards Alliance（§2、§4）。</p>
 </div>
 <div class="q" data-a="c">
-<p class="qt"><span class="qn">08</span>关于 AENOR 的性质，哪一项正确？</p>
+<p class="qt"><span class="qn">08</span>按 2017 年分拆前的组织形式，关于 AENOR 的性质，哪一项正确？</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span>西班牙政府的公共机构</button>
 <button data-o="b" type="button"><span class="k">B</span>营利性的咨询公司</button>
 <button data-o="c" type="button"><span class="k">C</span>私营的非营利实体</button>
 <button data-o="d" type="button"><span class="k">D</span>欧洲层面的标准化组织</button>
 </div>
-<p class="why"><b>C。</b>AENOR 是 entidad privada sin fines lucrativos。它在国家层面工作，在欧洲和国际组织里代表西班牙（§5）。</p>
+<p class="why"><b>C。</b>旧协会是 entidad privada sin fines lucrativos。它曾在欧洲和国际组织里代表西班牙（§5）。</p>
 </div>
 <div class="q" data-a="a">
-<p class="qt"><span class="qn">09</span>按 §5，AENOR 的职能是？</p>
+<p class="qt"><span class="qn">09</span>按 §5，分拆前的 AENOR 协会承担哪些职能？</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span>制定 UNE 标准并在区域和国际标准化组织中代表西班牙；认证产品、服务和企业</button>
 <button data-o="b" type="button"><span class="k">B</span>起草欧盟法律，并向 CEN、CENELEC、ETSI 发出 mandato</button>
 <button data-o="c" type="button"><span class="k">C</span>只负责给 WiFi 产品颁发 sello Wi-Fi</button>
 <button data-o="d" type="button"><span class="k">D</span>运营西班牙的电信网络，并分配无线频段</button>
 </div>
-<p class="why"><b>A。</b>两项职能：normalización（制定 UNE、代表西班牙）和 certificación。发 mandato 的是欧盟委员会（§5）。</p>
+<p class="why"><b>A。</b>旧协会曾同时负责标准化与认证。今天由 UNE 承担国家标准化工作。发 mandato 的是欧盟委员会（§5）。</p>
 </div>
 <div class="q" data-a="c">
 <p class="qt"><span class="qn">10</span>按 §7 的文章，ETSI 和 ISO/IEC JTC 1 分别用什么术语？</p>
@@ -938,6 +934,34 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>写一条可验收的采购条件 <span class="tag plain">学习目标</span></h2>
+<p>写清需要的版本、功能和可观察结果，再指出由谁写规范、由谁认证、由谁验收。把这些角色分开后，回看两篇 BIT 文章里的组织名称。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">3.4.1</span>
+<div class="txt"><span>区分 de facto 标准和 de iure 标准</span><span class="es">Distinguir entre estándares de facto y de iure.</span><a href="#s2">→ §2 De facto 还是 de iure（§3 接着讲 de iure 怎么诞生）</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.4.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.4.2</span>
+<div class="txt"><span>列举标准化组织（ISO、ETSI……）和厂商联盟（Zigbee、Bluetooth……）</span><span class="es">Enumerar organismos de normalización (ISO, ETSI,,..) y alianzas de fabricantes (Zigbee, Bluetooth,..).</span><a href="#s4">→ §4 组织地图</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.4.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.4.3</span>
+<div class="txt"><span>描述 AENOR 的职能</span><span class="es">Describir las funciones de AENOR.</span><a href="#s5">→ §5 AENOR</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.4.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.4.4</span>
+<div class="txt"><span>分析与智能环境标准化组织有关的文件</span><span class="es">Analizar documentos relativos a organismos de normalización para entornos inteligentes.</span><a href="#s6">→ §6–§8 读标准化文件</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.4.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M34"><span class="val">0 / 4 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">18 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -954,7 +978,7 @@
 <button class="card" type="button"><span class="front">ETSI<small>European Telecommunications Standards Institute</small></span><span class="back"><b>欧洲电信标准协会</b><br/>欧洲的官方标准化组织之一，TC M2M 用 M2M 一词。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">ITU / UIT</span><span class="back"><b>国际电信联盟</b><br/>官方组织，工作偏建议：产出 Recomendación，如 Y.4200。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">CSA<small>ex ZigBee Alliance</small></span><span class="back"><b>连接标准联盟</b><br/>原 ZigBee Alliance，厂商联盟，de facto。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">AENOR<small>Asociación Española de Normalización y Certificación</small></span><span class="back"><b>西班牙标准化与认证协会</b><br/>私营非营利；制定 UNE、代表西班牙、认证。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">AENOR<small>Asociación Española de Normalización y Certificación</small></span><span class="back"><b>西班牙标准化与认证协会</b><br/>旧协会兼管标准化和认证。2017 年起由 UNE 负责国家标准化，AENOR 等机构提供认证。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">norma UNE</span><span class="back"><b>西班牙标准</b><br/>西班牙的技术标准，如 UNE 178104、UNE 178108。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">M2M<small>máquina a máquina</small></span><span class="back"><b>机器对机器通信</b><br/>ETSI 的用词；网关也算 terminal M2M。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">WSN<small>Wireless Sensor Networks</small></span><span class="back"><b>无线传感器网络</b><br/>ISO/IEC JTC 1 的用词，范围限定在传感器网络。</span><span class="flipcue"></span></button>
@@ -969,7 +993,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/field.js?v=ef996be17908"></script>
 <script>
 
 (function () {

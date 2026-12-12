@@ -10,18 +10,18 @@
   ];
 
   var CHAPTERS = [
-    { t: 1, code: "M11", mods: "M11", file: "m11.html", es: "La CPU y el modelo de memoria", zh: "MSP430 家族、Von Neumann、内存映射、R0–R15 与 SR、栈、小端序", obj: "M11.", n: 10, auto: "", ready: true },
-    { t: 1, code: "M12", mods: "M12–M13", file: "m12.html", es: "Sistema de desarrollo", zh: "LaunchPad 与 eZ-FET、抽象层级、编译 → 汇编 → 链接、CCS 调试", obj: "M12.", n: 10, auto: "", ready: true },
-    { t: 1, code: "M14", mods: "M14–M16", file: "m14.html", es: "Puertos de E/S y sondeo", zh: "PxDIR/PxIN/PxOUT/PxREN/PxSEL、位运算、按钮与 LED、轮询", obj: "M14.", n: 9, auto: "", ready: true },
-    { t: 2, code: "M21", mods: "M21–M23", file: "m21.html", es: "Interrupciones", zh: "事件 → flag → 使能 → GIE、三类中断、8 个步骤、向量表、在 CCS 里写 ISR、P1IV、短 ISR", obj: "M21.", n: 10, auto: "", ready: true },
-    { t: 2, code: "M24", mods: "M24–M25", file: "m24.html", es: "Sistema de reloj (UCS)", zh: "VLO/REFO/XT1/XT2/DCO、FLL、ACLK/MCLK/SMCLK、默认配置、振荡器故障", obj: "M24.", n: 10, auto: "", ready: true },
-    { t: 2, code: "M26", mods: "M26–M27", file: "m26.html", es: "Modos de bajo consumo", zh: "LPM0–LPM4.5、SR 的 SCG1/SCG0/OSCOFF/CPUOFF、唤醒与 on_exit、电流与续航", obj: "M26.", n: 10, auto: "", ready: true },
-    { t: 2, code: "M28", mods: "M28", file: "m28.html", es: "Arquitecturas de programación", zh: "无限循环、循环 + 中断、加低功耗、调度器、RTOS", obj: "M28.", n: 6, auto: "", ready: true },
-    { t: 3, code: "M31", mods: "M31", file: "m31.html", es: "Temporizadores", zh: "Timer_A 结构、TASSEL/ID/IDEX、up/continuous/up-down、比较模式、TAxIV", obj: "M31.", n: 9, auto: "", ready: true },
-    { t: 3, code: "M32", mods: "M32", file: "m32.html", es: "PWM", zh: "输出单元、OUTMOD 0–7、占空比公式、方波频率", obj: "M32.", n: 9, auto: "", ready: true },
-    { t: 3, code: "M33", mods: "M33", file: "m33.html", es: "Comunicaciones serie", zh: "并行与串行、同步与异步、SPI 与 I2C、UART 帧、RS-232", obj: "M33.", n: 9, auto: "", ready: true },
-    { t: 3, code: "M34", mods: "M34", file: "m34.html", es: "USCI en modo UART", zh: "USCI_A/B、波特率发生器、UCOS16 与调制、初始化顺序、UCAxIV、driverlib", obj: "M34.", n: 10, auto: "", ready: true },
-    { t: 4, code: "M41", mods: "M41–M44", file: "m41.html", es: "ESP32-S3", zh: "Xtensa LX7 双核、Wi-Fi + BLE、DevKitC-1、ESP-IDF 与调试链", obj: "M41.", n: 8, auto: "", ready: true }
+    { t: 1, code: "M11", mods: "M11", file: "m11.html", es: "La CPU y el modelo de memoria", title: "CPU 怎样读出一个字", card: "调试器把 B7、A2 依次排开，CPU 读成了什么数？在 RAM 里翻一位试试。", zh: "MSP430 家族、Von Neumann、内存映射、R0–R15 与 SR、栈、小端序", obj: "M11.", n: 10, auto: "", ready: true },
+    { t: 1, code: "M12", mods: "M12–M13", file: "m12.html", es: "Sistema de desarrollo", title: "沿着开发板追一行代码", card: "留下调试通道，断开串口的一根线。找出哪一边还能收到消息。", zh: "LaunchPad 与 eZ-FET、抽象层级、编译 → 汇编 → 链接、CCS 调试", obj: "M12.", n: 10, auto: "", ready: true },
+    { t: 1, code: "M14", mods: "M14–M16", file: "m14.html", es: "Puertos de E/S y sondeo", title: "给松开的按钮一个确定电平", card: "用 P1OUT 选择上拉，再用位掩码保护同一端口上的 LED。", zh: "PxDIR/PxIN/PxOUT/PxREN/PxSEL、位运算、按钮与 LED、轮询", obj: "M14.", n: 9, auto: "", ready: true },
+    { t: 2, code: "M21", mods: "M21–M23", file: "m21.html", es: "Interrupciones", title: "按键松开了，中断还在等", card: "把总中断关掉，连按两次 S2。再开 GIE，数一数 CPU 进了几次中断。", zh: "事件 → flag → 使能 → GIE、三类中断、8 个步骤、向量表、在 CCS 里写 ISR、P1IV、短 ISR", obj: "M21.", n: 10, auto: "", ready: true },
+    { t: 2, code: "M24", mods: "M24–M25", file: "m24.html", es: "Sistema de reloj (UCS)", title: "追出 1,048,576 Hz 的来源", card: "改 FLL 的一个字段，再看 DCO、CPU 和串口依次受到什么影响。", zh: "VLO/REFO/XT1/XT2/DCO、FLL、ACLK/MCLK/SMCLK、默认配置、振荡器故障", obj: "M24.", n: 10, auto: "", ready: true },
+    { t: 2, code: "M26", mods: "M26–M27", file: "m26.html", es: "Modos de bajo consumo", title: "一秒里只醒十毫秒", card: "让活动时间占 1%，看它会用掉多少电荷。再换掉 ACLK 的来源。", zh: "LPM0–LPM4.5、SR 的 SCG1/SCG0/OSCOFF/CPUOFF、唤醒与 on_exit、电流与续航", obj: "M26.", n: 10, auto: "", ready: true },
+    { t: 2, code: "M28", mods: "M28", file: "m28.html", es: "Arquitecturas de programación", title: "抢占能省下多少等待时间", card: "在第 6 格插入高优先级事件，比较五种架构的响应和真正开工时间。", zh: "无限循环、循环 + 中断、加低功耗、调度器、RTOS", obj: "M28.", n: 6, auto: "", ready: true },
+    { t: 3, code: "M31", mods: "M31", file: "m31.html", es: "Temporizadores", title: "定时器数到哪一拍算一秒", card: "把 32,768 次计数装进 Timer_A，区分比较命中、回零和中断向量。", zh: "Timer_A 结构、TASSEL/ID/IDEX、up/continuous/up-down、比较模式、TAxIV", obj: "M31.", n: 9, auto: "", ready: true },
+    { t: 3, code: "M32", mods: "M32", file: "m32.html", es: "PWM", title: "用脉冲宽度给 LED 调光", card: "只换 OUTMOD，把每十拍亮三拍改成亮七拍，留意第一轮和稳态。", zh: "输出单元、OUTMOD 0–7、占空比公式、方波频率", obj: "M32.", n: 9, auto: "", ready: true },
+    { t: 3, code: "M33", mods: "M33", file: "m33.html", es: "Comunicaciones serie", title: "把一帧 UART 读成字母", card: "用 8N1 发出 A，把接收端位时间拉长，看最后几位先出错。", zh: "并行与串行、同步与异步、SPI 与 I2C、UART 帧、RS-232", obj: "M33.", n: 9, auto: "", ready: true },
+    { t: 3, code: "M34", mods: "M34", file: "m34.html", es: "USCI en modo UART", title: "用整数时钟逼近 9600 波特", card: "给 8 个位时间分配 27 个时钟，再把累计偏移和整数分频对照。", zh: "USCI_A/B、波特率发生器、UCOS16 与调制、初始化顺序、UCAxIV、driverlib", obj: "M34.", n: 10, auto: "", ready: true },
+    { t: 4, code: "M41", mods: "M41–M44", file: "m41.html", es: "ESP32-S3", title: "ESP32-S3 在复位时读到了什么", card: "把 BOOT 和 RST 的按键顺序交换，观察开发板会运行应用还是等待下载。", zh: "Xtensa LX7 双核、Wi-Fi + BLE、DevKitC-1、ESP-IDF 与调试链", obj: "M41.", n: 8, auto: "", ready: true }
   ];
 
   
@@ -155,7 +155,7 @@
         ? "<span>" + k + "/" + ch.n + " 要点" + (best != null ? " · 自测最佳 " + best : "") + "</span><span>" + ch.auto + "</span>"
         : "<span>" + ch.mods + "</span><span>" + ch.auto + "</span>";
       var inner = '<div class="row"><span class="code">' + ch.mods + "</span>" + pill + "</div>" +
-        "<h3>" + ch.es + "</h3><p>" + ch.zh + '</p><div class="foot">' + foot + "</div>";
+        "<h3>" + ch.title + "</h3><p>" + ch.card + '</p><div class="foot">' + foot + "</div>";
       var card = ch.ready ? el("a", { "class": "chcard", href: ch.file }, inner) : el("div", { "class": "chcard soon", "aria-disabled": "true" }, inner);
       grid.appendChild(card);
     });

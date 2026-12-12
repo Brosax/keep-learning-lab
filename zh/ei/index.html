@@ -1,70 +1,196 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>EI 互动笔记</title>
+<title>智能环境 · Entornos Inteligentes · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+</head>
+<body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Temas" class="chain" data-chain=""></nav>
 </div>
 </header>
-<main class="wrap wide">
-<section class="home-head">
+<main class="wrap wide ei-home-grid">
+<section class="home-head ei-home-intro">
 <div>
-<div class="eyebrow">Keep Learning Lab · 开放互动课程</div>
-<h1>Entornos Inteligentes</h1>
-<p class="zh">智能环境课程的互动笔记，以 学习目标 为主线。16 个 módulos，每章一页，读完可以点图、配对、计算、自测。</p>
+<div class="ei-home-kicker" lang="es">EI · Entornos Inteligentes</div>
+<h1>智能环境</h1>
+<p class="zh">从一盏会自己亮起的灯，追到整座城市的传感器网络。</p>
 </div>
-
+<div class="ei-home-progress">
+<div class="meter" data-meter="ALL"><span class="val">0 / 113 已掌握</span><span class="bar"><i></i></span></div>
+<p class="aside">16 章 · 在章末勾选学习目标。<a href="#tema1">看目录 ↓</a></p>
+</div>
+</section>
+<section class="ei-room" id="reading-room" aria-labelledby="room-heading">
+  <div class="ei-room-intro">
+    <h2 id="room-heading">阅览室的灯听谁指挥？</h2>
+    <p>先断开外网，再让读者离座。椅子已经空了，灯为什么还亮着？</p>
+  </div>
+  <div class="ei-room-layout">
+    <div>
+      <svg class="ei-illustration" viewBox="0 0 560 350" role="img" aria-labelledby="room-picture">
+        <title id="room-picture">阅览室，读者在座，台灯亮着。</title>
+        <defs>
+          <linearGradient id="ei-lamp-glow" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff5a9" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#ffe4a0" stop-opacity=".29"/>
+          </linearGradient>
+          <linearGradient id="ei-window-light" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffefaf" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#ffefaf" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ei-room-wall" x1="0" x2="1" y1="1" y2="0">
+            <stop offset="0" stop-color="#426072"/><stop offset="1" stop-color="#254458"/>
+          </linearGradient>
+          <pattern id="ei-planks" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="skewX(20)">
+            <path d="M1 0V48" stroke="#96aebb" stroke-opacity=".14" fill="none" stroke-width="2"/>
+          </pattern>
+          <clipPath id="ei-window"><rect x="46" y="46" width="178" height="141" rx="3"/></clipPath>
+        </defs>
+        <rect width="560" height="350" fill="url(#ei-room-wall)"/>
+        <g clip-path="url(#ei-window)">
+          <rect x="46" y="46" width="178" height="141" fill="#102840"/>
+          <g class="ei-night-sky"><g fill="#e2f5ee"><circle cx="92" cy="71" r="2"/><circle cx="131" cy="103" r="1.5"/><circle cx="198" cy="70" r="2.5"/><circle cx="155" cy="64" r="1.3"/></g>
+          <path d="M77 91 A17 17 0 1 0 101 109 A22 22 0 0 1 77 91" fill="#f3f5ce"/></g>
+          <rect class="ei-daylight" x="46" y="46" width="178" height="141" fill="#91d6db"/>
+          <g class="ei-day-sky"><circle cx="171" cy="90" r="19" fill="#fff5b4"/>
+            <path d="M45 87h30c4-12 20-12 24 0h8c6 0 8 7 8 7H45" fill="#f7fcff"/></g>
+          <path d="M16 157L73 111l25 15 26-9 58 26 33-26 50 24v54H16Z" fill="#366f7d"/>
+          <path d="M20 162l44-19 60 17 45-27 56 24 50-8v48H20Z" fill="#164859"/>
+          <g fill="#0c3647"><path d="M39 169h61v23H39zM165 154h23v38h-23zM192 162h47v30h-47z"/></g>
+          <path d="M173 163h7m-7 11h7m24-1h9m-146 3h7" stroke="#f8d48d" stroke-width="4"/>
+          <path d="M135 44V189M43 123H228" stroke="#d7e4dc" stroke-width="7"/>
+        </g>
+        <rect x="43" y="43" width="184" height="147" rx="4" fill="none" stroke="#d7e4dc" stroke-width="7"/>
+        <path d="M35 192H237" stroke="#98b9bc" stroke-width="8" stroke-linecap="round"/>
+        <rect x="0" y="278" width="560" height="72" fill="#173648"/>
+        <rect x="0" y="278" width="560" height="72" fill="url(#ei-planks)"/>
+        <path d="M0 278H560" stroke="#73949e" stroke-width="6"/>
+        <path class="ei-daylight" fill="url(#ei-window-light)" d="M37 196H131L347 336H233ZM140 196H226L455 336H357Z"/>
+        <ellipse cx="288" cy="313" rx="191" ry="15" fill="#0b2333" opacity=".52"/>
+        <path d="M412 97H523M412 158H523" stroke="#b2855e" stroke-width="8" stroke-linecap="round"/>
+        <path d="M428 66V92M439 54V92M450 62V92M463 61l7 31M426 120v34M442 133v21M458 122v32M475 131v23M488 128v26" stroke="#95c7c1" stroke-width="9"/>
+        <path d="M439 54V92M426 120v34M458 122v32" stroke="#e9b46b" stroke-width="9"/>
+        <path d="M450 62V92M475 131v23" stroke="#d47152" stroke-width="9"/>
+        <path d="M429 78h20m-16 60h18m5-6h5" stroke="#e6ebe2" stroke-width="3"/>
+        <path d="M499 77q-15-22-22-12t22 12q-14-31 1-30t-1 30q13-28 22-18t-22 18" fill="#79bd93"/>
+        <path d="M487 74h24l-4 19h-16Z" fill="#d18366"/>
+        <circle cx="290" cy="57" r="21" fill="#aac8c8"/>
+        <circle cx="290" cy="57" r="17" fill="#e8e8d5"/>
+        <path d="M290 46V57l10 4" stroke="#183444" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <g stroke="#132936" stroke-width="10" stroke-linecap="round" fill="none">
+          <path d="M122 229v78m202-78v78M357 258l-8 49m59-49 10 49"/>
+        </g>
+        <path d="M331 257h87l12-64" stroke="#9d6854" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <path d="M340 246h70" stroke="#94c2b9" stroke-width="10" stroke-linecap="round"/>
+        <g class="ei-reader">
+          <path d="M376 234h-59l-15 60h-27" stroke="#142c47" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+          <path d="M386 233l-45 8 17 53h-24" stroke="#1b3551" stroke-width="19" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+          <path d="M345 158l-10 77c18 8 48 7 65-2l-5-49q-2-29-31-34Z" fill="#39a4a8"/>
+          <path d="M365 143v18" stroke="#ca8058" stroke-width="21" stroke-linecap="round"/>
+          <path d="M340 116q-3 15-8 22l8 3q2 15 17 14 20-5 25-32l-25-15Z" fill="#f2bc8e"/>
+          <path d="M330 116c-2-25 46-37 56-9q10 27-9 41l-13-5-1-20q-14 3-33-7Z" fill="#122738"/>
+          <circle cx="364" cy="134" r="5" fill="#f2bc8e"/><circle cx="344" cy="130" r="2" fill="#16293a"/>
+          <path d="M371 171l-24 34-44-3" stroke="#58c1bd" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+          <path d="M301 203l-11 5" stroke="#efb788" stroke-width="11" stroke-linecap="round"/>
+        </g>
+        <rect x="94" y="216" width="257" height="15" rx="4" fill="#c38b63"/>
+        <path d="M94 221H350" stroke="#e8bb88" stroke-width="6"/>
+        <path d="M163 212l-29-45 42-35" stroke="#dbe4c8" stroke-width="7" stroke-linejoin="round" fill="none"/>
+        <path d="M144 213h38" stroke="#e5d092" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="134" cy="167" r="7" fill="#dba858"/>
+        <g class="ei-light">
+          <path d="M177 157l35-22 101 80H186Z" fill="url(#ei-lamp-glow)"/>
+          <ellipse cx="245" cy="214" rx="76" ry="5" fill="#ffec94" opacity=".75"/>
+          <circle cx="194" cy="146" r="12" fill="#fffbd1"/>
+        </g>
+        <path d="M169 137q-2-19 16-18l29 13-38 27Z" fill="#e5a944"/>
+        <path d="M176 159l38-27" stroke="#ffdf94" stroke-width="5" stroke-linecap="round"/>
+        <path d="M223 208q25-7 37 2 17-11 44-5l-1 11h-78Z" fill="#fcf5d6"/>
+        <path d="M260 210v6" stroke="#a79574" stroke-width="2"/>
+        <g>
+          <rect x="476" y="205" width="49" height="35" rx="7" fill="#d9e3dc"/>
+          <circle cx="488" cy="217" r="4" fill="#2f6370"/>
+          <circle class="ei-link-light" cx="499" cy="217" r="4" fill="#20875b"/>
+          <path d="M486 228h27" stroke="#95adb0" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g class="ei-link" fill="none" stroke="#95e5da" stroke-linecap="round" stroke-width="3">
+          <path d="M483 187q16-14 32 0m-26 6q10-8 20 0m-10 5h.2"/>
+        </g>
+        <g class="ei-disconnected" stroke="#ffa582" stroke-linecap="round" stroke-width="4">
+          <path d="M492 182l15 15m-15 0 15-15"/>
+        </g>
+        <circle class="ei-seat-dot" cx="371" cy="246" r="5" fill="#84e7be" stroke="#264253" stroke-width="2"/>
+        <path class="ei-pulse" d="M371 247v25h129v-32M476 222h-28v54H163v-41" fill="none" stroke="#a6e4d7" stroke-width="2" stroke-dasharray="4 5"/>
+        <path d="M54 306q-8-69-30-63t30 63q-35-97-12-104t12 104q8-101 28-84t-28 84q31-74 43-59t-43 59" fill="#4a9189"/>
+        <path d="M34 285h47l-7 34H41Z" fill="#ba765e"/>
+      </svg>
+      <div class="ei-room-status">
+        <span data-room-status="seat">座椅有压力</span><span data-room-status="network">外网连接</span><strong data-room-status="lamp">灯亮</strong>
+      </div>
+    </div>
+    <div class="ei-room-controls">
+      <div class="ei-room-actions">
+        <button type="button" data-room-action="network">断开外网</button>
+        <button type="button" data-room-action="seat">读者离座</button>
+      </div>
+      <label class="ei-room-range"><span>窗边自然照度</span><output id="room-lux">120 lx</output>
+        <input aria-label="窗边自然照度，勒克斯" type="range" min="0" max="600" step="20" value="120" data-room-lux=""/>
+      </label>
+      <div class="ei-room-actions" role="group" aria-label="由谁控制开关">
+        <button type="button" data-room-mode="cloud" aria-pressed="true">云端决策</button>
+        <button type="button" data-room-mode="local" aria-pressed="false">本地决策</button>
+      </div>
+      <p class="ei-room-verdict" role="status" data-room-status="result"></p>
+      <div class="ei-room-bottom"><a href="m23.html#s1" data-room-jump="">M23 · 云端与本地</a><button type="button" data-room-action="reset">重置</button></div>
+    </div>
+  </div>
+  <p class="aside">站内模型采用两条规则。有座椅压力且自然照度低于 300 lx 时开灯。控制指令中断时，开关保持上一次状态。300 lx 是示例阈值。</p>
 </section>
 
-<div class="home-grid">
-
-<div class="panel">
-<span class="eyebrow">我的进度</span>
-<div class="meter" data-meter="ALL"><span class="val">0 / 113 已掌握</span><span class="bar"><i></i></span></div>
-<p class="aside">在每章的 学习目标 里点“标记掌握”，这里会汇总。默认保存在当前浏览器里；在 Keep Learning Lab 主页使用 Google 账号登录后可跨设备云端同步。</p>
-</div>
-</div>
+<p class="aside ei-home-sync">学习进度默认留在当前浏览器。登录后可用 <a href="../../index.html#sync">Google 账号跨设备同步</a>。</p>
 
 <section class="tema" id="tema1">
 <div class="tema-hd">
 <div>
-<span class="eyebrow">Tema 1 · Bloque 1 · 4 个 módulos · 36 个学习目标</span>
-<h2>Introducción</h2>
+<span class="eyebrow">Tema 1 · Introducción · 4 章 · 36 个学习目标</span>
+<h2>让一间屋子感知变化</h2>
 </div>
 <div class="meter tema-meter" data-meter="T1"><span class="val">0 / 36 已掌握</span><span class="bar"><i></i></span></div>
 </div>
-<p class="aside">导论：从一张技术地图开始，经过智能建筑和 AmI，走到物联网</p>
+<p class="aside">从桌边的灯开始，沿着控制回路走进楼宇，最后让模型预测一次开窗的结果。</p>
 <div class="chapters c4" data-chapters="1"></div>
 
 </section>
 <section class="tema" id="tema2">
 <div class="tema-hd">
 <div>
-<span class="eyebrow">Tema 2 · Bloque 2 · 6 个 módulos · 37 个学习目标</span>
-<h2>Arquitecturas y Tecnologías</h2>
+<span class="eyebrow">Tema 2 · Arquitecturas y Tecnologías · 6 章 · 37 个学习目标</span>
+<h2>让读数抵达需要它的地方</h2>
 </div>
 <div class="meter tema-meter" data-meter="T2"><span class="val">0 / 37 已掌握</span><span class="bar"><i></i></span></div>
 </div>
-<p class="aside">架构与技术：从 middleware 一路讲到电池续航</p>
+<p class="aside">跟踪一个数值从测量、定位到传输和存放的过程，再用电池预算检查这条路能走多久。</p>
 <div class="chapters c3" data-chapters="2"></div>
 
 </section>
 <section class="tema" id="tema3">
 <div class="tema-hd">
 <div>
-<span class="eyebrow">Tema 3 · Bloque 3 · 6 个 módulos · 40 个学习目标</span>
-<h2>Otros aspectos</h2>
+<span class="eyebrow">Tema 3 · Otros aspectos · 6 章 · 40 个学习目标</span>
+<h2>在真实场景里选择和验证</h2>
 </div>
 <div class="meter tema-meter" data-meter="T3"><span class="val">0 / 40 已掌握</span><span class="bar"><i></i></span></div>
 </div>
-<p class="aside">智能、交互、隐私与安全、标准，以及交通、家居、健康、城市、电网、农业的应用</p>
+<p class="aside">从一条窗帘指令追问系统理解了什么，再带着隐私、互通和时延要求去看城市与农田。</p>
 <div class="chapters c3" data-chapters="3"></div>
 
 </section>
@@ -76,5 +202,6 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
-</head></html>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/reading-room.js?v=3fe6204b3805"></script>
+</body></html>

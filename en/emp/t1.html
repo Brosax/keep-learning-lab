@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<script data-api="../../api/progress/" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1" data-home="../../index.html" src="../../sync.js"></script>
+<script data-api="../../api/progress/" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1" data-home="../../index.html" src="../../sync.js?v=015b7069b159"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T1 Sistemas empotrados, ARM y Linux · EMP</title>
+<title>T1 · ARM and embedded Linux · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="../../zh/emp/assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -24,6 +25,7 @@
 .t1-pin-out b { color: var(--st-yellow); }
 ol.steps-list li { margin: .25rem 0; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
@@ -38,82 +40,35 @@ ol.steps-list li { margin: .25rem 0; }
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span aria-hidden="true" class="sep">/</span><a class="brand" href="index.html">EMP<span> · </span>Interactive Notes</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="Back to Keep Learning Lab Portal">Keep Learning Lab</a><span aria-hidden="true" class="sep">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">Interactive Notes</span></a></span>
 <nav aria-label="Tema 1 Chapters" class="chain" data-chain="T1"></nav>
 </div>
 </header>
-<main class="wrap"><section class="chapter-head">
-<div class="eyebrow">Tema 1 · Introducción · Linux embebido</div>
-<h1>Sistemas empotrados, ARM y Linux embebido</h1>
-<p class="zh">From "powering on a board" to "writing code on a PC and debugging on the board"</p>
+<main class="wrap emp-chapter"><section class="chapter-head">
+<div class="eyebrow">Temperature logger · T1 · Launch</div>
+<h1>ARM and embedded Linux</h1>
+<p class="zh">Get the first reading on the board</p>
 <div class="meta">
 <span><b>10</b> Key Points</span>
 <span>Approx. 25 min read</span>
 </div>
-<p class="lede">In MICRO, microcontroller programs run directly on bare metal: no operating system, <code>main()</code> is everything. This course enters a different world: an ARM <b class="t">microprocessor (EN) / microprocesador (ES)</b> surrounded by DRAM and an SD card, running full Linux. This chapter addresses three foundational questions: When is it worthwhile to put an operating system into an embedded device? What software components make up such a system and how do they boot step-by-step? How do you write and compile code on a PC for a different target chip?</p>
-</section><section class="sec" id="objetivos">
-<h2>Key Takeaways <span class="tag">Chapter Objectives</span></h2>
-<p>Here are the core concepts to master in this chapter. After reading each section, self-assess your understanding and click the button on the right to track your progress.</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T1.1</span>
-<div class="txt"><span>State the definition and characteristics of embedded systems, and the advantages of embedded Linux</span><span class="es">Definición de sistema empotrado; ventajas de Linux empotrado.</span><a href="#s1">→ §1 What is an Embedded System?</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.1" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.2</span>
-<div class="txt"><span>Determine whether hardware can run Linux: 32-bit CPU, RAM ≥ 8 MB, storage ≥ 4 MB; use uClinux when lacking MMU; use bare metal or FreeRTOS for smaller chips</span><span class="es">Requisitos mínimos hardware; MMU-less, uClinux, FreeRTOS.</span><a href="#s1">→ §1 Microcontroller vs. Microprocessor</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.2" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.3</span>
-<div class="txt"><span>State ARM architecture characteristics: RISC, load/store, 16 32-bit registers, conditional execution, IP licensing model without manufacturing chips</span><span class="es">Arquitectura ARM: características.</span><a href="#s2">→ §2 ARM</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.3" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.4</span>
-<div class="txt"><span>Compare ARM and Thumb instruction sets: 32-bit vs. 16-bit, code density, memory savings; interworking mechanism (bx / blx and bit 0 of address)</span><span class="es">Juego de instrucciones ARM y Thumb; interworking.</span><a href="#s2">→ §2 Two Instruction Sets</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.4" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.5</span>
-<div class="txt"><span>Explain floating-point emulation options and EABI: soft float (libgcc), hard float (VFP), softfp; and GCC compiler flags</span><span class="es">Opciones de coma flotante y EABI.</span><a href="#s2">→ §2 Floating-Point and EABI</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.5" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.6</span>
-<div class="txt"><span>Explain the role and stages of the bootloader: ROM boot → secondary loader (MLO) → U-Boot; basic tasks and U-Boot commands</span><span class="es">Bootloader: tareas básicas y U-Boot.</span><a href="#s3">→ §3 Bootloader</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.6" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.7</span>
-<div class="txt"><span>Explain user space vs. kernel space: system calls, register convention for parameters and call number, transition from user mode to supervisor mode</span><span class="es">Espacio de usuario y kernel; llamadas al sistema.</span><a href="#s3">→ §3 System Calls</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.7" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.8</span>
-<div class="txt"><span>Explain the cross-compilation toolchain: build/host/target, prefix, sysroot, and host-target connection methods</span><span class="es">Cadena de herramientas cruzada y cross-development.</span><a href="#s4">→ §4 Cross-Development</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.8" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.9</span>
-<div class="txt"><span>Explain Buildroot's role and workflow: make menuconfig → make → generate toolchain, kernel, and rootfs image</span><span class="es">Sistemas de construcción: Buildroot.</span><a href="#s5">→ §5 Buildroot</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.9" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-<li class="obj">
-<span class="code">T1.10</span>
-<div class="txt"><span>Set up the Raspberry Pi development environment: physical/BCM/wiringPi pin numbering, peripherals and interfaces (UART, SPI, I2C, PWM)</span><span class="es">Raspberry Pi: pines, periféricos y entorno de prácticas.</span><a href="#s6">→ §6 Raspberry Pi</a></div>
-<button aria-pressed="false" class="chk" data-obj="T1.10" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
-</li>
-</ul>
+<p class="lede">The temperature logger prints a reading on your laptop. On the ARM board the file exists and has execute permission, yet it prints nothing. Try the three builds below. Two different failures can occur before the first line of your program runs.</p>
+<nav class="em-jump" aria-label="Chapter shortcuts">
+<a href="#lab">Try it</a><a href="#sc-boot">Boot sequence</a><a href="#objetivos">Review</a><a href="#quiz">Self-test</a>
+</nav>
+</section><section class="emp-lab" id="lab">
+<h2>Can this executable reach main?</h2>
+<div data-emp-trace="load"><noscript>The examples below also work as written notes. Enable JavaScript to change the model.</noscript></div>
+<details class="em-refs"><summary>Check the reference manuals</summary><p><a href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener noreferrer">execve(2) ↗</a> <a href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener noreferrer">ld.so(8) ↗</a> <a href="https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html" target="_blank" rel="noopener noreferrer">GCC · ARM ↗</a> <a href="https://github.com/ARM-software/abi-aa/blob/main/aapcs32/aapcs32.rst" target="_blank" rel="noopener noreferrer">Arm · AAPCS32 ↗</a></p></details>
 </section><section class="sec" id="s1">
 <h2><span class="n">§1</span>What is an Embedded System? <span class="tag">T1.1 · T1.2</span></h2>
 <p class="hook"><span class="zh">Routers, automotive controllers, and GPS navigators are all "computers." How do they differ from a desktop PC?</span><span class="es">Un sistema empotrado es un sistema informático de uso específico.</span></p>
+<p>For one reading every 50 ms and a light above a threshold, a hardware timer and a short loop could do the job. Now add daily files, rotating logs and several readers. Which of those services would you want the operating system to handle?</p>
 <p>An <b class="t">embedded system (EN) / sistema empotrado (ES)</b> is a <b>dedicated</b> computer system. Compared to a general-purpose PC, it has three key differences:</p>
 <ul>
 <li><b>Dedicated purpose</b>: Designed for a specific application rather than general-purpose computing.</li>
 <li><b>On-board integration</b>: Components that are expansion cards in a PC (graphics, sound, modem...) are mostly integrated directly onto the motherboard.</li>
-<li><b>Programmed on another machine</b>: Software is not developed on the device itself, but written and compiled on a host PC before being transferred to the target. This is the origin of cross-development (§4).</li>
+<li><b>Cross-development</b> is common when resources are limited. Compile on the host and run on the board. A sufficiently capable target can also build its own applications (§4).</li>
 </ul>
 <p>This definition is broad, covering diverse products: consumer electronics (DVD players, digital cameras, gaming consoles), communications equipment (mobile phones, routers, satellites), industrial systems (process control, avionics, automotive electronics).</p>
 <h3>Why Use Linux?</h3>
@@ -139,15 +94,15 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </div>
 <h3>Microcontroller vs. Microprocessor</h3>
-<p>Embedded hardware differs substantially from PCs: varied CPU architectures (ARM, MIPS, PowerPC, x86), limited Flash storage and RAM, buses rarely seen on PCs (I2C, SPI, SSP, CAN). Linux imposes <b>minimum hardware requirements</b>:</p>
+<p>Estimate the footprint of the kernel, drivers, root filesystem and application together. The table gives figures for small historical systems. Exact requirements depend on the build.</p>
 <div class="tbl-wrap">
 <table class="cmp">
 <thead><tr><th>Item</th><th>Minimum Requirements for Linux</th></tr></thead>
 <tbody>
 <tr><td>CPU</td><td>32-bit, supported by GCC and Linux kernel</td></tr>
 <tr><td>MMU</td><td>Required by standard Linux; non-MMU CPUs use <b>uClinux</b></td></tr>
-<tr><td>RAM</td><td>At least 8 MB to perform useful tasks</td></tr>
-<tr><td>Storage</td><td>At least 4 MB</td></tr>
+<tr><td>RAM</td><td>8 MB in this example</td></tr>
+<tr><td>Storage</td><td>4 MB in this example</td></tr>
 </tbody>
 </table>
 </div>
@@ -169,11 +124,11 @@ ol.steps-list li { margin: .25rem 0; }
 <p>Full OS: processes, filesystems, network stack, drivers. The Raspberry Pi in this course belongs to this category. 32-bit non-MMU chips can also run it via uClinux.</p>
 </div>
 </div>
-<p class="takeaway">Embedded system = dedicated + developed on a host machine. Putting Linux on a device depends on hardware adequacy: 32-bit CPU, MMU (otherwise uClinux), at least 8 MB RAM, and at least 4 MB storage. Smaller chips use bare metal or FreeRTOS.</p>
+<p class="takeaway">Budget RAM, persistent storage and processor capabilities separately. Linux normally uses an MMU to isolate processes. Some architectures support Linux without one. A small real-time system or bare metal may fit tighter budgets.</p>
 </section><section class="sec" id="s2">
 <h2><span class="n">§2</span>ARM: Architecture, Registers, and Two Instruction Sets <span class="tag">T1.3 · T1.4 · T1.5</span></h2>
 <p class="hook"><span class="zh">Why is ARM inside almost every smartphone?</span><span class="es">ARM (Advanced RISC Machines): arquitectura RISC de 32/64 bits.</span></p>
-<p><b class="t">ARM (Advanced RISC Machines)</b> is a 32/64-bit <b class="t">RISC</b> architecture designed by ARM Holdings. Its streamlined architecture provides high energy efficiency: by 2005, 98% of mobile phones utilized at least one ARM processor. Note its business model: <b>ARM does not manufacture chips itself</b>; it designs processor cores and licenses the IP to semiconductor vendors (such as the Broadcom SoC used on the Raspberry Pi).</p>
+<p>How can boards from different manufacturers run an ARM program? Arm licenses processor designs and its instruction set architecture. A chip vendor can combine a processor, memory controller and peripherals into a system on chip (SoC). Two boards carrying the ARM name may still differ in instruction extensions and binary interfaces.</p>
 <div class="grid2">
 <div class="panel">
 <h3>Architecture Characteristics</h3>
@@ -202,7 +157,7 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </div>
 <h3>Two Instruction Sets: ARM and Thumb</h3>
-<p>ARM processors feature two instruction sets: standard 32-bit ARM instructions, and 16-bit compressed <b class="t">Thumb</b> instructions. Thumb is not executed by a separate core; the processor hardware decompresses 16-bit Thumb instructions into standard ARM instructions on the fly during decode.</p>
+<p>Focus on AArch32. ARM state uses 32-bit instructions. Classic Thumb uses compact 16-bit encodings. Many instructions can only name R0–R7, and some tasks need extra instructions. Thumb-2 mixes 16-bit and 32-bit encodings, so check the architecture before reading disassembly.</p>
 <div class="grid2">
 <div class="panel">
 <h3>Thumb Limitations</h3>
@@ -215,8 +170,8 @@ ol.steps-list li { margin: .25rem 0; }
 <div class="panel">
 <h3>Memory Savings</h3>
 <ul>
-<li><b>Higher code density</b>: Thumb code takes roughly 65% of the memory required by ARM code (saving ~35% Flash/ROM).</li>
-<li>On narrow 16-bit or 8-bit memory buses, Thumb achieves up to 160% of ARM performance because fewer bus cycles are needed to fetch instructions. On 32-bit wide memory buses, Thumb executes at ~85% of ARM speed due to needing slightly more instructions for complex operations.</li>
+<li>Compare the text sections produced by your compiler for a particular workload. Shorter encodings can reduce the size of the code.</li>
+<li>A narrow memory bus can favor compact instructions. Extra operations may offset that advantage. Measure both size and time on the target.</li>
 </ul>
 </div>
 </div>
@@ -279,7 +234,7 @@ ol.steps-list li { margin: .25rem 0; }
 </svg>
 </div>
 <ol class="captions">
-<li data-dur="4200"><code>main()</code> is compiled in Thumb (16-bit instructions, PC increments by 2). It calls <code>foo()</code>, which is compiled in ARM. Instead of branching directly, GCC generates a call via <code>bl</code> to a compiler-generated stub <code>__foo_from_thumb</code>. <code>bl</code> stores the return address 0x81D0 into LR with <b>bit 0 set to 1</b>: LR = 0x81D1, recording that the return state is Thumb.</li>
+<li data-dur="4200"><code>main()</code> is compiled in Thumb (the <code>bl</code> here spans two halfwords). It calls <code>foo()</code>, which is compiled in ARM. Instead of branching directly, GCC generates a call via <code>bl</code> to a compiler-generated stub <code>__foo_from_thumb</code>. <code>bl</code> stores the return address 0x81D0 into LR with <b>bit 0 set to 1</b>: LR = 0x81D1, recording that the return state is Thumb.</li>
 <li data-dur="4200">The first instruction in the stub is <code>bx pc</code>. In Thumb state, reading PC yields current PC + 4 with bit 0 cleared: 0xD834. Since <span class="c-y">bit 0 = 0</span>, the processor switches to <b>ARM state</b> and resumes execution at 0xD834. (The intervening <code>nop</code> is padding).</li>
 <li data-dur="3600">0xD834 is a 32-bit ARM instruction: standard branch <code>b foo</code>. The execution state remains ARM, entering <code>foo()</code>.</li>
 <li data-dur="4200">Upon finishing, <code>foo()</code> returns via <code>bx lr</code>. Because LR = 0x81D1 and <span class="c-y">bit 0 = 1</span>, the processor switches back to <b>Thumb state</b>, setting PC = 0x81D0 (bit 0 is masked out of PC).</li>
@@ -304,31 +259,42 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </div>
 <h3 id="s2c">Floating-Point and EABI</h3>
-<p>Many ARM processors <b>lack a hardware floating-point unit (FPU)</b>. When building the kernel and toolchain, a choice must be made on how to handle real arithmetic:</p>
+<p>Suppose we measure 21.5 °C and call <code>log_temp(float)</code>. What performs the arithmetic? Where does the callee expect its argument? Start with two ways early systems without a floating-point unit could do the arithmetic.</p>
 <div class="grid2">
 <div class="cell y">
-<span class="k c-y">Kernel Emulation · Common in Linux</span>
-<h3>hard float</h3>
-<p>User programs issue standard floating-point instructions. Since the chip does not recognize them, an "illegal instruction" exception is raised, caught by an in-kernel emulator (NWFPE, or the faster FastFPE). Slow: every FP instruction incurs exception handling and context-switch overhead. The benefit is that binaries run unchanged when moving to hardware FPU.</p>
+<span class="k c-y">Historical kernel emulator</span>
+<h3>Instruction trap</h3>
+<p>On an old kernel with a matching emulator, an unsupported floating-point instruction traps into the kernel. The emulator computes the result and returns. Each trap costs time. Without emulation the process may receive <code>SIGILL</code>.</p>
 </div>
 <div class="cell b">
 <span class="k c-b">User-Space Emulation · Selected at Compile Time</span>
 <h3>soft float</h3>
-<p>Add <code>-msoft-float</code> at compile time. The compiler emits calls to software FP runtime library routines (libgcc) rather than FPU instructions.</p>
+<p>With GCC, <code>-mfloat-abi=soft</code> generates calls to software routines for floating-point arithmetic.</p>
 </div>
 </div>
-<p>ARM10, ARM11, and Cortex cores include the <b class="t">VFP</b> vector floating-point coprocessor, providing true hardware floating-point. Under the legacy ABI, hard float and soft float code could <b>not be mixed</b>; an entire executable and all its linked libraries had to choose the same convention.</p>
-<p>An <b class="t">Application Binary Interface (ABI) / interfaz binaria de aplicación</b> is the binary-level contract between a program and the OS (or another library). ARM's newer <b class="t">Embedded ABI (EABI)</b> defines file formats, data types, register usage, stack alignment, and calling conventions. Key advantages: permits mixing hard/soft float code, interoperability with third-party compilers, and full Thumb support. Additional changes:</p>
+<p>A target with a compatible VFP unit can perform arithmetic in hardware. We still have to decide how a function will pass the result to another function.</p>
+<p>A binary interface, or <b class="t">ABI</b>, specifies how functions pass arguments and use registers and the stack. For 32-bit ARM EABI, <code>-mfloat-abi=softfp</code> can generate hardware instructions while keeping the base calling convention. <code>hard</code> passes eligible arguments in VFP registers. Hard-float objects are not link-compatible with soft or softfp objects. Match the toolchain and libraries to the program.</p>
 <ul>
 <li>Structures no longer have minimum alignment; stack frames are 8-byte aligned (formerly 4); 64-bit integers are 8-byte aligned.</li>
 <li><b>System call number</b> is passed in register <span class="reg">r7</span>. The old ABI embedded the call number inside the SWI instruction itself, requiring the kernel to read back and decode instruction memory, polluting the data cache.</li>
 <li>64-bit function arguments are aligned to even-numbered register pairs.</li>
 </ul>
-<p>Support: GCC 4.1.0+ supports EABI; Linux kernel 2.6.16+ introduced <code>CONFIG_AEABI</code>; <code>CONFIG_OABI_COMPAT</code> allows EABI kernels to execute legacy OABI binaries (non-Thumb only). Conversely, an EABI binary <b>cannot run</b> on a legacy OABI kernel. The toolchain prefix <code>arm-linux-gnueabihf-</code> on Raspberry Pi stands for GNU + EABI + <b>h</b>ard <b>f</b>loat (leveraging hardware VFP).</p>
-<p class="takeaway">ARM is a licensed RISC architecture: load/store, 16 32-bit registers, conditional execution. Thumb is a 16-bit compressed encoding expanded into ARM by hardware; ARM and Thumb switch via bit 0 of the target address in <code>bx</code>. EABI standardizes calling conventions and places the system call number in r7.</p>
+<p>Look for <code>hf</code> at the end of the target name in <code>arm-linux-gnueabihf-gcc</code>. It reminds us to match the root filesystem to the hard-float ABI as well as the ARM machine type.</p>
+<p class="takeaway">Use the low bit of the branch target to trace <code>bx</code>. Use the calling convention to locate arguments. For Linux system calls on 32-bit ARM EABI, look for the call number in <code>r7</code>.</p>
+<figure class="em-abi" id="abi">
+<figcaption>Which register holds the temperature?</figcaption>
+<code>void log_temp(float t);</code>
+<div class="em-inputs">
+<div><code>log_temp(<output for="em-temperature">21.5f</output>)</code><input id="em-temperature" aria-label="Temperature in °C" min="10" max="40" step="0.5" type="range" value="21.5"/></div>
+<label><code>-mfloat-abi=</code><select aria-label="GCC -mfloat-abi"><option>soft</option><option>softfp</option><option>hard</option></select></label>
+</div>
+<dl><div class="em-arg-active"><dt>r0</dt><dd>0x41AC0000</dd></div><div><dt>s0</dt><dd>—</dd></div></dl>
+<p role="status"></p><p class="aside">This is a fixed-argument function with a prototype on 32-bit ARM. Changing the temperature changes the IEEE 754 binary32 bits. Hold the temperature fixed and switch from softfp to hard. Where do the bits go? A dash means this argument does not use that register.</p>
+</figure>
 </section><section class="sec" id="s3">
 <h2><span class="n">§3</span>Booting Layer by Layer: Anatomy of Embedded Linux <span class="tag">T1.6 · T1.7</span></h2>
 <p class="hook"><span class="zh">From power-on to running applications, what sequence of software stages hands off execution?</span><span class="es">Bootloader → kernel → root filesystem → aplicaciones.</span></p>
+<p>Watch for <code>init</code> in the boot trace. Once it runs, a user-space process is already alive. A later program can fail because its own loader is missing. In the opening model, which step changes when you supply that loader?</p>
 <p>Deploying Linux on an embedded system requires several core software building blocks:</p>
 <ul>
 <li><b class="t">bootloader (EN) / cargador de arranque (ES)</b>: Performs minimal hardware initialization, loads the kernel into memory, and executes it.</li>
@@ -528,6 +494,7 @@ ol.steps-list li { margin: .25rem 0; }
 </section><section class="sec" id="s4">
 <h2><span class="n">§4</span>Cross-Development: Programming for ARM on a PC <span class="tag">T1.8</span></h2>
 <p class="hook"><span class="zh">Why won't a binary compiled by gcc on a PC run when copied to an ARM board?</span><span class="es">Toolchain nativa vs. toolchain cruzada.</span></p>
+<p class="em-thread">Read two fields of the ELF file. The file header’s <code>Machine</code> names the target. A <code>PT_INTERP</code> program header names the loader. Write down both paths, one for the executable and one for the loader. A missing loader alone can make <code>execve()</code> return <code>ENOENT</code>.</p>
 <p>Development tools built into a Linux workstation constitute a <b>native</b> <b class="t">toolchain</b>: they emit binaries targeted to the very machine running them. Embedded devices generally cannot—and should not—run native toolchains: target memory and storage are tightly constrained, and execution speed is far slower than a workstation. Running tools on one platform (the <b class="t">host</b>) to generate binaries for another platform (the <b class="t">target</b>) is called <b class="t">cross-development (EN) / desarrollo cruzado (ES)</b>.</p>
 <h3>What Is Inside a Cross-Toolchain?</h3>
 <p>These components originate from GNU (a Unix-compatible free software system initiated in 1984):</p>
@@ -667,6 +634,7 @@ ol.steps-list li { margin: .25rem 0; }
 </section><section class="sec" id="s5">
 <h2><span class="n">§5</span>Buildroot: Building an Entire System with a Single Command <span class="tag">T1.9</span></h2>
 <p class="hook"><span class="zh">Toolchain, kernel, root filesystem, hundreds of software packages—how long would it take to cross-compile them all by hand?</span><span class="es">Buildroot: un conjunto de makefiles que automatizan la construcción.</span></p>
+<p>The cross-compiler finds target headers and libraries in a <code>sysroot</code> on the host. A running board sees its deployed root filesystem. Why could a build succeed just after you added a library to the first, yet still fail to start on the second?</p>
 <p>Knowing what components are needed, how do you actually build an embedded Linux system? There are three paths:</p>
 <div class="grid3">
 <div class="cell b">
@@ -822,7 +790,63 @@ ol.steps-list li { margin: .25rem 0; }
 <p>When programs call <code>sleep()</code> or <code>usleep()</code>, the process yields the CPU to the operating system; its resumption depends on the scheduler's time slice. Pin toggling frequency via sleep is therefore constrained by the kernel scheduler. This fundamental difference between Linux and bare metal on microcontrollers drives the topics covered in upcoming chapters (multithreading, POSIX timers, real-time signals).</p>
 </div>
 <p class="takeaway">Enable SSH in the OS image; Ethernet direct connection shares the Wi-Fi interface, placing the board at 192.168.137.x. If PuTTY connects but Eclipse times out, the board lacks an IPv4 address—resolve via router or static IP fallback. Always verify pin numbering conventions: <code>wiringPiSetup()</code> expects wiringPi numbers, whereas <code>wiringPiSetupPhys()</code> uses physical header pin numbers.</p>
-</section><section class="sec" id="quiz">
+</section><section class="sec" id="objetivos">
+<h2>Review <span class="tag">T1.1 – T1.10</span></h2>
+<p>Cover the explanation and read the boot trace. Use the last successful stage, ELF machine type and loader path to name the next check. Mark each step you can justify.</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T1.1</span>
+<div class="txt"><span>State the definition and characteristics of embedded systems, and the advantages of embedded Linux</span><span class="es">Definición de sistema empotrado; ventajas de Linux empotrado.</span><a href="#s1">→ §1 What is an Embedded System?</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.1" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.2</span>
+<div class="txt"><span>Use CPU features, MMU, RAM and storage budgets to choose Linux, an RTOS or bare metal for the logger</span><span class="es">Requisitos mínimos hardware; MMU-less, uClinux, FreeRTOS.</span><a href="#s1">→ §1 Microcontroller vs. Microprocessor</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.2" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.3</span>
+<div class="txt"><span>State ARM architecture characteristics: RISC, load/store, 16 32-bit registers, conditional execution, IP licensing model without manufacturing chips</span><span class="es">Arquitectura ARM: características.</span><a href="#s2">→ §2 ARM</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.3" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.4</span>
+<div class="txt"><span>Compare classic Thumb and ARM code density, then trace how bit 0 selects the state for <code>bx</code></span><span class="es">Juego de instrucciones ARM y Thumb; interworking.</span><a href="#s2">→ §2 Two Instruction Sets</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.4" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.5</span>
+<div class="txt"><span>Explain how soft, softfp and hard affect arithmetic and argument passing, then select compatible libraries</span><span class="es">Opciones de coma flotante y EABI.</span><a href="#abi">→ §2 Float argument</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.5" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.6</span>
+<div class="txt"><span>Explain the role and stages of the bootloader: ROM boot → secondary loader (MLO) → U-Boot; basic tasks and U-Boot commands</span><span class="es">Bootloader: tareas básicas y U-Boot.</span><a href="#s3">→ §3 Bootloader</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.6" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.7</span>
+<div class="txt"><span>Explain user space vs. kernel space: system calls, register convention for parameters and call number, transition from user mode to supervisor mode</span><span class="es">Espacio de usuario y kernel; llamadas al sistema.</span><a href="#s3">→ §3 System Calls</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.7" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.8</span>
+<div class="txt"><span>Explain the cross-compilation toolchain: build/host/target, prefix, sysroot, and host-target connection methods</span><span class="es">Cadena de herramientas cruzada y cross-development.</span><a href="#s4">→ §4 Cross-Development</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.8" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.9</span>
+<div class="txt"><span>Explain Buildroot's role and workflow: make menuconfig → make → generate toolchain, kernel, and rootfs image</span><span class="es">Sistemas de construcción: Buildroot.</span><a href="#s5">→ §5 Buildroot</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.9" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+<li class="obj">
+<span class="code">T1.10</span>
+<div class="txt"><span>Set up the Raspberry Pi development environment: physical/BCM/wiringPi pin numbering, peripherals and interfaces (UART, SPI, I2C, PWM)</span><span class="es">Raspberry Pi: pines, periféricos y entorno de prácticas.</span><a href="#s6">→ §6 Raspberry Pi</a></div>
+<button aria-pressed="false" class="chk" data-obj="T1.10" type="button"><span class="box"></span><span class="lab">Mark as mastered</span></button>
+</li>
+</ul>
+</section>
+<section class="sec" id="quiz">
 <h2>Self-Test <span class="tag">12 Questions</span></h2>
 <p class="aside">Self-test questions based on this chapter. Only one attempt per question; explanations appear after answering.</p>
 <div class="quiz" data-quiz="T1">
@@ -834,7 +858,7 @@ ol.steps-list li { margin: .25rem 0; }
 <button data-o="c" type="button"><span class="k">C</span> 32-bit x86 with MMU, 1 GB RAM, hard drive</button>
 <button data-o="d" type="button"><span class="k">D</span> 16-bit microcontroller, 64 KB RAM, 256 KB Flash</button>
 </div>
-<p class="why">D. Standard Linux requires at least a 32-bit CPU, 8 MB RAM, and 4 MB storage. Microcontrollers with only tens of KB of RAM run bare metal or FreeRTOS (§1).</p>
+<p class="why"><b>D.</b> A 16-bit microcontroller with only tens of KB of RAM cannot run the Linux system shown here. Bare metal or FreeRTOS is more realistic (§1).</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">02</span> ARM is a load/store architecture, which means?</p>
@@ -847,14 +871,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p class="why">B. Arithmetic and logic instructions only touch internal registers; memory access is restricted to dedicated load/store instructions (§2).</p>
 </div>
 <div class="q" data-a="c">
-<p class="qt"><span class="qn">03</span> Regarding the Thumb instruction set, which statement is INCORRECT?</p>
+<p class="qt"><span class="qn">03</span>Which statement is <b>incorrect</b> for classic Thumb (Thumb-1)?</p>
 <div class="opts">
-<button data-o="a" type="button"><span class="k">A</span> Instructions are 16-bit, yielding a smaller binary footprint</button>
-<button data-o="b" type="button"><span class="k">B</span> Hardware expands Thumb instructions into 32-bit ARM instructions during decode without latency penalty</button>
+<button data-o="a" type="button"><span class="k">A</span>Compact 16-bit encodings can save space</button>
+<button data-o="b" type="button"><span class="k">B</span>Some tasks need more instructions</button>
 <button data-o="c" type="button"><span class="k">C</span> Thumb can perform everything ARM can do, including accessing coprocessors and status registers</button>
 <button data-o="d" type="button"><span class="k">D</span> Most Thumb instructions can only access registers R0–R7</button>
 </div>
-<p class="why">C. Accessing coprocessors and status registers cannot be done directly in Thumb; code must switch back to ARM state when needed (§2).</p>
+<p class="why"><b>C.</b> Classic Thumb has a restricted instruction repertoire. Thumb-2 later added operations and 32-bit encodings (§2).</p>
 </div>
 <div class="q" data-a="a">
 <p class="qt"><span class="qn">04</span> Thumb code executes bx r3, where r3 = 0x00009001. What does the processor do next?</p>
@@ -867,14 +891,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p class="why">A. Bit 0 = 1 specifies entering/remaining in Thumb state; bit 0 itself is stripped before loading into PC, resuming execution at 0x9000 (§2 Scene 1).</p>
 </div>
 <div class="q" data-a="d">
-<p class="qt"><span class="qn">05</span> On an ARM board without an FPU where the kernel uses hard float emulation, what happens when a floating-point instruction is executed?</p>
+<p class="qt"><span class="qn">05</span>An old ARM board lacks the required floating-point hardware. Its kernel has an emulator for this instruction. What happens when it executes?</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span> The compiler has already replaced it with a software library call</button>
 <button data-o="b" type="button"><span class="k">B</span> The CPU automatically delegates execution to the VFP coprocessor</button>
 <button data-o="c" type="button"><span class="k">C</span> The program is immediately terminated by the kernel</button>
 <button data-o="d" type="button"><span class="k">D</span> An illegal instruction exception is raised, caught by the in-kernel emulator to compute the result</button>
 </div>
-<p class="why">D. Option A describes soft float (-msoft-float). Hard float emulation traps into the kernel via an illegal instruction exception, incurring heavy context-switching overhead (§2).</p>
+<p class="why"><b>D.</b> This kernel handles the exception in an emulator. Compiling to software library calls would have been a separate choice, A (§2).</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">06</span> Under ARM EABI, where is the system call number passed?</p>
@@ -953,14 +977,14 @@ ol.steps-list li { margin: .25rem 0; }
 <p class="aside">Front displays original English/Spanish terms; click to flip for a concise explanation.</p>
 <div class="cards">
 <button class="card" type="button"><span class="front">embedded system<small>sistema empotrado</small></span><span class="back"><b>Embedded system</b><br/>Dedicated computer system, developed on a host machine to serve a specific function.</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">Memory Management Unit<small>MMU</small></span><span class="back"><b>Memory Management Unit (MMU)</b><br/>Translates virtual addresses to physical addresses and provides memory protection; required by standard Linux (uClinux used if absent).</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">Memory Management Unit<small>MMU</small></span><span class="back"><b>Memory Management Unit</b><br/>Translates addresses and checks permissions. Some architectures support Linux without an MMU.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">bare metal</span><span class="back"><b>Bare metal</b><br/>Running directly on hardware without an operating system, main() directly controls registers.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">load/store architecture<small>arquitectura load/store</small></span><span class="back"><b>Load/store architecture</b><br/>Only load/store instructions access memory; all arithmetic and logic instructions operate strictly on internal registers.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">link register (LR) · R14<small>registro de enlace</small></span><span class="back"><b>Link register (LR)</b><br/>Subroutine return address register; BL saves return address here; bit 0 records execution state on return.</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">Thumb<small>juego de instrucciones Thumb</small></span><span class="back"><b>Thumb instruction set</b><br/>16-bit compressed instruction set with higher code density, decompressed by hardware into ARM instructions during execution.</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">Thumb<small>juego de instrucciones Thumb</small></span><span class="back"><b>Thumb</b><br/>Classic Thumb uses 16-bit encodings. Thumb-2 mixes 16-bit and 32-bit encodings.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">interworking</span><span class="back"><b>Interworking</b><br/>Mixed ARM/Thumb calling mechanism. Target address bit 0 in BX/BLX selects state: 1 = Thumb, 0 = ARM.</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">hard float · soft float</span><span class="back"><b>Floating-point emulation</b><br/>Two floating-point emulation approaches: kernel illegal-instruction exception emulation vs. compile-time software library routines (-msoft-float).</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">Embedded ABI (EABI)</span><span class="back"><b>Embedded ABI (EABI)</b><br/>ARM calling convention: allows mixing FP modes, standardizes structure and stack alignments, and passes system call number in r7.</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">hard float · soft float</span><span class="back"><b>ARM floating-point ABI</b><br/>Hard can pass arguments in VFP registers. Soft and softfp use the base calling convention.</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">Embedded ABI (EABI)</span><span class="back"><b>Embedded ABI</b><br/>Defines argument passing, registers and stack layout. Linux ARM EABI uses r7 for 32-bit system call numbers.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">bootloader<small>cargador de arranque</small></span><span class="back"><b>Bootloader</b><br/>Initializes basic hardware, loads the kernel image into RAM, and jumps to it.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">U-Boot</span><span class="back"><b>U-Boot</b><br/>Universal Bootloader, standard across ARM; provides interactive shell, environment variables, TFTP downloads, and bootm.</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">root filesystem (rootfs)<small>sistema de ficheros raíz</small></span><span class="back"><b>Root filesystem</b><br/>Filesystem mounted at /, containing system libraries, applications, configuration files, and data.</span><span class="flipcue"></span></button>
@@ -973,7 +997,8 @@ ol.steps-list li { margin: .25rem 0; }
 </div>
 </section><nav aria-label="Chapter navigation" class="pager" data-pager="T1"></nav><footer class="community-foot"><p>Community edition interactive study notes, compiled independently by students. Not official material of any university or course. Focuses purely on technical concepts; original slides, figures, references, and course schedules have been removed. Animations and exercises are custom-built.</p><p>If you spot any errors, please report them. Content shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=6f711b3941ec"></script>
+<script src="../../zh/emp/assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M26 Modos de bajo consumo · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -42,7 +43,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -65,8 +67,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 2 · Interrupciones, reloj y bajo consumo · M26–M27</div>
-<h1>Modos de bajo consumo</h1>
-<p class="zh">低功耗模式：让 CPU 尽可能久地睡着</p>
+<h1>一秒里只醒十毫秒</h1>
+<p class="subtitle" lang="es">Modos de bajo consumo</p>
 <div class="meta">
 
 
@@ -76,70 +78,19 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">M21 让 CPU 不必盯着按钮；这一章更进一步：既然不用盯着，干脆让它睡觉。<b class="t">modo de bajo consumo (ES) / low-power mode (EN)</b>——低功耗模式，就是有选择地关掉时钟，甚至关掉 core 的电源。开关就在状态寄存器 SR 里，叫醒它的只有中断，而叫醒之后回到哪个模式，取决于栈里那份 SR 的副本。最后用三次实测，把"省电"换算成纽扣电池能用多少天。</p>
+<p class="lede">记录器每秒醒来 10 ms，剩下的时间留在 LPM3。XT1 计时时测得休眠电流 2.41 µA，活动时却要约 360 µA。账本上占了 99% 的睡眠时间，会不会连一半电荷都用不到？</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m26-life">分摊一秒的电荷</a>
+<a href="#m26-dial">检查哪些时钟还在跑</a>
+<a href="#m26-sc-exit" data-at="2">改栈里保存的 SR</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M26.1</span>
-<div class="txt"><span>列出 5xx 的 8 种工作模式（AM、LPM0–LPM4、LPM3.5、LPM4.5），说出 F5529 实现了哪 7 种</span><span class="es">Modos de operación; el F5529 no implementa LPM3.5.</span><a href="#s1">→ §1 SR 里的四个开关</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.2</span>
-<div class="txt"><span>说出 SCG1、SCG0、OSCOFF、CPUOFF 在 SR 中的位置（7–4 位），写出 LPM0–LPM4 的位组合</span><span class="es">Bits del SR que controlan los modos de bajo consumo.</span><a href="#s1">→ §1 SR 里的四个开关</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.3</span>
-<div class="txt"><span>说出每个模式下 CPU/MCLK、SMCLK、ACLK、DCO/FLL 的状态，以及三个分组（LPM0/1、LPM2/3、LPM4）</span><span class="es">Consecuencias de cada modo sobre el módulo de reloj.</span><a href="#s2">→ §2 每个模式关掉什么</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.4</span>
-<div class="txt"><span>解释"进入靠写 SR、唤醒只靠中断"；RETI 恢复栈里的 SR = 回到原模式；进入 RTI 时 SR 清零但 SCG0 保留</span><span class="es">Entrada, despertar y salida de LPM0–LPM4.</span><a href="#s3">→ §3 睡下去，被叫醒</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.5</span>
-<div class="txt"><span>区分 __bis/__bic_SR_register 与 …_on_exit 版本，用它们在 RTI 里退出或切换低功耗模式</span><span class="es">Funciones intrínsecas que manipulan el SR guardado en la pila.</span><a href="#s4">→ §4 改写栈里的 SR</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.6</span>
-<div class="txt"><span>比较 LPM_a、LPM_b、LPM_c 三种程序结构；解释 LPM3 时 SR = 0x00D8 的来历</span><span class="es">LPM_a.c, LPM_b.c, LPM_c.c.</span><a href="#s5">→ §5 三个版本</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.7</span>
-<div class="txt"><span>说明 config_puertos_LPM()：未用引脚设为输出低，用 USBKEYPID = 0x9628 解锁后关掉 USB 稳压器</span><span class="es">Configuración de puertos y del módulo USB para bajo consumo.</span><a href="#s5b">→ §5 省电的端口配置</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.8</span>
-<div class="txt"><span>说明 LPM4.5：PMMREGOFF、VCORE 断电、RAM 与寄存器丢失、只能经 BOR 醒来；core 电压等级 0 时 MCLK 上限 8 MHz</span><span class="es">LPMx.5 y el módulo PMM.</span><a href="#s6">→ §6 连 core 一起断电</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.9</span>
-<div class="txt"><span>解释外设的时钟请求，以及 UCSCTL8 中 ACLKREQEN、MCLKREQEN、SMCLKREQEN 的作用</span><span class="es">Periféricos y modos de bajo consumo.</span><a href="#s7">→ §7 外设要时钟</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M26.10</span>
-<div class="txt"><span>说出在 LaunchPad 上怎样测电流，用"容量 ÷ 平均电流"估算续航，复现 §8 的三个例子</span><span class="es">Duración de la batería (ejemplos 1–3).</span><a href="#s8">→ §8 测电流，算续航</a></div>
-<button aria-pressed="false" class="chk" data-obj="M26.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M26"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>功能一样，耗电差很多</h2>
-<p class="hook"><span class="zh">两段程序都是"按一下 S2，LED1 翻转一次"。为什么一个能用几天，另一个能用几年？</span><span class="es">¿Dónde se va la energía mientras la CPU espera?</span></p>
+<p class="hook"><span class="zh">同样靠 S2 中断翻转 LED，CPU 在两次按键之间空转或睡眠，电流曲线下面的面积会相差多少？</span><span class="es">¿Dónde se va la energía mientras la CPU espera?</span></p>
 <figure class="stage" data-scene="" id="m26-sc-intro">
 <div class="stage-title"><span>Escena 0 · corriente frente a tiempo</span><b>按 ▶ 播放</b></div>
 <div aria-label="动画：空转与低功耗两种程序的电流曲线，用左右方向键逐步查看" class="stage-canvas" tabindex="0">
@@ -194,7 +145,7 @@ window.MathJax = {
 </ol>
 <p class="stage-note">示意图：纵轴不按比例。量级：3.0 V 下 1 MHz 活动模式约 0.36 mA，LPM3 约 2 µA，差两个数量级以上（§2 的电流表）；实测见 §8。</p>
 </figure>
-<p class="takeaway">低功耗模式 = 有选择地关掉时钟信号和振荡器（LPMx.5 还关掉 core 的电源）。编号越大越省电，但醒来越慢：CPU 一停就不能执行代码，只能等中断叫醒。</p>
+<p class="takeaway">低功耗模式可以停掉一部分时钟和振荡器，LPMx.5 还会切断内核电源。选择前先确定下一次事件从哪里来。下一次按键由外部触发，但下一次定时采样必须有时钟继续走。</p>
 
 </section>
 
@@ -306,9 +257,9 @@ window.MathJax = {
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>每个模式关掉什么 <span class="tag">M26.3</span></h2>
 <p class="hook"><span class="zh">LPM 的编号每加一，又多关掉了什么？哪些东西还醒着、还能叫醒 CPU？</span><span class="es">¿Qué consecuencias tiene cada modo de operación?</span></p>
-<p>低功耗模块和时钟模块（M24）是绑在一起的：SR 的四个位直接控制振荡器的开关和时钟信号的使能逻辑（§1 的 UCS 表）。选一个模式，看 SR 怎么变、哪些时钟域熄灭、电流掉到多少：</p>
 <figure class="stage" id="m26-dial">
 <div class="stage-title"><span>Simulador · modo de operación</span><b>自己动手</b></div>
+<p class="lab-tip">设想 Timer_A 正在等 ACLK 的第 32,768 拍。先选 LPM3，沿图找到仍亮着的时钟线。再选 LPM4，观察哪一步切断了原定的唤醒路径。这里看的是没有额外外设请求时的基础状态，时钟请求如何改变结果见 <a href="#s7">§7</a>。</p>
 <div class="stage-canvas">
 <svg aria-labelledby="m26-dial-t" role="img" viewbox="0 0 800 440">
 <title id="m26-dial-t">模式选择器：上方是 SR 的四个模式位和 PMMREGOFF，中间是时钟源、时钟信号和使用者，下方是 VCORE 和相对电流</title>
@@ -623,6 +574,7 @@ window.MathJax = {
 <h2><span class="n">§4</span>改写栈里的 SR <span class="tag">M26.5</span></h2>
 <p class="hook"><span class="zh">如果工作太多，不想塞在 RTI 里，而是要回到 main 去做，RTI 该怎么"放 CPU 一马"？</span><span class="es">Para cambiar de modo, se modifican los bits del SR almacenado en la pila.</span></p>
 <p>在 RTI 里改 CPU 当前的 SR 没用：它此刻本来就是醒着的（0x0040），RETI 一弹栈就被覆盖了。要改的是<b>栈里那份副本</b>。示例程序 LPM_c 正是这样做的：</p>
+<p>只看栈顶的两个字节。低字节原来是 <code>D8</code>，清掉 LPM3 对应的 <code>D0</code> 后剩下 <code>08</code>，也就是 GIE。中断里眼前这份 SR 和稍后 RETI 要恢复的那份，哪一份决定了下一条主程序指令能否执行？</p>
 <figure class="stage" data-ms="3600" data-scene="" id="m26-sc-exit">
 <div class="stage-title"><span>Escena 4 · …_on_exit</span><b>5 步</b></div>
 <div aria-label="动画：在 RTI 里修改栈中的 SR，让 CPU 回到 main" class="stage-canvas" tabindex="0">
@@ -894,7 +846,7 @@ window.MathJax = {
 <div class="stage-title"><span>Escena 8 · tres ejemplos medidos</span><b>5 步</b></div>
 <div aria-label="动画：三个实测例子的电池续航" class="stage-canvas" tabindex="0">
 <svg aria-labelledby="m26-sc-bat-t" role="img" viewbox="0 0 800 300">
-<title id="m26-sc-bat-t">CR2020 电池 125 mAh：LPM4 1.36 微安 3829.65 天；LPM3 加 REFO 4.91 微安 1060.76 天；LPM3 加 XT1 2.41 微安 2161.13 天</title>
+<title id="m26-sc-bat-t">CR2020 电池 125 mAh：LPM4 1.36 微安 3829.66 天；LPM3 加 REFO 4.91 微安 1060.76 天；LPM3 加 XT1 2.41 微安 2161.13 天</title>
 <g data-step="1">
 <text class="tm sm w" x="24" y="36">CR2020 · 125 mAh</text>
 <text class="tz sm y" x="270" y="36">天数 = 125 mAh ÷ Ī ÷ 24 h</text>
@@ -905,7 +857,7 @@ window.MathJax = {
 <text class="tz sm m" x="24" y="114">所有时钟停</text>
 <rect class="bx b" height="32" rx="3" width="400" x="260" y="80"></rect>
 <path class="ln b draw" d="M260 80 H660 V112 H260"></path>
-<text class="tm sm b" x="670" y="102">3829.65 天</text>
+<text class="tm sm b" x="670" y="102">3829.66 天</text>
 </g>
 <g data-step="3">
 <text class="tm sm w" x="24" y="162">LPM3 · 4.91 µA</text>
@@ -928,13 +880,35 @@ window.MathJax = {
 </div>
 <ol class="captions">
 <li data-dur="3600">算法：续航（h）= 电池容量（mAh）÷ 平均电流（mA），再除以 24 得到天数。电池是 CR2020 纽扣电池，125 mAh。</li>
-<li data-dur="4400">例 1 · LPM_consumo1（LPM4，所有端口输出低）：实测 1.36 µA，落在 §2 电流表里 LPM4 的 1.1–1.5 µA 之间→ 125 ÷ 0.00136 ≈ 91 912 h ≈ <b>3829.65 天</b>，十年以上。</li>
+<li data-dur="4400">例 1 · LPM_consumo1（LPM4，所有端口输出低）：实测 1.36 µA，落在 §2 电流表里 LPM4 的 1.1–1.5 µA 之间→ 125 ÷ 0.00136 ≈ 91 912 h ≈ <b>3829.66 天</b>，十年以上。</li>
 <li data-dur="4200">例 2 · LPM_consumo2（LPM3，ACLK = REFO）：实测 4.91 µA → <b>1060.76 天</b>。ACLK 还开着，REFO 振荡器也得一直跑。</li>
-<li data-dur="4400">例 3 · LPM_consumo3（LPM3，ACLK = XT1，P5.4/P5.5 配成 XIN/XOUT）：实测 2.41 µA，落在 §2 电流表里"LPM3 · XT1"的 2.1–2.9 µA 之间 → <b>2161.13 天</b>。同一个模式，换个时钟源，续航翻倍。</li>
+<li data-dur="4400">例 3 · LPM_consumo3（LPM3，ACLK = XT1，P5.4/P5.5 配成 XIN/XOUT）：实测 2.41 µA，落在 §2 电流表里"LPM3 · XT1"的 2.1–2.9 µA 之间 → <b>2161.13 天</b>。在这个纯休眠估算中，换时钟源后续航约为原来的两倍。</li>
 <li data-dur="4800">怎么解释例 2？§2 的电流表里没有"LPM3 + REFO"这一行，所以按 LPM4 的基础电流（1.1–1.5 µA）+ REFO 自身的消耗（典型约 3 µA）来估。除了选模式，还要选对时钟源。</li>
 </ol>
 <p class="stage-note">条长按天数比例画。</p>
 </figure>
+<section id="m26-life" class="micro-life" aria-labelledby="life-title">
+<div class="life-heading">
+<h3 id="life-title">这 1 秒，电荷花在哪儿？</h3>
+<span>125 mAh · CR2020</span>
+</div>
+<label for="life-idle">休眠配置</label>
+<select id="life-idle">
+<option value="2.41">LPM3 + XT1 · 2.41 µA</option>
+<option value="4.91">LPM3 + REFO · 4.91 µA</option>
+<option value="1.36">LPM4 · 1.36 µA</option>
+</select>
+<div class="life-range"><label for="life-work">每秒累计活动时间</label><input id="life-work" type="range" min="0" max="200" value="10" step="1"><output id="life-ms" for="life-work">10 ms</output></div>
+<div class="life-label"><span>时间</span><span id="life-time"></span></div>
+<div class="life-bar" aria-hidden="true"><i id="life-time-bar"></i></div>
+<div class="life-label"><span>电荷</span><span id="life-charge"></span></div>
+<div class="life-bar" aria-hidden="true"><i id="life-charge-bar"></i></div>
+<div class="life-legend"><span>活动</span><span>休眠</span></div>
+<div class="life-values" role="status"><span id="life-uA"></span><strong id="life-days"></strong></div>
+<p class="aside" id="life-note"></p>
+<p class="aside">休眠电流取自上面三组课内测量。活动时按 §2 的 3 V、1 MHz、Flash 执行典型值 360 µA 估算。拖到 0 ms 可复核原表。忽略唤醒过渡、LED 等负载、电池自放电及可用容量变化，结果是理想值。</p>
+</section>
+
 <div class="note">
 <span class="lbl">为什么例 1、例 2 的 ACLK 是 REFO？</span>
 <p>上电默认 ACLK 来自 XT1。但这两个程序没有把 P5.4、P5.5 配成 XIN/XOUT，XT1 起振失败，触发振荡器故障，ACLK 自动切到 REFO（M24 的 fail-safe）。例 3 配了这两个引脚，ACLK 才真正用上晶振。</p>
@@ -949,6 +923,64 @@ window.MathJax = {
 <div class="drills">
 <div class="drill" data-drill="bat"></div>
 </div>
+</section>
+
+<section class="sec" id="objetivos">
+<h2>一秒里只醒十毫秒 <span class="tag">回顾</span></h2>
+<p>把记录器的需求改成每秒自动唤醒一次。写出定时器靠哪一路时钟运行、哪种睡眠模式能保住它、中断返回后 CPU 继续执行还是再睡。最后复算一次平均电流。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M26.1</span>
+<div class="txt"><span>列出 5xx 的 8 种工作模式（AM、LPM0–LPM4、LPM3.5、LPM4.5），说出 F5529 实现了哪 7 种</span><span class="es">Modos de operación; el F5529 no implementa LPM3.5.</span><a href="#s1">→ §1 SR 里的四个开关</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.2</span>
+<div class="txt"><span>说出 SCG1、SCG0、OSCOFF、CPUOFF 在 SR 中的位置（7–4 位），写出 LPM0–LPM4 的位组合</span><span class="es">Bits del SR que controlan los modos de bajo consumo.</span><a href="#s1">→ §1 SR 里的四个开关</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.3</span>
+<div class="txt"><span>说出每个模式下 CPU/MCLK、SMCLK、ACLK、DCO/FLL 的状态，以及三个分组（LPM0/1、LPM2/3、LPM4）</span><span class="es">Consecuencias de cada modo sobre el módulo de reloj.</span><a href="#s2">→ §2 每个模式关掉什么</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.4</span>
+<div class="txt"><span>解释"进入靠写 SR、唤醒只靠中断"；RETI 恢复栈里的 SR = 回到原模式；进入 RTI 时 SR 清零但 SCG0 保留</span><span class="es">Entrada, despertar y salida de LPM0–LPM4.</span><a href="#s3">→ §3 睡下去，被叫醒</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.5</span>
+<div class="txt"><span>区分 __bis/__bic_SR_register 与 …_on_exit 版本，用它们在 RTI 里退出或切换低功耗模式</span><span class="es">Funciones intrínsecas que manipulan el SR guardado en la pila.</span><a href="#s4">→ §4 改写栈里的 SR</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.6</span>
+<div class="txt"><span>比较 LPM_a、LPM_b、LPM_c 三种程序结构；解释 LPM3 时 SR = 0x00D8 的来历</span><span class="es">LPM_a.c, LPM_b.c, LPM_c.c.</span><a href="#s5">→ §5 三个版本</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.7</span>
+<div class="txt"><span>说明 config_puertos_LPM()：未用引脚设为输出低，用 USBKEYPID = 0x9628 解锁后关掉 USB 稳压器</span><span class="es">Configuración de puertos y del módulo USB para bajo consumo.</span><a href="#s5b">→ §5 省电的端口配置</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.8</span>
+<div class="txt"><span>说明 LPM4.5：PMMREGOFF、VCORE 断电、RAM 与寄存器丢失、只能经 BOR 醒来；core 电压等级 0 时 MCLK 上限 8 MHz</span><span class="es">LPMx.5 y el módulo PMM.</span><a href="#s6">→ §6 连 core 一起断电</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.9</span>
+<div class="txt"><span>解释外设的时钟请求，以及 UCSCTL8 中 ACLKREQEN、MCLKREQEN、SMCLKREQEN 的作用</span><span class="es">Periféricos y modos de bajo consumo.</span><a href="#s7">→ §7 外设要时钟</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M26.10</span>
+<div class="txt"><span>说出在 LaunchPad 上怎样测电流，用"容量 ÷ 平均电流"估算续航，复现 §8 的三个例子</span><span class="es">Duración de la batería (ejemplos 1–3).</span><a href="#s8">→ §8 测电流，算续航</a></div>
+<button aria-pressed="false" class="chk" data-obj="M26.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M26"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
 </section>
 
 <section class="sec" id="quiz">
@@ -1073,7 +1105,7 @@ window.MathJax = {
 <button data-o="c" type="button"><span class="k">C</span>约 3830 天</button>
 <button data-o="d" type="button"><span class="k">D</span>约 91 912 天</button>
 </div>
-<p class="why"><b>C。</b>125 ÷ 0.00136 ≈ 91 912 h，÷ 24 ≈ 3830 天（§8 例 1：3829.65 天）。D 忘了除以 24（§8）。</p>
+<p class="why"><b>C。</b>125 ÷ 0.00136 ≈ 91 912 h，÷ 24 ≈ 3830 天（§8 例 1：3829.66 天）。D 忘了除以 24（§8）。</p>
 </div>
 </div>
 <div class="score" data-score=""><span class="val"></span><button class="btn" type="button">重做</button></div>
@@ -1108,7 +1140,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1219,5 +1251,6 @@ window.MathJax = {
   show("LPM3");
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

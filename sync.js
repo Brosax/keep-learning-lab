@@ -51,6 +51,11 @@
     return { lang: lang, slug: slug, file: file };
   }
 
+  function isSpanishEmp() {
+    var rt = detectRoute();
+    return !!rt && rt.lang === "es" && rt.slug === "emp";
+  }
+
   function isEnglishPage() {
     var rt = detectRoute();
     if (rt) return rt.lang === "en";
@@ -189,16 +194,24 @@
     "no-google-client-id": "Google Client ID not configured yet",
     net: "Cannot reach sync server right now (saved locally)"
   };
+  var TEXT_ES = {
+    off: "Progreso local. Inicia sesión con Google en la portada para sincronizarlo.",
+    busy: "Sincronizando el progreso…",
+    auth: "Tu sesión de Google ha caducado. Vuelve a iniciar sesión.",
+    "no-db": "La base de datos no está conectada. El progreso se guarda en este dispositivo.",
+    "no-google-client-id": "El acceso con Google aún no está configurado.",
+    net: "No hay conexión con el servidor. El progreso se guarda en este dispositivo."
+  };
   function hhmm(ms) {
     var d = new Date(ms);
     return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
   }
   function text() {
-    var en = isEnglishPage();
-    var T = en ? TEXT_EN : TEXT_ZH;
+    var en = isEnglishPage(), es = isSpanishEmp();
+    var T = es ? TEXT_ES : en ? TEXT_EN : TEXT_ZH;
     var u = cfg().user;
     var who = u && (u.name || u.email) ? (u.name || u.email) + " · " : "";
-    if (state === "ok") return who + (en ? "Synced · " : "已同步 · ") + hhmm(cfg().last || Date.now());
+    if (state === "ok") return who + (es ? "Sincronizado · " : en ? "Synced · " : "已同步 · ") + hhmm(cfg().last || Date.now());
     if (state === "err") return T[detail] || T.net;
     return T[state] || "";
   }
@@ -230,14 +243,16 @@
       dot.appendChild(lbl);
       slot.appendChild(dot);
     }
-    var en = isEnglishPage();
+    var en = isEnglishPage(), es = isSpanishEmp();
     dot.setAttribute("data-s", state);
     dot.title = text();
     dot.setAttribute("aria-label", text());
     var lblEl = dot.querySelector(".sync-dot-lbl");
     if (lblEl) {
       var u = cfg().user;
-      if (en) {
+      if (es) {
+        lblEl.textContent = state === "ok" && u ? (u.name || "Sincronizado") : state === "busy" ? "Sincronizando" : state === "err" ? "Error de sincronización" : "Sincronizar";
+      } else if (en) {
         lblEl.textContent = state === "ok" && u ? (u.name || "Synced") : state === "busy" ? "Syncing" : state === "err" ? "Sync Issue" : "Cloud Sync";
       } else {
         lblEl.textContent = state === "ok" && u ? (u.name || "已同步") : state === "busy" ? "同步中" : state === "err" ? "同步异常" : "云同步";
@@ -362,7 +377,7 @@
     var app = getActiveCourseApp();
     if (!app) return;
     var rt = detectRoute() || { lang: "zh", slug: "", file: "index.html" };
-    var en = isEnglishPage();
+    var en = isEnglishPage(), es = isSpanishEmp();
     var p = computeAppProgress(app);
     var body = drawerEl.querySelector(".os-dr-body");
     if (!body) return;
@@ -384,7 +399,7 @@
         var stTxt = (cp.k >= cp.n && cp.n > 0 ? "✓ " : "") + cp.k + "/" + cp.n + (cp.quiz ? " · Q:" + cp.quiz : "");
         return '<a class="os-dr-item' + (isCur ? " cur" : "") + '" href="' + esc(ch.file) + '">' +
           '<div class="os-dr-left">' +
-            '<span class="os-dr-code">' + esc(ch.mods || ch.code) + (isCur ? (en ? " · CURRENT" : " · 当前") : "") + '</span>' +
+            '<span class="os-dr-code">' + esc(ch.mods || ch.code) + (isCur ? (es ? " · ACTUAL" : en ? " · CURRENT" : " · 当前") : "") + '</span>' +
             '<span class="os-dr-es">' + esc(ch.es) + '</span>' +
             '<span class="os-dr-zh">' + esc(ch.zh) + '</span>' +
           '</div>' +
@@ -393,7 +408,7 @@
       }).join("");
       groupsHtml.push(
         '<div class="os-dr-group">' +
-          '<div class="os-dr-group-hd">' + (en ? "Unit " : "单元 ") + tm.t + " · " + esc(tm.es) + '</div>' +
+          '<div class="os-dr-group-hd">' + (es ? "Tema " : en ? "Unit " : "单元 ") + tm.t + " · " + esc(tm.es) + '</div>' +
           '<div class="os-dr-list">' + rows + '</div>' +
         '</div>'
       );
@@ -401,24 +416,25 @@
 
     body.innerHTML = groupsHtml.length
       ? groupsHtml.join("")
-      : '<p style="color:var(--muted,#888);font-size:13px;">' + (en ? "No matching chapters found." : "没有找到匹配的章节。") + '</p>';
+      : '<p style="color:var(--muted,#888);font-size:13px;">' + (es ? "No hay temas que coincidan." : en ? "No matching chapters found." : "没有找到匹配的章节。") + '</p>';
   }
 
   function ensureDrawer() {
     if (drawerEl) return drawerEl;
     var rt = detectRoute() || { lang: "zh", slug: "micro", file: "index.html" };
-    var en = isEnglishPage();
+    var en = isEnglishPage(), es = isSpanishEmp();
     var backdrop = document.createElement("div");
     backdrop.className = "os-drawer-backdrop";
     backdrop.hidden = true;
 
+    var tabLabelsEs = { micro: "Microcontroladores", emp: "Linux y POSIX", ei: "Entornos inteligentes" };
     var tabsHtml = COURSE_META.map(function (cm) {
       var isCur = cm.slug === rt.slug;
       var targetLang = (en && EN_READY.indexOf(cm.slug) >= 0) ? "en" : "zh";
       var href = isCur ? "index.html" : ("../../" + targetLang + "/" + cm.slug + "/index.html");
       return '<a class="os-dr-course-tab' + (isCur ? " on" : "") + '" href="' + esc(href) + '">' +
         '<div>' + esc(cm.code) + '</div>' +
-        '<div style="font-size:10px;opacity:.75;font-weight:400;">' + esc(en ? cm.en.split(" ")[0] : cm.zh.split(" ")[0]) + '</div>' +
+        '<div style="font-size:10px;opacity:.75;font-weight:400;">' + esc(es ? tabLabelsEs[cm.slug] || cm.code : en ? cm.en.split(" ")[0] : cm.zh.split(" ")[0]) + '</div>' +
       '</a>';
     }).join("");
 
@@ -426,19 +442,19 @@
     var syncHref = HOME + (en ? "?lang=en#sync" : "#sync");
 
     backdrop.innerHTML =
-      '<aside class="os-drawer" role="dialog" aria-label="' + (en ? "Chapter Index & Series Switcher" : "篇章目录与专题切换") + '">' +
+      '<aside class="os-drawer" role="dialog" aria-label="' + (es ? "Índice y cursos" : en ? "Chapter Index & Series Switcher" : "篇章目录与专题切换") + '">' +
         '<div class="os-dr-hd">' +
           '<div class="os-dr-top">' +
-            '<span class="os-dr-title">' + (en ? "Chapter Index & Series Switcher" : "全篇目录与专题切换") + '</span>' +
-            '<button type="button" class="os-dr-close">' + (en ? "Close ✕" : "关闭 ✕") + '</button>' +
+            '<span class="os-dr-title">' + (es ? "Índice y cursos" : en ? "Chapter Index & Series Switcher" : "全篇目录与专题切换") + '</span>' +
+            '<button type="button" class="os-dr-close">' + (es ? "Cerrar ✕" : en ? "Close ✕" : "关闭 ✕") + '</button>' +
           '</div>' +
           '<div class="os-dr-courses">' + tabsHtml + '</div>' +
-          '<input type="search" class="os-dr-search" placeholder="' + (en ? "Filter chapters by keyword or code…" : "搜索本系列章节（如 UART、PWM、pthread…）") + '">' +
+          '<input type="search" class="os-dr-search" placeholder="' + (es ? "Buscar por palabra o código…" : en ? "Filter chapters by keyword or code…" : "搜索本系列章节（如 UART、PWM、pthread…）") + '">' +
         '</div>' +
         '<div class="os-dr-body"></div>' +
         '<div class="os-dr-foot">' +
-          '<a href="' + esc(portalHref) + '">' + (en ? "← Keep Learning Lab Index" : "← 返回 Keep Learning Lab 索引") + '</a>' +
-          '<a href="' + esc(syncHref) + '">' + (en ? "Google Cloud Sync →" : "Google 进度云同步 →") + '</a>' +
+          '<a href="' + esc(portalHref) + '">' + (es ? "← Portada de Keep Learning Lab" : en ? "← Keep Learning Lab Index" : "← 返回 Keep Learning Lab 索引") + '</a>' +
+          '<a href="' + esc(syncHref) + '">' + (es ? "Sincronizar con Google →" : en ? "Google Cloud Sync →" : "Google 进度云同步 →") + '</a>' +
         '</div>' +
       '</aside>';
 
@@ -480,7 +496,7 @@
 
     var topbarIn = topbar.querySelector(".topbar-in") || topbar;
     var rt = detectRoute();
-    var en = isEnglishPage();
+    var en = isEnglishPage(), es = isSpanishEmp();
 
     /* 1. 确保 .crumbs 与 KEEP LEARNING LAB // 品牌徽标存在 */
     var crumbs = topbarIn.querySelector(".crumbs");
@@ -492,7 +508,7 @@
         var hub = document.createElement("a");
         hub.className = "hub";
         hub.href = HOME + (en ? "?lang=en" : "");
-        hub.title = en ? "Back to Keep Learning Lab Index" : "返回 Keep Learning Lab 索引主页";
+        hub.title = es ? "Volver a la portada de Keep Learning Lab" : en ? "Back to Keep Learning Lab Index" : "返回 Keep Learning Lab 索引主页";
         hub.textContent = "KEEP LEARNING LAB";
         var sep = document.createElement("span");
         sep.className = "sep";
@@ -508,7 +524,7 @@
       var hubEl = crumbs.querySelector(".hub");
       if (hubEl) {
         hubEl.href = HOME + (en ? "?lang=en" : "");
-        hubEl.title = en ? "Back to Keep Learning Lab Index" : "返回 Keep Learning Lab 索引主页";
+        hubEl.title = es ? "Volver a la portada de Keep Learning Lab" : en ? "Back to Keep Learning Lab Index" : "返回 Keep Learning Lab 索引主页";
         hubEl.innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
           '<span class="hub-full">KEEP LEARNING LAB</span><span class="hub-short">KLL</span>';
@@ -518,14 +534,16 @@
     /* 1b. 内页去课程化文案修正（不改动静态 HTML 哈希） */
     var homeEyebrow = document.querySelector(".home-head .eyebrow");
     if (homeEyebrow) {
-      homeEyebrow.textContent = en ? "KEEP LEARNING LAB // Interactive Visual Notes" : "KEEP LEARNING LAB // 互动图解与技术笔记";
+      homeEyebrow.textContent = es ? "KEEP LEARNING LAB // Apuntes interactivos" : en ? "KEEP LEARNING LAB // Interactive Visual Notes" : "KEEP LEARNING LAB // 互动图解与技术笔记";
     }
     var commFoot = document.querySelector("footer.community-foot");
     if (commFoot) {
       var portalUrl = HOME + (en ? "?lang=en" : "");
-      commFoot.innerHTML = en
-        ? '<span>KEEP LEARNING LAB // Interactive Visual Notes &amp; Personal Knowledge Archive</span><a href="' + esc(portalUrl) + '">← Back to Keep Learning Lab Index</a>'
-        : '<span>KEEP LEARNING LAB // 互动图解与个人知识库</span><a href="' + esc(portalUrl) + '">← 返回 Keep Learning Lab 总览</a>';
+      commFoot.innerHTML = es
+        ? '<span>KEEP LEARNING LAB // Apuntes interactivos y archivo personal</span><a href="' + esc(portalUrl) + '">← Portada de Keep Learning Lab</a>'
+        : en
+          ? '<span>KEEP LEARNING LAB // Interactive Visual Notes &amp; Personal Knowledge Archive</span><a href="' + esc(portalUrl) + '">← Back to Keep Learning Lab Index</a>'
+          : '<span>KEEP LEARNING LAB // 互动图解与个人知识库</span><a href="' + esc(portalUrl) + '">← 返回 Keep Learning Lab 总览</a>';
     }
 
     /* 2. 右侧工具栏：全篇目录抽屉按钮 + 中/EN 切换 + 云同步状态点 */
@@ -543,10 +561,10 @@
       chapBtnEl.type = "button";
       chapBtnEl.className = "os-chap-btn";
       chapBtnEl.setAttribute("aria-expanded", "false");
-      chapBtnEl.title = en ? "Open full chapter index & series switcher (Alt+M)" : "展开全篇目录与专题切换 (Alt+M)";
+      chapBtnEl.title = es ? "Abrir el índice y cambiar de curso (Alt+M)" : en ? "Open full chapter index & series switcher (Alt+M)" : "展开全篇目录与专题切换 (Alt+M)";
       chapBtnEl.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>' +
-        '<span class="os-chap-lbl">' + (en ? "Index" : "全篇目录") + '</span>' +
+        '<span class="os-chap-lbl">' + (es ? "Índice" : en ? "Index" : "全篇目录") + '</span>' +
         '<span class="os-chap-cnt">' + p.k + '/' + p.n + '</span>';
       chapBtnCntEl = chapBtnEl.querySelector(".os-chap-cnt");
       chapBtnEl.addEventListener("click", function () { toggleDrawer(); });
@@ -580,6 +598,24 @@
         }
         langBox.appendChild(link);
       });
+      if (rt.slug === "emp") {
+        // The Spanish edition has fewer animations. Fall back to the same
+        // section when switching from an edition-specific example.
+        var keepEmpPosition = function () {
+          var anchor = location.hash;
+          var target = anchor && document.getElementById(anchor.slice(1));
+          if (!target) anchor = "";
+          else if (!/^#(lab|abi|objetivos|quiz|terminos|practica|s[1-8]|s2c|s3b|bloque[1-4]|sc-(boot|pins|fork|drift|flujo|udp|tcp|endian|capas))$/.test(anchor)) {
+            var section = target.closest("section.sec[id]");
+            anchor = section ? "#" + section.id : "";
+          }
+          Array.prototype.forEach.call(langBox.querySelectorAll("a"), function (link) {
+            link.hash = target && link.hreflang === rt.lang ? location.hash : anchor;
+          });
+        };
+        keepEmpPosition();
+        window.addEventListener("hashchange", keepEmpPosition);
+      }
       tools.appendChild(langBox);
     }
 
@@ -861,11 +897,11 @@
       return;
     }
     if (document.querySelector(".sync-toast")) return;
-    var en = isEnglishPage();
+    var en = isEnglishPage(), es = isSpanishEmp();
     var t = document.createElement("div");
     t.className = "sync-toast";
     t.setAttribute("role", "status");
-    t.innerHTML = '<span>' + (en ? "New learning progress synced from cloud" : "云端同步了新的学习进度") + '</span><button type="button">' + (en ? "Reload" : "刷新页面") + '</button>';
+    t.innerHTML = '<span>' + (es ? "Se ha sincronizado el progreso con la nube" : en ? "New learning progress synced from cloud" : "云端同步了新的学习进度") + '</span><button type="button">' + (es ? "Recargar" : en ? "Reload" : "刷新页面") + '</button>';
     t.querySelector("button").addEventListener("click", function () { location.reload(); });
     document.body.appendChild(t);
   }

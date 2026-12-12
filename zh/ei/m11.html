@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M11 El mapa del tesoro · EI</title>
+<title>M11 从一盏灯看懂智能环境 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
   .grid3.g4 { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
   .calc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
@@ -38,19 +39,20 @@
   details.m11-orig[open] > summary { margin-bottom: 8px; }
   .s-dashbox { fill: var(--surface); stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 5 4; }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="章节" class="chain" data-chain="M11"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 1 · Introducción · M11</div>
-<h1>El mapa del tesoro</h1>
-<p class="zh">藏宝图——智能环境技术总览</p>
+<h1>从一盏灯看懂智能环境</h1>
+<p class="zh" lang="es">El mapa del tesoro</p>
 <div class="meta">
 
 <span><b>11</b> 个学习目标</span>
@@ -58,77 +60,31 @@
 
 
 </div>
-<p class="lede">智能环境用到的技术多得惊人。这一章是整门课的“藏宝图”：把相关技术从微电子一路排到设计方法，顺带复习这些基础概念，并标出硕士 SEEI 的哪门课负责哪一块。11 个学习目标大多是“区分 A 和 B”，所以本页用了很多对比表和配对练习。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">1.1.1</span>
-<div class="txt"><span>区分 DSP、GPU、GPP 和 uC</span><span class="es">Distinguir entre DSP, GPU, GPP y uC.</span><a href="#s3">→ §3 四种可编程处理器</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.2</span>
-<div class="txt"><span>区分 middleware、SO、máquina virtual 和 virtualización</span><span class="es">Distinguir entre middleware, SO, máquina virtual y virtualización.</span><a href="#s6">→ §6 四种软件抽象层</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.3</span>
-<div class="txt"><span>定义 SoC（片上系统）</span><span class="es">Definir el concepto de SoC.</span><a href="#s4">→ §4 SoC 与 sistema empotrado</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.4</span>
-<div class="txt"><span>定义 sistema empotrado（嵌入式系统）</span><span class="es">Definir el concepto de sistema empotrado.</span><a href="#s4">→ §4 SoC 与 sistema empotrado</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.5</span>
-<div class="txt"><span>区分 usabilidad 和 accesibilidad</span><span class="es">Distinguir entre usabilidad y accesibilidad.</span><a href="#s11">→ §11 Interacción</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.6</span>
-<div class="txt"><span>区分不同的编程层次（C、C++、WSDL）</span><span class="es">Distinguir entre diferentes niveles de programación (C, C++, WSDL).</span><a href="#s5">→ §5 编程的抽象层次</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.7</span>
-<div class="txt"><span>区分不同类型的通信网络（WLAN、WPAN、BAN、4G、PLC）</span><span class="es">Distinguir entre diferentes tipos de redes de comunicaciones (WLAN, WPAN, BAN, 4G y PLC).</span><a href="#s9">→ §9 Conectividad</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.8</span>
-<div class="txt"><span>区分人工智能的基本技术（预测算法、自动决策算法、machine learning、智能体）</span><span class="es">Distinguir entre técnicas básicas de inteligencia artificial (algoritmo predictivo, de toma de decisión automático, machine learning y agente inteligente).</span><a href="#s10">→ §10 Inteligencia</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.9</span>
-<div class="txt"><span>区分不同的供电方式（电网、燃料电池、电池、超级电容、能量收集）</span><span class="es">Distinguir entre diferentes sistemas de alimentación (red eléctrica, pilas de combustible, baterías, supercondensadores y tecnologías de energy harvesting).</span><a href="#s8">→ §8 Energía</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.10</span>
-<div class="txt"><span>定义 sensor inteligente（智能传感器）</span><span class="es">Definir el concepto de sensor inteligente.</span><a href="#s7">→ §7 Sensorización</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">1.1.11</span>
-<div class="txt"><span>识别软硬件协同设计（codiseño hardware/software）的各个阶段</span><span class="es">Identificar las etapas de un codiseño hardware/software.</span><a href="#s12">→ §12 Codiseño hardware/software</a></div>
-<button aria-pressed="false" class="chk" data-obj="1.1.11" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M11"><span class="val">0 / 11 已掌握</span><span class="bar"><i></i></span></div>
+<p class="lede">推开阅览室的门，书桌上只有灯和椅子。坐下灯亮，起身灯灭。要画出背后那台看不见的计算机，你会先在图上标出哪三个位置？</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">比较频率、电压与功耗 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 12 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>藏宝图：九把钥匙和对应的课程</a>
+<a href="#s2"><span>&#167;2</span>Miniaturización：从晶体管到处理器</a>
+<a href="#s3"><span>&#167;3</span>四种可编程处理器</a>
+<a href="#s4"><span>&#167;4</span>Integración：SoC 与 sistema empotrado</a>
+<a href="#s5"><span>&#167;5</span>编程的抽象层次</a>
+<a href="#s6"><span>&#167;6</span>四种软件抽象层</a>
+<a href="#s7"><span>&#167;7</span>Sensorización：sensor inteligente</a>
+<a href="#s8"><span>&#167;8</span>Energía：五种供电方式</a>
+<a href="#s9"><span>&#167;9</span>Conectividad：五种网络</a>
+<a href="#s10"><span>&#167;10</span>Inteligencia：四种 IA 技术</a>
+<a href="#s11"><span>&#167;11</span>Interacción：usabilidad 与 accesibilidad</a>
+<a href="#s12"><span>&#167;12</span>Codiseño hardware/software</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>藏宝图：九把钥匙和对应的课程 <span class="tag plain">总览</span></h2>
-<p>信息社会建立在三根主柱上：<b>microelectrónica</b>（微电子）、<b>informática</b>（计算机）和 <b>telecomunicaciones</b>（电信）。把这些技术的演进画出来，就是一张真正的“藏宝图”：</p>
+<p class="ei-entry">先在地图上找到 Sensorización，想象椅垫把压力变化变成读数。再找 Inteligencia，判断现在需不需要照明。最后展开技术名词表，在 El entorno 这一行找到 Actuadores，想想谁把控制指令变成了光。沿途经过的芯片、软件和网络，才有了具体的工作。</p>
+<p>椅子里那块电路由 <b>microelectrónica</b>（微电子）实现，判定规则由 <b>informática</b>（计算机）表达，分散在桌边与门口的设备靠 <b>telecomunicaciones</b>（电信）交换消息。教材把这三个领域画在技术地图的底部。</p>
 
-<p>读图要点：</p>
+<details class="ei-debrief"><summary>查看原图从边缘到中央的技术名词</summary>
 <div class="tbl-wrap">
 <table>
 <thead><tr><th>领地（图边缘）</th><th>沿路的关键词（从边缘走向中央）</th></tr></thead>
@@ -145,7 +101,8 @@
 </table>
 </div>
 <p class="aside">图中的缩写 BN、FL、HMM、LPS、COP 没有展开，一般理解为 Bayesian Networks（贝叶斯网络）、Fuzzy Logic（模糊逻辑）、Hidden Markov Models（隐马尔可夫模型）、Linear Power Supply（线性电源，与 SMPS 相对）、Component-Oriented Programming（面向组件编程）。</p>
-<p>下面这张可点击的图把同样的内容按本页的章节（§2–§12）重新排成一张学习地图。<b>点击每一块</b>，看它讲什么、对应本页哪一节、硕士里哪门课负责。</p>
+</details>
+<p>在图上点选每一块，就能看到它与本章小节、相关专业课的对应关系。试着把刚才的一次开灯拆到不同格子里。</p>
 <div class="stack" data-explain="ei">
 <figure>
 <div class="fig">
@@ -319,13 +276,13 @@
 
 <section class="sec" id="s2">
 <h2><span class="n">§2</span>Miniaturización：从晶体管到处理器 <span class="tag plain">背景</span></h2>
-<p>晶体管 1947 年发明。60 年代，Intel 的工程师 Gordon Moore 观察到：集成电路上的晶体管数每 18 个月翻一番。这个趋势长期成立，于是成了著名的 <b class="t">ley de Moore (ES) / Moore's law (EN)</b>——摩尔定律。</p>
+<p>1947 年，第一只点接触晶体管诞生。1965 年，时任仙童半导体工程师的 Gordon Moore 观察到，单位成本最低的集成电路所含元件数约每年翻一番。1975 年，他把后续节奏调整为约两年翻一番。<b class="t">ley de Moore / Moore’s law</b> 描述的是一段产业趋势。常听到的“18 个月”是后来的概括。</p>
 <div class="note warm">
 <span class="lbl">易错点</span>
 <p>“18 个月”这个数字要修正：实际趋势是<b>每 2 年</b>翻一番；2015 年以后周期拉长到 <b>2.5–3 年</b>。</p>
 </div>
 
-<p>晶体管数为什么能暴涨？靠 <b class="t">fotolitografía (ES) / photolithography (EN)</b>——光刻：在硅衬底上一层层沉积金属或掺杂硅的 patrones（图形），这些图形构成晶体管。然后一层层往上搭：</p>
+<p>怎样在一块硅上放进更多器件？<b class="t">fotolitografía / photolithography</b> 即光刻。光把图形转移到感光材料上，再配合刻蚀、沉积和掺杂等工序，反复形成器件和互连。从逻辑功能上看，可以这样逐层组合。</p>
 <div class="flow">
 <div class="cell"><span class="eyebrow">第 1 层</span><h3>Transistores</h3><p>由光刻出的图形构成。</p></div>
 <span aria-hidden="true" class="arrow">→</span>
@@ -333,7 +290,7 @@
 <span aria-hidden="true" class="arrow">→</span>
 <div class="cell"><span class="eyebrow">第 3 层</span><h3>CPU / procesador</h3><p>运算逻辑单元、寄存器、位矩阵（存储器的基础）和控制电路，组合成中央处理器。</p></div>
 </div>
-<p>要精确刻出图形，光的波长至少要和线条一样小，所以光刻用的波长越来越短；材料和结构的变化也在延续摩尔定律。CPU 的 <b class="t">feature size (EN)</b>——特征尺寸（栅长）已小于 3 nm（IBM 2021 年宣布了 2 nm 技术）。代价是制造设备的成本飙升，但销量越来越大，厂商并没有停下。</p>
+<p>光刻分辨率取决于波长、数值孔径和工艺。多重图形化等技术可以形成小于光源波长的线条。现代工艺中的“3 nm”“2 nm”是节点名称，不能直接拿来当作晶体管的实测栅长。比较 <b class="t">feature size</b> 时，先问清量的是哪一个结构。</p>
 <p>由此有了很多种数字芯片（chip 是集成电路的同义词）：</p>
 <div class="grid3 g4">
 <div class="cell"><span class="eyebrow">专用</span><h3>ASIC</h3><p>Application Specific Integrated Circuit：为一个很具体的用途设计。</p></div>
@@ -341,29 +298,39 @@
 <div class="cell"><span class="eyebrow">可编程</span><h3>执行指令序列</h3><p>通用处理器（microprocesador）、DSP、GPU 等。<a href="#s3">→ §3</a></p></div>
 <div class="cell"><span class="eyebrow">存储</span><h3>Memorias</h3><p>SRAM、DDR、Flash 等，存放程序代码和数据。</p></div>
 </div>
-<p><b>极限是功耗。</b>晶体管变小，本可以集成更多功能、跑得更快（栅长变小，电容效应也变小，时钟可以更快）。但功耗挡住了这条路：</p>
+<p>回到椅垫下的控制器。换一颗主频更高的芯片，一次判断或许能更快结束。要知道耗电会怎样变化，还得同时测量工作时的功率和工作的持续时间。</p>
 
 <div class="note">
-<span class="lbl">CMOS 芯片的功耗</span>
-<p>功耗正比于芯片的电容效应、时钟频率和电源电压平方的乘积：<code>P ∝ C · f · V²</code></p>
-<p>降功耗的办法：散热器、降低电源电压、新材料，以及 <b>gestión energética inteligente</b>（智能能耗管理）。处理器厂商在主频达到约 4 GHz 时放弃继续提频，转而在一块芯片里集成多个核：<b class="t">multicore (EN)</b>——多核。</p>
+<span class="lbl">CMOS 芯片的动态功率</span>
+<p>电路翻转活动率相同时，动态功率近似满足 <code>P ∝ C · f · V²</code>。C 是等效开关电容，f 是时钟频率，V 是供电电压。</p>
+<p>降低电压可以显著减小动态功率，散热器则帮助排走已经产生的热。随着功率密度增加，单靠提频越来越难维持性能增长。<b class="t">multicore</b> 多核设计让部分工作可以并行执行。约 4 GHz 是一段发展史中的典型频率，很多处理器可以超过它。</p>
 </div>
 
 
-<p class="aside">还有一个问题：晶体管太小时开关性能变差，不该导通时也会耗电（这通常叫漏电流 leakage）。</p>
-<p><b>算一算：</b>以一块参考芯片为 1，拖动滑块改变 C、f、V，看相对功耗怎么变。</p>
+<p class="aside">这里忽略了静态功率。即使开关没有翻转，漏电流也会消耗能量。</p>
+<div id="ei-lab" class="ei-investigate" tabindex="-1">
+<h3>比较频率、电压与功耗</h3>
+<p>任务相同，给处理器双倍时钟，是否也要为这次计算付出双倍能量？先保留 C 和 V，仅把 f 翻倍。再让 V 降到原值的八成，比较瞬时功率和完成一份工作的耗能。</p>
+</div>
 <div class="calc" id="cmos">
 <div class="calc-row"><label for="m11-c">C · 电容效应</label><input id="m11-c" max="2" min="0.5" step="0.1" type="range" value="1"/><output data-out="c">1.0×</output></div>
 <div class="calc-row"><label for="m11-f">f · 时钟频率</label><input id="m11-f" max="2" min="0.5" step="0.1" type="range" value="1"/><output data-out="f">1.0×</output></div>
 <div class="calc-row"><label for="m11-v">V · 电源电压</label><input id="m11-v" max="1.5" min="0.5" step="0.05" type="range" value="1"/><output data-out="v">1.00×</output></div>
 <div aria-live="polite" class="calc-out"><span class="calc-f">P ∝ C · f · V² = 1.0 × 1.0 × 1.00² = </span><b class="calc-r">1.00 ×</b></div>
+<div class="ei-ratios" aria-live="polite">
+<div><span>动态功率 P</span><meter min="0" max="2" value="1" aria-label="相对动态功率"></meter><b></b></div>
+<div><span>用时 t</span><meter min="0" max="2" value="1" aria-label="相对用时"></meter><b></b></div>
+<div><span>能耗 P × t</span><meter min="0" max="2" value="1" aria-label="相对动态能耗"></meter><b></b></div>
+</div>
 <p class="aside calc-tip"></p>
 <div class="stepper-ctl">
 <button class="btn" data-pre="v" type="button">V 降低 20%</button>
 <button class="btn" data-pre="f" type="button">f 翻倍</button>
+<button class="btn" data-pre="both" type="button">f 翻倍且 V 降低 20%</button>
 <button class="btn" data-pre="r" type="button">重置</button>
 </div>
 </div>
+<details class="ei-debrief"><summary>相同的任务会消耗更多能量吗？</summary><p>站内对照假定指令数和每周期完成的工作不变，所以时间与 f 成反比。只把频率翻倍，动态功率翻倍，运行时间减半，两者相乘仍是 1。若供电电压也能降到 0.8 倍，理想动态能耗就成了 0.64 倍。实际芯片在低电压下未必能维持高频率。若省下的时间都在休眠，可以用 <a href="m26.html#ei-lab">M26 的节点电流表</a>把空闲期间的开销也算进去。</p></details>
 
 </section>
 
@@ -1342,6 +1309,69 @@ public:
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>给阅览室补一张结构图 <span class="tag plain">学习目标</span></h2>
+<p>从一次入座开始，把传感器、处理器、软件、通信和执行器依次标出来。若电池只能维持一个月，指出要先测哪一项功耗，再勾选你能解释的目标。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">1.1.1</span>
+<div class="txt"><span>区分 DSP、GPU、GPP 和 uC</span><span class="es">Distinguir entre DSP, GPU, GPP y uC.</span><a href="#s3">→ §3 四种可编程处理器</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.2</span>
+<div class="txt"><span>区分 middleware、SO、máquina virtual 和 virtualización</span><span class="es">Distinguir entre middleware, SO, máquina virtual y virtualización.</span><a href="#s6">→ §6 四种软件抽象层</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.3</span>
+<div class="txt"><span>定义 SoC（片上系统）</span><span class="es">Definir el concepto de SoC.</span><a href="#s4">→ §4 SoC 与 sistema empotrado</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.4</span>
+<div class="txt"><span>定义 sistema empotrado（嵌入式系统）</span><span class="es">Definir el concepto de sistema empotrado.</span><a href="#s4">→ §4 SoC 与 sistema empotrado</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.5</span>
+<div class="txt"><span>区分 usabilidad 和 accesibilidad</span><span class="es">Distinguir entre usabilidad y accesibilidad.</span><a href="#s11">→ §11 Interacción</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.6</span>
+<div class="txt"><span>区分不同的编程层次（C、C++、WSDL）</span><span class="es">Distinguir entre diferentes niveles de programación (C, C++, WSDL).</span><a href="#s5">→ §5 编程的抽象层次</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.7</span>
+<div class="txt"><span>区分不同类型的通信网络（WLAN、WPAN、BAN、4G、PLC）</span><span class="es">Distinguir entre diferentes tipos de redes de comunicaciones (WLAN, WPAN, BAN, 4G y PLC).</span><a href="#s9">→ §9 Conectividad</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.8</span>
+<div class="txt"><span>区分人工智能的基本技术（预测算法、自动决策算法、machine learning、智能体）</span><span class="es">Distinguir entre técnicas básicas de inteligencia artificial (algoritmo predictivo, de toma de decisión automático, machine learning y agente inteligente).</span><a href="#s10">→ §10 Inteligencia</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.9</span>
+<div class="txt"><span>区分不同的供电方式（电网、燃料电池、电池、超级电容、能量收集）</span><span class="es">Distinguir entre diferentes sistemas de alimentación (red eléctrica, pilas de combustible, baterías, supercondensadores y tecnologías de energy harvesting).</span><a href="#s8">→ §8 Energía</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.10</span>
+<div class="txt"><span>定义 sensor inteligente（智能传感器）</span><span class="es">Definir el concepto de sensor inteligente.</span><a href="#s7">→ §7 Sensorización</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">1.1.11</span>
+<div class="txt"><span>识别软硬件协同设计（codiseño hardware/software）的各个阶段</span><span class="es">Identificar las etapas de un codiseño hardware/software.</span><a href="#s12">→ §12 Codiseño hardware/software</a></div>
+<button aria-pressed="false" class="chk" data-obj="1.1.11" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M11"><span class="val">0 / 11 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">20 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
@@ -1375,7 +1405,7 @@ public:
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
 <script>
 
 (function () {
@@ -1398,15 +1428,22 @@ public:
     else t = "功耗是参考芯片的 " + n(P, 2) + " 倍。";
     if (Math.abs(V - 1) > 0.001) t += "电压是平方项：V × " + n(V, 2) + " 单独就让功耗 × " + n(V * V, 2) + "。";
     else t += "试试只调 V：它对功耗的影响是平方关系。";
-    tip.textContent = t;
+    tip.textContent = "三条均以参考芯片完成同一工作为 1。假定用时与时钟频率成反比。" + t;
+    var limit = Math.max(2, P, 1 / F, P / F);
+    [P, 1 / F, P / F].forEach(function (value, j) {
+      var row = root.querySelector(".ei-ratios").children[j];
+      row.querySelector("meter").max = limit;
+      row.querySelector("meter").value = value;
+      row.querySelector("b").textContent = n(value, 2) + "×";
+    });
   }
   [c, f, v].forEach(function (x) { x.addEventListener("input", render); });
   Array.prototype.slice.call(root.querySelectorAll("[data-pre]")).forEach(function (b) {
     b.addEventListener("click", function () {
       var p = b.getAttribute("data-pre");
       c.value = 1;
-      f.value = p === "f" ? 2 : 1;
-      v.value = p === "v" ? 0.8 : 1;
+      f.value = (p === "f" || p === "both") ? 2 : 1;
+      v.value = (p === "v" || p === "both") ? 0.8 : 1;
       render();
     });
   });

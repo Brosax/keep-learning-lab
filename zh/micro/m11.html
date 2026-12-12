@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M11 CPU y memoria · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -59,7 +60,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -84,8 +86,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 1 · Aspectos básicos del MSP430F5529 y E/S por sondeo · M11</div>
-<h1>La CPU y el modelo de memoria</h1>
-<p class="zh">CPU 与内存模型：一块芯片里装了什么，东西放在哪个地址</p>
+<h1>CPU 怎样读出一个字</h1>
+<p class="subtitle" lang="es">La CPU y el modelo de memoria</p>
 <div class="meta">
 
 <span><b>10</b> 个要点</span>
@@ -94,70 +96,31 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">写程序之前，先弄清楚手里这块芯片的样子：它为什么叫 <b class="t">microcontrolador (ES) / microcontroller (EN)</b>——微控制器，CPU 怎样和内存相连，1 MB 的地址空间里外设、RAM、Flash 各放在哪里，一个 16 位的字怎样拆成两个字节存放，CPU 里那 16 个寄存器各管什么，以及栈是怎样一格一格长出来的。后面所有章节（端口、中断、低功耗）都建立在这张"地图"上。</p>
+<p class="lede">调试器停在 <code>0x2400</code>。内存窗口从左到右写着 <code>B7 A2</code>，变量窗口却显示 <code>0xA2B7</code>。两边取的是同一块 RAM。要对上这两种读数，得先分清地址的先后和字节的权重。</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#m11-word">改写两个字节</a>
+<a href="#sc-m11-endian" data-at="2">跟着 B7 落到低地址</a>
+<a href="#sc-m11-stack" data-at="2">看 SP 第一次减 2</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
+</section>
+<section id="m11-word" class="micro-word" aria-labelledby="word-title">
+<div class="word-heading">
+<h2 id="word-title">RAM 里的两个字节</h2>
+<div class="word-actions"><button type="button" id="word-swap">互换字节</button><button type="button" id="word-reset">复原</button></div>
+</div>
+<p>调试器按地址递增显示。点一位可以翻转它。先试两个地址最右边的第 0 位，比较每次对整字的影响。</p>
+<div id="word-low" class="word-byte" role="group" aria-label="地址 0x2400，低字节"><span>0x2400</span><strong>0xB7</strong></div>
+<div id="word-high" class="word-byte" role="group" aria-label="地址 0x2401，高字节"><span>0x2401</span><strong>0xA2</strong></div>
+<div class="word-reading" role="status"><span>按字读 0x2400</span><strong id="word-out">0xA2B7</strong><span id="word-calc">162 × 256 + 183 = 41655</span></div>
+<p class="aside" id="word-note">高字节里的每一位比低字节的同一位多左移 8 位，所以权重相差 256 倍。</p>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M11.1</span>
-<div class="txt"><span>说出微控制器和微处理器的区别：总线层级、MMU 与完整操作系统、外设复杂度、功耗和成本</span><span class="es">Microcontroladores vs microprocesadores.</span><a href="#s0">→ §0 微控制器在哪里</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.2</span>
-<div class="txt"><span>列出 MSP430 家族的主要特点，说出 F5529 的外设；区分内部外设和外部外设</span><span class="es">La familia MSP430; periféricos internos y externos.</span><a href="#s1">→ §1 MSP430 家族与 F5529</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.3</span>
-<div class="txt"><span>说出描述 CPU 和内存的参数；比较 Flash、FRAM、RAM，知道程序和变量各放在哪种存储器</span><span class="es">Características de la CPU y de la memoria.</span><a href="#s2">→ §2 看哪些参数</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.4</span>
-<div class="txt"><span>比较 Harvard 和 Von Neumann 架构；说明 MSP430 是 Von Neumann、RISC、16 位</span><span class="es">Arquitectura Harvard vs Von Neumann.</span><a href="#s3">→ §3 一组总线还是两组</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.5</span>
-<div class="txt"><span>由地址位数算出可寻址空间：16 位 → 64 KB，CPUx 的 20 位 → 1 MB</span><span class="es">Bus de direcciones y capacidad de direccionamiento.</span><a href="#m11-s3b">→ §3 16 位与 20 位</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.6</span>
-<div class="txt"><span>画出 F5529 的内存映射：外设、BSL、信息 Flash、RAM、Flash、向量表的地址和大小，以及 64 KB 兼容边界</span><span class="es">El mapa de memoria del MSP430F5529.</span><a href="#s4">→ §4 内存映射</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.7</span>
-<div class="txt"><span>用 little endian 写出字在内存里的字节排列；说出字节、字、20 位数据的对齐规则</span><span class="es">Organización de los datos en memoria.</span><a href="#s5">→ §5 一个字，两个字节</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.8</span>
-<div class="txt"><span>说出 R0–R15 的用途和宽度、PC 的特点，以及写字节或字时寄存器高位怎样变化</span><span class="es">La CPUx y sus registros.</span><a href="#s6">→ §6 16 个寄存器</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.9</span>
-<div class="txt"><span>说出 SR 每一位的位置和含义（C、Z、N、GIE、CPUOFF、OSCOFF、SCG0、SCG1、V）；说明常数发生器的作用</span><span class="es">Registro de estado; generadores de constantes.</span><a href="#s7">→ §7 状态寄存器</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M11.10</span>
-<div class="txt"><span>用 SP 跟踪 PUSH、POP 的过程：LIFO、向低地址增长、先减后存、先取后加、SP 永远是偶数</span><span class="es">La pila y el puntero de pila.</span><a href="#s8">→ §8 栈</a></div>
-<button aria-pressed="false" class="chk" data-obj="M11.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M11"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-</section>
+
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>微控制器在哪里 <span class="tag">M11.1</span></h2>
-<p class="hook"><span class="zh">一个联网的小物件里，装的是微控制器还是微处理器？</span><span class="es">¿Qué sistema empotrado forma parte del objeto?</span></p>
+<p class="hook"><span class="zh">先看一个没有操作系统的温度记录器。谁负责保存读数、谁负责计时，CPU 能从哪里读到它们？</span><span class="es">¿Qué bloques forman un sistema de registro de temperatura?</span></p>
 <p>物联网里的物件要在本地处理信息，这种处理能力通常由一个 <b class="t">sistema empotrado (ES) / embedded system (EN)</b>——嵌入式系统提供。选哪一种，要看四件事：要处理多少种不同的任务（contextos）、负载多重、成本上限、有没有功耗限制。候选有微控制器、微处理器、DSP、FPGA、协处理器，以及混合系统。</p>
 <p>两个例子：任务种类少、负载低、要低功耗低成本 → <b>微控制器</b>；任务种类少但计算非常密集 → <b>FPGA</b> 可能更好。</p>
 <figure class="stage" data-scene="" id="sc-m11-mcu">
@@ -224,7 +187,7 @@ window.MathJax = {
 <li>微控制器（MCU）：CPU、存储器、外设和总线做在同一块芯片上。这四种方块，任何可编程数字系统都有。</li>
 <li>MCU 的外设通常比较简单：定时器、转换器、比较器。</li>
 <li data-dur="3800">微处理器（MPU）的方块图其实很像，只是每块都更复杂：出现了<b>多层总线</b>和控制单元，让各部分之间的传输更高效；外设也更复杂：视频、网络、完整的 USB、存储器接口……</li>
-<li data-dur="4200">更明确的分界是 <b>MMU</b>（Memory Management Unit）：它把内存虚拟化，给每个任务一个独立的逻辑地址空间，于是能运行 Linux、Windows 这样的完整操作系统（SO）。能跑完整 SO 的，就是微处理器。</li>
+<li data-dur="4200">这里的 MPU 带有 <b>MMU</b>（Memory Management Unit），可把不同进程的虚拟地址映射到物理内存。运行常见桌面版 Linux 的系统通常用到这种机制。</li>
 <li>代价是功耗更高、成本更高。两者的边界不是一刀切的，有些器件两边都说得通；一个物件里也可能同时装了好几种。</li>
 </ol>
 </figure>
@@ -237,7 +200,7 @@ window.MathJax = {
 <div class="cell r">
 <span class="k c-r">microprocesador</span>
 <h3>任务多 · 要同时执行</h3>
-<p>很多不同的任务、有些要并行，就离不开操作系统；完整 SO 需要 MMU。总线层级和外设都更复杂。</p>
+<p>当系统需要进程隔离、虚拟内存以及复杂的图形和存储外设时，常用带 MMU 的应用处理器。微控制器也能运行 RTOS，处理多个任务。</p>
 </div>
 <div class="cell o">
 <span class="k c-o">FPGA</span>
@@ -390,14 +353,14 @@ window.MathJax = {
 <tbody>
 <tr><td class="c-p">ROM 家族</td><td class="mono">NV</td><td>保持（非易失）</td><td>Máscara：<b>R</b>（只读）；PROM、EPROM、EEPROM、Flash：<b>Rw</b></td><td>程序</td><td>Rw 是可读写，但写比读慢。</td></tr>
 <tr><td class="c-p">↳ Flash</td><td class="mono">NV · Rw</td><td>保持（非易失）</td><td>读很普通；<b>写得慢</b></td><td>程序代码、常量数据</td><td>按块、段组织；写一个位置要用更高的电压，并且要对整块或整段编程。原型开发时，成本低、好烧写，是 ROM 家族里的首选。</td></tr>
-<tr><td class="c-p">FRAM</td><td class="mono">NV · RW</td><td>保持（非易失）</td><td>可读可写</td><td>程序，也可以放数据</td><td>单元是铁电电容，读出不破坏数据，功耗很低；缺点是读速度低于 8 MHz，不适合高速处理器。</td></tr>
+<tr><td class="c-p">FRAM</td><td class="mono">NV · RW</td><td>保持（非易失）</td><td>可读可写</td><td>程序，也可以放数据</td><td>铁电单元读出后由硬件自动回写。部分 MSP430 FR 系列的零等待访问上限为 8 MHz，主时钟更快时要配置等待周期。</td></tr>
 <tr><td class="c-b">RAM</td><td class="mono">V · RW</td><td>丢失（易失）</td><td>可读可写，简单</td><td>变量、<b>pila</b>（栈）、<b>montículo</b>（堆）</td><td>程序运行时的数据都在这里。分 SRAM 和 DRAM；DRAM 又有 FPM、EDO、BEDO、SDRAM、DDR，越往后越快。</td></tr>
 </tbody>
 </table>
 </div>
 
 <p class="aside">记号：V 易失 · NV 非易失 · R 只读 · Rw 可读写（写更慢）· RW 可读写。</p>
-<p class="aside">原则：程序要在断电后还在，所以放<b>非易失</b>存储器（ROM 家族，例如 Flash，或 FRAM）；变量、栈和堆要频繁读写，所以放 RAM（或 FRAM）。F5529 用的是 Flash + RAM。</p>
+<p class="aside">原则：程序要在断电后还在，所以放<b>非易失</b>存储器（ROM 家族，例如 Flash，或 FRAM）；变量、栈和堆要频繁读写，所以放 RAM（或 FRAM）。F5529 用的是 Flash + RAM。关于另一类器件的读后恢复与等待周期，见 TI 的 <a href="https://www.ti.com/lit/ug/slau367p/slau367p.pdf">FR 系列手册 §7.7</a> 与 <a href="https://www.ti.com/lit/an/slaa628b/slaa628b.pdf">FRAM 访问说明</a>。</p>
 <p class="takeaway">"16 位"指字长（数据总线宽度）；寻址能力由地址总线决定（n 位 → 2<sup>n</sup> 个位置）。程序放非易失、写得慢的 Flash，变量、栈和堆放易失、好读写的 RAM。</p>
 
 </section>
@@ -573,6 +536,7 @@ window.MathJax = {
 <p>规则只有一条：<b>每个地址只对应一个部分，每个部分只有一个地址。</b>描述时分两层：<b>funcional</b>（功能层：这个地址用来干什么——程序、数据、中断向量……）和 <b>físico</b>（物理层：这个地址上是什么器件——Flash、RAM、外设寄存器……）。同一子家族的芯片共享同一张映射，差别只在 Flash 和 RAM 的大小。F5529 有 <b>128 KB Flash</b> 和 <b>10 KB RAM</b>。</p>
 <figure class="stage" data-ms="3400" data-scene="" id="sc-m11-map">
 <div class="stage-title"><span>Escena 4 · mapa de memoria del F5529</span><b>7 步</b></div>
+<p class="lab-tip">把 <code>0x2400</code>、<code>0xFFDE</code> 和 <code>0x10000</code> 先分成两组。前两个地址能用 16 位表示，最后一个已经越过边界。等图放大低 64 KB 后，再区分存放变量的 RAM 和存放中断向量的 Flash。</p>
 <div aria-label="动画：F5529 的内存映射，从 1 MB 放大到最低的 64 KB" class="stage-canvas" tabindex="0">
 <svg aria-labelledby="sc-m11-map-t" role="img" viewbox="0 0 800 460">
 <title id="sc-m11-map-t">左边是 1 MB 的地址空间；最低的 64 KB 被放大到右边，从下往上依次是外设、BSL、信息 Flash、RAM、Flash Bank A 和 B、中断向量表</title>
@@ -607,7 +571,7 @@ window.MathJax = {
 <text class="tm sm p mid" x="495" y="355">Flash Info</text>
 <text class="tm xs p" x="600" y="355">0x1800–0x19FF · 512 B</text>
 <rect class="ln thin m dash" height="15" width="190" x="400" y="320"></rect>
-<text class="tm xs m mid" x="495" y="332">libre</text>
+<text class="tm xs m mid" x="495" y="332">TLV</text>
 <text class="tm xs m" x="600" y="332">0x1A00–0x1BFF · 512 B</text>
 </g>
 <g data-step="4">
@@ -641,7 +605,7 @@ window.MathJax = {
 <ol class="captions">
 <li data-dur="4000">F5529 的地址总线 20 位，地址空间 1 MB（0x00000–0xFFFFF）。Flash 一直延伸到 0x243FF；再往上没有任何存储器。</li>
 <li>为了和 16 位地址的 MSP430 兼容，重要的部分都集中在最低的 64 KB（0x0000–0xFFFF）。把它放大看。</li>
-<li data-dur="4600">最底下：4 KB 的<b>外设寄存器</b>（0x0000–0x0FFF）；然后是 2 KB 的 <b>BSL</b> Flash（0x1000–0x17FF），里面是 bootstrap loader；再上面是 512 B 的<b>信息 Flash</b>（Flash IM，0x1800–0x19FF）。0x1A00–0x1BFF 这 512 B 标为 <b>LIBRE</b>（空闲，见下面的注意）。</li>
+<li data-dur="4600">最底下：4 KB 的<b>外设寄存器</b>（0x0000–0x0FFF）；然后是 2 KB 的 <b>BSL</b> Flash（0x1000–0x17FF），里面是 bootstrap loader；再上面是 512 B 的<b>信息 Flash</b>（Flash IM，0x1800–0x19FF）。接着的 512 B 区间从 0x1A00 开始，含器件描述符 <b>TLV</b>。</li>
 <li data-dur="4600"><b>RAM</b> 10 KB（0x1C00–0x43FF），分成 5 个 2 KB 扇区：最低的 Sector 7 给 USB 外设用（不用 USB 时也能当普通 RAM），往上是 Sector 0–3。RAM 放变量、栈和堆。</li>
 <li data-dur="4600"><b>Flash</b> 128 KB 从 0x4400 开始，分成 4 个 32 KB 的 bank。Bank A 的 32 KB 和 Bank B 的 15 KB（共 47 KB）落在 64 KB 以内；Bank B 的其余部分和 Bank C、D 在 0x10000 以上。Flash 存放代码和常量数据。</li>
 <li>64 KB 的最顶端 0xFF80–0xFFFF 是<b>中断向量表</b>（M21）——同样是为了兼容才放在这里。它物理上仍是 Flash 的一部分。</li>
@@ -678,7 +642,7 @@ window.MathJax = {
 <tr class="pick" data-i="0"><td>0x00000–0x00FFF</td><td>Periféricos</td><td>4 KB</td><td>外设寄存器</td></tr>
 <tr class="pick" data-i="1"><td>0x01000–0x017FF</td><td>Flash BSL</td><td>2 KB</td><td>bootstrap loader</td></tr>
 <tr class="pick" data-i="2"><td>0x01800–0x019FF</td><td>Flash de información</td><td>512 B</td><td>器件信息、校准数据</td></tr>
-<tr class="pick" data-i="3"><td>0x01A00–0x01BFF</td><td>Libre</td><td>512 B</td><td>标为空闲；器件描述符（TLV）从这里开始，见下面的注意</td></tr>
+<tr class="pick" data-i="3"><td>0x01A00–0x01BFF</td><td>含 TLV</td><td>512 B</td><td>器件描述符从 0x1A00 开始</td></tr>
 <tr class="pick" data-i="4"><td>0x01C00–0x023FF</td><td>RAM · sector USB</td><td>2 KB</td><td>USB 缓冲；不用 USB 时当普通 RAM</td></tr>
 <tr class="pick" data-i="5"><td>0x02400–0x043FF</td><td>RAM</td><td>8 KB</td><td>变量、栈、堆</td></tr>
 <tr class="pick" data-i="6"><td>0x04400–0x0C3FF</td><td>Flash · Banco A</td><td>32 KB</td><td>代码、常量</td></tr>
@@ -696,20 +660,20 @@ window.MathJax = {
 <span class="lbl">细分</span>
 <p>信息 Flash（Flash IM）512 B 就是 0x1800–0x19FF，细分成 Info D、C、B、A 四段，各 128 B（Info A 在最上面，0x1980–0x19FF）。RAM 的 5 个扇区：USB 那一个叫 Sector 7（0x1C00–0x23FF），其余 4 个叫 Sector 0–3（0x2400–0x43FF）。BSL 分成 BSL 0–3，各 512 B。</p>
 <p><b class="t">descriptor del dispositivo (ES) / device descriptor, TLV (EN)</b>——器件描述符。</p>
-<p><b>注意：0x1A00–0x1BFF 这一段，有些资料标为空闲（libre），TI 数据手册却把器件描述符（TLV）放在 0x1A00 开始的地方。答题按有些资料说 libre；写程序时别往这里写东西。</b></p>
+<p>旧图中这段有时标成 libre。查 <a href="https://www.ti.com/lit/ds/symlink/msp430f5529.pdf">F5529 数据手册</a> 的 Memory Organization 和 Device Descriptor，器件描述符从 <code>0x1A00</code> 起。这个区域不能按空闲 RAM 分配，图里的 512 B 指整个地址区间的跨度。</p>
 </div>
 <div class="note warm">
 <span class="lbl">外设有字节宽，也有字宽</span>
 <p>外设区里有 8 位的外设，也有 16 位的外设。对 8 位外设做字访问，结果不可预测。这就是为什么后面配置端口时，<code>P1DIR</code>、<code>P1OUT</code> 这些寄存器都按字节去写。</p>
 </div>
-<p class="takeaway">F5529 的低 64 KB 从下往上：外设 4 KB（0x0000）→ BSL 2 KB（0x1000）→ 信息 Flash 512 B（0x1800）→ 空闲 512 B（0x1A00）→ RAM 10 KB（0x1C00–0x43FF）→ Flash（从 0x4400 开始，共 128 KB，延伸到 0x243FF）；最顶端 0xFF80–0xFFFF 是中断向量表。</p>
+<p class="takeaway">F5529 的低 64 KB 从下往上：外设 4 KB（0x0000）→ BSL 2 KB（0x1000）→ 信息 Flash 512 B（0x1800）→ 含器件描述符的 512 B 区间（0x1A00）→ RAM 10 KB（0x1C00–0x43FF）→ Flash（从 0x4400 开始，共 128 KB，延伸到 0x243FF）；最顶端 0xFF80–0xFFFF 是中断向量表。</p>
 
 </section>
 
 <section class="sec" id="s5">
 <h2><span class="n">§5</span>一个字，两个字节 <span class="tag">M11.7</span></h2>
 <p class="hook"><span class="zh">内存按字节编号，可一个字有两个字节。哪一个放在前面？</span><span class="es">¿Cómo quedan almacenados los bytes y las palabras?</span></p>
-<p>先对上几个词。字长是 16 位，但最小的访问单位是字节，所以存储空间按字节编号：1 MB = 2<sup>20</sup> = 1 048 576 个字节位置。</p>
+<p>回到开头的 <a href="#m11-word">两个 RAM 字节</a>。从 0x2400 开始读一个字，CPU 需要 0x2400 和 0x2401 两个位置。地址按字节编号，20 位能指向 2<sup>20</sup> = 1,048,576 个位置，即 1 MiB。能编出这些地址不代表芯片上每处都装了存储器。</p>
 <ul>
 <li>一个字由 2 个字节组成：权重低的叫 <b class="t">LSB (Least Significant Byte)</b>——低字节，权重高的叫 <b class="t">MSB (Most Significant Byte)</b>——高字节。</li>
 <li>一个字节由 8 位组成：最低位叫 <b>LSb</b>（Least Significant bit），最高位叫 <b>MSb</b>（Most Significant bit）。注意大小写：B 是 byte，b 是 bit。</li>
@@ -1144,6 +1108,64 @@ window.MathJax = {
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>CPU 怎样读出一个字 <span class="tag">回顾</span></h2>
+<p>遮住变量窗口，读出两个字节合成的数。然后把 SP 设成 0x4400，连续压入两个字，画出各自占用的四个地址。能说清地址、内容和访问宽度，再给对应项打勾。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M11.1</span>
+<div class="txt"><span>说出微控制器和微处理器的区别：总线层级、MMU 与完整操作系统、外设复杂度、功耗和成本</span><span class="es">Microcontroladores vs microprocesadores.</span><a href="#s0">→ §0 微控制器在哪里</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.2</span>
+<div class="txt"><span>列出 MSP430 家族的主要特点，说出 F5529 的外设；区分内部外设和外部外设</span><span class="es">La familia MSP430; periféricos internos y externos.</span><a href="#s1">→ §1 MSP430 家族与 F5529</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.3</span>
+<div class="txt"><span>说出描述 CPU 和内存的参数；比较 Flash、FRAM、RAM，知道程序和变量各放在哪种存储器</span><span class="es">Características de la CPU y de la memoria.</span><a href="#s2">→ §2 看哪些参数</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.4</span>
+<div class="txt"><span>比较 Harvard 和 Von Neumann 架构；说明 MSP430 是 Von Neumann、RISC、16 位</span><span class="es">Arquitectura Harvard vs Von Neumann.</span><a href="#s3">→ §3 一组总线还是两组</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.5</span>
+<div class="txt"><span>由地址位数算出可寻址空间：16 位 → 64 KB，CPUx 的 20 位 → 1 MB</span><span class="es">Bus de direcciones y capacidad de direccionamiento.</span><a href="#m11-s3b">→ §3 16 位与 20 位</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.6</span>
+<div class="txt"><span>画出 F5529 的内存映射：外设、BSL、信息 Flash、RAM、Flash、向量表的地址和大小，以及 64 KB 兼容边界</span><span class="es">El mapa de memoria del MSP430F5529.</span><a href="#s4">→ §4 内存映射</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.7</span>
+<div class="txt"><span>用 little endian 写出字在内存里的字节排列；说出字节、字、20 位数据的对齐规则</span><span class="es">Organización de los datos en memoria.</span><a href="#s5">→ §5 一个字，两个字节</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.8</span>
+<div class="txt"><span>说出 R0–R15 的用途和宽度、PC 的特点，以及写字节或字时寄存器高位怎样变化</span><span class="es">La CPUx y sus registros.</span><a href="#s6">→ §6 16 个寄存器</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.9</span>
+<div class="txt"><span>说出 SR 每一位的位置和含义（C、Z、N、GIE、CPUOFF、OSCOFF、SCG0、SCG1、V）；说明常数发生器的作用</span><span class="es">Registro de estado; generadores de constantes.</span><a href="#s7">→ §7 状态寄存器</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M11.10</span>
+<div class="txt"><span>用 SP 跟踪 PUSH、POP 的过程：LIFO、向低地址增长、先减后存、先取后加、SP 永远是偶数</span><span class="es">La pila y el puntero de pila.</span><a href="#s8">→ §8 栈</a></div>
+<button aria-pressed="false" class="chk" data-obj="M11.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M11"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -1212,11 +1234,11 @@ window.MathJax = {
 <p class="qt"><span class="qn">07</span>关于 FRAM，哪一句是对的？</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span>断电后信息丢失</button>
-<button data-o="b" type="button"><span class="k">B</span>非易失、可读可写、功耗低，但读速度低于 8 MHz</button>
-<button data-o="c" type="button"><span class="k">C</span>写一个位置要对整块编程，所以写得慢</button>
-<button data-o="d" type="button"><span class="k">D</span>读出会破坏数据</button>
+<button data-o="b" type="button"><span class="k">B</span>非易失、可读可写，铁电单元读出后由硬件自动回写</button>
+<button data-o="c" type="button"><span class="k">C</span>更新一个字节必须先擦除整段</button>
+<button data-o="d" type="button"><span class="k">D</span>程序员每次读完都得手动把原值写回</button>
 </div>
-<p class="why"><b>B。</b>C 说的是 Flash；FRAM 的读出不破坏数据。它的短板是速度，不适合高速处理器（§2）。</p>
+<p class="why"><b>B。</b>铁电单元的读出需要恢复，FRAM 模块自动完成回写，软件读完仍能得到原值。掉电后数据也能保留（§2）。</p>
 </div>
 <div class="q" data-a="b">
 <p class="qt"><span class="qn">08</span>字 0x5D19 存在地址 0x2C10。地址 0x2C11 里的字节是？</p>
@@ -1278,7 +1300,7 @@ window.MathJax = {
 <div class="cards">
 <button class="card" type="button"><span class="front">microcontrolador<small>MCU · microcontroller</small></span><span class="back"><b>微控制器</b><br/>CPU、存储器、外设、总线做在一块芯片上；外设简单，功耗和成本低。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">microprocesador<small>MPU · microprocessor</small></span><span class="back"><b>微处理器</b><br/>多层总线、MMU、复杂外设，能运行完整操作系统；功耗和成本高。</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">MMU<small>Memory Management Unit</small></span><span class="back"><b>内存管理单元</b><br/>虚拟化内存，给每个任务独立的逻辑地址空间；完整 SO 需要它。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">MMU<small>Memory Management Unit</small></span><span class="back"><b>内存管理单元</b><br/>将虚拟地址映射到物理地址，各进程可以拥有独立的地址空间。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">Von Neumann</span><span class="back"><b>冯·诺依曼架构</b><br/>程序和数据共用一块存储器和一组总线，依次访问。MSP430 用它。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">Harvard</span><span class="back"><b>哈佛架构</b><br/>程序和数据分开存储、各有总线，可以同时访问；CPU 更复杂。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">RISC · CISC<small>Reduced / Complex Instruction Set Computer</small></span><span class="back"><b>精简 / 复杂指令集</b><br/>RISC：指令少而简单、执行快；CISC：指令多而复杂、CPU 也复杂。</span><span class="flipcue"></span></button>
@@ -1302,7 +1324,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1320,7 +1342,7 @@ window.MathJax = {
     { a: 0x00000, b: 0x00FFF, n: "Periféricos", s: "4 KB", d: "外设寄存器（存储器映射的外设）。有 8 位外设，也有 16 位外设；对 8 位外设做字访问，结果不可预测。" },
     { a: 0x01000, b: 0x017FF, n: "Flash BSL", s: "2 KB", d: "bootstrap loader：通过串行接口给 Flash 和 RAM 编程的程序。", k: "bsl" },
     { a: 0x01800, b: 0x019FF, n: "Flash de información", s: "512 B", d: "器件信息、标识和部分外设的校准信息；器件描述符的位置见下面的注意。", k: "info" },
-    { a: 0x01A00, b: 0x01BFF, n: "Libre", s: "512 B", d: "有些资料标为空闲（libre）；TI 数据手册却把器件描述符（TLV）放在 0x01A00 开始的地方。答题按有些资料说 libre；写程序时别往这里写东西。" },
+    { a: 0x01A00, b: 0x01BFF, n: "含器件描述符 TLV", s: "512 B", d: "TI 的 F5529 数据手册把器件描述符放在 0x01A00 开始的地方。别把这段当作空闲 RAM。" },
     { a: 0x01C00, b: 0x023FF, n: "RAM · sector USB", s: "2 KB", d: "RAM 最低的 2 KB 扇区，给 USB 外设用；不用 USB 时可以当普通 RAM。也叫 Sector 7（USB RAM）。" },
     { a: 0x02400, b: 0x043FF, n: "RAM", s: "8 KB", d: "通用 RAM：变量、栈、堆。", k: "ram" },
     { a: 0x04400, b: 0x0C3FF, n: "Flash · Banco A", s: "32 KB", d: "程序代码和常量数据；整个 bank 都在低 64 KB 以内。" },
@@ -1376,7 +1398,7 @@ window.MathJax = {
   }
   function lookup() {
     var a = parse(inp.value);
-    if (isNaN(a) || a < 0 || a > 0xFFFFF) { out.innerHTML = '<span class="big">?</span><p>没看懂 “' + String(inp.value).replace(/[<>&"]/g, "") + '”。请输入十六进制地址，例如 0x1C00、1C00 或 1C00h（按十六进制解释）。</p>'; return; }
+    if (isNaN(a) || a < 0 || a > 0xFFFFF) { out.innerHTML = '<span class="big">?</span><p>请输入十六进制地址，例如 0x1C00、1C00 或 1C00h（按十六进制解释）。</p>'; return; }
     show(a);
   }
   go.addEventListener("click", lookup);
@@ -1393,5 +1415,6 @@ window.MathJax = {
   });
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

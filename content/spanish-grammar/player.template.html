@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const scheme = localStorage.getItem('open-seei-theme');
+  if (scheme === 'light' || scheme === 'dark') document.documentElement.dataset.theme = scheme;
+} catch (_) {}
+</script>
+<link rel="icon" href="data:,">
 <title>西班牙语语法 · A1–C1 互动课程 — Keep Learning Lab</title>
 <meta name="description" content="中文讲解的西班牙语语法课，从 A1 到 C1：五个级别的短课、互动题、变位表、即时反馈、错题重练与表达任务。">
 <style>
@@ -20,6 +27,7 @@
 .rule{min-width:0;overflow-wrap:anywhere}
 .conj{overflow-wrap:normal}
 .lesson-top>div{min-width:0;overflow-wrap:anywhere}
+__SCENE_CSS__
 </style>
 </head>
 <body>
@@ -34,7 +42,7 @@
     <div id="sidebar-content" class="sidebar-content mobile-closed"><nav id="lesson-nav" aria-label="模块与课时"></nav><div class="sidebar-note"><details><summary>使用说明</summary><p>课程可自由选学。先观察例句，再练习，每题可重试。查看解析会记入复习清单，不直接计为完成。</p><p>表达任务采用自评，不自动评分。学习记录只保存在当前浏览器中，可导出备份。</p><p>填空题下方有重音字母按钮；只错在重音时会单独提示。</p><p>Keep Learning Lab 中文语法课程。此课程的进度保存在本机，可通过首页备份导出；暂未接入账号云端同步。</p></details></div></div>
   </aside>
   <main id="main" class="main" tabindex="-1">
-    <div class="hero"><div class="eyebrow">GRAMÁTICA · A1–C1</div><h1 id="course-title"></h1><p id="course-subtitle"></p></div>
+    <div class="hero"><h1 id="course-title"></h1><details><summary>课程说明</summary><p id="course-subtitle"></p></details></div>
     <div id="storage-notice" class="storage-notice" role="status"></div>
     <section class="metrics" aria-label="学习进度">
       <div class="metric"><strong id="solved-metric">0 / 0</strong><span>已完成练习</span><progress id="solved-progress" value="0" max="1" aria-label="已完成练习进度"></progress></div>
@@ -99,6 +107,7 @@
     item.addEventListener('click', action);
     return item;
   }
+__SCENE_JS__
   function normalize(value) {
     return String(value).normalize('NFC').toLocaleLowerCase('es').trim()
       .replace(/^[¿¡!?。.！]+|[¿¡!?。.！]+$/gu, '').trim().replace(/\s+/g,' ');
@@ -368,6 +377,7 @@
     return wrap;
   }
   function renderLesson() {
+    stopReading();
     const lesson = lessons.find(item => item.id === state.currentLesson);
     const content = byId('lesson-content'); content.replaceChildren();
     const lessonIndex = lessons.indexOf(lesson);
@@ -377,7 +387,13 @@
     const heading = element('h2','',lesson.title); heading.id = 'lesson-heading';heading.tabIndex = -1;
     topText.append(heading,element('p','',lesson.goal));
     top.append(topText,element('span','pill',`约 ${lesson.minutes} 分钟`)); content.append(top);
-    const observe = section('先观察，再找规律','01');
+    const navigation = element('nav','grammar-nav');
+    navigation.setAttribute('aria-label','课内导航');
+    const scene = buildScene(lesson.scene, lesson.id);
+    content.append(navigation,scene);
+    const observe = element('details','extra-observation');
+    observe.append(element('summary','','再读一组课文例句'));
+    observe.open = !!state.observed[lesson.id];
     const notice = element('div','card notice');
     notice.append(element('p','',lesson.notice.prompt),examples(lesson.notice.examples));
     const answer = element('p','notice-answer',lesson.notice.answer); answer.hidden = !state.observed[lesson.id];
@@ -390,7 +406,7 @@
     reveal.setAttribute('aria-expanded',String(!answer.hidden));
     answer.id = `${lesson.id}-notice-answer`; reveal.setAttribute('aria-controls',answer.id);
     notice.append(reveal,answer);observe.append(notice);content.append(observe);
-    const learn = section('把规则讲清楚','02');
+    const learn = section(lesson.title,'01');
     const rules = element('div','rules');
     lesson.rules.forEach(rule => {
       const card = element('div','card rule');
@@ -399,11 +415,11 @@
       card.append(examples(rule.examples));rules.append(card);
     });
     learn.append(rules);content.append(learn);
-    const practise = section('动手练习，发现薄弱点','03');
-    practise.append(element('p','exercise-intro','答错先看提示，再试一次。查看解析会加入复习清单；正确作答后计为完成。'));
+    const practise = section('练习与反馈','02');
+    practise.append(element('p','exercise-intro','答错先看提示。看过解析的题会加入复习清单，答对后计为完成。'));
     lesson.questions.forEach((question,index) => practise.append(buildQuestion(question,index)));
     content.append(practise);
-    const task = section('用自己的信息表达','04');
+    const task = section('轮到你来写','03');
     const taskCard = element('div','card');
     const record = taskRecord(lesson.id);
     taskCard.append(element('p','task-prompt',lesson.task.prompt));
@@ -425,6 +441,13 @@
     model.append(element('summary','','查看参考表达（可与自己的表达比较）'),modelText);
     model.addEventListener('toggle',() => {if (model.open) {record.modelViewed = true;save();}});
     taskCard.append(rubric,model);task.append(taskCard);content.append(task);
+    for (const [label,part] of [['情境',scene],['规则',learn],['练习',practise],['表达',task]]) {
+      part.tabIndex = -1;
+      navigation.append(button(label,'',() => {
+        part.focus({preventScroll:true});
+        part.scrollIntoView({block:'start'});
+      }));
+    }
     const pager = element('nav','lesson-pager');pager.setAttribute('aria-label','课时翻页');
     const previous = button('← 上一课','quiet',() => navigate(lessons[lessonIndex-1].id));previous.disabled = lessonIndex === 0;
     const next = lessonIndex < lessons.length-1
@@ -434,6 +457,7 @@
     document.title = `${lesson.title} · 西班牙语语法练习室`;
   }
   function renderReview() {
+    stopReading();
     view = 'review';
     setRoute('#review');
     document.title = '我的复习清单 · 西班牙语语法练习室';

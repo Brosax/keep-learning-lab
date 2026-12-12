@@ -1,8 +1,9 @@
 /* CS230 07–12: three lessons need modules.
  * 08 visual — avoidable bias vs variance as human-level error changes (C3M1 p.27–30, p.40).
  * 10 code — convolution, stride, pooling and shape/parameter bookkeeping with the slide numbers (C4M1).
+ * 12 visual — BLEU length penalty (C5M3 p.24, ACL P02-1040 p.5).
  * 12 code — scaled dot-product self-attention for one query (C5M4 p.6–7).
- * Lessons 07, 09 and 11 are text, tables and worked examples only. */
+ * Hands-on exercises are separately registered in studio.js. */
 (() => {
 'use strict';
 const {text,line,rect,fmt}=window.MLVis;
@@ -129,4 +130,71 @@ console.log({weightsUnscaled: attend(Q[2], 1).weights});
 // 矩阵形式：每一行都是一个词的 A<i>，每行权重和为 1
 const A = Q.map(q => attend(q, scale));
 console.log({rowSums: A.map(r => r.weights.reduce((a, b) => a + b, 0)), outputs: A.map(r => r.output)});`};
+// C5M3 pp.20–24, checked against Papineni et al., ACL 2002, PDF p.5.
+// Only the brevity penalty changes here. This is not a sentence BLEU score.
+V['cs230-12'] = {
+  title:'只译出前三个词，BLEU 怎样处理短句？',
+  param:'候选译文的词数 c', min:1, max:9, step:1, value:3,
+  steps:['找出译文少掉的词','画出长度惩罚 BP','把长度比倒过来，检查公式'],
+  render(step,c) {
+    const words = ['the','cat','is','on','the','mat','by','the','door'];
+    const r=6;
+    const bp = k => k >= r ? 1 : Math.exp(1-r/k);
+    const reversed = k => k >= r ? 1 : Math.exp(1-k/r);
+    const good='#50dfc2', bad='#f6a290', ink='#bacde3';
+    const x = n => 180+64*(n-1), y = value => 284-58*value;
+    const tile = (k, row, active, tone) =>
+      `<rect x="${x(k)-29}" y="${row-21}" width="58" height="31" rx="4" fill="${tone}" fill-opacity="${active ? .15 : 0}" stroke="${active?tone:'#465267'}" ${active?'':'stroke-dasharray="4 4"'}/>` +
+      (active?text(x(k),row,words[k-1],'v-center'):'');
+    let svg = title('一条参考译文，长度固定为 6');
+    svg += text(24,66,'参考   r = 6') + text(24,110,`候选   c = ${c}`);
+    for(let n=1;n<=9;n++) {
+      if(n<=r) svg+=tile(n,66,true,ink);
+      svg+=tile(n,110,n<=c,n<=r?good:bad);
+    }
+    if (!step) {
+      const tiles = Array.from({length:6},(_,i) =>
+        `<rect x="${180+i*64-29}" y="178" width="58" height="32" fill="${good}" opacity="${i<c?1:.13}"/>`);
+      svg+=text(24,201,'对齐到参考')+tiles.join('');
+      svg+=text(24,259,c<r ? `还差 ${r-c} 个词。长度惩罚应该大于 1，还是小于 1？` :
+        c===r ? '两行一样长，长度这一项应当正好为 1。' : `多了 ${c-r} 个词。长度这一项会给额外奖励吗？`,'v-title');
+    } else {
+      const curve = (fn,tone,dash) => {
+        const points=Array.from({length:161},(_,i)=>`${x(1+i/20)},${y(fn(1+i/20))}`).join(' ');
+        return `<polyline points="${points}" stroke="${tone}" stroke-width="3" ${dash?'stroke-dasharray="6 4"':''} fill="none"/>`;
+      };
+      for (const tick of [0,1,2]) {
+        svg+=line(150,y(tick),728,y(tick),'v-axis')+text(140,y(tick)+5,tick,'v-end v-small');
+      }
+      for(let n=1;n<=9;n++)svg+=text(x(n),307,n,'v-small v-center');
+      svg+=line(x(c),140,x(c),285,'v-axis')+text(706,307,'c','v-small');
+      svg+=text(24,156,'BP','v-title')+text(24,189,'原式','v-small')+
+        `<text x="24" y="214" style="fill:${good};font-size:21px">${fmt(bp(c))}</text>`;
+      if (step === 2) {
+        svg+=text(24,255,'颠倒后','v-small')+
+          `<text x="24" y="280" style="fill:${bad};font-size:21px">${fmt(reversed(c))}</text>`+
+          curve(reversed,bad,true)+
+          `<circle cx="${x(c)}" cy="${y(reversed(c))}" r="9" stroke="${bad}" stroke-width="2.5" fill="none"/>`;
+      }
+      svg+=curve(bp,good,false)+`<circle cx="${x(c)}" cy="${y(bp(c))}" r="5.5" fill="${good}"/>`;
+    }
+    const short = c < r;
+    return {
+      svg, metrics:{candidate:c,reference:r,penalty:bp(c),reversed:reversed(c)},
+      formula:[
+        `c = ${c}，r = ${r}`,
+        short ? `BP = exp(1 − ${r}/${c}) = ${fmt(bp(c))}` : 'c ≥ r 时，BP = 1',
+        '短译文用 exp(1 − r/c)。虚线是把 r 与 c 写反后的值。'
+      ][step],
+      body:[
+        '候选译文从左往右截取。哪怕开头每个词都译对，只交出几个词也无法传达完整意思。',
+        '从 1 拖到 6。译文越短，绿色曲线越接近零。达到参考长度后，惩罚因子保持在 1。多写几个词仍可能拉低精确率。',
+        '把 c 调到 3。参考长度正好是它的两倍。绿色实线把分数乘以约 0.368，虚线却会把它放大到约 1.649 倍。后者反而奖励了短译文。'
+      ][step],
+      result:step===0 ? `候选有 ${c} 个词，参考有 6 个词` :
+        `BP = ${fmt(bp(c))}` + (step===2 ? `  ·  颠倒后 ${fmt(reversed(c))}`:''),
+      note:'对照 C5M3 第 24 页与 Papineni 等（2002）原论文第 5 页。这里用一条参考句单独演示 BP。标准 BLEU 在整份语料上统计长度和各阶精确率。'
+    };
+  }
+};
 })();

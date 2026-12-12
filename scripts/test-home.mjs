@@ -42,6 +42,14 @@ function session(seed={},activity={},signedIn=false,withSync=true,hash=''){
   };
 }
 const s=session(),d=s.document;
+const featured = new Set();
+for (let set=0;set<4;set++) {
+ equal(s.visible('.lab-card').length,4,'four labs fit on the home page');
+ for (const card of s.visible('.lab-card')) featured.add(card.getAttribute('href'));
+ s.click('#next-labs');
+}
+equal(featured.size,16,'four independent sets of experiments');
+equal(new Set([...featured].map(href=>href.split('/')[1])).size,10,'the collections represent all ten courses');
 equal(d.querySelectorAll('.course-card').length,10,'all course cards are available');
 equal(s.visible('.course-card').length,6,'six course cards shown by default');
 check(!d.querySelector('#show-all-courses').hidden,'show all control available');
@@ -89,10 +97,24 @@ check(search.document.querySelector('#chapter-links a[href="zh/htmaa/index.html#
 const mitProgress=session({'htmaa-web-v1':JSON.stringify({resume:'03',resumeAt:3000,obj:{'L03.1':true}})});
 equal(mitProgress.document.querySelector('#resume-link').getAttribute('href'),'zh/htmaa/index.html#lesson-03','homepage resumes the MIT course');
 check(mitProgress.document.querySelector('[data-course="htmaa"] .progress-label').textContent.includes('2%'),'MIT progress is reflected on the course card');
+search.input('#global-search','CS230 最佳模型');
+check(search.document.querySelector('#chapter-links a[href="zh/cs230/index.html#lesson-07/activity"]'),'an experiment question opens the activity itself');
+search.input('#global-search','动画');
+equal(search.document.querySelectorAll('#chapter-links a[href$="/motion"]').length,6,'all six animations have direct links');
+search.input('#global-search','RoPE');
+check(search.document.querySelector('#chapter-links a[href="zh/cme295/index.html#lesson-02/motion"]'),'RoPE opens the rotating vectors');
+search.input('#global-search','火车已经走了');
+check(search.document.querySelector('#chapter-links a[href="zh/spanish-grammar/index.html#lesson-m18-l1"]'),'Spanish scene searches open their lesson');
+search.input('#global-search','静坐时灯为什么灭了');
+check(search.document.querySelector('#chapter-links a[href="zh/ei/m13.html#ei-lab"]'),'natural question finds a room simulation');
+search.input('#global-search','TA0IV 连读');
+check(search.document.querySelector('#chapter-links a[href="zh/micro/m31.html#m31-ivsim"]'),'search selects the register model');
 search.input('#global-search','Buildroot');
 check(search.document.querySelector('#chapter-links a[href="zh/emp/t1.html"]'),'engineering chapter can be discovered by topic');
 search.click('#language-toggle');
 check(search.document.querySelector('#chapter-links a[href="en/emp/t1.html"]'),'search result follows available English edition');
+search.input('#global-search','lost update');
+check(search.document.querySelector('#chapter-links a[href="en/emp/t2.html#lab"]'),'translated thread example resolves to the same experiment');
 search.input('#global-search','CS336');
 equal(search.document.querySelectorAll('#chapter-links a').length,6,'long chapter search is compact');
 search.click('#more-chapters');
@@ -101,12 +123,25 @@ search.input('#global-search','');
 check(search.document.querySelector('#chapter-results').hidden,'clearing search restores compact home');
 const catalog=JSON.parse(d.querySelector('#catalog-data').textContent);
 for(const card of d.querySelectorAll('.lab-card')){
- const match=card.getAttribute('href').match(/^zh\/([^/]+)\/index\.html#lesson-(\d+)\/(visual|code)$/);
+ const href=card.getAttribute('href');
+ const [file,fragment]=href.split('#');
+ if (file.includes('spanish-grammar')) {
+  const language = catalog.published.find(course=>course.slug==='spanish-grammar');
+  check(language.chapters.find(ch=>'zh/spanish-grammar/'+ch.file===href)?.activity,'featured Spanish grammar scene');
+  continue;
+ }
+ if (/^(?:zh|en)\/(micro|ei|emp)\//.test(file)) {
+  check(fragment && fs.readFileSync(path.join(root,file),'utf8').includes('id="'+fragment+'"'),'featured engineering exercise present: '+href);
+  continue;
+ }
+ const match=card.getAttribute('href').match(/^zh\/([^/]+)\/index\.html#lesson-(\d+)\/(visual|code|activity|motion)$/);
  check(match,'each featured lab addresses an actual interactive component');
  const [,slug,id,kind]=match;
  const course=JSON.parse(fs.readFileSync(path.join(root,'content',slug+'.json'),'utf8'));
  const lesson=course.lessons.find(item=>item.id===id);
- equal(lesson?.[kind==='code'?'codeDemo':'visual'],slug+'-'+id,slug+' featured chapter declares the promised component');
+ if(kind==='motion')check(lesson?.motion?.id && lesson?.motion?.title,slug+' featured chapter has a guided animation');
+ else if(kind==='activity')check(lesson?.activity?.source && lesson?.activity?.title,slug+' featured chapter has a sourced activity');
+ else equal(lesson?.[kind==='code'?'codeDemo':'visual'],slug+'-'+id,slug+' featured chapter declares the promised component');
 }
 for(const course of catalog.published.filter(item=>item.category==='AI / 人工智能')){
  const lessons=JSON.parse(fs.readFileSync(path.join(root,'content',course.slug+'.json'),'utf8')).lessons;
@@ -131,7 +166,7 @@ for(const anchor of d.querySelectorAll('a[href]')){
  if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
  check(fs.existsSync(file),`local destination exists: ${href}`);
 }
-const scriptTag=d.querySelector('script[src="sync.js"]');for(const slug of ['cs229','cs230','cme295','cs336','cs329z','micro','emp','ei','htmaa'])check(scriptTag.getAttribute('data-cursos').includes(`${slug}:${slug}-web-v1`),`sync/backup covers ${slug}`);
+const scriptTag=d.querySelector('script[src^="sync.js"]');for(const slug of ['cs229','cs230','cme295','cs336','cs329z','micro','emp','ei','htmaa'])check(scriptTag.getAttribute('data-cursos').includes(`${slug}:${slug}-web-v1`),`sync/backup covers ${slug}`);
 check(!scriptTag.getAttribute('data-cursos').includes('spanish-grammar'),'Spanish records remain outside cloud sync schema');
 console.log(`PASS homepage: ${assertions} assertions covering compact cards, filters, search, locale, theme, learning state, safe resume and local links.`);
 console.log('DOM only: browser layout, focus placement and external login are not verified.');

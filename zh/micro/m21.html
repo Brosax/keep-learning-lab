@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>M21 Interrupciones · MICRO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/workbench.css?v=cb94c5351bc6" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -42,7 +43,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script defer="" src="vendor/mathjax/tex-svg-full.js?v=a4354ff94fd8"></script>
+<link href="../ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -64,8 +66,8 @@ window.MathJax = {
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Bloque 2 · Interrupciones, reloj y bajo consumo · M21–M23</div>
-<h1>Interrupciones</h1>
-<p class="zh">中断：让 CPU 不必一直盯着</p>
+<h1>按键松开了，中断还在等</h1>
+<p class="subtitle" lang="es">Interrupciones</p>
 <div class="meta">
 
 
@@ -75,66 +77,15 @@ window.MathJax = {
 
 
 </div>
-<p class="lede">按钮什么时候被按下，CPU 事先不知道。它可以一遍遍地去问，也可以让硬件在事件发生时"拍它一下"。这一章把后一种机制拆开来看：事件怎样变成 <b class="t">interrupción (ES) / interrupt (EN)</b>——中断，CPU 怎样保存现场、找到 <b class="t">RTI (ES) / ISR (EN)</b>——中断服务程序、再回到原处；最后在 CCS 里把它写出来。</p>
+<p class="lede">让 CPU 暂时关掉总中断，按一下 S2 再松开。此时 <code>P1IN.1</code> 已经回到 1，<code>P1IFG.1</code> 却还在记着刚才的下降沿。现在打开 GIE，LED1 会怎么变？如果等了两次按键才打开呢？</p>
+<nav class="lab-links" aria-label="本章动手与回顾">
+<a href="#sc-chain">积压两次按键</a>
+<a href="#sc-steps" data-at="8">从向量取出 0x4566</a>
+<a href="#sc-cpux" data-at="3">拼回 20 位的 PC</a>
+<a href="#objetivos">要点回顾</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">M21.1</span>
-<div class="txt"><span>定义 evento、flag、activación、habilitación，说出可屏蔽中断发生的三个条件</span><span class="es">Evento, flag de interrupción, habilitación individual y GIE.</span><a href="#s1">→ §1 一条事件链</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.2</span>
-<div class="txt"><span>区分三类中断：RESET、NMI（UNMI、SNMI）、enmascarables</span><span class="es">Tipos de interrupción del MSP430.</span><a href="#s2">→ §2 三类中断</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.3</span>
-<div class="txt"><span>说出 BOR、POR、PUC 的级联关系（谁引发谁），以及 BOR 之后的状态（watchdog 32 ms）</span><span class="es">RESET: BOR, POR, PUC; estado tras el reset.</span><a href="#s2">→ §2 三类中断</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.4</span>
-<div class="txt"><span>按顺序复述中断处理的 8 个步骤：压栈顺序、SR 的变化、向量装入 PC、RETI</span><span class="es">Pasos del proceso de interrupción.</span><a href="#s3">→ §3 八个步骤</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.5</span>
-<div class="txt"><span>说明 CPUx 怎样把 20 位 PC 存进栈；CALL/RET 与 CALLA/RETA 的区别</span><span class="es">CPUx e interrupciones.</span><a href="#s3b">→ §3 CPUx</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.6</span>
-<div class="txt"><span>由向量号算出向量地址，读懂向量表；分清单源与多源向量</span><span class="es">Tabla de vectores de interrupción.</span><a href="#s4">→ §4 向量表</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.7</span>
-<div class="txt"><span>在 CCS 里配置端口中断，并用 #pragma vector / __interrupt 声明 ISR</span><span class="es">Configuración de periféricos y vector de interrupción en CCS.</span><a href="#s5">→ §5 在 CCS 里写出来</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.8</span>
-<div class="txt"><span>解释为什么必须清 PxIFG，以及怎样翻转 PxIES 同时抓到按下和松开</span><span class="es">Bajada del aviso de interrupción; flancos.</span><a href="#s6">→ §6 忘了清 flag</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.9</span>
-<div class="txt"><span>用 PxIE &amp; PxIFG 或 PxIV 判断中断源；说出 PxIV 的取值和优先级</span><span class="es">Identificación de la fuente de interrupción.</span><a href="#s7">→ §7 是谁触发的</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">M21.10</span>
-<div class="txt"><span>说明 RTI 为什么要短，以及 modelo tarea-interrupción</span><span class="es">Consejos de uso de las RTI.</span><a href="#s8">→ §8 RTI 要短</a></div>
-<button aria-pressed="false" class="chk" data-obj="M21.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M21"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
-</section>
 
 <section class="sec" id="s0">
 <h2><span class="n">§0</span>两种等待的方式</h2>
@@ -197,7 +148,7 @@ window.MathJax = {
 <li data-dur="4200">时间线对比：轮询一直占着 CPU；中断只在事件发生时占用一小段。代价是要配置使能位、写 RTI、处理 flag——这一章要讲的就是这些。</li>
 </ol>
 </figure>
-<p>事件从哪里来：</p>
+<p>先把三种时刻分开。按键改变电平，是外部事件。硬件记下这个变化，是标志置位。CPU 接受请求并转去执行代码，是中断响应。这三件事可以发生在不同的时刻。除了按键，还能从哪里得到事件？</p>
 
 <p class="takeaway">中断是一种硬件机制：外设（或外部设备经由 E/S 外设）通过控制总线向 CPU 发出信号，打断当前程序，转去执行 RTI，之后再回到被打断的地方。</p>
 
@@ -213,9 +164,9 @@ window.MathJax = {
 <li><b class="t">habilitación (ES) / enable (EN)</b>——使能：flag 置 1 不等于中断一定发生。外设寄存器里还有一个<span class="c-g">单独使能位</span>（例如 <span class="reg g">P1IE.1</span>），为 1 才允许这个事件去打断 CPU。</li>
 <li><b class="t">GIE (General Interrupt Enable)</b>——总使能：状态寄存器 SR 的第 3 位。它为 0 时，所有 <b class="t">interrupciones enmascarables (ES) / maskable interrupts (EN)</b>——可屏蔽中断都被挡住，单独使能位是什么都没用。</li>
 </ul>
-<p>下面这个模拟器把链条画出来。你可以改 <span class="reg">P1IES.1</span>（边沿）、<span class="reg g">P1IE.1</span> 和 <span class="reg g">GIE</span>，然后按下、松开 S2，看黄色的脉冲走到哪里停下。</p>
 <figure class="stage" id="sc-chain">
 <div class="stage-title"><span>Simulador · evento → CPU</span><b>自己动手</b></div>
+<p class="lab-tip">保留下降沿、P1IE.1 开、GIE 关。按下再松开 S2，等黄色脉冲停住，重复一次。记下两次下降沿对应几个待处理标志，再打开 GIE。若在打开前先清掉 P1IFG.1，程序还会进入服务例程吗？</p>
 <div class="stage-canvas">
 <svg aria-labelledby="sc-chain-t" role="img" viewbox="0 0 800 280">
 <title id="sc-chain-t">事件链：按钮 S2 → 边沿检测 P1IES.1 → 标志 P1IFG.1 → 单独使能 P1IE.1 → 总使能 GIE → CPU</title>
@@ -259,9 +210,16 @@ window.MathJax = {
 <button aria-pressed="true" class="sw" id="m21-ie" type="button"><span class="knob"></span><span class="lab">P1IE.1</span></button>
 <button aria-pressed="false" class="sw" id="m21-gie" type="button"><span class="knob"></span><span class="lab">GIE</span></button>
 <button class="mini" id="m21-clr" type="button">清 P1IFG.1</button>
+<button class="mini" id="m21-reset" type="button">重新计数</button>
+<div class="interrupt-count" role="status">
+<span>匹配的边沿 <b id="m21-edges">0</b></span>
+<span>P1IFG.1 <b id="m21-pending">0</b></span>
+<span>服务完成 <b id="m21-services">0</b></span>
+</div>
 <p aria-live="polite" class="out" id="m21-out">现在 P1IE.1 = 1、GIE = 0。先按下 S2，看事件走到哪一步停下。</p>
 </div>
 </figure>
+<p class="aside">计数器是旁观者记录的统计，芯片上只有一个 P1IFG.1 位。模型忽略按键抖动和配置期间的瞬态。若每个边沿都得计数，可研究 <a href="m31.html#s2">Timer_A 的外部计数时钟</a>，并检查输入频率和计数器溢出。</p>
 <div class="formula" data-tex="\class{c-r}{\mathtt{P1IFG.1}} \;\wedge\; \class{c-g}{\mathtt{P1IE.1}} \;\wedge\; \class{c-g}{\mathtt{GIE}} \;\Longrightarrow\; \class{c-y}{\text{IRQ}}">P1IFG.1 ∧ P1IE.1 ∧ GIE ⇒ 中断请求</div>
 <p class="aside">可屏蔽中断的请求条件。flag 由硬件置位，与使能位无关：使能关着时，flag 照样会被置 1，并一直挂着，直到被清掉。</p>
 <div class="note">
@@ -987,6 +945,64 @@ window.MathJax = {
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>按键松开了，中断还在等 <span class="tag">回顾</span></h2>
+<p>分两次说出中断现场。第一次只看 P1IN、P1IFG、P1IE 与 GIE，判断能否受理。第二次只看栈和向量表，解释怎样进入服务程序，又怎样回到原处。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">M21.1</span>
+<div class="txt"><span>定义 evento、flag、activación、habilitación，说出可屏蔽中断发生的三个条件</span><span class="es">Evento, flag de interrupción, habilitación individual y GIE.</span><a href="#s1">→ §1 一条事件链</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.2</span>
+<div class="txt"><span>区分三类中断：RESET、NMI（UNMI、SNMI）、enmascarables</span><span class="es">Tipos de interrupción del MSP430.</span><a href="#s2">→ §2 三类中断</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.3</span>
+<div class="txt"><span>说出 BOR、POR、PUC 的级联关系（谁引发谁），以及 BOR 之后的状态（watchdog 32 ms）</span><span class="es">RESET: BOR, POR, PUC; estado tras el reset.</span><a href="#s2">→ §2 三类中断</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.4</span>
+<div class="txt"><span>按顺序复述中断处理的 8 个步骤：压栈顺序、SR 的变化、向量装入 PC、RETI</span><span class="es">Pasos del proceso de interrupción.</span><a href="#s3">→ §3 八个步骤</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.5</span>
+<div class="txt"><span>说明 CPUx 怎样把 20 位 PC 存进栈；CALL/RET 与 CALLA/RETA 的区别</span><span class="es">CPUx e interrupciones.</span><a href="#s3b">→ §3 CPUx</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.6</span>
+<div class="txt"><span>由向量号算出向量地址，读懂向量表；分清单源与多源向量</span><span class="es">Tabla de vectores de interrupción.</span><a href="#s4">→ §4 向量表</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.7</span>
+<div class="txt"><span>在 CCS 里配置端口中断，并用 #pragma vector / __interrupt 声明 ISR</span><span class="es">Configuración de periféricos y vector de interrupción en CCS.</span><a href="#s5">→ §5 在 CCS 里写出来</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.8</span>
+<div class="txt"><span>解释为什么必须清 PxIFG，以及怎样翻转 PxIES 同时抓到按下和松开</span><span class="es">Bajada del aviso de interrupción; flancos.</span><a href="#s6">→ §6 忘了清 flag</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.9</span>
+<div class="txt"><span>用 PxIE &amp; PxIFG 或 PxIV 判断中断源；说出 PxIV 的取值和优先级</span><span class="es">Identificación de la fuente de interrupción.</span><a href="#s7">→ §7 是谁触发的</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">M21.10</span>
+<div class="txt"><span>说明 RTI 为什么要短，以及 modelo tarea-interrupción</span><span class="es">Consejos de uso de las RTI.</span><a href="#s8">→ §8 RTI 要短</a></div>
+<button aria-pressed="false" class="chk" data-obj="M21.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M21"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
+
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">13 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -1154,7 +1170,7 @@ window.MathJax = {
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=7f2792d16ccf"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>
@@ -1168,6 +1184,7 @@ window.MathJax = {
   
   var st = { pressed: false, ies: 1, ie: 1, gie: 0, flag: 0, led: 0, busy: false };
   var pulse = $("m21-pulse"), out = $("m21-out");
+  var edges = 0, services = 0;
   var SW = { 1: { el: $("m21-sw1"), t: $("m21-sw1t"), x: 420, y: 140 }, 2: { el: $("m21-sw2"), t: $("m21-sw2t"), x: 560, y: 140 } };
 
   function setSwitch(n, on) {
@@ -1182,6 +1199,10 @@ window.MathJax = {
     $("m21-lvl").textContent = "P1IN.1 = " + (st.pressed ? "0" : "1");
     $("m21-edgev").textContent = st.ies ? "1 · ↓" : "0 · ↑";
     $("m21-flagv").textContent = st.flag;
+    $("m21-edges").textContent = edges;
+    $("m21-pending").textContent = st.flag;
+    $("m21-services").textContent = services;
+    $("m21-reset").disabled = st.busy;
     $("m21-flag").classList.toggle("glow-r", !!st.flag);
     setSwitch(1, st.ie); setSwitch(2, st.gie);
     $("m21-led").setAttribute("class", st.led ? "led-on" : "bx m");
@@ -1213,10 +1234,11 @@ window.MathJax = {
     $("m21-cput").textContent = "→ RTI";
     flash($("m21-cpu"), "glow-y", 900);
     setTimeout(function () {
+      services++;
       st.led = st.led ? 0 : 1; st.flag = 0;
       $("m21-cput").textContent = "main()";
       st.busy = false; render(); fade();
-      say((fromPending ? "flag 一直挂着是 1，现在条件凑齐了 → <b>立刻</b>进入中断。这就是配置时要先清 flag 的原因（§5）。"
+      say((fromPending ? "一个挂起的标志只带来一次服务。之前即使出现多次匹配的边沿，CPU 也无法从这一位恢复次数。LED1 已翻转。"
         : "三个条件都满足 → CPU 执行 RTI：LED1 翻转。") + " 这里假设 RTI 最后清掉了 P1IFG.1（为什么必须清，见 §6）。");
     }, 800);
   }
@@ -1226,7 +1248,7 @@ window.MathJax = {
     move(328, 420, function () {
       if (!st.ie) { st.busy = false; render(); fade(); say("flag = 1，事件已经被记下来了；但 <b>P1IE.1 = 0</b>，单独使能没开，不请求中断。flag 会一直挂着。"); return; }
       move(420, 560, function () {
-        if (!st.gie) { st.busy = false; render(); fade(); say("P1IE.1 = 1，但 <b>GIE = 0</b>：所有可屏蔽中断都被挡住。flag 挂着等待。试试不清 flag，直接打开 GIE。"); return; }
+        if (!st.gie) { st.busy = false; render(); fade(); say("P1IE.1 = 1，但 <b>GIE = 0</b>：可屏蔽中断正在等待。P1IFG.1 只有一个位，再来一个匹配边沿仍然是 1。试试不清标志，直接打开 GIE。"); return; }
         move(560, 660, function () { cpuRun(fromPending); });
       });
     });
@@ -1242,7 +1264,7 @@ window.MathJax = {
         return;
       }
       move(176, 328, function () {
-        st.flag = 1; render();
+        edges++; st.flag = 1; render();
         travel(false);
       });
     });
@@ -1259,6 +1281,13 @@ window.MathJax = {
   $("m21-ie").addEventListener("click", function () { toggleEnable("ie", "P1IE.1"); });
   $("m21-gie").addEventListener("click", function () { toggleEnable("gie", "GIE"); });
   $("m21-clr").addEventListener("click", function () { if (st.busy) return; st.flag = 0; render(); say("P1IFG.1 清零（相当于 <code>P1IFG &amp;= ~BIT1;</code>）。"); });
+  $("m21-reset").addEventListener("click", function () {
+    if (st.busy) return;
+    edges = services = 0;
+    st.pressed = false; st.ies = 1; st.ie = 1; st.gie = 0; st.flag = 0; st.led = 0;
+    render();
+    say("已恢复下降沿检测，P1IE.1 开，GIE 关。先按下并松开 S2 两次，再打开 GIE。");
+  });
   render();
 
   
@@ -1295,5 +1324,6 @@ window.MathJax = {
   });
 })();
 </script>
+<script src="assets/workbench.js?v=96be78e93b1d"></script>
 </body>
 </html>

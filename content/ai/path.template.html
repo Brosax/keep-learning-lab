@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 学习路径 · 五门 Stanford 课程 — Keep Learning Lab</title>
+  <meta name="description" content="跟着三个可以操作的例子，串起 Stanford 五门 AI 课程。比较搜索策略，排查评测结果，或缩短等待时间。">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('open-seei-theme') || ''; } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="assets/path.css?v=__STYLE__">
+  <noscript><style>nav,.controls,.scores,.slots { display:none } [data-track] { margin-block:24px }</style></noscript>
+  <script src="assets/path.js?v=__SCRIPT__" defer></script>
+</head>
+<body>
+  <header><div class="page">
+    <a class="brand" href="../../">KEEP LEARNING LAB <span>//</span></a>
+    <a href="#courses">五门课全览 ↓</a>
+  </div></header>
+  <main class="page">
+    <div class="kicker">AI 学习路径　/　STANFORD</div>
+    <h1>从一个问题，走进几门课</h1>
+    <nav aria-label="按问题选择学习路径">
+      <a href="#words"><span>一句话怎样生成？</span><span class="short">怎样选词？</span></a>
+      <a href="#scores"><span>模型选对了吗？</span><span class="short">怎样评分？</span></a>
+      <a href="#speed"><span>时间花在哪里？</span><span class="short">怎样提速？</span></a>
+    </nav>
+    <section data-track="words" aria-labelledby="words-title">
+      <div class="example">
+        <h2 id="words-title">开头概率最高，整句也最高吗？</h2>
+        <p>一个小模型只生成两个词。第一步，the 的概率是 60%，a 是 40%。试着在第一步多留一条路。</p>
+        <div class="controls" role="group" aria-label="第一步的搜索宽度">
+          <button type="button" aria-pressed="true">只留 the</button>
+          <button type="button" aria-pressed="false">两条都留</button>
+        </div>
+        <svg class="tree" viewBox="0 0 345 206" role="img" aria-label="生成树。第一步选 the 或 a，第二步各有两个分支。末端为两步概率的乘积。">
+          <g class="first">
+            <path d="M17 103Q25 55 59 55H139Q158 55 179 28H275"/>
+            <path d="M139 55Q158 55 179 80H275"/>
+            <rect x="40" y="37" width="99" height="36" rx="6"/>
+            <text x="89" text-anchor="middle" y="61">the 0.60</text>
+            <text x="181" y="20">moon 0.55</text><text x="181" y="73">sun 0.45</text>
+            <text class="product greedy" x="290" y="34">0.33</text><text x="290" y="86">0.27</text>
+          </g>
+          <g class="second">
+            <path d="M17 103Q25 151 59 151H139Q158 151 179 128H275"/>
+            <path d="M139 151Q158 151 179 180H275"/>
+            <rect x="40" y="133" width="99" height="36" rx="6"/>
+            <text x="89" text-anchor="middle" y="157">a　0.40</text>
+            <text x="181" y="121">star 0.95</text><text x="181" y="173">kite 0.05</text>
+            <text class="product best" x="290" y="134">0.38</text><text x="290" y="186">0.02</text>
+          </g>
+          <circle cx="17" cy="103" r="6"/>
+        </svg>
+        <p role="status"></p>
+        <small>第二步的数值是给定开头后的条件概率。右边是两步的联合概率。</small>
+      </div>
+      <div class="route"><h3>顺着生成过程走一遍</h3>__WORDS__</div>
+    </section>
+    <section data-track="scores" aria-labelledby="scores-title">
+      <div class="example">
+        <h2 id="scores-title">给最后八张图多大的发言权？</h2>
+        <p>模型 A 在两批图片上分别答对 60/64 和 4/8。模型 B 答对 56/64 和 7/8。换一种计分方法，谁赢了？</p>
+        <div class="controls" role="group" aria-label="评测分数的权重">
+          <button type="button" aria-pressed="true">每批一票</button>
+          <button type="button" aria-pressed="false">每张一票</button>
+        </div>
+        <div class="scores" aria-hidden="true">
+          <div>模型 A<i><b></b></i><strong></strong></div>
+          <div>模型 B<i><b></b></i><strong></strong></div>
+        </div>
+        <p role="status"></p>
+        <small>两种算法都用了同一批预测。想估计随机一张图的正确率，每张图片应当等权。</small>
+      </div>
+      <div class="route"><h3>沿着一份评测报告追查</h3>__SCORES__</div>
+    </section>
+    <section data-track="speed" aria-labelledby="speed-title">
+      <div class="example">
+        <h2 id="speed-title">一个空位，要不要留到批次结束？</h2>
+        <p>三个人同时发来请求，回答 A、B、C 分别需要生成 6、2、4 步。系统一次最多服务两人，先接 A 和 B。</p>
+        <div class="controls" role="group" aria-label="调度策略">
+          <button type="button" aria-pressed="true">整批结束再接</button>
+          <button type="button" aria-pressed="false">有空位就接</button>
+        </div>
+        <div class="slots" aria-hidden="true"></div>
+        <p role="status"></p>
+        <small>每格一步，假设每步等时，暂时忽略处理输入和切换请求的开销。</small>
+      </div>
+      <div class="route"><h3>从一条请求追到整个系统</h3>__SPEED__</div>
+    </section>
+    <section id="courses">
+      <h2>按课程学习</h2>
+      <p>从数学基础开始，可以按下面的顺序读。已有基础也可以直接进入某一门。</p>
+      __CATALOG__
+    </section>
+  </main>
+  <footer class="page"><span>Keep Learning Lab · 站内算例与中文导学</span><a href="../../">回到首页 ↑</a></footer>
+</body>
+</html>

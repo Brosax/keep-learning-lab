@@ -369,6 +369,31 @@
               "至少用到三类不同的变位（规则、yo 词干、完全不规则、词干变化）。",
               "拼写和重音正确，如 esté、dé、durmáis。"
             ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "今晚谁做饭？从 hago 推到 hagas",
+            "lead": "今晚的晚饭由谁来做？先说“我做饭”，再说“安娜希望我做”，最后改成“我希望你做”。哪一段词干始终不变？",
+            "cases": [
+              {
+                "label": "找第一人称",
+                "es": "Yo [hago] la cena.",
+                "zh": "我做晚饭。",
+                "note": "hacer 的陈述式现在时第一人称单数是 hago。去掉 -o，留下 hag-。"
+              },
+              {
+                "label": "换到虚拟式",
+                "es": "Ana quiere que yo [haga] la cena.",
+                "zh": "安娜希望我做晚饭。",
+                "note": "安娜提出愿望，做饭的人仍是我。hacer 是 -er 动词，虚拟式现在时的 yo 形式用 hag- 加 -a。"
+              },
+              {
+                "label": "改成你来做",
+                "es": "Quiero que tú [hagas] la cena.",
+                "zh": "我希望你来做晚饭。",
+                "note": "做饭的人换成了你。词干仍是 hag-，tú 的词尾改成 -as。"
+              }
+            ]
           }
         },
         {
@@ -531,6 +556,47 @@
               "pedir que 前用了正确的间接宾语代词，从句动词与被请求的人一致。",
               "ojalá 后用了虚拟式，变位和重音正确。"
             ]
+          },
+          "scene": {
+            "kind": "grid",
+            "title": "厨房要收拾，谁来动手？",
+            "lead": "先决定自己打扫还是请室友打扫，再把 quiero 换成 espero。哪次切换会让句子多出一个 que？",
+            "cases": [
+              {
+                "label": "自己来 · 我想",
+                "es": "Quiero [limpiar] la cocina.",
+                "zh": "我想打扫厨房。",
+                "note": "想做这件事的是我，动手打扫的也是我。quiero 后面直接跟不定式 limpiar。"
+              },
+              {
+                "label": "自己来 · 我希望",
+                "es": "Espero [limpiar] la cocina.",
+                "zh": "我希望能把厨房收拾干净。",
+                "note": "希望自己完成这件事，espero 后也可以直接接 limpiar。"
+              },
+              {
+                "label": "室友来 · 我想",
+                "es": "Quiero [que limpies] la cocina.",
+                "zh": "我想让你打扫厨房。",
+                "note": "提出愿望的是我，打扫的是你，que 后面用 tú 的虚拟式 limpies。"
+              },
+              {
+                "label": "室友来 · 我希望",
+                "es": "Espero [que limpies] la cocina.",
+                "zh": "我希望你把厨房打扫好。",
+                "note": "espero 表达期待，是否带有催促意味还要听语气。打扫的人是你，仍然用 que limpies。"
+              }
+            ],
+            "axes": [
+              [
+                "自己来",
+                "室友来"
+              ],
+              [
+                "我想",
+                "我希望"
+              ]
+            ]
           }
         }
       ]
@@ -687,6 +753,35 @@
               "es verdad/cierto que 后用了陈述式。",
               "从句动词与主语一致，变位和重音正确。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "街角图书馆周日也开门",
+            "lead": "邻居刚看到门口的公告。你可以确认开放时间，也可以说自己听到这消息有多高兴。已知的事实也能用虚拟式吗？",
+            "cases": [
+              {
+                "label": "确认消息",
+                "es": "Es verdad que [abre] los domingos.",
+                "zh": "它周日的确开门。",
+                "note": "说话人在确认事实，用陈述式。",
+                "reply": "Sí, lo pone en la puerta."
+              },
+              {
+                "label": "说说心情",
+                "es": "Me alegra que [abra] los domingos.",
+                "zh": "它周日开放，我很高兴。",
+                "note": "开门这件事已经确认。me alegra que 引出情感反应，这时仍用虚拟式 abra。",
+                "reply": "¡A mí también!"
+              },
+              {
+                "label": "作出评价",
+                "es": "Es importante que [abra] los domingos.",
+                "zh": "图书馆周日开放很重要。",
+                "note": "es importante que 引出对开放安排的评价，后面同样用 abra。",
+                "reply": "Así podemos ir todos."
+              }
+            ],
+            "opening": "La biblioteca abre los domingos."
           }
         },
         {
@@ -835,6 +930,32 @@
               "es posible/probable que 后用了虚拟式。",
               "从句动词的人称、词干变化和拼写正确。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "明年，电影院还开吗？",
+            "lead": "街区报请你给明年的影院营业情况写一句预测。保留同一个时间点，只换表达态度的开头，观察 seguir 的变化。",
+            "cases": [
+              {
+                "label": "我认为",
+                "es": "Creo que el cine [seguirá] abierto el año que viene.",
+                "zh": "我认为这家电影院明年还会营业。",
+                "note": "这里用 creo que 表明自己认可这个判断，后面用陈述式将来时 seguirá。"
+              },
+              {
+                "label": "我不认为",
+                "es": "No creo que el cine [siga] abierto el año que viene.",
+                "zh": "我不认为这家电影院明年还会营业。",
+                "note": "no creo que 在这种否定判断里通常接虚拟式。el año que viene 把 siga 指向明年。"
+              },
+              {
+                "label": "也许",
+                "es": "Es posible que el cine [siga] abierto el año que viene.",
+                "zh": "这家电影院明年可能还会营业。",
+                "note": "es posible que 提出一种可能性，后面用虚拟式 siga。三句都谈明年，变化来自说话人怎样表达判断。"
+              }
+            ],
+            "original": "El cine seguirá abierto el año que viene."
           }
         }
       ]
@@ -1038,6 +1159,27 @@
               "代词放在 no 和动词之间，两个代词的顺序和 se lo 的变化正确。",
               "拼写变化正确，如 toques、empieces、pagues。"
             ]
+          },
+          "scene": {
+            "kind": "order",
+            "title": "电影还没看完，先别剧透",
+            "lead": "刚才你还催朋友说出结局，Dímelo ahora. 现在你改了主意。把“现在先别告诉我”拼出来，注意 me 和 lo 挪到了哪一侧。",
+            "cases": [
+              {
+                "label": "还原原句",
+                "es": "No me lo digas ahora.",
+                "zh": "现在先别告诉我。",
+                "note": "肯定命令 dímelo 把 me 和 lo 接在动词后。否定命令把它们移到动词前，decir 换成虚拟式现在时 digas。"
+              }
+            ],
+            "words": [
+              "No",
+              "me",
+              "lo",
+              "digas",
+              "ahora."
+            ],
+            "hint": "先放 no，再依次放代表接收者和内容的两个代词。动词变形后，最后补上时间。"
           }
         },
         {
@@ -1302,6 +1444,35 @@
               "不规则词干（podr-、har-、tendr- 等）正确。",
               "所有条件式形式的 í 都写了重音。"
             ]
+          },
+          "scene": {
+            "kind": "chat",
+            "title": "朋友还没收到面试回信",
+            "lead": "朋友来问下一步怎么办。你可以设身处地给建议，也可以先请他把邮件给你看看。试着听出三种条件式的语气。",
+            "cases": [
+              {
+                "label": "站在他的角度",
+                "es": "Yo que tú, [escribiría] otra vez.",
+                "zh": "换作我，我会再写一次。",
+                "note": "Yo que tú 表示“换作是我”。escribir 保留整个不定式，后面加 -ía。",
+                "reply": "Sí, les preguntaré si hay novedades."
+              },
+              {
+                "label": "试探着提议",
+                "es": "[Podrías] revisar tu currículum.",
+                "zh": "你可以考虑再看看简历。",
+                "note": "poder 的条件式用词干 podr-。podrías 提出一种可选的做法，让对方自己决定。",
+                "reply": "¿Lo miramos juntos?"
+              },
+              {
+                "label": "提出请求",
+                "es": "¿Me [enseñarías] el correo?",
+                "zh": "你愿意把邮件给我看看吗？",
+                "note": "条件式也能让具体请求显得更委婉。",
+                "reply": "Claro, aquí está."
+              }
+            ],
+            "opening": "No me contestan. ¿Qué hago?"
           }
         }
       ]
@@ -1505,6 +1676,31 @@
               "更早发生的事用了 había + 分词，haber 与主语一致。",
               "不规则分词和代词位置正确（如 lo había hecho）。"
             ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "到站时，火车已经走了",
+            "lead": "列车出发和我赶到车站只差五分钟。先按实际顺序看，再站在我到站的 08:10 回望，发车的动词会怎么变？",
+            "cases": [
+              {
+                "label": "08:05",
+                "es": "El tren [salió] a las ocho y cinco.",
+                "zh": "火车八点零五分开车。",
+                "note": "单独叙述八点零五分的出发事件，用简单过去时 salió。"
+              },
+              {
+                "label": "08:10",
+                "es": "[Llegué] a la estación a las ocho y diez.",
+                "zh": "我八点十分到站。",
+                "note": "这次到达提供了第二个过去时间，接下来可以从这里回望。"
+              },
+              {
+                "label": "回望 08:05",
+                "es": "Cuando llegué, el tren [ya había salido].",
+                "zh": "我到的时候，火车已经开走了。",
+                "note": "参照点换成过去的 08:10，发车又比它早了五分钟。había salido 标出这层“过去之前”。"
+              }
+            ]
           }
         },
         {
@@ -1652,6 +1848,31 @@
               "背景和描写用了 imperfecto，主线事件用了 indefinido。",
               "至少一处用 pluscuamperfecto 清楚地交代了更早的事。",
               "故事的先后顺序清楚，动词变位和重音正确。"
+            ]
+          },
+          "scene": {
+            "kind": "inspect",
+            "title": "从一段回忆里找出三层时间",
+            "lead": "周六早晨，下雨、出门、发现忘了带伞。把每句话放回故事里，分清背景和转折。讲到最后的一件事，实际发生在什么时候？",
+            "cases": [
+              {
+                "label": "场景",
+                "es": "[Era] sábado y [llovía].",
+                "zh": "那是周六，天在下雨。",
+                "note": "两个未完成时把读者放进故事发生时的场景。"
+              },
+              {
+                "label": "转折",
+                "es": "[Salí] y [me di cuenta] de algo.",
+                "zh": "我出了门，意识到一件事。",
+                "note": "先出门，随后才意识到问题。两个简单过去时按先后次序推进故事。"
+              },
+              {
+                "label": "更早的事",
+                "es": "[Había dejado] el paraguas en casa.",
+                "zh": "我把伞落在家里了。",
+                "note": "出门之前，伞就已经落在了家里。用 había dejado 把叙述的时间拉回到更早。"
+              }
             ]
           }
         }
@@ -1809,6 +2030,31 @@
               "原因、经过、方式和时间段用了 por。",
               "能说出每个 por/para 对应的是哪一种用法。"
             ]
+          },
+          "scene": {
+            "kind": "shift",
+            "title": "出差途中为什么在马德里停留？",
+            "lead": "你因工作出差，路过马德里，顺道停下来见一位朋友。读三句行程说明，找出出发原因、经过地点和停留目的。",
+            "cases": [
+              {
+                "label": "出发原因",
+                "es": "Viajé [por] trabajo.",
+                "zh": "我因工作出行。",
+                "note": "por trabajo 回答“为什么出发”，说的是出行的原因。"
+              },
+              {
+                "label": "经过哪里",
+                "es": "Pasé [por] Madrid.",
+                "zh": "我路过了马德里。",
+                "note": "pasar por 后面接地点，交代途中经过哪里。"
+              },
+              {
+                "label": "想做什么",
+                "es": "Paré en Madrid [para ver] a una amiga.",
+                "zh": "我在马德里停留，是为了见一位朋友。",
+                "note": "para ver 说明停留的目的。停留和见朋友的是同一个人，所以 para 后用不定式。"
+              }
+            ]
           }
         },
         {
@@ -1961,6 +2207,32 @@
               "描述理想中、尚未找到的人用了虚拟式。",
               "关系词 que、donde、lo que、quien 选择正确。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "房源广告里有一处细微区别",
+            "lead": "你在找带露台的公寓。把同一个条件放进三种找房情境里。哪句话能让同伴确定你已经找到一套具体的公寓？",
+            "cases": [
+              {
+                "label": "还在找",
+                "es": "Busco un piso que [tenga] terraza.",
+                "zh": "我想找一套带露台的公寓。",
+                "note": "只提出要求，还没指向一套确定的公寓，所以用 tenga。"
+              },
+              {
+                "label": "已经找到",
+                "es": "He encontrado un piso que [tiene] terraza.",
+                "zh": "我找到了一套带露台的公寓。",
+                "note": "有了一套可指认的房源，露台是这套房子实际具备的条件，所以说 tiene。"
+              },
+              {
+                "label": "没有合适的",
+                "es": "En este barrio no hay ningún piso que [tenga] terraza.",
+                "zh": "这个街区没有一套公寓带露台。",
+                "note": "否定了符合条件的房源存在，关系从句里用虚拟式 tenga。"
+              }
+            ],
+            "original": "Un piso con terraza."
           }
         }
       ]
@@ -2117,6 +2389,31 @@
               "表示习惯的 cuando 从句用了陈述式。",
               "antes de que 后用了虚拟式，主语相同时改用了 antes de / después de + 不定式。"
             ]
+          },
+          "scene": {
+            "kind": "time",
+            "title": "门锁响了，什么时候打电话？",
+            "lead": "都说“到家时”，你可能在回忆昨天打过的电话、说明每天的习惯，或约定下一通。切换时间，留意 cuando 后面的动词。",
+            "cases": [
+              {
+                "label": "昨天",
+                "es": "Ayer, cuando [llegué] a casa, te llamé.",
+                "zh": "昨天我到家时给你打了电话。",
+                "note": "昨天的两件事都已发生，用陈述式。"
+              },
+              {
+                "label": "每天",
+                "es": "Cuando [llego] a casa, te llamo.",
+                "zh": "我每次回家都给你打电话。",
+                "note": "这是反复发生的习惯，llego 是陈述式现在时。"
+              },
+              {
+                "label": "明天",
+                "es": "Mañana, cuando [llegue] a casa, te llamaré.",
+                "zh": "明天到家时我会给你打电话。",
+                "note": "明天到家这件事还没发生。这里的时间从句用虚拟式 llegue，主句用将来时 llamaré。"
+              }
+            ]
           }
         },
         {
@@ -2265,6 +2562,32 @@
               "是非问句用了 si，特殊疑问句保留了带重音的疑问词。",
               "转述信息用陈述式，转述命令或请求用虚拟式。"
             ]
+          },
+          "scene": {
+            "kind": "edit",
+            "title": "把三条留言转给室友",
+            "lead": "妈妈刚在电话里对你说了三句话。现在把原话转给室友听。你要转述的是一件事、一个问题，还是一句嘱咐？",
+            "cases": [
+              {
+                "label": "说自己在家",
+                "es": "Dice [que está] en casa.",
+                "zh": "她说她在家。",
+                "note": "妈妈说 estoy 时指自己。你转述她的情况，用第三人称 está。"
+              },
+              {
+                "label": "问有没有钥匙",
+                "es": "Pregunta [si tengo] la llave.",
+                "zh": "她问我有没有钥匙。",
+                "note": "用不带重音符号的 si 引出是非问句。妈妈问的是你，所以转述时把 tienes 换成第一人称 tengo。"
+              },
+              {
+                "label": "要求回电",
+                "es": "Dice [que la llame].",
+                "zh": "她叫我给她打电话。",
+                "note": "Llámame 里的 me 指妈妈。转述时用 la 指她，用虚拟式 llame 转达要求。结合原话才知道回电的人是我。"
+              }
+            ],
+            "original": "«Estoy en casa. ¿Tienes la llave? Llámame.»"
           }
         }
       ]

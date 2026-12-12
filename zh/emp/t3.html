@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>T3 Señales y temporización · EMP</title>
+<title>T3 · 信号与 POSIX 定时 · EMP</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/trace-lab.css?v=c34b9ead2518" rel="stylesheet"/>
 <style>
 
 .stage .tm.xs { font-size: 11.5px; }
@@ -23,6 +24,7 @@
 .code .st { color: var(--st-teal); }
 .cell.m { border-top: 3px solid var(--muted); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 
@@ -36,15 +38,15 @@
 </svg>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EMP<span> · </span><span class="em-brand-copy">互动笔记</span></a></span>
 <nav aria-label="Tema 3 章节" class="chain" data-chain="T3"></nav>
 </div>
 </header>
-<main class="wrap">
+<main class="wrap emp-chapter">
 <section class="chapter-head">
-<div class="eyebrow">Tema 3 · Señales y temporización POSIX</div>
-<h1>Señales y temporización POSIX</h1>
-<p class="zh">信号与定时：让进程在对的时刻做事</p>
+<div class="eyebrow">测温记录器 · T3 · 定时</div>
+<h1>信号与 POSIX 定时</h1>
+<p class="zh">让下一次采样按时开始</p>
 <div class="meta">
 
 
@@ -53,71 +55,23 @@
 
 
 </div>
-<p class="lede">在微控制器上，定时器溢出会直接打断 CPU。到了跑 Linux 的板子上，硬件中断归内核管，程序拿不到。内核把"时间到了""有人叫你""你访问了非法内存"这类事件，换成发给进程的 <b class="t">señal (ES) / signal (EN)</b>——信号。这一章先讲信号怎样产生、投递、被处理和被挡住，再讲 POSIX 怎样读时钟、睡眠、创建定时器，最后讲周期任务为什么会越跑越慢，以及怎样用绝对时间把它拉回来。</p>
+<p class="lede">日志里的起点依次是 0、64、128、192 ms。程序明明写着睡眠 50 ms，多出的 14 ms 从哪里来？先改工作时长和唤醒延迟。再看信号何时产生、何时真正投递，拆开“定时器到期”和“任务开始运行”这两个时刻。</p>
+<nav class="em-jump" aria-label="跳到本章内容">
+<a href="#lab">动手试</a><a href="#sc-drift">回放漂移</a><a href="#objetivos">回看要点</a><a href="#quiz">自测</a>
+</nav>
 </section>
 
-<section class="sec" id="objetivos">
-<h2>要点 <span class="tag">本章要点</span></h2>
-<p>下面是这一章要掌握的内容。读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">T3.1</span>
-<div class="txt"><span>说出信号是什么、和硬件中断的异同；列出信号的来源（内核、其他进程的 kill、终端、定时器）</span><span class="es">Señal: evento software asíncrono; fuentes de señal.</span><a href="#s1">→ §1 信号是什么</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.2</span>
-<div class="txt"><span>说出收到信号的三种处置和常见信号的默认动作；哪两个信号不能捕获、阻塞或忽略</span><span class="es">Acción por defecto, ignorar, capturar; SIGKILL y SIGSTOP.</span><a href="#s1">→ §1 信号是什么</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.3</span>
-<div class="txt"><span>用 signal() 安装处理函数，用 SIG_DFL / SIG_IGN 恢复或忽略；用 kill、raise 发信号，用 pause 等信号</span><span class="es">signal, kill, raise, pause.</span><a href="#s2">→ §2 捕获信号</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.4</span>
-<div class="txt"><span>用 sigaction 安装处理函数：sa_handler 与 sa_sigaction、SA_SIGINFO、sa_mask、常用 sa_flags；说明处理函数里为什么只能调用 async-signal-safe 函数</span><span class="es">sigaction, siginfo_t, sa_flags; funciones async-signal-safe.</span><a href="#s2">→ §2 捕获信号</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.5</span>
-<div class="txt"><span>区分阻塞和忽略；用 sigset_t 系列函数和 sigprocmask（SIG_BLOCK / SIG_UNBLOCK / SIG_SETMASK）保护临界区；说出 sigpending、sigsuspend 的作用</span><span class="es">Máscara de señales: sigprocmask, señales pendientes.</span><a href="#s3">→ §3 掩码与阻塞</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.6</span>
-<div class="txt"><span>在多线程程序里用 pthread_sigmask 阻塞信号，再用 sigwait / sigwaitinfo 在一个专门的线程里同步地等信号</span><span class="es">pthread_sigmask, sigwait, sigwaitinfo.</span><a href="#s3b">→ §3 线程里的信号</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.7</span>
-<div class="txt"><span>说出实时信号和标准信号的三点不同（排队、按顺序、带数据）；写出 SIGRTMIN + n 的编号；用 sigqueue 和 si_value 传一个值</span><span class="es">Señales de tiempo real: SIGRTMIN…SIGRTMAX, sigqueue, si_value.</span><a href="#s4">→ §4 实时信号</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.8</span>
-<div class="txt"><span>区分 CLOCK_REALTIME 和 CLOCK_MONOTONIC；用 clock_gettime 量时间、做 timespec 的加法和进位；比较 sleep、usleep、nanosleep、clock_nanosleep</span><span class="es">Relojes POSIX, struct timespec, retardos.</span><a href="#s5">→ §5 时钟与睡眠</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.9</span>
-<div class="txt"><span>用 timer_create（struct sigevent：SIGEV_SIGNAL / SIGEV_THREAD / SIGEV_NONE）和 timer_settime（struct itimerspec：it_value / it_interval）做单次和周期定时器；说出 overrun 的含义，和 alarm / setitimer 比较</span><span class="es">Temporizadores POSIX: timer_create, timer_settime, timer_getoverrun.</span><a href="#s6">→ §6 POSIX 定时器</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">T3.10</span>
-<div class="txt"><span>区分局部漂移和累积漂移；解释相对睡眠为什么会累积误差，以及怎样用绝对时间（TIMER_ABSTIME）消除累积漂移</span><span class="es">Deriva local y deriva acumulativa; temporización absoluta.</span><a href="#s7">→ §7 漂移</a></div>
-<button aria-pressed="false" class="chk" data-obj="T3.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="T3"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+<section class="emp-lab" id="lab">
+<h2>五次采样，三条时间线</h2>
+<div data-emp-trace="clock"><noscript>下方正文含逐步讲解。开启 JavaScript 可以操作这组数据。</noscript></div>
+<details class="em-refs"><summary>核对原始文档</summary><p><a href="https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html" target="_blank" rel="noopener noreferrer">clock_nanosleep(2) ↗</a> <a href="https://man7.org/linux/man-pages/man2/timer_create.2.html" target="_blank" rel="noopener noreferrer">timer_create(2) ↗</a> <a href="https://man7.org/linux/man-pages/man2/getitimer.2.html" target="_blank" rel="noopener noreferrer">getitimer(2) ↗</a> <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener noreferrer">signal(7) ↗</a></p></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>信号是什么 <span class="tag">T3.1 · T3.2</span></h2>
 <p class="hook"><span class="zh">硬件中断被内核拿走了。那进程怎么知道"时间到了"？</span><span class="es">Una señal es una interrupción software que el kernel entrega a un proceso.</span></p>
-<p>信号是发给进程的一个异步事件：进程正在执行某一行代码，信号一到，执行流跳去运行一段事先指定的函数，跑完再回到原来的位置继续。听起来和中断一模一样，区别在于<b>谁产生、发给谁</b>：</p>
+<p>先在时间轴上标出三个点。50 ms 时定时器到期，信号暂时被阻塞。53 ms 解除阻塞，54 ms 处理函数才开始执行。若只记录处理函数的时间戳，你能断言定时器晚了 4 ms 吗？</p>
+<p>一个信号可以发给进程，也可以发给指定线程。以采样定时器为例，内核可以在到期时产生信号。如果已经安装了处理函数，信号投递给某个可接收的线程时，才会转去运行这个函数。也可以选默认处置，或在允许时忽略。</p>
 <div class="grid2">
 <div class="cell r">
 <span class="k c-r">hardware</span>
@@ -130,7 +84,7 @@
 <p>由<b>内核或其他进程</b>产生，送到某个<b>进程</b>。定时器到期时，是内核替时钟产生信号。</p>
 </div>
 </div>
-<p>为什么绕这么一圈？硬件只有一个时钟，只产生一种中断。内核接住这个中断，再按需要给许多进程各发各的信号；要是某个用户进程自己抢走了时钟中断，别的进程就都用不上它了。</p>
+<p>板子可以有多个硬件定时器。内核管理这些硬件，再为许多应用分别安排到期事件。因此用户程序可以只指定时钟、到期时间和通知方式。</p>
 <p>信号从哪里来：</p>
 
 <p>下面跟着一个 SIGUSR1，从产生一直看到处理完：</p>
@@ -335,6 +289,7 @@
 <section class="sec" id="s3">
 <h2><span class="n">§3</span>信号掩码与阻塞 <span class="tag">T3.5 · T3.6</span></h2>
 <p class="hook"><span class="zh">有一段代码绝对不能被打断。怎样让信号"等一等"？</span><span class="es">Enmascarado de señales: bloquear no es ignorar.</span></p>
+<p>在 Linux 上，把单线程进程中的 <code>SIGUSR1</code> 暂时阻塞。连续产生三次同一标准信号，再解除阻塞。在这期间只有一个待处理标记，不能根据处理函数执行的次数还原三条读数。需要逐条计数时，应该把数据保存在队列中。</p>
 <p>每个线程有一个 <b class="t">máscara de señales (ES) / signal mask (EN)</b>——信号掩码：一个信号集合，里面的信号被<b>阻塞</b>。被阻塞的信号照样产生，但不投递，而是挂起，等解除阻塞的那一刻再投递。这和 SIG_IGN 完全不同：</p>
 <div class="grid2">
 <div class="cell b">
@@ -427,6 +382,7 @@
 <section class="sec" id="s4">
 <h2><span class="n">§4</span>实时信号 <span class="tag">T3.7</span></h2>
 <p class="hook"><span class="zh">标准信号只有一位，来三次只记一次。要是每一次都不能丢呢？</span><span class="es">Señales de tiempo real: SIGRTMIN…SIGRTMAX.</span></p>
+<p>把刚才的三次产生换成三次成功的 <code>sigqueue()</code>，发送同一种被阻塞的实时信号。三条通知可以排队，甚至能分别带上序号。别把这个结论直接套到一个周期定时器上，第 6 节的定时器还有自己的待处理规则。</p>
 <p>POSIX.1b 加了一段编号 <b class="t">SIGRTMIN … SIGRTMAX</b>——实时信号，没有预先规定的含义，全部留给应用使用，默认动作是终止进程。和标准信号比，有三点不同：</p>
 <figure class="stage" data-scene="" id="sc-rt">
 <div class="stage-title"><span>Escena 4 · estándar vs tiempo real</span><b>5 步</b></div>
@@ -588,7 +544,8 @@
 <li><code>setitimer(ITIMER_REAL, &amp;it, &amp;old)</code>：用 <code>struct itimerval</code>（两个 timeval：it_value 第一次、it_interval 之后每次）设一个微秒级、可以自动重复的定时器，到期同样发 SIGALRM。</li>
 <li>SIGALRM 的默认动作是终止进程：<b>先装处理函数，再启动定时器</b>，否则第一次到期程序就结束了。</li>
 </ul>
-<p>它们的局限：每个进程只有一个这样的定时器；全都用同一个 SIGALRM；只能"多久之后"（相对时间）。POSIX 定时器把这三点都解决了：</p>
+<p>Linux 的 <code>setitimer</code> 为每个进程提供三种定时器，每种至多一个。<code>ITIMER_REAL</code> 与 <code>alarm</code> 共用定时器并发出 SIGALRM。<code>ITIMER_VIRTUAL</code> 计用户 CPU 时间，发 SIGVTALRM。<code>ITIMER_PROF</code> 计用户和内核 CPU 时间，发 SIGPROF。要在同一时钟上单独安排多个提醒，可以创建 POSIX 定时器。</p>
+<p class="em-thread">假设同一个 POSIX 周期定时器在 50、100、150 ms 到期，第一条信号通知一直待处理，到 160 ms 才被取走。Linux 对每个这样的定时器至多保留一条待处理信号，额外两次到期记为超限次数（overrun）。</p>
 <pre class="code"><code><span class="ln-row"><span class="pp">#include &lt;signal.h&gt;</span></span><span class="ln-row"><span class="pp">#include &lt;time.h&gt;</span></span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_create</span>(clockid_t clk, <span class="kw">struct</span> sigevent *evp, timer_t *timerid);</span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_settime</span>(timer_t timerid, <span class="kw">int</span> flags, <span class="kw">const struct</span> itimerspec *nuevo, <span class="kw">struct</span> itimerspec *viejo);</span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_gettime</span>(timer_t timerid, <span class="kw">struct</span> itimerspec *actual);   <span class="cm">// 还剩多久</span></span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_getoverrun</span>(timer_t timerid);</span><span class="ln-row"><span class="kw">int</span> <span class="fn">timer_delete</span>(timer_t timerid);</span></code></pre>
 <p class="aside">在较旧的 glibc 上要加链接选项 <code>-lrt</code>；新版本已经把这些函数并进了 libc，加上也无妨。</p>
 <div class="grid2">
@@ -698,6 +655,7 @@
 <p>最直观的周期任务写法是"做一次，睡一个周期"：</p>
 <pre class="code"><code><span class="ln-row"><span class="kw">for</span> (;;) {</span><span class="ln-row">    <span class="fn">tarea_periodica</span>();</span><span class="ln-row">    <span class="fn">nanosleep</span>(&amp;periodo, NULL);     <span class="cm">// 相对时间：从"现在"起睡一个周期</span></span><span class="ln-row">}</span></code></pre>
 <p>它有两个毛病：没有扣掉任务自己执行的时间；醒来时还可能被别的任务、时钟粒度、调度粒度再耽误一点。每一圈晚一点叫 <b class="t">deriva local (ES) / local drift (EN)</b>——局部漂移；因为下一圈从"晚了的现在"重新算，这些误差一圈圈加起来，就是 <b class="t">deriva acumulativa (ES) / cumulative drift (EN)</b>——累积漂移。</p>
+<p class="em-thread">用<a href="#lab">开头的五个起点</a>验算。第 5 次开始前经历了 4 次间隔。相对睡眠得到 4 × (10 + 50 + 4) = 256 ms。绝对时间的目标是 4 × 50 = 200 ms，加上最后一次唤醒的 4 ms，实际是 204 ms。把工作时间推到 64 ms，再看这套算法的边界。</p>
 <figure class="stage" data-scene="" id="sc-drift">
 <div class="stage-title"><span>Escena 7 · relativo vs absoluto</span><b>5 步</b></div>
 <div aria-label="动画：相对睡眠的周期任务越来越晚，绝对时间的周期任务始终贴着理想时刻" class="stage-canvas" tabindex="0">
@@ -776,7 +734,7 @@
 <span class="lbl">it_interval 会不会漂</span>
 <p>周期定时器（it_interval ≠ 0）的下一次到期，是内核在<b>上一次到期时刻</b>上加 it_interval 算出来的，和处理函数什么时候执行无关，所以它本身不会因为任务的执行时间而累积漂移。有些资料的说法比较保守："不确定 it_interval 有没有修正漂移，就自己在代码里用绝对时间修正"。真正一定会累积的，是上面"做一次、相对地睡一个周期"的写法。</p>
 </div>
-<p class="takeaway">累积漂移来自"每次从现在起算"。把下一个时刻定义成"上一个目标 + 周期"，并用绝对时间去等（TIMER_ABSTIME），误差就停在局部漂移那一点，不再一圈圈加上去。局部漂移消除不了。</p>
+<p class="takeaway">绝对时间把目标固定在原来的刻度上。工作能在下一目标前完成时，一次晚醒不会移动后面的刻度。若每轮工作都超过一个周期，过去的目标会让睡眠立即返回，任务仍会越落越远。这时还要决定是补跑、跳过过期轮次，还是减少工作。</p>
 
 </section>
 
@@ -791,6 +749,63 @@
 </div>
 </section>
 
+<section class="sec" id="objetivos">
+<h2>回看要点 <span class="tag">T3.1 – T3.10</span></h2>
+<p>为一个 50 ms 周期任务写下到期时刻、信号投递时刻和实际开工时刻。解释定时器超限与周期漂移的区别，再核对下面的条目。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">T3.1</span>
+<div class="txt"><span>说出信号是什么、和硬件中断的异同；列出信号的来源（内核、其他进程的 kill、终端、定时器）</span><span class="es">Señal: evento software asíncrono; fuentes de señal.</span><a href="#s1">→ §1 信号是什么</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.2</span>
+<div class="txt"><span>说出收到信号的三种处置和常见信号的默认动作；哪两个信号不能捕获、阻塞或忽略</span><span class="es">Acción por defecto, ignorar, capturar; SIGKILL y SIGSTOP.</span><a href="#s1">→ §1 信号是什么</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.3</span>
+<div class="txt"><span>用 signal() 安装处理函数，用 SIG_DFL / SIG_IGN 恢复或忽略；用 kill、raise 发信号，用 pause 等信号</span><span class="es">signal, kill, raise, pause.</span><a href="#s2">→ §2 捕获信号</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.4</span>
+<div class="txt"><span>用 sigaction 安装处理函数：sa_handler 与 sa_sigaction、SA_SIGINFO、sa_mask、常用 sa_flags；说明处理函数里为什么只能调用 async-signal-safe 函数</span><span class="es">sigaction, siginfo_t, sa_flags; funciones async-signal-safe.</span><a href="#s2">→ §2 捕获信号</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.5</span>
+<div class="txt"><span>区分阻塞和忽略；用 sigset_t 系列函数和 sigprocmask（SIG_BLOCK / SIG_UNBLOCK / SIG_SETMASK）保护临界区；说出 sigpending、sigsuspend 的作用</span><span class="es">Máscara de señales: sigprocmask, señales pendientes.</span><a href="#s3">→ §3 掩码与阻塞</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.6</span>
+<div class="txt"><span>在多线程程序里用 pthread_sigmask 阻塞信号，再用 sigwait / sigwaitinfo 在一个专门的线程里同步地等信号</span><span class="es">pthread_sigmask, sigwait, sigwaitinfo.</span><a href="#s3b">→ §3 线程里的信号</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.6" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.7</span>
+<div class="txt"><span>说出实时信号和标准信号的三点不同（排队、按顺序、带数据）；写出 SIGRTMIN + n 的编号；用 sigqueue 和 si_value 传一个值</span><span class="es">Señales de tiempo real: SIGRTMIN…SIGRTMAX, sigqueue, si_value.</span><a href="#s4">→ §4 实时信号</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.7" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.8</span>
+<div class="txt"><span>区分 CLOCK_REALTIME 和 CLOCK_MONOTONIC；用 clock_gettime 量时间、做 timespec 的加法和进位；比较 sleep、usleep、nanosleep、clock_nanosleep</span><span class="es">Relojes POSIX, struct timespec, retardos.</span><a href="#s5">→ §5 时钟与睡眠</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.8" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.9</span>
+<div class="txt"><span>用 timer_create（struct sigevent：SIGEV_SIGNAL / SIGEV_THREAD / SIGEV_NONE）和 timer_settime（struct itimerspec：it_value / it_interval）做单次和周期定时器；说出 overrun 的含义，和 alarm / setitimer 比较</span><span class="es">Temporizadores POSIX: timer_create, timer_settime, timer_getoverrun.</span><a href="#s6">→ §6 POSIX 定时器</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.9" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">T3.10</span>
+<div class="txt"><span>区分局部漂移和累积漂移；解释相对睡眠为什么会累积误差，以及怎样用绝对时间（TIMER_ABSTIME）消除累积漂移</span><span class="es">Deriva local y deriva acumulativa; temporización absoluta.</span><a href="#s7">→ §7 漂移</a></div>
+<button aria-pressed="false" class="chk" data-obj="T3.10" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="T3"><span class="val">0 / 10 已掌握</span><span class="bar"><i></i></span></div>
+</section>
 <section class="sec" id="quiz">
 <h2>自测 <span class="tag plain">12 题</span></h2>
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
@@ -948,7 +963,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=8abf1927ec6e"></script>
+<script src="assets/trace-lab.js?v=b8ea9ab1c6b0"></script>
 <script src="assets/scene.js"></script>
 <script src="../../assets/engineering-answers.js"></script>
 <script src="assets/practice.js"></script>

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<script src="../../sync.js" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
+<script src="../../sync.js?v=015b7069b159" data-api="../../api/progress/" data-home="../../index.html" data-cursos="ei:ei-web-v1 micro:micro-web-v1 emp:emp-web-v1"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>M36 Aplicaciones II · EI</title>
+<title>M36 从城市电表走到葡萄园 · EI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/study.css?v=5547fa5fd0c9" rel="stylesheet"/>
 <style>
 
 .msg .s-box { transition: fill .25s, stroke .25s; }
@@ -23,19 +24,20 @@
 .vina-q .fb .verdict { margin-right: 6px; }
 .vina-sum .vina-score { font: 600 13px/1.5 var(--f-mono); color: var(--accent); }
 </style>
+<link href="../../zh/ai/assets/icon.svg" rel="icon" type="image/svg+xml"/>
 </head>
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">EI<span> · </span>互动笔记</a></span>
+<span class="crumbs"><a class="hub" href="../../index.html" title="返回 Keep Learning Lab 课程主页">Keep Learning Lab</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html" aria-label="EI 互动笔记">EI<span class="ei-brand-long"> · 互动笔记</span></a></span>
 <nav aria-label="Tema 3 章节" class="chain" data-chain="M36"></nav>
 </div>
 </header>
 <main class="wrap">
 <section class="chapter-head">
 <div class="eyebrow">Tema 3 · Otros aspectos · M36</div>
-<h1>Aplicaciones II</h1>
-<p class="zh">应用（二）：智慧城市、智能电网与农业 WSN</p>
+<h1>从城市电表走到葡萄园</h1>
+<p class="zh" lang="es">Aplicaciones II</p>
 <div class="meta">
 
 <span><b>5</b> 个学习目标</span>
@@ -43,46 +45,23 @@
 
 
 </div>
-<p class="lede">这一章的课文很短，几乎每一段都是一个 TAREA（读一篇案例文章）。所以内容围绕三个实际案例展开：桑坦德的城市级 IoT 试验床、Iberdrola 的智能电网通信网、一片葡萄园里的无线传感器网络。贯穿三者的主角是 <b class="t">contador inteligente (ES) / smart meter (EN)</b>——智能电表：它是智能电网的末梢，也是智慧城市的一块拼图。</p>
-</section>
-
-<section class="sec" id="objetivos">
-<h2>学习目标 </h2>
-<p>读完对应小节后，自己判断是否掌握，点右边的按钮记下来。</p>
-<ul class="objs">
-<li class="obj">
-<span class="code">3.6.1</span>
-<div class="txt"><span>定义 contador inteligente（智能电表）</span><span class="es">Definir el concepto de contador inteligente.</span><a href="#s1">→ §1 Contador inteligente</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.6.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.6.2</span>
-<div class="txt"><span>描述智慧城市的架构（以 Santander 为例）</span><span class="es">Describir arquitecturas de smart cities (Santander).</span><a href="#s2">→ §2 SmartSantander 的架构 · §3 部署与硬件</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.6.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.6.3</span>
-<div class="txt"><span>描述智能电网的架构（以 Iberdrola 为例）</span><span class="es">Describir arquitecturas de smart grids (Iberdrola).</span><a href="#s4">→ §4 Iberdrola 的智能电网</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.6.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.6.4</span>
-<div class="txt"><span>描述 smart meter 的特点</span><span class="es">Describir las características de un smart meter.</span><a href="#s5">→ §5 Smart meter 的特点</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.6.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-<li class="obj">
-<span class="code">3.6.5</span>
-<div class="txt"><span>识别农业 WSN 的需求（占空比、拓扑等）</span><span class="es">Identificar requerimientos de WSN en agricultura (ciclo de trabajo, topología, etc.).</span><a href="#s6">→ §6 农业 WSN</a></div>
-<button aria-pressed="false" class="chk" data-obj="3.6.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
-</li>
-</ul>
-<div class="meter" data-meter="M36"><span class="val">0 / 5 已掌握</span><span class="bar"><i></i></span></div>
-
+<p class="lede">一场短雨只下了十分钟。部署在葡萄园的五个节点如果每小时醒一次，可能一滴都没记到。城市里密集上报的电表，能给这片田提供怎样的参照？</p>
+<nav class="ei-route" aria-label="本章入口">
+<a href="#ei-lab">在葡萄园布一张采样时间表 <span aria-hidden="true">↓</span></a>
+<a href="#quiz">自测</a><a href="#objetivos">目标回顾</a>
+</nav>
+<details class="ei-index"><summary>本章目录 · 6 节</summary><nav aria-label="小节目录"><a href="#s1"><span>&#167;1</span>Contador inteligente：电网的末梢</a>
+<a href="#s2"><span>&#167;2</span>SmartSantander：城市级 IoT 试验床的架构</a>
+<a href="#s3"><span>&#167;3</span>SmartSantander：部署与硬件</a>
+<a href="#s4"><span>&#167;4</span>Iberdrola 的智能电网：数据要走哪几段网</a>
+<a href="#s5"><span>&#167;5</span>Smart meter 有哪些特点</a>
+<a href="#s6"><span>&#167;6</span>农业 WSN：葡萄园需要什么样的网</a></nav></details>
 </section>
 
 <section class="sec" id="s1">
 <h2><span class="n">§1</span>Contador inteligente：电网的末梢 <span class="tag">3.6.1</span></h2>
-<p>西班牙推动智能电网部署的直接动力是一条法规：<b>RD 1110/2007</b>。它要求电力公司把全部传统电表换成智能电表，并配上远程管理系统，2018 年前完成。这次大规模替换由西班牙和欧洲的法规推动，法规规定了这些设备的最低功能。</p>
+<p class="ei-entry">读一只智能电表，先分清测量、上报和推断。总有功功率是表能测的量，为何某一刻耗电增加却需要额外线索。接下来换到路灯和葡萄园，仍然可以用这三步检查系统能回答什么问题。</p>
+<p>一块电表为什么要记录不同时段的用电量？西班牙的 <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2007-16478">RD 1110/2007</a> 规定了计量体系。随后发布的 <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2007-22458">ITC/3860/2007 电表更换计划</a> 要求合同功率不超过 15 kW 的供电点换用支持分时计量与远程管理的设备，计划期限到 2018 年底。读法规时，把“设备能做什么”和“哪些设备何时更换”分开核对。</p>
 <div class="note">
 <span class="lbl">定义 · 3.6.1</span>
 <p>contador inteligente（smart meter）——智能电表：取代传统机电式电表的<b>电子式电表</b>，具备两项关键能力：</p>
@@ -534,7 +513,7 @@
 </div>
 <div class="panel" data-panel="basico" hidden="">
 <span class="verdict ok">理由：Obligación legal</span>
-<p>只做电表的 <b>telegestión</b>。这是法规（RD 1110/2007）要求的，所以每个 CT 至少要到这一级。</p>
+<p>只做电表的 <b>telegestión</b>。在教材所述部署中，每个 CT 至少具备这一功能。</p>
 </div>
 <div class="panel" data-panel="supervisado" hidden="">
 <span class="verdict ok">理由：Oportunidad</span>
@@ -550,7 +529,7 @@
 <div class="note">
 <span class="lbl">公网能不能用？</span>
 <p>智能电网的通信服务常常要求很苛刻：时延、流量优先级、有保障的供电、可用性、维修时间，还有环境条件和电磁兼容。运营商的公网一般不是按这些要求设计的，需要运营商对话并作出承诺；否则电力公司只能自建通信网，享受不到公网的规模经济。</p>
-<p>结果：这张网目前覆盖<b>一百多万块电表和五千个 CT</b>，全部使用标准协议，跑在 IP 骨干网上，也考虑了分布式发电和电动汽车的需求。</p>
+<p>案例发表时，这张网覆盖<b>一百多万块电表和五千个 CT</b>，全部使用标准协议，跑在 IP 骨干网上，也考虑了分布式发电和电动汽车的需求。</p>
 </div>
 <div class="note warm">
 <span class="lbl">小任务</span>
@@ -741,6 +720,14 @@
 <p>田间测量的能耗不高：这是个“慢”系统，“实时”以 “fracciones de cuarto de hora”（几分之一刻钟）计。这意味着节点可以大部分时间睡眠、以很低的占空比运行，所以小太阳能板就够用。</p>
 <p>桑坦德的经验（§3）讲得更直接：优化节点<b>何时、多久</b>离开 deep sleep，能显著延长电池寿命；桑坦德的车位传感器就从“一直检测”改成了“周期采样、变化才上报”。网状网也有代价：中继节点要常醒着，所以只靠电池的节点被设成不做中继。</p>
 </div>
+
+<div id="ei-lab" class="ei-experiment" data-ei-case="36" tabindex="-1">
+<h3>在葡萄园布一张采样时间表</h3>
+<p>气象站记录短雨，四个土壤节点记录各自区域的变化。给两组节点安排不同的唤醒周期，观察哪些采样点落在这场雨中，以及一天一共要发多少次数据。</p>
+<div data-workbench=""></div>
+<noscript>启用 JavaScript 即可操作这个案例。也可以直接展开下面的讨论。</noscript>
+</div>
+<details class="ei-debrief"><summary>雨落在两个采样点之间，记录就一定为空吗？</summary><p>这场短雨是站内构造的时序例子。瞬时取样可能错过事件，能累计雨量的仪器却能保留两次读取之间的总量。试试让气象站每两分钟醒一次。若网关离线两小时，这一台设备就要暂存 60 条记录。把采样周期换成 120 秒，去 <a href="m25.html#ei-lab">M25 的缓存实验</a>检查 32 字节一条时还剩多少空间。</p></details>
 <p><b>情景：替一座葡萄园设计 WSN。</b>每一步选一个方案，看它和本节讲的做法是否一致。可以随时改选。</p>
 <div class="stack" id="vina">
 <div class="panel vina-q" data-label="布线" data-q="cable">
@@ -957,14 +944,14 @@
 <p class="aside">根据本章内容编写的练习题。每题只能点一次，答完会显示解析。</p>
 <div class="quiz" data-quiz="M36">
 <div class="q" data-a="b">
-<p class="qt"><span class="qn">01</span>RD 1110/2007 要求西班牙的电力公司把传统电表换成什么？</p>
+<p class="qt"><span class="qn">01</span>§1 的西班牙电表更换计划要求把适用范围内的传统电表换成什么？</p>
 <div class="opts">
 <button data-o="a" type="button"><span class="k">A</span>只能现场读数的电子表</button>
 <button data-o="b" type="button"><span class="k">B</span>具备 telegestión 和 discriminación horaria、接入 telegestión 系统的 contador inteligente</button>
 <button data-o="c" type="button"><span class="k">C</span>预付费 IC 卡电表</button>
 <button data-o="d" type="button"><span class="k">D</span>带负荷分解功能的 cognitive power meter</button>
 </div>
-<p class="why"><b>B。</b>要换成能远程管理、能分时计量的智能电表，并接入远程管理系统，2018 年前完成（§1）。c-meter 只是研究者提出的设想。</p>
+<p class="why"><b>B。</b>要换成能远程管理、能分时计量的智能电表，计划期限到 2018 年底（§1）。c-meter 只是研究者提出的设想。</p>
 </div>
 <div class="q" data-a="a">
 <p class="qt"><span class="qn">02</span>SmartSantander 平台的三层架构是哪三层？</p>
@@ -1081,13 +1068,47 @@
 
 </section>
 
+<section class="sec" id="objetivos">
+<h2>把三个案例放进同一张草图 <span class="tag plain">学习目标</span></h2>
+<p>分别圈出路灯、电表和葡萄园的测量点、汇聚点与使用数据的人。把网络断开一小时，写下各自最担心丢失的信息，再对照目标找回依据。</p>
+<ul class="objs">
+<li class="obj">
+<span class="code">3.6.1</span>
+<div class="txt"><span>定义 contador inteligente（智能电表）</span><span class="es">Definir el concepto de contador inteligente.</span><a href="#s1">→ §1 Contador inteligente</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.6.1" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.6.2</span>
+<div class="txt"><span>描述智慧城市的架构（以 Santander 为例）</span><span class="es">Describir arquitecturas de smart cities (Santander).</span><a href="#s2">→ §2 SmartSantander 的架构 · §3 部署与硬件</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.6.2" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.6.3</span>
+<div class="txt"><span>描述智能电网的架构（以 Iberdrola 为例）</span><span class="es">Describir arquitecturas de smart grids (Iberdrola).</span><a href="#s4">→ §4 Iberdrola 的智能电网</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.6.3" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.6.4</span>
+<div class="txt"><span>描述 smart meter 的特点</span><span class="es">Describir las características de un smart meter.</span><a href="#s5">→ §5 Smart meter 的特点</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.6.4" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+<li class="obj">
+<span class="code">3.6.5</span>
+<div class="txt"><span>识别农业 WSN 的需求（占空比、拓扑等）</span><span class="es">Identificar requerimientos de WSN en agricultura (ciclo de trabajo, topología, etc.).</span><a href="#s6">→ §6 农业 WSN</a></div>
+<button aria-pressed="false" class="chk" data-obj="3.6.5" type="button"><span class="box"></span><span class="lab">标记掌握</span></button>
+</li>
+</ul>
+<div class="meter" data-meter="M36"><span class="val">0 / 5 已掌握</span><span class="bar"><i></i></span></div>
+
+</section>
+
 <section class="sec" id="terminos">
 <h2>术语卡 <span class="tag plain">19 张</span></h2>
 <p class="aside">正面是西语或英语原词，点击翻到中文和一句话解释。</p>
 <div class="cards">
 <button class="card" type="button"><span class="front">contador inteligente<small>smart meter</small></span><span class="back"><b>智能电表</b><br/>取代机电式电表的电子电表，能远程管理、分时计量。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">telegestión</span><span class="back"><b>远程管理</b><br/>对电表进行远程、自动的读数和操作：开户、断电、改费率……</span><span class="flipcue"></span></button>
-<button class="card" type="button"><span class="front">discriminación horaria</span><span class="back"><b>分时计量</b><br/>按时段区分用电，实行分时电价；RD 1110/2007 要求的能力。</span><span class="flipcue"></span></button>
+<button class="card" type="button"><span class="front">discriminación horaria</span><span class="back"><b>分时计量</b><br/>按时段区分用电，支持分时计价。西班牙电表更换计划要求具备这一能力。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">concentrador</span><span class="back"><b>集中器</b><br/>装在 CT 里，汇集一片电表的数据。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">CT<small>centro de transformación</small></span><span class="back"><b>配电变压站</b><br/>电表数据的第一个汇聚点；Iberdrola 要连上数以万计的 CT。</span><span class="flipcue"></span></button>
 <button class="card" type="button"><span class="front">PLC PRIME<small>ITU-T G.9904</small></span><span class="back"><b>窄带电力线通信</b><br/>电表数据沿低压电线传到 CT。</span><span class="flipcue"></span></button>
@@ -1114,7 +1135,8 @@
 <p><a href="../../index.html">← 返回 Keep Learning Lab 课程主页</a> · <a href="../../index.html#sync">Google 账号进度同步</a> · 内容按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享。</p>
 </footer></main>
 <script>window.SeeiSync && SeeiSync.beforeApp();</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=900c0a4269a3"></script>
+<script src="assets/field.js?v=ef996be17908"></script>
 <script>
 
 (function () {
@@ -1126,7 +1148,7 @@
   var N = 7;
   var T = [
     "一条读数从用户家里的电表出发，到达配电公司的中心系统，要经过<b>三段网络</b>：低压电线上的 PLC、接入汇聚层、骨干网。点「下一步」逐段看。",
-    "<b>Contadores inteligentes</b>：装在用户家里，挂在低压网（red BT）上。Iberdrola 要连上的电表<b>数以百万计</b>（图中标 ×10⁶）。这是 RD 1110/2007 带来的要求。",
+    "<b>Contadores inteligentes</b>：装在用户家里，挂在低压网（red BT）上。Iberdrola 要连上的电表<b>数以百万计</b>（图中标 ×10⁶）。这一规模与西班牙电表更新计划有关。",
     "<b>第一段网络：窄带 PLC</b>。数据就在电线上传：Power Line Communication，CENELEC 频段，遵循 ITU-T G.9904（PRIME）。这项建议由西班牙工程界主导制定，Iberdrola 参与其中。",
     "<b>Centro de transformación (CT)</b>——配电变压站，数以万计（×10⁴）。电表的读数从 CT 采集。每个 CT 里有一台 switch，需要新服务时就能加进来。",
     "<b>第二段网络：接入汇聚层</b>（capa de agregación de acceso）。CT 用多种技术接上来：自建的私网有宽带 PLC（BPL）、光纤（FO）、数字无线电；运营商的公网有 ADSL、cablemodem、GPRS/UMTS。按技术要求和成本选（“Económica”原则）。",

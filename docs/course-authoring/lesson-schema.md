@@ -1,6 +1,6 @@
 # 课程数据格式
 
-一门课 = `content/<课程>.json` + 可选的实验脚本 `zh/<课程>/assets/labs-*.js` + 数值校验 `scripts/oracles/<课程>.mjs`。
+共享阅读器从 `content/<课程>.json` 取正文，从 `zh/<课程>/assets/` 加载本课专属互动。可执行代码和分步图解在 `scripts/oracles/<课程>.mjs` 有独立数值校验。
 运行 `python scripts/build-courses.py` 后，会生成 `zh/<课程>/index.html` 和 `data.js`。
 
 ## 课程层级
@@ -45,11 +45,35 @@
 | `quiz` | ✅ | 至少 2 题 |
 | `resources` | ✅* | 本讲讲义链接，带 `#page=` 锚点。*没有讲义时可以为空，但必须写 `sourceStatus` |
 | `sourceStatus` | 按需 | 讲义没公开、不完整，或者用的是往年讲义时**必须**写，会作为提示框显示在讲次页头。要写成给读者看的完整句子；讲义已正常发布时**不要写这个字段**（不要写 `"published"` 这类标记）。有替代资料时，各段仍然要写 `source` |
+| `activity` | 按需 | 章节互动。包含专属的 `title`、`source`、整数 `after` 和本课需要的配置 |
+| `notePrompt` | 有章节互动时 | 围绕这个实验留一个问题，给学习者一个值得记录的观察 |
+| `motion` | 按需 | 讲义某段内部的动态插图。`{id, section, title}` 对应标识、从 1 起的小节序号和无公式标题 |
+| `visualAfter` / `codeAfter` | 按需 | 分步图、代码实验前已经读完的小节数 |
 | `visual` | 按需 | 交互图示的键，固定为 `"<课程>-<id>"` |
 | `codeDemo` | 按需 | 可运行代码的键，固定为 `"<课程>-<id>"` |
 | `exercise` | 按需 | 课后动手练习：`{title, instructions[], deliverable}` |
 
 `visual`、`codeDemo`、`exercise` 都是按需字段：构建脚本、`validate-courses.py` 和 `test-reviewed-course.mjs` 只在字段存在时校验它们。
+
+### 对照讲义放置交互
+
+```jsonc
+{
+  "activity": {
+    "title": "把 5 次尝试排成所有可能的组合",
+    "after": 4,
+    "source": "Lecture 7 (2026) · p. …（请按实际讲义填写，说明站内改编的部分）"
+  },
+  "notePrompt": "同一批回答，为什么多试一次会让两种通过率朝相反方向变化？"
+}
+```
+
+- `activity.after` 为 0 时可以直接动手。需要先理解两段背景就填 2。`visualAfter` 和 `codeAfter` 规则相同，省略时分步图在最前，代码在正文末尾。
+- 课程开场放在 `assets/overview.js`，注册 `window.COURSE_OVERVIEW.mount(host, course)`。各讲的 `assets/studio.js` 注册 `window.COURSE_STUDIO.mount(host, lesson)`。可按讲次 ID 或 `activity.kind` 选择模型。相关样式写在同目录同名 CSS 中。
+- 例题里的动画使用 `assets/motion.js` 和 `window.COURSE_MOTION.mount(host, lesson)`。例如 `{"id":"bridge","section":3,"title":"翻转底座，逐层检查桥接"}` 将它放在第 3 节首段后。变换前后的量应当可读，允许暂停和手动检查。优先支持键盘操作和减少动态效果设置。
+- 每个 `mount` 可返回清理函数。离开这讲时取消动画、计时器和外部事件监听。同讲跳转共用已经显示的模型，保留编辑器内容。交互故障时，正文、资料和笔记仍能阅读。
+- 课堂入口 `#lesson-04` 后面可加 `/activity`、`/motion`、`/visual`、`/code`、`/part-3`、`/notes`、`/quiz`、`/exercise`、`/materials` 或 `/review`。只链接实际存在的内容。`#overview/path` 直达课程目录。
+- 对正文已经给出数据的地方，可把表格变成就地对照。CS230 的 `section.interactiveTable` 在 `studio.js` 找到对应的 `batch-stats`、`cost` 或 `case-mix`，屏幕下加入可变参数，打印时仍显示原表。
 
 ## 段落（`sections[]`）
 
@@ -60,7 +84,7 @@
   "source": "Lecture 1 · p.62–78（Self-attention）",  // lectureAligned 课程必填
   "kind": "worked-example",                 // 可选：worked-example = 手算例题
   "math": ["\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V"],  // 可选：行间公式，TeX，一行一个
-  "figure": {"src": "figures/l01-encoder.webp", "alt": "编码器结构图", "caption": "读图要看什么", "source": "Lecture 1 (2026) · p.80"},  // 可选；多张用 figures 数组
+  "figure": {"src": "figures/l01-encoder.webp", "width": 960, "height": 640, "alt": "编码器结构图", "caption": "读图要看什么", "source": "Lecture 1 (2026) · p.80"},  // 可选；多张用 figures 数组
   "flow": ["分词", "嵌入", "自注意力", "前馈层", "输出分布"],    // 可选：静态流程链
   "table": {"columns": ["方法", "优点", "代价"], "rows": [["…", "…", "…"]]},  // 可选：对比表
   "code": "x = …",                          // 可选：静态代码片段（只展示，不运行）
@@ -81,6 +105,7 @@
 - 图必须放在本站 `zh/<课程>/figures/`，不能外链。格式用 webp，宽度不超过 1200px，单张尽量不超过 150 KB。
 - PDF 讲义：用 `pdftoppm -f N -l N -r 120 -png` 渲染该页，再用 `magick` 裁掉标题栏和页脚，只留图本身。
 - 讲稿仓库里讲师自己的图可以下载，并登记到 `sources.json`（`type: "figure"`）。第三方网站的图不要下载。
+- `width` 和 `height` 填入原图像素尺寸，浏览器据此在延迟加载前留出空间。可在弹窗中放大或缩小图片和分步图解。
 - 每张图都要写 `alt`（图里画了什么）、`caption`（读图要看什么）和 `source`（出处）。测试会检查这三项都有，并且文件存在。
 
 ### 出处（`source`）
@@ -100,6 +125,8 @@
 - 讲义未发布、只能依据课表和阅读材料的讲次，例如 `课表 · 2026-11-09 条目`、`阅读材料 · Zheng et al. 2023 §3`；嘉宾讲座注明讲者，例如 `Guest lecture slides（讲者姓名）· p.12`
 
 `resources` 链接 PDF 讲义时带 `#page=` 锚点。HTML 讲义注明小节标题或使用原站已有的锚点。`.py` 讲稿链接源码或官方 trace 页。
+
+阅读器通过 `zh/ai/assets/references.js` 将能唯一确定的文字出处关联到 `resources` 中的文件或链接。请核对点击后能到达正确学期、文件和页码。自拟分析、没有可靠页码的补充内容要说清依据，可保留纯文字出处。
 
 ## 交互图示（`visual`）
 
